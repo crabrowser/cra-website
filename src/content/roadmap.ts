@@ -21,6 +21,7 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "next", title: "Split view", body: "Two tabs side by side inside one window, remembered per space." },
   { status: "next", title: "Little windows", body: "Links from other apps open in a small, disposable window that can be promoted into a space." },
   { status: "later", title: "Intel builds", body: "The build script pins Apple silicon today." },
+  { status: "later", title: "GitHub live folders", body: "A folder that fills itself with your open pull requests, review requests and assigned issues, and empties as they close. Sign in with GitHub once; the folder stays current in every space." },
   { status: "later", title: "Per-site styling", body: "Small CSS and JavaScript tweaks per site, stored with the space." },
   { status: "later", title: "Picture in picture", body: "Pop a video out of its tab." },
   { status: "later", title: "Sidebar sync", body: "Live sync of the sidebar between Macs, beyond the current backups." },
