@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import { site } from "@/content/site";
+
+type PageMeta = {
+  title: string;
+  description: string;
+  /** Route path, starting with a slash. Drives the canonical URL and social URL. */
+  path: string;
+  noIndex?: boolean;
+};
+
+/** Metadata for a page: title, description, canonical and social tags derived from one place. */
+export function pageMetadata({ title, description, path, noIndex = false }: PageMeta): Metadata {
+  const url = path === "/" ? "/" : path;
+  const fullTitle = path === "/" ? `${site.name} — ${site.tagline}` : `${title} — ${site.name}`;
+  return {
+    title: path === "/" ? { absolute: fullTitle } : title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url,
+      type: "website",
+      siteName: site.name,
+      locale: "en_GB",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` }],
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: ["/opengraph-image"] },
+    robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
+  };
+}
+
+/* JSON-LD builders. Each returns a plain object; render with <JsonLd data={…} />. */
+
+export function organizationLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    url: site.url,
+    logo: `${site.url}/icon-512.png`,
+    sameAs: [site.githubUrl],
+    contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: site.contactEmail, availableLanguage: "en" }],
+  };
+}
+
+export function websiteLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+  };
+}
+
+export function softwareLd(releaseDate: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: site.name,
+    applicationCategory: "BrowserApplication",
+    operatingSystem: "macOS 14 or later",
+    softwareVersion: site.version,
+    datePublished: releaseDate,
+    description: site.description,
+    url: site.url,
+    downloadUrl: site.releasesUrl,
+    installUrl: `${site.url}/download`,
+    releaseNotes: `${site.url}/release-notes`,
+    screenshot: `${site.url}/opengraph-image`,
+    image: `${site.url}/icon-512.png`,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    isAccessibleForFree: true,
+    license: site.githubUrl,
+    author: { "@type": "Organization", name: site.name, url: site.url },
+    featureList: [
+      "Sidebar with spaces, pinned tabs, favorites and folders",
+      "Command bar that searches tabs, archive, history and actions",
+      "Auto-archiving of tabs with a searchable archive",
+      "Import from Arc and Dia",
+      "Optional account with settings sync and sidebar backups",
+      "Chromium engine with Chrome DevTools",
+    ],
+  };
+}
+
+export function breadcrumbLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${site.url}${item.path === "/" ? "" : item.path}`,
+    })),
+  };
+}
+
+export function faqLd(items: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+export function howToLd(name: string, description: string, steps: readonly string[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    step: steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
+  };
+}
+
+export function releaseLd(version: string, date: string, title: string, summary: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: `${site.name} ${version}: ${title}`,
+    description: summary,
+    datePublished: date,
+    dateModified: date,
+    url: `${site.url}/release-notes#v${version}`,
+    author: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png` } },
+    about: { "@type": "SoftwareApplication", name: site.name, softwareVersion: version },
+  };
+}
