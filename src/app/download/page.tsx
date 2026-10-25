@@ -40,11 +40,11 @@ export default function DownloadPage() {
           <div className="flex flex-col gap-[10px]">
             <p className="text-[16px] font-medium">{install.terminal.title}</p>
             <p className="p2-body text-black/60">{install.terminal.body}</p>
-            <CopyCommand command={install.command} />
+            <CopyCommand command={install.command} event="install_command_copied" />
           </div>
           <div className="flex flex-col items-start gap-[12px] border-t border-black/10 pt-[24px] sm:flex-row sm:items-center sm:justify-between">
             <p className="p2-body text-black/60">Prefer a regular download? It needs one approval in System Settings, explained below.</p>
-            <Button render={<a href={site.dmgUrl} />} nativeButton={false} className="h-[50px] shrink-0 gap-3 rounded-full bg-black px-6 text-[17px] font-normal text-white hover:bg-[#424242]">
+            <Button render={<a href={site.dmgUrl} data-phantom-event="download_dmg" />} nativeButton={false} className="h-[50px] shrink-0 gap-3 rounded-full bg-black px-6 text-[17px] font-normal text-white hover:bg-[#424242]">
               Download Cra.dmg
               <ArrowDown data-icon="inline-end" className="size-[18px]" />
             </Button>
