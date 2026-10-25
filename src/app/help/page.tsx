@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
   title: "Help",
-  description: "Guides for spaces, tabs, the command bar, the archive, importing, the optional account and scripting Cra.",
+  description: "Guides for spaces, tabs, split view, Little Windows, Picture in Picture, extensions, importing and scripting Cra.",
   path: "/help",
 });
 
@@ -51,7 +51,8 @@ export default function HelpPage() {
         <div>
           <h2 className="h2-display">Questions, answered</h2>
           <p className="p2-body mt-[14px] text-black/60">
-            Something missing? Open an issue on <a href={site.issuesUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">GitHub</a> or write to <span className="select-all">{site.contactEmail}</span>.
+            Something missing? Open an issue on <a href={site.issuesUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">GitHub</a>, ask in the <a href={site.discussionsUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">discussions</a>
+            {site.contactEmail ? <>, or write to <span className="select-all">{site.contactEmail}</span></> : null}.
           </p>
         </div>
         <Accordion defaultValue={[faq[0].q]}>

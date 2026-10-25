@@ -13,6 +13,7 @@ export const shortcutGroups: readonly ShortcutGroup[] = [
     items: [
       { keys: ["⌘", "T"], label: "New tab", say: ["new tab"] },
       { keys: ["⌘", "N"], label: "New window" },
+      { keys: ["⌘", "⌥", "N"], label: "New Little Window", say: ["little window"] },
       { keys: ["⌘", "⇧", "T"], label: "Restore last closed tab", say: ["reopen", "undo close", "restore"] },
       { keys: ["⌘", "L"], label: "Open command bar, edit URL", say: ["url", "address", "command bar"] },
       { keys: ["⌘", "W"], label: "Close tab, or the window when no tab is open", say: ["close", "archive tab"] },
@@ -44,10 +45,21 @@ export const shortcutGroups: readonly ShortcutGroup[] = [
       { keys: ["⌘", "0"], label: "Zoom to actual size", say: ["reset zoom"] },
       { keys: ["⌘", "="], label: "Zoom in" },
       { keys: ["⌘", "-"], label: "Zoom out" },
+      { keys: ["⌃", "D"], label: "Developer Mode for this site", say: ["developer mode", "dev mode"] },
       { keys: ["⌘", "⌥", "U"], label: "View source" },
       { keys: ["⌘", "⌥", "I"], label: "Developer tools", say: ["devtools", "inspect", "console"] },
       { keys: ["⌘", "⌥", "C"], label: "Inspect elements" },
       { keys: ["⌘", "⌥", "J"], label: "JavaScript console" },
+      { keys: [], label: "Picture in Picture", say: ["pip", "pop out", "video"] },
+    ],
+  },
+  {
+    title: "Split view",
+    items: [
+      { keys: ["⌃", "⇧", "="], label: "Add a split pane beside this tab", say: ["split", "split view"] },
+      { keys: ["⌃", "⇧", "-"], label: "Close this split pane", say: ["close split", "close pane"] },
+      { keys: [], label: "Separate page from split view", say: ["separate", "unsplit"] },
+      { keys: [], label: "Flip split orientation", say: ["vertical split", "horizontal split", "flip split"] },
     ],
   },
   {
@@ -79,19 +91,21 @@ export const shortcutGroups: readonly ShortcutGroup[] = [
   {
     title: "History and windows",
     items: [
-      { keys: ["⌘", "["], label: "Go back" },
-      { keys: ["⌘", "]"], label: "Go forward" },
+      { keys: ["⌘", "["], label: "Go back (also ⌘←)" },
+      { keys: ["⌘", "]"], label: "Go forward (also ⌘→)" },
       { keys: ["⌘", "Y"], label: "View history and archive", say: ["archive", "history", "closed tabs"] },
       { keys: ["⌘", "⇧", "L"], label: "Open library", say: ["library"] },
       { keys: ["⌘", "⇧", "J"], label: "View downloads", say: ["downloads"] },
+      { keys: ["⌘", "O"], label: "Move a Little Window into a space" },
+      { keys: [], label: "Close all Little Windows", say: ["close little"] },
     ],
   },
   {
     title: "App",
     items: [
       { keys: ["⌘", ","], label: "Settings", say: ["preferences", "settings"] },
-      { keys: [], label: "Sign in", say: ["account", "login", "sign in"] },
-      { keys: [], label: "Import from Arc or Dia", say: ["import", "arc", "dia"] },
+      { keys: [], label: "Set as default browser", say: ["default browser"] },
+      { keys: [], label: "Import from another browser", say: ["import", "arc", "dia"] },
     ],
   },
 ];

@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Hero } from "@/components/sections/hero";
+import { ArcParity } from "@/components/sections/arc-parity";
 import { Steps } from "@/components/sections/steps";
 import { Features } from "@/components/sections/features";
 import { Privacy } from "@/components/sections/privacy";
@@ -23,6 +24,7 @@ export default function Home() {
         <div className="relative">
           <Hero />
           <DownloadDock />
+          <ArcParity />
           <Steps />
           <Features />
           <Privacy />

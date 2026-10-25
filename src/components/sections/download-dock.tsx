@@ -59,7 +59,7 @@ export function DownloadDock() {
   return (
     <div
       ref={dock}
-      className="pointer-events-none relative z-[3] h-[190px] overflow-x-clip md:sticky md:top-[calc(100svh-140px)] md:h-[140px]"
+      className="pointer-events-none relative z-40 h-[190px] overflow-x-clip md:sticky md:top-[calc(100svh-140px)] md:h-[140px]"
       style={{ ["--arc" as string]: 1, ["--note" as string]: 1, ["--float" as string]: 0 }}
     >
       {/* The white curve. Scales to nothing (from its top edge) while the dock floats mid-page. */}

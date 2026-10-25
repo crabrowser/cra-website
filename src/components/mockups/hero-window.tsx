@@ -1,89 +1,114 @@
-import { ChevronLeft, ChevronRight, PanelLeft, RotateCw, Search } from "lucide-react";
-import { AppIcon } from "@/components/site/logo";
-import { Kbd } from "@/components/site/kbd";
-import {
-  FavoritesGrid,
-  SidebarRow,
-  SidebarSectionLabel,
-  SpaceDock,
-  SpaceGradient,
-  spaceThemes,
-  WindowFrame,
-  type SpaceTheme,
-  type Tab,
-} from "./primitives";
+import { Archive, KeyRound, Layers, Pin, Puzzle, Star } from "lucide-react";
+import { hero } from "@/content/site";
+import { CraWindow } from "./cra-window";
+import { studioPinned, studioToday } from "./demo";
+import { Favicon, Sym, themes, TrafficLights, u, WindowFrame, type Row } from "./primitives";
 
-const heroTheme: SpaceTheme = { name: "Work", emoji: "🧭", from: "#dbe4ff", to: "#eef2ff" };
-
-const pinned: Tab[] = [
-  { title: "Inbox", letter: "M", hue: 25 },
-  { title: "Standup notes", letter: "N", hue: 300 },
-  { title: "cra/Sources on GitHub", letter: "G", hue: 250 },
-  { title: "Design review", letter: "F", hue: 200 },
+/* Import progress, finished (ImportFlowViews ProgressStep / CategoryTile), with Dia's dark colours. */
+const imported = [
+  { title: "Spaces", detail: "4 spaces", icon: Layers },
+  { title: "Tabs & Folders", detail: "62 new tabs", icon: Pin },
+  { title: "Favorites", detail: "8 favorites", icon: Star },
+  { title: "Archive", detail: "214 tabs", icon: Archive },
+  { title: "Passwords", detail: "41 passwords", icon: KeyRound },
+  { title: "Extensions", detail: "5 extensions", icon: Puzzle },
 ];
 
-const today: Tab[] = [
-  { title: "CEF window handling – docs", letter: "C", hue: 150 },
-  { title: "SwiftUI sidebar performance", letter: "S", hue: 330 },
-];
+function Done() {
+  return (
+    <svg viewBox="0 0 18 18" style={{ width: u(18), height: u(18) }} aria-hidden>
+      <circle cx="9" cy="9" r="9" fill="rgb(255 255 255 / 0.9)" />
+      <path d="M5.4 9.2l2.4 2.4 4.8-5" fill="none" stroke="#000" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** The left column of Cra's import window after an Arc import, as the app draws it. */
+function ImportedFromArc() {
+  return (
+    <WindowFrame style={{ background: "#000", borderRadius: `${u(16)} ${u(16)} 0 0`, boxShadow: `0 0 0 ${u(0.5)} rgb(255 255 255 / 0.18), 0 ${u(30)} ${u(80)} rgb(0 0 40 / 0.55)` }}>
+      <TrafficLights gray top={14} left={14} />
+      <div style={{ padding: `${u(56)} ${u(32)} 0` }}>
+        <p style={{ fontFamily: 'ui-serif, "New York", Georgia, serif', fontSize: u(29), letterSpacing: u(-0.6), color: "rgb(255 255 255 / 0.85)", lineHeight: u(36) }}>
+          Imported from Arc
+        </p>
+        <p style={{ marginTop: u(12), fontSize: u(15), color: "rgb(255 255 255 / 0.55)" }}>Everything is in place.</p>
+        <div className="grid grid-cols-2" style={{ marginTop: u(40), gap: u(10), width: u(440) }}>
+          {imported.map((c) => (
+            <div key={c.title} className="flex items-center" style={{ height: u(64), padding: `0 ${u(14)}`, gap: u(12), borderRadius: u(16), boxShadow: `inset 0 0 0 ${u(1)} rgb(255 255 255 / 0.1)` }}>
+              <span className="flex justify-center" style={{ width: u(22) }}>
+                <Sym icon={c.icon} size={14} weight={2} color="rgb(255 255 255 / 0.55)" fill="rgb(255 255 255 / 0.55)" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col" style={{ gap: u(1) }}>
+                <span style={{ fontSize: u(14), fontWeight: 500, color: "rgb(255 255 255 / 0.85)" }}>{c.title}</span>
+                <span style={{ fontSize: u(12), color: "rgb(255 255 255 / 0.4)" }}>{c.detail}</span>
+              </span>
+              <Done />
+            </div>
+          ))}
+        </div>
+      </div>
+    </WindowFrame>
+  );
+}
 
 /**
- * The hero "screenshot": a Cra window on its new-tab page, tinted in the hero
- * colour. Sized by the parent; keeps a 16:10 frame.
+ * crabrowser.app as the page in the window: the post Cra started from, quoted
+ * with its source, Cra's answer, and Cra's own import window finishing an Arc import.
+ */
+function SitePage() {
+  const { story } = hero;
+  return (
+    <div
+      className="bg-grain absolute inset-0 overflow-hidden bg-hero font-sans text-white"
+      style={{ backgroundImage: "radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.14), transparent 60%), radial-gradient(90% 60% at 50% 110%, rgb(10 20 120 / 0.55), transparent 70%)" }}
+    >
+      <div className="absolute inset-x-0 flex justify-center" style={{ top: u(52) }}>
+        <span
+          className="flex items-center whitespace-nowrap"
+          style={{ height: u(32), padding: `0 ${u(14)} 0 ${u(10)}`, gap: u(8), borderRadius: u(16), fontSize: u(13), background: "rgb(0 0 0 / 0.18)", boxShadow: `inset 0 0 0 ${u(1)} rgb(255 255 255 / 0.14)` }}
+        >
+          <Favicon site="x" size={16} />
+          <span style={{ color: "rgb(255 255 255 / 0.92)" }}>“{story.quote}”</span>
+          <span style={{ color: "rgb(255 255 255 / 0.55)" }}>
+            {story.source}, {story.date}
+          </span>
+        </span>
+      </div>
+      <p className="absolute left-1/2 -translate-x-1/2 text-center font-medium" style={{ top: u(112), width: u(760), fontSize: u(54), lineHeight: 1.02, letterSpacing: "-0.045em" }}>
+        {/* One sentence per line. */}
+        {story.title.split(/(?<=\.) /).map((line) => (
+          <span key={line} className="block">
+            {line}
+          </span>
+        ))}
+      </p>
+      <p className="absolute left-1/2 -translate-x-1/2 text-center text-pretty" style={{ top: u(242), width: u(540), fontSize: u(16), lineHeight: 1.5, color: "rgb(255 255 255 / 0.72)" }}>
+        {story.body}
+      </p>
+      <div className="absolute left-1/2 -translate-x-1/2" style={{ top: u(370), width: u(504), bottom: 0 }}>
+        <ImportedFromArc />
+      </div>
+    </div>
+  );
+}
+
+/** The post itself, open as a Today tab next to the split. */
+const today: Row[] = [{ kind: "tab", title: hero.story.tabTitle, site: "x" }, ...studioToday.slice(0, 2)];
+
+/**
+ * The hero "screenshot": Cra's Studio space with crabrowser.app open. The
+ * site declares theme-color #2f55f0, so Cra paints the toolbar in it.
  */
 export function HeroWindow({ className }: { className?: string }) {
   return (
-    <WindowFrame className={`aspect-[16/10] w-full rounded-[clamp(6px,1.1vw,16px)] ring-black/10 ${className ?? ""}`}>
-      <SpaceGradient theme={heroTheme} className="flex h-full">
-        <aside className="relative z-[2] flex w-[26%] min-w-[120px] max-w-[250px] shrink-0 flex-col gap-[1.5%] p-[1.2%] pt-[max(34px,4.2%)]">
-          <FavoritesGrid />
-          <div className="mt-1 flex flex-col gap-0.5">
-            {pinned.map((t) => (
-              <SidebarRow key={t.title} tab={t} className="h-[clamp(18px,2.2vw,30px)] text-[clamp(8px,0.95vw,13px)]" />
-            ))}
-          </div>
-          <div className="mx-2 my-1 h-px bg-black/10" />
-          <SidebarSectionLabel className="pt-0 text-[clamp(7px,0.8vw,11px)]">Today</SidebarSectionLabel>
-          <div className="flex flex-col gap-0.5">
-            {today.map((t) => (
-              <SidebarRow key={t.title} tab={t} className="h-[clamp(18px,2.2vw,30px)] text-[clamp(8px,0.95vw,13px)]" />
-            ))}
-          </div>
-          <div className="mt-auto">
-            <SpaceDock themes={spaceThemes} active={0} />
-          </div>
-        </aside>
-        <main className="relative z-[2] flex-1 p-[0.9%] pl-0">
-          <div className="relative flex h-full flex-col overflow-hidden rounded-[clamp(4px,0.8vw,10px)] bg-white/80 shadow-[0_0_0_1px_rgba(0,0,0,0.05)]">
-            <div className="flex items-center gap-[1.6%] px-[1.6%] pt-[1.4%] text-black/40">
-              <PanelLeft className="size-[clamp(10px,1.1vw,16px)]" strokeWidth={1.75} />
-              <ChevronLeft className="ml-[1%] size-[clamp(10px,1.1vw,16px)]" strokeWidth={1.75} />
-              <ChevronRight className="size-[clamp(10px,1.1vw,16px)]" strokeWidth={1.75} />
-              <RotateCw className="size-[clamp(9px,1vw,14px)]" strokeWidth={1.75} />
-            </div>
-            <div className="flex flex-1 flex-col items-center justify-center gap-[4%] px-[8%] pb-[6%]">
-              <AppIcon className="size-[clamp(28px,5vw,72px)] drop-shadow-[0_8px_16px_rgba(0,0,0,0.18)]" />
-              <div className="flex w-full max-w-[640px] flex-col gap-[6%] rounded-[clamp(8px,1.2vw,18px)] border border-black/5 bg-white p-[2.4%] shadow-[0_6px_20px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)]">
-                <div className="flex items-center gap-[2%] text-[clamp(9px,1.3vw,18px)] text-black/40">
-                  <Search className="size-[1em]" strokeWidth={2} />
-                  <span>Search or enter URL…</span>
-                  <span className="h-[1.1em] w-px animate-caret bg-hero" />
-                </div>
-                <div className="flex items-center justify-between pt-[3%]">
-                  <span className="flex items-center gap-1 text-[clamp(7px,0.85vw,12px)] text-black/40">
-                    <Kbd className="h-[1.7em] min-w-[1.7em] text-[0.9em]">⌘</Kbd>
-                    <Kbd className="h-[1.7em] min-w-[1.7em] text-[0.9em]">T</Kbd>
-                    <span className="ml-1">from anywhere</span>
-                  </span>
-                  <span className="flex size-[clamp(14px,1.8vw,26px)] items-center justify-center rounded-full bg-black/5 text-black/40">
-                    ↑
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </main>
-      </SpaceGradient>
-    </WindowFrame>
+    <CraWindow
+      className={className}
+      theme={themes.studio}
+      pinned={studioPinned}
+      today={today}
+      toolbar={{ host: "crabrowser.app", themeColor: "#2f55f0", canGoBack: false }}
+      page={<SitePage />}
+    />
   );
 }

@@ -17,7 +17,7 @@ export default function ShortcutsPage() {
       width="wide"
       eyebrow="Reference"
       title="Keyboard shortcuts"
-      lede="Arc's defaults, out of the box. Each action also has words you can type into the command bar. Rebind anything in keybindings.json."
+      lede="Arc's defaults, out of the box. Each action also has words you can type into the command bar. Rebind anything in Settings → Shortcuts."
     >
       <JsonLd data={breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Keyboard shortcuts", path: "/shortcuts" }])} />
       <div className="grid gap-[14px] md:grid-cols-2">
@@ -43,7 +43,7 @@ export default function ShortcutsPage() {
       <div className="article mt-[48px] max-w-[760px]">
         <h2 className="!mt-0">Changing shortcuts</h2>
         <p>
-          Overrides live in <code>~/Library/Application Support/Cra/keybindings.json</code> as a map from an action id to its shortcuts. Like Chrome, pages get the first chance at shortcuts that are not reserved, so ⌘F inside Google Docs still finds in the document. The action ids are the same ones the <Link href="/help#scripting">cra:// scheme</Link> accepts.
+          To change a shortcut, open Settings → Shortcuts, click it and press the new keys; conflicts are flagged. Overrides are saved in <code>~/Library/Application Support/Cra/keybindings.json</code> as a map from an action id to its shortcuts. Like Chrome, pages get the first chance at shortcuts that are not reserved, so ⌘F inside Google Docs still finds in the document. The action ids are the same ones the <Link href="/help#scripting">cra:// scheme</Link> accepts.
         </p>
       </div>
     </PageShell>

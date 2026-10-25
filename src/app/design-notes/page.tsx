@@ -54,7 +54,7 @@ export default function DesignNotesPage() {
 
         <h2>Type and colour on this site</h2>
         <p>
-          Headings are set in Instrument Serif and the hero wordmark in Italiana, both free faces. Text is Geist. The page is a cool near-white, text is black at 85 percent, and one saturated cobalt carries the hero and the closing arc. Product pictures are drawn in CSS from the same primitives as the real sidebar, so they stay sharp at any size and recolour with the themes.
+          Headings are set in Instrument Serif, a free face. Text is Geist. The page is a cool near-white, text is black at 85 percent, and one saturated cobalt carries the hero and the closing arc. Product pictures are drawn in CSS from the same primitives as the real sidebar, so they stay sharp at any size and recolour with the themes.
         </p>
 
         <p>

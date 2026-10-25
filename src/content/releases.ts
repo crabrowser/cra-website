@@ -15,10 +15,10 @@ export type Release = {
 export const releases: readonly Release[] = [
   {
     version: "0.1.0",
-    date: "2026-10-24",
+    date: "2026-10-25",
     title: "Early access",
     summary:
-      "The first build of Cra: a native sidebar around a Chromium engine, with the parts of Arc worth keeping and nothing else.",
+      "The first public build of Cra: a native sidebar around a Chromium engine, with the parts of Arc worth keeping and nothing else.",
     highlights: [
       {
         title: "Spaces, pinned tabs and Today",
@@ -29,35 +29,55 @@ export const releases: readonly Release[] = [
         body: "⌘T searches open tabs, the archive, history, a bundled list of popular domains and every action in the app. It remembers what you pick for each query, so your choice climbs to the top next time.",
       },
       {
+        title: "Split view",
+        body: "⌃⇧= opens another page beside the current one, up to four panes. Drag the gaps to resize, flip between side by side and stacked, and the split stays in the sidebar like any tab.",
+      },
+      {
+        title: "Little Windows",
+        body: "Links from other apps open in a small window with no sidebar. Close it and the page goes to the archive; press ⌘O and it moves into a space with the page still live. ⌥⌘N opens an empty one.",
+      },
+      {
+        title: "Picture in Picture",
+        body: "Pop a video out into a floating window with play, pause and 15-second skips. Leave a tab while a video plays and it pops out on its own; come back and it returns.",
+      },
+      {
+        title: "Extensions and a built-in blocker",
+        body: "Chrome extensions install from the Chrome Web Store or an unpacked folder and live in a menu in the toolbar. Ads and trackers from more than 22,000 known domains are blocked out of the box.",
+      },
+      {
+        title: "Import from any browser",
+        body: "A guided import brings spaces, tabs, folders, favorites, passwords, sign-ins and extensions from Arc, Dia, Chrome, Brave, Edge, Opera and Vivaldi, bookmarks and open tabs from Firefox and Zen, and bookmarks and passwords from a Safari export. Your most visited sites are offered as pinned tabs.",
+      },
+      {
         title: "Tabs that clean up after themselves",
-        body: "Today tabs archive after 12 hours by default, or 24 hours, 7 days or 30 days. Closed tabs land in a searchable archive with the reason they left. ⌘Y opens it.",
-      },
-      {
-        title: "Import from Arc or Dia",
-        body: "Cra reads Arc's sidebar and archive files and Dia's profile containers and bookmarks. Spaces with the same name merge, and tabs you already have are skipped.",
-      },
-      {
-        title: "Optional account",
-        body: "Sign in with email or Google to sync settings and keep a backup of your sidebar. Everything works signed out.",
+        body: "Today tabs archive after 12 hours by default, or 24 hours, 7 days or 30 days, or switched off. Closed tabs land in a searchable archive. ⌘Y opens it.",
       },
       {
         title: "Built for scripting",
-        body: "The cra:// scheme runs any action, opens the command bar with text, opens URLs in the background and imports headlessly, so the app can be driven from a shell.",
+        body: "The cra:// scheme runs any action, opens the command bar with text, opens URLs in the background or in a Little Window, and imports headlessly, so the app can be driven from a shell.",
       },
     ],
     changes: {
       added: [
         "Sidebar with favorites grid, pinned tabs, Today list, folders and a space dock",
         "Spaces with colour themes, emoji, per-space pinned and Today containers",
+        "Floating sidebar: with the sidebar hidden, touch the window’s left edge to slide it in",
         "Command bar (⌘T, ⌘L) over tabs, archive, history, popular domains and actions, with learned ranking",
-        "Archive with auto-archive thresholds of 12 hours, 24 hours, 7 days and 30 days",
+        "Split view with up to four panes, resizable and horizontal or vertical (⌃⇧=, ⌃⇧-)",
+        "Little Windows for links from other apps, promoted into a space with ⌘O (⌥⌘N for an empty one)",
+        "Picture in Picture, by hand or automatically when leaving a tab with a playing video",
+        "Chrome extensions from the Chrome Web Store or an unpacked folder, with a toolbar menu and pinning",
+        "Ad and tracker blocking from a list of more than 22,000 domains, on by default",
+        "Import from Arc, Dia, Chrome, Brave, Edge, Opera, Opera GX, Vivaldi, Chromium, Firefox, Zen and Safari, including passwords, sign-ins and extensions",
+        "Archive with auto-archive after 12 hours, 24 hours, 7 days or 30 days, or switched off",
         "Library (⇧⌘L), history (⌘Y) and downloads (⇧⌘J)",
         "Toolbar above the page with URL, copy link and DevTools, toggled with ⇧⌘D",
-        "Chrome DevTools, inspect element, JavaScript console and view source",
-        "Import from Arc and Dia, from the menu, Settings or cra://import",
-        "Account with email or Google sign-in, settings sync and sidebar backups",
-        "Rebindable shortcuts in keybindings.json, Arc's defaults out of the box",
-        "cra:// URL scheme for actions, the command bar, opening URLs and dismissing overlays",
+        "Per-site Developer Mode (⌃D): the full URL and developer controls in the toolbar",
+        "Chrome DevTools docked beside the page, inspect element, JavaScript console and view source",
+        "Settings window: General, Tabs, Privacy, Extensions, Shortcuts and Advanced",
+        "Shortcut recorder in Settings with conflict warnings, Arc’s defaults out of the box",
+        "Set as default browser, add to Dock and open at login from Settings",
+        "cra:// URL scheme for actions, the command bar, opening URLs, Little Windows and dismissing overlays",
         "Search with Google, DuckDuckGo, Bing or Kagi",
       ],
       changed: [],

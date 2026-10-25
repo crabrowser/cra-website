@@ -24,7 +24,7 @@ export default function DownloadPage() {
           softwareLd(latest.date),
           howToLd("Install Cra on macOS", "Download, install and open Cra for the first time.", [
             ...install.dmg.steps,
-            "Press ⌘T and type where you want to go, or import your sidebar from Arc or Dia.",
+            "Follow the welcome steps to import from your current browser, then press ⌘T and type where you want to go.",
           ]),
         ]}
       />
@@ -57,7 +57,7 @@ export default function DownloadPage() {
             {install.dmg.steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
-            <li>Press ⌘T and type where you want to go, or choose <strong>Import from Arc or Dia</strong> in the Cra menu to bring your sidebar over.</li>
+            <li>The welcome steps offer to make Cra your default browser and to import your tabs, passwords and extensions from Arc, Dia, Chrome, Safari and others. Then press ⌘T and type where you want to go.</li>
           </ol>
 
           <h2>Why does macOS ask?</h2>

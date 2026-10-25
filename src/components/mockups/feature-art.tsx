@@ -1,189 +1,563 @@
-import { ArrowUpRight, CornerDownLeft, FolderClosed, RotateCcw, Search } from "lucide-react";
-import { cn } from "cn";
-import type { JSX, ReactNode } from "react";
+import { ChevronDown, ChevronRight, Link, Moon, Play, Puzzle, RotateCcw, RotateCw, Search, SlidersHorizontal, SpellCheck, Undo2, X, KeyRound, NotebookPen, Plus, PictureInPicture2, Columns2, ArrowLeft, ArrowRight } from "lucide-react";
+import type { CSSProperties, JSX, ReactNode } from "react";
 import type { FeatureArt as FeatureArtKind } from "@/content/site";
-import { Kbd } from "@/components/site/kbd";
+import { favorites, studioPinned } from "./demo";
 import {
+  Canvas,
+  ContentCard,
   Favicon,
   FavoritesGrid,
+  PageLines,
+  palette,
+  SidebarIconButton,
   SidebarRow,
-  SpaceDock,
-  SpaceGradient,
-  spaceThemes,
-  type Tab,
+  SpaceBackground,
+  SpaceHeader,
+  SpaceList,
+  Sym,
+  themes,
+  Toolbar,
+  TrafficLights,
+  u,
+  WindowFrame,
+  type Row,
+  type SpaceTheme,
 } from "./primitives";
 
 /*
- * Small pictures that sit at the bottom of each feature card, cropped by the
- * card and faded out with a mask like the reference. Each one is a panel
- * drawn from the same sidebar primitives as the big mockups.
+ * Pictures at the bottom of each feature card, cropped by the card and faded
+ * out with a mask. Each is a piece of the real interface at the app's sizes.
  */
 
-function Panel({ className, children, theme = 0 }: { className?: string; children: ReactNode; theme?: number }) {
+/** The top of a window, cut off by the card: rounded top corners only. */
+function Crop({ children, style }: { children: ReactNode; style?: CSSProperties }) {
   return (
-    <SpaceGradient
-      theme={spaceThemes[theme]}
-      className={cn("w-full rounded-t-[12px] p-4 ring-1 ring-black/5", className)}
-    >
-      <div className="relative z-[2]">{children}</div>
-    </SpaceGradient>
+    <WindowFrame style={{ borderRadius: `${u(16)} ${u(16)} 0 0`, bottom: u(-20), ...style }}>
+      {children}
+    </WindowFrame>
   );
 }
 
-const rows: Tab[] = [
-  { title: "Inbox", letter: "M", hue: 25 },
-  { title: "Standup notes", letter: "N", hue: 300 },
-  { title: "Design review", letter: "F", hue: 200 },
-  { title: "cra/Sources on GitHub", letter: "G", hue: 250 },
-];
+function SpaceColumn({ theme, pinned, x }: { theme: SpaceTheme; pinned: Row[]; x: number }) {
+  const p = palette(theme);
+  return (
+    <Crop style={{ left: u(x), width: u(250), right: "auto" }}>
+      <SpaceBackground p={p}>
+        <div style={{ padding: `${u(14)} ${u(10)} ${u(3)}` }}>
+          <SpaceHeader theme={theme} p={p} />
+        </div>
+        <SpaceList pinned={pinned} today={[]} p={p} newTab={false} />
+      </SpaceBackground>
+    </Crop>
+  );
+}
 
 function SpacesArt() {
   return (
-    <div className="grid w-full grid-cols-3 gap-3">
-      {spaceThemes.slice(0, 3).map((t, i) => (
-        <SpaceGradient key={t.name} theme={t} className="rounded-t-[12px] p-3 ring-1 ring-black/5">
-          <div className="relative z-[2] flex flex-col gap-2">
-            <div className="flex items-center gap-1.5 text-[12px] font-semibold">
-              <span>{t.emoji}</span>
-              {t.name}
-            </div>
-            {[0, 1, 2].map((n) => (
-              <div key={n} className={cn("h-[20px] rounded-md bg-white/60", n === 1 && "w-4/5", n === 2 && "w-3/5")} />
-            ))}
-            <SpaceDock themes={spaceThemes} active={i} />
-          </div>
-        </SpaceGradient>
-      ))}
-    </div>
+    <Canvas width={790} height={400}>
+      <SpaceColumn theme={themes.studio} x={0} pinned={studioPinned.slice(0, 5)} />
+      <SpaceColumn
+        theme={themes.personal}
+        x={270}
+        pinned={[
+          { kind: "tab", title: "Discover Weekly", site: "spotify", selected: true },
+          { kind: "tab", title: "Trip to Lisbon", site: "notion" },
+          { kind: "tab", title: "Lisbon – Wikipedia", site: "wikipedia" },
+          { kind: "folder", title: "Recipes" },
+          { kind: "folder", title: "Taxes 2026" },
+        ]}
+      />
+      <SpaceColumn
+        theme={themes.weekend}
+        x={540}
+        pinned={[
+          { kind: "tab", title: "Camping checklist", site: "notion" },
+          { kind: "tab", title: "Cabin plans", site: "figma", selected: true },
+          { kind: "tab", title: "Hacker News", site: "hackernews" },
+          { kind: "folder", title: "Trails" },
+        ]}
+      />
+    </Canvas>
+  );
+}
+
+/** A plain macOS help tag, as the system draws `.help()`. */
+function HelpTag({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+  return (
+    <span
+      className="absolute whitespace-nowrap"
+      style={{
+        padding: `${u(3)} ${u(7)}`,
+        fontSize: u(11),
+        borderRadius: u(5),
+        background: "rgb(246 246 246 / 0.97)",
+        color: "rgb(0 0 0 / 0.85)",
+        boxShadow: `0 0 0 ${u(0.5)} rgb(0 0 0 / 0.18), 0 ${u(3)} ${u(10)} rgb(0 0 0 / 0.15)`,
+        ...style,
+      }}
+    >
+      {children}
+    </span>
   );
 }
 
 function PinnedArt() {
+  const p = palette(themes.studio);
   return (
-    <Panel>
-      <div className="flex flex-col gap-0.5">
-        <SidebarRow tab={rows[2]} active trailing={<span className="text-[11px]">pinned</span>} />
-        <div className="ml-7 flex items-center gap-2 rounded-lg bg-black/5 px-2 py-1.5 text-[12px] text-black/60">
-          <ArrowUpRight className="size-3.5" />
-          figma.com/file/launch-v2…
-        </div>
-        <div className="mt-2 flex w-fit items-center gap-2 rounded-full bg-black px-3 py-1.5 text-[12px] text-white shadow-md">
-          <RotateCcw className="size-3.5" />
-          Back to pinned page
-        </div>
-        <SidebarRow tab={rows[0]} className="mt-2" />
-        <SidebarRow tab={rows[1]} />
-      </div>
-    </Panel>
+    <Canvas width={330} height={300}>
+      <Crop>
+        <SpaceBackground p={p}>
+          <div style={{ padding: `${u(14)} ${u(10)} ${u(3)}` }}>
+            <SpaceHeader theme={themes.studio} p={p} />
+          </div>
+          <div className="flex flex-col" style={{ padding: `${u(3)} ${u(10)}`, gap: u(1) }}>
+            <SidebarRow p={p} row={{ kind: "tab", title: "VictorKildahl/cra", site: "github" }} />
+            <SidebarRow
+              p={p}
+              row={{
+                kind: "tab",
+                title: "Release checklist",
+                subtitle: "linear.app",
+                site: "notion",
+                selected: true,
+                trailing: (
+                  <>
+                    <SidebarIconButton icon={Undo2} p={p} size={22} hover />
+                    <SidebarIconButton icon={X} p={p} size={22} />
+                  </>
+                ),
+              }}
+            />
+            <SidebarRow p={p} row={{ kind: "tab", title: "Hacker News", site: "hackernews" }} />
+            <SidebarRow p={p} row={{ kind: "tab", title: "Are.na", site: "arena" }} />
+            <SidebarRow p={p} row={{ kind: "tab", title: "Cra — A calmer way to browse", site: "cra" }} />
+          </div>
+          <HelpTag style={{ left: u(214), top: u(124) }}>Back to pinned page</HelpTag>
+        </SpaceBackground>
+      </Crop>
+    </Canvas>
   );
 }
 
-function FavoritesArt() {
+/* Little Window palette (LittlePalette): Arc's dark strip whatever the space. */
+const little = {
+  bar: "rgb(12 9 28)",
+  pill: "rgb(37 34 52)",
+  icon: "rgb(110 111 128)",
+  text: "rgb(163 161 169)",
+  label: "rgb(130 131 146)",
+  button: "rgb(5 6 37)",
+  border: "rgb(29 30 55)",
+  badge: "rgb(23 24 50)",
+  badgeText: "rgb(139 140 153)",
+};
+
+function LittleArt() {
   return (
-    <Panel theme={1}>
-      <FavoritesGrid />
-      <div className="mt-3 flex flex-col gap-0.5">
-        <SidebarRow tab={rows[0]} />
-        <SidebarRow tab={rows[3]} />
+    <Canvas width={480} height={400}>
+      <Crop style={{ borderRadius: `${u(12)} ${u(12)} 0 0`, background: "#fff" }}>
+        <div className="flex items-center" style={{ height: u(46), paddingLeft: u(83), paddingRight: u(7), gap: u(10), background: little.bar }}>
+          <div className="relative flex min-w-0 flex-1 items-center" style={{ height: u(30), borderRadius: u(8), background: little.pill }}>
+            <span className="flex justify-center" style={{ width: u(34) }}>
+              <Sym icon={Search} size={13} weight={2.2} color={little.icon} />
+            </span>
+            <span className="absolute inset-x-0 truncate text-center" style={{ fontSize: u(13), color: little.text, padding: `0 ${u(70)}` }}>
+              linear.app/cra/issue/CRA-112
+            </span>
+            <span className="ml-auto flex" style={{ gap: u(5), paddingRight: u(2) }}>
+              <span className="flex items-center justify-center" style={{ width: u(26), height: u(26) }}>
+                <Sym icon={Puzzle} size={15} weight={1.6} color={little.icon} />
+              </span>
+              <span className="flex items-center justify-center" style={{ width: u(26), height: u(26) }}>
+                <Sym icon={Link} size={14} weight={1.6} color={little.icon} />
+              </span>
+            </span>
+          </div>
+          <div className="flex shrink-0 items-center overflow-hidden" style={{ height: u(30), borderRadius: u(7), background: little.button, boxShadow: `inset 0 0 0 ${u(1)} ${little.border}` }}>
+            <span className="flex items-center whitespace-nowrap" style={{ padding: `0 ${u(8)} 0 ${u(10)}`, fontSize: u(13) }}>
+              <span style={{ color: little.label, fontWeight: 500 }}>Open in&nbsp;</span>
+              <span style={{ color: "rgb(237 238 255)", fontWeight: 700 }}>Studio</span>
+              <span
+                className="flex items-center"
+                style={{ marginLeft: u(6), height: u(16), padding: `0 ${u(5)}`, borderRadius: u(4), background: little.badge, color: little.badgeText, fontSize: u(11), fontWeight: 500 }}
+              >
+                ⌘O
+              </span>
+            </span>
+            <span style={{ width: u(1), height: u(30), background: little.border }} />
+            <span className="flex items-center justify-center" style={{ width: u(29) }}>
+              <Sym icon={ChevronDown} size={10} weight={3} color={little.label} />
+            </span>
+          </div>
+        </div>
+        <TrafficLights top={16} left={10} />
+        <div style={{ padding: `${u(26)} ${u(30)}` }}>
+          <div className="flex items-center" style={{ gap: u(8), marginBottom: u(18) }}>
+            <Favicon site="linear" size={18} />
+            <span style={{ fontSize: u(15), fontWeight: 600 }}>CRA-112 Little Window remembers its size</span>
+          </div>
+          <PageLines lines={[100, 94, 72, 0, 88, 96, 60]} />
+        </div>
+      </Crop>
+    </Canvas>
+  );
+}
+
+/** One pane of a split: its own bar with ← →, the URL, and the pane buttons. */
+function Pane({ left, width, host, path, focused, children }: { left: number; width: number; host: string; path: string; focused?: boolean; children: ReactNode }) {
+  const dim = "rgb(0 0 0 / 0.6)";
+  return (
+    <div
+      className="absolute flex flex-col overflow-hidden bg-white"
+      style={{ left: u(left), width: u(width), top: u(10), bottom: u(10), borderRadius: u(6), boxShadow: `0 0 0 ${u(0.5)} rgb(0 0 0 / 0.08), 0 ${u(1)} ${u(3)} rgb(0 0 0 / 0.05)` }}
+    >
+      <div className="flex items-center" style={{ height: u(32), gap: u(6), boxShadow: `inset 0 ${u(-1)} 0 rgb(0 0 0 / 0.05)` }}>
+        <span className="flex" style={{ paddingLeft: u(2.5) }}>
+          {[ArrowLeft, ArrowRight].map((I, i) => (
+            <span key={i} className="flex items-center justify-center" style={{ width: u(37), height: u(26), opacity: i ? 0.4 : 1 }}>
+              <Sym icon={I} size={15} weight={1.5} color={dim} />
+            </span>
+          ))}
+        </span>
+        <span className="flex min-w-0 flex-1 items-center justify-center" style={{ gap: u(7), fontSize: u(13) }}>
+          <Sym icon={Link} size={12} weight={1.8} color={dim} />
+          <span className="truncate">
+            <span style={{ color: "rgb(0 0 0 / 0.8)" }}>{host}</span>
+            <span style={{ color: dim }}>{path}</span>
+          </span>
+        </span>
+        <span className="flex items-center" style={{ paddingRight: u(4) }}>
+          {focused ? (
+            <span className="flex items-center justify-center" style={{ width: u(26), height: u(26) }}>
+              <Sym icon={Columns2} size={13} weight={1.5} color={dim} />
+            </span>
+          ) : null}
+          <span className="flex items-center justify-center" style={{ width: u(30), height: u(26) }}>
+            <Sym icon={X} size={14} weight={1.5} color={dim} />
+          </span>
+        </span>
       </div>
-    </Panel>
+      <div className="relative min-h-0 flex-1" style={{ padding: `${u(24)} ${u(26)}` }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function SplitArt() {
+  const p = palette(themes.studio);
+  const side = 230;
+  const pane = (790 - side - 10 - 10) / 2;
+  return (
+    <Canvas width={790} height={400}>
+      <Crop>
+        <SpaceBackground p={p}>
+          <div className="absolute inset-y-0 left-0" style={{ width: u(side), paddingTop: u(44) }}>
+            <div style={{ padding: `0 ${u(10)} ${u(3)}` }}>
+              <SpaceHeader theme={themes.studio} p={p} />
+            </div>
+            <SpaceList
+              p={p}
+              pinned={[
+                { kind: "tab", title: "VictorKildahl/cra", site: "github" },
+                { kind: "tab", title: "Hacker News", site: "hackernews" },
+              ]}
+              today={[
+                {
+                  kind: "split",
+                  selected: true,
+                  panes: [
+                    { title: "Web browser", site: "wikipedia" },
+                    { title: "CRA-112", site: "linear" },
+                  ],
+                },
+                { kind: "tab", title: "Are.na", site: "arena" },
+              ]}
+            />
+          </div>
+          <Pane left={side} width={pane} host="en.wikipedia.org" path="/wiki/Web_browser" focused>
+            <div style={{ fontFamily: "Georgia, serif", fontSize: u(22), marginBottom: u(10) }}>Web browser</div>
+            <PageLines lines={[0, 100, 96, 90, 98, 70, 94, 88]} />
+          </Pane>
+          <Pane left={side + pane + 10} width={pane} host="linear.app" path="/cra/issue/CRA-112">
+            <div className="flex items-center" style={{ gap: u(8), marginBottom: u(14) }}>
+              <Favicon site="linear" size={16} />
+              <span style={{ fontSize: u(14), fontWeight: 600 }}>Little Window remembers its size</span>
+            </div>
+            <PageLines lines={[0, 92, 100, 66, 0, 84, 74]} />
+          </Pane>
+          <TrafficLights />
+        </SpaceBackground>
+      </Crop>
+    </Canvas>
   );
 }
 
 function FoldersArt() {
+  const p = palette(themes.reading);
+  const side = 300;
   return (
-    <Panel theme={2}>
-      <div className="flex flex-col gap-0.5">
-        <div className="flex h-[30px] items-center gap-2.5 rounded-lg px-2 text-[13px] font-semibold">
-          <FolderClosed className="size-4 text-black/60" strokeWidth={2} />
-          Launch v2
-          <span className="ml-auto text-[11px] font-normal opacity-50">4</span>
-        </div>
-        <div className="ml-4 flex flex-col gap-0.5 border-l border-black/10 pl-2">
-          <SidebarRow tab={rows[2]} />
-          <SidebarRow tab={rows[1]} active />
-          <SidebarRow tab={rows[3]} />
-        </div>
-        <div className="flex h-[30px] items-center gap-2.5 rounded-lg px-2 text-[13px] font-semibold">
-          <FolderClosed className="size-4 text-black/60" strokeWidth={2} />
-          Research
-          <span className="ml-auto text-[11px] font-normal opacity-50">7</span>
-        </div>
-        <SidebarRow tab={rows[0]} />
-      </div>
-    </Panel>
+    <Canvas width={680} height={360}>
+      <Crop>
+        <SpaceBackground p={p}>
+          <div className="absolute inset-y-0 left-0" style={{ width: u(side), paddingTop: u(44) }}>
+            <div style={{ paddingBottom: u(10) }}>
+              <FavoritesGrid sites={favorites} selected={2} p={p} />
+            </div>
+            <div style={{ padding: `0 ${u(10)} ${u(3)}` }}>
+              <SpaceHeader theme={themes.reading} p={p} />
+            </div>
+            <SpaceList
+              p={p}
+              newTab={false}
+              pinned={[
+                { kind: "folder", title: "Launch", open: true },
+                { kind: "tab", title: "VictorKildahl/cra", site: "github", depth: 1 },
+                { kind: "tab", title: "Release checklist", site: "notion", depth: 1 },
+                { kind: "tab", title: "Launch v2 – Figma", site: "figma", depth: 1 },
+                { kind: "folder", title: "Reading list", count: 7 },
+                { kind: "folder", title: "Research" },
+              ]}
+              today={[]}
+            />
+          </div>
+          <ContentCard left={side} toolbar={<Toolbar host="linear.app" path="/cra/view/roadmap" />}>
+            <div style={{ padding: `${u(28)} ${u(32)}` }}>
+              <PageLines lines={[40, 100, 90, 0, 96, 84]} />
+            </div>
+          </ContentCard>
+          <TrafficLights />
+        </SpaceBackground>
+      </Crop>
+    </Canvas>
   );
 }
 
-const archived: { tab: Tab; when: string }[] = [
-  { tab: { title: "Flight options to Lisbon", letter: "K", hue: 60 }, when: "Yesterday" },
-  { tab: { title: "oklch() color picker", letter: "O", hue: 300 }, when: "Yesterday" },
-  { tab: { title: "CEF forum: OnPreKeyEvent", letter: "C", hue: 150 }, when: "Mon" },
-  { tab: { title: "Apple silicon notarization", letter: "A", hue: 25 }, when: "Mon" },
-];
-
-function ArchiveArt() {
+/** A Picture in Picture button: white semibold glyph, a white disc only under the pointer. */
+function PipButton({ icon, diameter, size, hover, label }: { icon: typeof X; diameter: number; size: number; hover?: boolean; label?: string }) {
   return (
-    <Panel theme={2}>
-      <div className="flex h-8 items-center gap-2 rounded-lg bg-white/60 px-2.5 text-[12.5px] text-black/60">
-        <Search className="size-3.5" />
-        Search archived tabs
-      </div>
-      <div className="mt-2 flex flex-col gap-0.5">
-        {archived.map((a, i) => (
-          <SidebarRow key={a.tab.title} tab={a.tab} active={i === 0} trailing={<span className="text-[11px]">{a.when}</span>} />
-        ))}
-      </div>
-    </Panel>
+    <span className="relative flex items-center justify-center rounded-full" style={{ width: u(diameter), height: u(diameter), background: hover ? "rgb(255 255 255 / 0.2)" : undefined }}>
+      <Sym icon={icon} size={size} weight={2.4} color="#fff" fill={icon === Play ? "#fff" : undefined} />
+      {label ? (
+        <span className="absolute font-semibold text-white" style={{ fontSize: u(7), marginTop: u(1) }}>
+          {label}
+        </span>
+      ) : null}
+    </span>
   );
 }
 
-const results: { tab: Tab; kind: string; hot?: boolean }[] = [
-  { tab: { title: "Design review", letter: "F", hue: 200 }, kind: "Switch to tab", hot: true },
-  { tab: { title: "design-system/tokens.md", letter: "G", hue: 250 }, kind: "Archived" },
-  { tab: { title: "Edit Space…", letter: "⌘", hue: 262 }, kind: "Action" },
-];
-
-function KeyboardArt() {
+function PipArt() {
+  const p = palette(themes.personal);
   return (
-    <div className="w-full rounded-t-[12px] border border-black/5 bg-white p-2 shadow-[0_6px_20px_rgba(0,0,0,0.06)]">
-      <div className="flex items-center gap-2 border-b border-black/5 px-2 py-2 text-[14px]">
-        <Search className="size-3.5 text-black/40" />
-        <span>
-          des<span className="text-black/40">ign review</span>
+    <Canvas width={540} height={480}>
+      <Crop>
+        <SpaceBackground p={p}>
+          <div className="absolute inset-y-0 left-0" style={{ width: u(220), paddingTop: u(44) }}>
+            <div style={{ padding: `0 ${u(10)} ${u(3)}` }}>
+              <SpaceHeader theme={themes.personal} p={p} />
+            </div>
+            <SpaceList
+              p={p}
+              newTab={false}
+              pinned={[
+                { kind: "tab", title: "Discover Weekly", site: "spotify" },
+                { kind: "tab", title: "Trip to Lisbon", site: "notion", selected: true },
+              ]}
+              today={[{ kind: "tab", title: "Big Buck Bunny", site: "globe" }]}
+            />
+          </div>
+          <ContentCard left={220} toolbar={<Toolbar host="notion.so" path="/trip-to-lisbon" />}>
+            <div style={{ padding: `${u(26)} ${u(22)}` }}>
+              <PageLines lines={[54, 100, 92, 0, 96, 84, 70]} />
+            </div>
+          </ContentCard>
+          <TrafficLights />
+        </SpaceBackground>
+      </Crop>
+      {/* The floating window: bare 16:9 video, 6 pt corners, hover controls over a scrim. */}
+      <div
+        className="absolute overflow-hidden"
+        style={{ right: u(14), top: u(58), width: u(288), height: u(162), borderRadius: u(6), boxShadow: `0 ${u(12)} ${u(34)} rgb(0 0 0 / 0.45), 0 0 0 ${u(0.5)} rgb(0 0 0 / 0.4)` }}
+      >
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, #8fc6ef 0%, #cfe7f4 46%, #6aa65a 47%, #3f7b3a 100%)" }} />
+        <div className="absolute rounded-[50%]" style={{ left: u(-30), bottom: u(-40), width: u(200), height: u(110), background: "#4e8c43" }} />
+        <div className="absolute rounded-[50%]" style={{ right: u(-40), bottom: u(-50), width: u(220), height: u(120), background: "#3b6f34" }} />
+        <div className="absolute rounded-full" style={{ right: u(46), top: u(16), width: u(22), height: u(22), background: "#fff6c8" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.15) 30%, rgb(0 0 0 / 0.15) 70%, rgb(0 0 0 / 0.45))" }} />
+        <span className="absolute" style={{ left: u(10), top: u(10) }}>
+          <PipButton icon={X} diameter={26} size={12} />
         </span>
-        <span className="h-4 w-px animate-caret bg-hero" />
-        <span className="ml-auto flex items-center gap-1">
-          <Kbd className="h-6 min-w-6 text-[11px]">⌘</Kbd>
-          <Kbd className="h-6 min-w-6 text-[11px]">T</Kbd>
+        <span className="absolute" style={{ right: u(10), top: u(10) }}>
+          <PipButton icon={PictureInPicture2} diameter={26} size={13} />
+        </span>
+        <span className="absolute inset-0 flex items-center justify-center" style={{ gap: u(18) }}>
+          <PipButton icon={RotateCcw} diameter={38} size={17} label="15" />
+          <PipButton icon={Play} diameter={48} size={22} hover />
+          <PipButton icon={RotateCw} diameter={38} size={17} label="15" />
         </span>
       </div>
-      <ul className="flex flex-col gap-0.5 pt-1.5">
-        {results.map((r) => (
-          <li
-            key={r.tab.title}
-            className={cn("flex items-center gap-2.5 rounded-lg px-2 py-1.5", r.hot && "bg-black text-white")}
-          >
-            <Favicon letter={r.tab.letter} hue={r.tab.hue} className="size-4" />
-            <span className="truncate text-[13px] font-medium">{r.tab.title}</span>
-            <span className={cn("ml-auto shrink-0 text-[11px] whitespace-nowrap", r.hot ? "text-white/70" : "text-black/50")}>
-              {r.kind}
-            </span>
-            {r.hot ? <CornerDownLeft className="size-3 opacity-70" /> : null}
-          </li>
-        ))}
-      </ul>
+    </Canvas>
+  );
+}
+
+/* Stand-in extension icons: a manifest icon is any small square image. */
+const extensions: { name: string; icon: typeof X; bg: string }[] = [
+  { name: "Dark Mode", icon: Moon, bg: "#1f2430" },
+  { name: "Grammar Check", icon: SpellCheck, bg: "#15a36a" },
+  { name: "Password Manager", icon: KeyRound, bg: "#2f6bf0" },
+  { name: "Tab Notes", icon: NotebookPen, bg: "#f2a516" },
+];
+
+function ExtIcon({ e, size }: { e: (typeof extensions)[number]; size: number }) {
+  return (
+    <span className="flex shrink-0 items-center justify-center" style={{ width: u(size), height: u(size), borderRadius: u(size * 0.25), background: e.bg }}>
+      <Sym icon={e.icon} size={size * 0.55} weight={2.2} color="#fff" />
+    </span>
+  );
+}
+
+/** A macOS menu: frosted panel, 13 pt items, the hovered one in the accent colour. */
+function MenuItem({ children, icon, hot, submenu }: { children: ReactNode; icon?: ReactNode; hot?: boolean; submenu?: boolean }) {
+  return (
+    <div
+      className="flex items-center"
+      style={{ height: u(24), padding: `0 ${u(9)}`, gap: u(7), borderRadius: u(6), fontSize: u(13), background: hot ? "#0a6cf5" : undefined, color: hot ? "#fff" : "rgb(0 0 0 / 0.85)" }}
+    >
+      <span className="flex shrink-0 justify-center" style={{ width: u(16) }}>
+        {icon}
+      </span>
+      <span className="truncate">{children}</span>
+      {submenu ? (
+        <span className="ml-auto">
+          <Sym icon={ChevronRight} size={10} weight={2.4} color="rgb(0 0 0 / 0.5)" />
+        </span>
+      ) : null}
     </div>
+  );
+}
+
+function ExtensionsArt() {
+  const dim = "rgb(0 0 0 / 0.6)";
+  return (
+    <Canvas width={430} height={400}>
+      <Crop style={{ background: "#fff", borderRadius: `${u(6)} ${u(6)} 0 0` }}>
+        <div className="flex items-center" style={{ height: u(32), boxShadow: `inset 0 ${u(-1)} 0 rgb(0 0 0 / 0.05)` }}>
+          <span className="flex min-w-0 flex-1 items-center justify-center" style={{ gap: u(7), fontSize: u(13) }}>
+            <Sym icon={Link} size={12} weight={1.8} color={dim} />
+            <span>
+              <span style={{ color: "rgb(0 0 0 / 0.8)" }}>docs.google.com</span>
+              <span style={{ color: dim }}>/document</span>
+            </span>
+          </span>
+          <span className="flex items-center" style={{ paddingRight: u(6) }}>
+            {extensions.slice(0, 2).map((e) => (
+              <span key={e.name} className="flex items-center justify-center" style={{ width: u(34), height: u(26) }}>
+                <ExtIcon e={e} size={18} />
+              </span>
+            ))}
+            <span className="flex items-center justify-center" style={{ width: u(34), height: u(26), borderRadius: u(7), background: "rgb(0 0 0 / 0.06)" }}>
+              <Sym icon={SlidersHorizontal} size={15} weight={1.6} color={dim} />
+            </span>
+            <span className="flex items-center justify-center" style={{ width: u(34), height: u(26) }}>
+              <Sym icon={Columns2} size={16} weight={1.5} color={dim} />
+            </span>
+          </span>
+        </div>
+        <div style={{ padding: `${u(28)} ${u(30)}` }}>
+          <PageLines lines={[50, 100, 94, 80, 0, 98, 90, 62]} />
+        </div>
+      </Crop>
+      <div
+        className="absolute flex flex-col"
+        style={{
+          right: u(46),
+          top: u(36),
+          width: u(220),
+          padding: u(5),
+          borderRadius: u(10),
+          background: "rgb(246 246 246 / 0.9)",
+          backdropFilter: "blur(20px)",
+          boxShadow: `0 0 0 ${u(0.5)} rgb(0 0 0 / 0.2), 0 ${u(10)} ${u(30)} rgb(0 0 0 / 0.22)`,
+        }}
+      >
+        {extensions.map((e, i) => (
+          <MenuItem key={e.name} hot={i === 2} icon={<ExtIcon e={e} size={16} />}>
+            {e.name}
+          </MenuItem>
+        ))}
+        <div style={{ height: u(1), margin: `${u(5)} ${u(10)}`, background: "rgb(0 0 0 / 0.1)" }} />
+        <MenuItem icon={<Sym icon={Plus} size={12} weight={2} color="rgb(0 0 0 / 0.7)" />}>Add Extension…</MenuItem>
+        <MenuItem>Manage Extensions…</MenuItem>
+        <MenuItem submenu>Pin Extensions…</MenuItem>
+      </div>
+    </Canvas>
+  );
+}
+
+/* Import (ImportFlowViews): Dia's onboarding layout in dark, 215 × 80 browser cards. */
+const browsers: { name: string; icon: string; caption?: string }[] = [
+  { name: "Arc", icon: "arc", caption: "3 of 4 spaces" },
+  { name: "Dia", icon: "dia" },
+  { name: "Chrome", icon: "chrome" },
+  { name: "Firefox", icon: "firefox" },
+  { name: "Safari", icon: "safari" },
+];
+
+function BrowserCard({ b, selected }: { b: (typeof browsers)[number]; selected?: boolean }) {
+  return (
+    <div
+      className="relative"
+      style={{ width: u(215), height: u(80), borderRadius: u(22), boxShadow: `inset 0 0 0 ${u(0.5)} ${selected ? "rgb(255 255 255 / 0.62)" : "rgb(255 255 255 / 0.37)"}` }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- the browsers' own app icons, as the import list shows them */}
+      <img alt="" src={`/mockups/browsers/${b.icon}.png`} className="absolute" style={{ left: u(19), top: u(14), width: u(52), height: u(52) }} />
+      <div className="absolute flex flex-col justify-center" style={{ left: u(82), top: 0, bottom: 0, gap: u(2) }}>
+        <span style={{ fontSize: u(16), fontWeight: 500, color: "rgb(255 255 255 / 0.85)" }}>{b.name}</span>
+        {selected && b.caption ? <span style={{ fontSize: u(11), color: "rgb(255 255 255 / 0.55)" }}>{b.caption}</span> : null}
+      </div>
+      <span
+        className="absolute flex items-center justify-center rounded-full"
+        style={{ left: u(161.5), top: u(28), width: u(24), height: u(24), boxShadow: `inset 0 0 0 ${u(1.5)} ${selected ? "#fff" : "rgb(255 255 255 / 0.31)"}` }}
+      >
+        {selected ? <span className="rounded-full bg-white" style={{ width: u(17.5), height: u(17.5) }} /> : null}
+      </span>
+    </div>
+  );
+}
+
+function ImportArt() {
+  return (
+    <Canvas width={504} height={340}>
+      <Crop style={{ background: "#000", color: "#fff", borderRadius: `${u(16)} ${u(16)} 0 0` }}>
+        <TrafficLights gray top={14} left={14} />
+        <div style={{ padding: `${u(52)} ${u(32)} 0` }}>
+          <h4 style={{ fontFamily: 'ui-serif, "New York", Georgia, serif', fontSize: u(29), fontWeight: 400, color: "rgb(255 255 255 / 0.85)", lineHeight: 1.2 }}>
+            Import now to get connected
+          </h4>
+          <p style={{ marginTop: u(10), fontSize: u(15), lineHeight: 1.45, color: "rgb(255 255 255 / 0.55)", maxWidth: u(431) }}>
+            Import once and stay in your flow. Your spaces, tabs, folders and extensions come with you.
+          </p>
+          <div className="grid grid-cols-2" style={{ marginTop: u(22), gap: u(10), width: u(440) }}>
+            {browsers.map((b, i) => (
+              <BrowserCard key={b.name} b={b} selected={i === 0} />
+            ))}
+          </div>
+        </div>
+      </Crop>
+    </Canvas>
   );
 }
 
 const map = {
   spaces: SpacesArt,
   pinned: PinnedArt,
-  favorites: FavoritesArt,
+  little: LittleArt,
+  split: SplitArt,
   folders: FoldersArt,
-  archive: ArchiveArt,
-  keyboard: KeyboardArt,
+  pip: PipArt,
+  extensions: ExtensionsArt,
+  import: ImportArt,
 } satisfies Record<FeatureArtKind, () => JSX.Element>;
 
 export function FeatureArt({ kind }: { kind: FeatureArtKind }) {

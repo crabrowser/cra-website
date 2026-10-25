@@ -41,7 +41,11 @@ export function organizationLd() {
     url: site.url,
     logo: `${site.url}/icon-512.png`,
     sameAs: [site.githubUrl],
-    contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: site.contactEmail, availableLanguage: "en" }],
+    contactPoint: [
+      site.contactEmail
+        ? { "@type": "ContactPoint", contactType: "customer support", email: site.contactEmail, availableLanguage: "en" }
+        : { "@type": "ContactPoint", contactType: "customer support", url: site.issuesUrl, availableLanguage: "en" },
+    ],
   };
 }
 
@@ -81,8 +85,12 @@ export function softwareLd(releaseDate: string) {
       "Sidebar with spaces, pinned tabs, favorites and folders",
       "Command bar that searches tabs, archive, history and actions",
       "Auto-archiving of tabs with a searchable archive",
-      "Import from Arc and Dia",
-      "Optional account with settings sync and sidebar backups",
+      "Split view with up to four panes",
+      "Little Windows for links from other apps",
+      "Picture in Picture",
+      "Chrome extensions",
+      "Built-in ad and tracker blocking",
+      "Import from Arc, Dia, Chrome, Brave, Edge, Firefox, Safari and more",
       "Chromium engine with Chrome DevTools",
     ],
   };

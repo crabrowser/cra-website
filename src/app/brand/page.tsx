@@ -15,9 +15,6 @@ const files = [
   { file: "cra-segments.svg", label: "Mark, colour", note: "Transparent background. For light surfaces." },
   { file: "cra-segments-mono.svg", label: "Mark, mono", note: "Single colour, inherits the text colour." },
   { file: "cra-segments-icon.svg", label: "App icon", note: "On the sand tile with a soft shadow." },
-  { file: "cra-sticker-c.svg", label: "Sticker c·, colour", note: "Secondary mark." },
-  { file: "cra-sticker-c-mono.svg", label: "Sticker c·, mono", note: "Secondary mark, single colour." },
-  { file: "cra-sticker-c-icon.svg", label: "Sticker c·, app icon", note: "Secondary mark on the tile." },
 ] as const;
 
 const swatches = [

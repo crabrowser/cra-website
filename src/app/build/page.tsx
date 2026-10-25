@@ -27,9 +27,10 @@ export default function BuildPage() {
         <pre><code>{`git clone ${site.githubUrl}.git
 cd cra
 scripts/build.sh      # first run fetches CEF (about 130 MB) and builds its wrapper
-scripts/run.sh        # builds if needed, then opens build/Cra.app`}</code></pre>
+scripts/run.sh        # builds if needed, then opens build/Cra.app
+scripts/dev.sh        # dev loop: rebuilds and relaunches on save`}</code></pre>
         <p>
-          <code>scripts/build.sh debug</code> makes a debug build. <code>scripts/run.sh --rebuild</code> forces a rebuild before launching.
+          <code>scripts/build.sh debug</code> makes a debug build. <code>scripts/run.sh --rebuild</code> forces a rebuild before launching. <code>scripts/dev.sh</code> keeps a debug <code>CraDev.app</code> running and rebuilds it in a few seconds whenever a source file changes.
         </p>
 
         <h2>What the build script does</h2>
@@ -48,20 +49,18 @@ scripts/run.sh        # builds if needed, then opens build/Cra.app`}</code></pre
             <tr><td><code>CRA_BUILD</code></td><td>timestamp</td><td>Build number written into Info.plist</td></tr>
             <tr><td><code>CEF_VERSION</code></td><td>pinned in the script</td><td>Which CEF distribution to fetch</td></tr>
             <tr><td><code>CEF_ARCH</code></td><td><code>macosarm64</code></td><td>CEF architecture to fetch</td></tr>
-            <tr><td><code>CRA_CONVEX_DEV</code></td><td>unset</td><td>Set to <code>1</code> to point the optional account at the development backend</td></tr>
           </tbody>
         </table>
 
         <h2>Layout</h2>
         <table>
           <tbody>
-            <tr><td><code>Sources/Cra</code></td><td>The app: model, store, sidebar, command bar, windows, import, account</td></tr>
+            <tr><td><code>Sources/Cra</code></td><td>The app: model, store, sidebar, command bar, windows, split view, import, settings</td></tr>
             <tr><td><code>Sources/CraCEF</code></td><td>Objective-C++ bridge between Swift and CEF</td></tr>
             <tr><td><code>Sources/CraHelper</code></td><td>Chromium subprocess executable</td></tr>
-            <tr><td><code>backend/convex</code></td><td>The optional account backend: auth, settings sync, sidebar backups</td></tr>
             <tr><td><code>docs/arc-reverse-engineering.md</code></td><td>What was learned from Arc’s data files and how</td></tr>
             <tr><td><code>brand/</code></td><td>Logo assets</td></tr>
-            <tr><td><code>website/</code></td><td>This site</td></tr>
+            <tr><td><code>resources/blocklist</code></td><td>The ad and tracker domain list, with its licence notices</td></tr>
             <tr><td><code>vendor/cef</code></td><td>CEF distribution, fetched, not committed</td></tr>
           </tbody>
         </table>
@@ -71,6 +70,7 @@ scripts/run.sh        # builds if needed, then opens build/Cra.app`}</code></pre
         <pre><code>{`open "cra://action/newTab"              # any action id from the shortcuts page
 open "cra://commandbar?query=github"    # open the command bar with text
 open "cra://open?url=https://example.com&background=1"
+open "cra://open?url=https://example.com&little=1"   # in a Little Window
 open "cra://import?source=arc&archive=1&settings=1"
 open "cra://dismiss"                    # close sheets, command bar, find bar`}</code></pre>
 

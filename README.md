@@ -30,6 +30,7 @@ SEO: each page sets title, description, canonical and Open Graph through `pageMe
 - Set `contactEmail` in `src/content/site.ts`; the GitHub links already point at VictorKildahl/cra.
 - Add each release to `src/content/releases.ts`; the release notes, changelog, download page and sitemap read from it.
 - Security headers are set in `next.config.ts`.
+- Analytics: Phantom (website "Cra", id in `src/app/layout.tsx`). Set `NEXT_PUBLIC_PHANTOM_HOST`; the script is served first-party from `/phantom.js` and its events go through `/api/collect`. Off in `pnpm dev` and wherever the variable is unset.
 
 ## Layout
 

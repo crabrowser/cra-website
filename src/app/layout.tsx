@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif, Italiana } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -20,12 +21,6 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-const italiana = Italiana({
-  variable: "--font-italiana",
-  subsets: ["latin"],
-  weight: "400",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -35,7 +30,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   category: "technology",
-  keywords: ["Cra", "browser", "macOS browser", "sidebar browser", "vertical tabs", "spaces", "Arc alternative", "Dia alternative", "Chromium"],
+  keywords: ["Cra", "browser", "macOS browser", "sidebar browser", "vertical tabs", "spaces", "split view", "ad blocker", "Arc alternative", "Dia alternative", "Chromium"],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
@@ -60,7 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${italiana.variable} h-full antialiased`}
+      // Keeps scroll-smooth for in-page anchors; Next turns it off during route changes.
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a
@@ -70,6 +67,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        {process.env.NODE_ENV !== "development" && process.env.NEXT_PUBLIC_PHANTOM_HOST && (
+          <Script defer src="/phantom.js" data-website-id="6036fc85-f159-4ecb-8fb1-b2d1c527f351" />
+        )}
       </body>
     </html>
   );

@@ -4,8 +4,8 @@ import { hero } from "@/content/site";
 
 /**
  * Full-bleed hero in the brand colour. Layered like the reference: a live
- * shader background (CSS dapple as fallback), a thin serif line at the top,
- * a giant serif wordmark, and the app window in front of it. The white curve
+ * shader background (CSS dapple as fallback), a thin serif line at the top
+ * and the app window below it. The white curve
  * and download pill come from the DownloadDock, which overlaps the bottom.
  */
 export function Hero() {
@@ -17,18 +17,11 @@ export function Hero() {
       <Dapple />
       <HeroCanvas className="pointer-events-none absolute inset-0 h-full w-full" />
 
-      <h1 className="font-serif absolute inset-x-6 top-[104px] text-center text-[28px] leading-[1.1] tracking-[-0.03em] text-balance md:inset-x-0 md:top-[7.8vw] md:text-[max(28px,2.7vw)]">
+      <h1 className="absolute inset-x-6 top-[104px] text-center font-sans text-[28px] leading-[1.1] font-medium tracking-[-0.035em] text-balance md:inset-x-0 md:top-[7.8vw] md:text-[max(28px,2.7vw)]">
         {hero.headline}
       </h1>
 
-      <div
-        aria-hidden
-        className="font-wordmark pointer-events-none absolute left-1/2 top-[168px] w-[min(80vw,480px)] -translate-x-1/2 text-center text-[min(50vw,300px)] leading-[0.9] tracking-[-0.02em] select-none md:top-[12.8vw] md:w-[53vw] md:text-[33vw]"
-      >
-        {hero.wordmark}
-      </div>
-
-      <div className="absolute left-1/2 top-[262px] w-[min(calc(100vw-32px),568px)] -translate-x-1/2 md:top-[27.6vw] md:w-[77.4vw]">
+      <div className="absolute left-1/2 top-[max(200px,calc(50svh-110px))] w-[min(calc(100vw-32px),568px)] -translate-x-1/2 md:top-[14vw] md:w-[77.4vw]">
         <HeroWindow />
       </div>
 

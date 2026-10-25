@@ -2,11 +2,10 @@ import Link from "next/link";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
   title: "Privacy",
-  description: "What Cra stores on your Mac, what leaves it, and what the optional account keeps.",
+  description: "What Cra stores on your Mac, what leaves it, and how ad and tracker blocking works. No account, no server, no telemetry.",
   path: "/privacy",
 });
 
@@ -15,15 +14,15 @@ export default function PrivacyPage() {
     <PageShell eyebrow="Privacy" title="Yours alone, on your Mac" lede="Cra has no telemetry, no ads and no analytics. Here is exactly what it stores, what leaves your Mac and why.">
       <JsonLd data={breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Privacy", path: "/privacy" }])} />
       <div className="article">
-        <p className="caption !mt-0 text-black/50">Last updated 24 October 2026</p>
+        <p className="caption !mt-0 text-black/50">Last updated 25 October 2026</p>
 
         <h2>The short version</h2>
         <ul>
-          <li>Cra works fully signed out. Nothing about you is sent anywhere unless you sign in.</li>
+          <li>Cra has no account and no server. Nothing about you is sent to Cra, because there is nowhere to send it.</li>
           <li>Your sidebar, archive and settings are plain files on your Mac.</li>
           <li>Pages you visit talk to the sites you visit, as in any browser. Searches go to the engine you chose.</li>
-          <li>If you sign in, Cra keeps your settings and a backup of your sidebar on its own backend in the EU. Nothing else.</li>
-          <li>This website sets no cookies and runs no analytics.</li>
+          <li>Ads and trackers are blocked by default, from a list that ships inside the app.</li>
+          <li>This website sets no cookies. It counts visits with a self-hosted analytics script; the app has none.</li>
         </ul>
 
         <h2>What stays on your Mac</h2>
@@ -33,7 +32,7 @@ export default function PrivacyPage() {
             <tr><td>Sidebar and archive</td><td>JSON files describing your spaces, pinned tabs, Today lists, favorites, folders and archived tabs, with timestamped copies as a local safety net.</td></tr>
             <tr><td><code>keybindings.json</code></td><td>Your shortcut overrides.</td></tr>
             <tr><td><code>favicons</code></td><td>Site icons, received from the pages themselves while they load.</td></tr>
-            <tr><td><code>Chromium</code></td><td>A standard Chrome-style profile for the engine: history, cookies, cache and site data for the pages you visit.</td></tr>
+            <tr><td><code>Chromium</code></td><td>A standard Chrome-style profile for the engine: history, cookies, saved passwords, extensions, cache and site data for the pages you visit. Passwords and cookies are encrypted with a key kept in your macOS keychain, as Chrome does.</td></tr>
             <tr><td><code>chromium.log</code></td><td>The engine’s log, useful when reporting a bug.</td></tr>
           </tbody>
         </table>
@@ -44,29 +43,28 @@ export default function PrivacyPage() {
           <li><strong>Web pages.</strong> Cra renders pages with Chromium Embedded Framework. Sites see what they would see from Chrome, and their own privacy policies apply.</li>
           <li><strong>Searches.</strong> When you search from the command bar, the query goes to the engine chosen in Settings: Google by default, or DuckDuckGo, Bing or Kagi.</li>
           <li><strong>Suggestions.</strong> Command bar suggestions are computed on your Mac from your open tabs, archive, history and a bundled list of popular domains. Nothing you type is sent to a suggestion service.</li>
+          <li><strong>Extensions.</strong> Installing from the Chrome Web Store talks to Google, as it does in Chrome. Each extension can see what its permissions allow, so install the ones you trust.</li>
           <li><strong>Updates.</strong> Cra does not check for updates or phone home. New builds are announced on the <Link href="/release-notes">release notes</Link> page.</li>
         </ul>
 
-        <h2>The optional account</h2>
-        <p>Signing in is a choice, and everything else works without it. If you do sign in, this is what Cra’s backend stores:</p>
-        <table>
-          <thead><tr><th>Data</th><th>Why</th></tr></thead>
-          <tbody>
-            <tr><td>Email address and a salted password hash, or your Google account id, name and profile image URL if you continue with Google</td><td>To identify you and let you sign in again</td></tr>
-            <tr><td>A random session token per device, with a device name and last-seen time</td><td>So the app never has to treat your account id as a credential</td></tr>
-            <tr><td>Your settings: auto-archive window, search engine, tab and toolbar preferences</td><td>To sync them between your Macs</td></tr>
-            <tr><td>A backup of your sidebar per device: spaces, pinned tabs, folders, favorites and the tab count</td><td>So you can restore it from Settings → Account</td></tr>
-          </tbody>
-        </table>
+        <h2>Ad and tracker blocking</h2>
         <p>
-          The backend runs on Convex in the <code>eu-west-1</code> region. Backups are sent every ten minutes while you are signed in and the app is running, or when you press Back Up Now. Signing out removes the session from your Mac. To delete your account and everything stored with it, write to <span className="select-all">{site.contactEmail}</span> from the address you signed up with.
+          Settings → Privacy → Block ads and trackers is on by default. Cra cancels requests to more than 22,000 known ad and tracker domains, and their subdomains, unless the request belongs to the site you are on, so logins and a site’s own content keep working. The check happens on your Mac against a list bundled with the app; nothing about the pages you visit is sent anywhere to decide.
+        </p>
+        <p>
+          The list combines the <a href="https://github.com/AdAway/adaway.github.io" target="_blank" rel="noreferrer">AdAway default blocklist</a> (CC BY 3.0, by Kicelo, Dominik Schuermann and the AdAway contributors) and <a href="https://github.com/anudeepND/blacklist" target="_blank" rel="noreferrer">Anudeep’s adservers list</a> (MIT), reduced to bare domains.
         </p>
 
         <h2>Imports</h2>
-        <p>Importing from Arc or Dia reads their files on your Mac and writes into Cra’s. Nothing is uploaded.</p>
+        <p>
+          Importing reads the other browser’s files on your Mac and writes into Cra’s. Nothing is uploaded. To bring passwords and sign-ins from a Chromium browser such as Chrome, Arc or Dia, Cra asks macOS for that browser’s key in your keychain, and macOS asks you first. The data is decrypted on your Mac and encrypted again for Cra’s own profile. Firefox and Safari passwords come from a file you export yourself; Cra reads it once and does not keep a copy.
+        </p>
 
         <h2>This website</h2>
-        <p>The site is static. It sets no cookies, loads no analytics and uses no third-party scripts. Fonts are served from Google Fonts.</p>
+        <p>The site sets no cookies and loads no third-party scripts. Fonts are served from Google Fonts.</p>
+        <p>
+          It counts visits with Phantom, a small analytics service hosted by Cra’s developer, served from this domain. The script keeps a random visitor id in your browser’s local storage and records the pages you view, links you follow off the site, the site or campaign that sent you, your browser, operating system, language and screen size, and the country, region and city your IP address points to. The IP address itself is not stored. None of it is sold, shared or used for ads. Blocking the script, or clearing site data, stops or resets it. The app sends nothing to Phantom.
+        </p>
 
         <h2>Changes</h2>
         <p>If this page changes, the date at the top changes with it, and the <Link href="/changelog">changelog</Link> says what moved.</p>
