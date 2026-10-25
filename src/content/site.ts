@@ -9,7 +9,7 @@ export const site = {
   description:
     "Cra is a native macOS browser with a sidebar instead of a tab strip. Spaces, pinned tabs, a command bar that learns, and an archive that tidies up after you.",
   /** Public origin, used for canonical URLs, the sitemap and social cards. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://crabrowser.app",
   /** The download pill goes to the download page; the page links to the releases. */
   downloadUrl: "/download",
   githubUrl: "https://github.com/VictorKildahl/cra",
