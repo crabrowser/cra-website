@@ -22,7 +22,7 @@ function TogglePill({ label, on }: { label: string; on: boolean }) {
 export function Privacy() {
   return (
     <Section id="privacy">
-      <div className="relative border border-dashed border-black/25 flex flex-col items-center overflow-x-clip rounded-[12px] py-[70px]">
+      <div className="relative border border-dashed border-black/25 flex flex-col items-center overflow-x-clip rounded-[12px] py-[48px] md:py-[70px]">
         <h2 className="sr-only">
           {privacy.headingTop} {privacy.headingBottom}
         </h2>
@@ -35,12 +35,12 @@ export function Privacy() {
           </Marquee>
         </div>
         <p className="h2-display text-center">{privacy.headingBottom}</p>
-        <div className="p2-body lg:p1-body mx-auto mt-[40px] flex max-w-[50ch] flex-col gap-[1em] px-[20px] text-center text-pretty text-black/60 md:px-0 lg:max-w-[48ch] lg:leading-[30px]">
+        <div className="p2-body lg:p1-body mx-auto mt-[28px] flex max-w-[50ch] md:mt-[40px] flex-col gap-[1em] px-[20px] text-center text-pretty text-black/60 md:px-0 lg:max-w-[48ch] lg:leading-[30px]">
           {privacy.body.map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
-        <div className="mt-[40px]">
+        <div className="mt-[28px] md:mt-[40px]">
           <Link
             href={privacy.linkHref}
             className="group flex h-[35px] items-center justify-center gap-[12px] rounded-[20px] bg-light-grey px-[24px] text-[16px] leading-[35px] transition-colors duration-300 hover:bg-[#e4e4e4]"

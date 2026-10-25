@@ -13,7 +13,7 @@ export type StepItem = {
 /**
  * Two-column scroll story: the text list sticks on the left while the
  * pictures scroll past on the right. Whichever picture is nearest the middle
- * of the viewport lights up its text. Stacks to a simple list on phones.
+ * of the viewport lights up its text. Stacks to a simple list below lg.
  */
 export function StepsScroller({ items }: { items: StepItem[] }) {
   const [active, setActive] = useState(0);
@@ -50,8 +50,8 @@ export function StepsScroller({ items }: { items: StepItem[] }) {
 
   return (
     <div className="grid grid-cols-12 gap-x-[20px]">
-      {/* Sticky text column (desktop) */}
-      <ol className="sticky top-[25vh] hidden self-start md:col-span-4 md:flex md:flex-col md:gap-[40px]">
+      {/* Sticky text column (lg and up) */}
+      <ol className="sticky top-[25vh] hidden self-start lg:col-span-4 lg:flex lg:flex-col lg:gap-[40px]">
         {items.map((item, i) => {
           const isActive = i === active;
           return (
@@ -81,8 +81,8 @@ export function StepsScroller({ items }: { items: StepItem[] }) {
         })}
       </ol>
 
-      {/* Pictures (desktop) */}
-      <div className="col-span-12 hidden md:col-span-8 md:block">
+      {/* Pictures (lg and up) */}
+      <div className="col-span-12 hidden lg:col-span-8 lg:block">
         {items.map((item, i) => (
           <div
             key={item.number}
@@ -97,8 +97,8 @@ export function StepsScroller({ items }: { items: StepItem[] }) {
         ))}
       </div>
 
-      {/* Stacked (phones) */}
-      <ol className="col-span-12 flex flex-col gap-[60px] md:hidden">
+      {/* Stacked (phones and tablets) */}
+      <ol className="col-span-12 flex flex-col gap-[48px] lg:hidden">
         {items.map((item) => (
           <li key={item.number} className="flex flex-col gap-[20px]">
             <div className="border-l-2 border-black pl-[20px]">

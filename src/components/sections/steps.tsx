@@ -5,9 +5,9 @@ import { steps } from "@/content/site";
 
 export function Steps() {
   return (
-    <Section id="how-it-works" className="mt-[80px] md:mt-[120px]">
+    <Section id="how-it-works" className="md:mt-[120px]">
       <h2 className="h2-display mx-auto max-w-[30ch] text-center">{steps.heading}</h2>
-      <div className="mt-[60px] md:mt-[80px]">
+      <div className="mt-[36px] md:mt-[80px]">
         <StepsScroller
           items={steps.items.map((s) => ({
             number: s.number,

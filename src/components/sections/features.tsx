@@ -14,13 +14,13 @@ export function Features() {
   return (
     <Section id="features">
       <h2 className="h2-display mx-auto max-w-[17ch] text-center">{features.heading}</h2>
-      <div className="mt-[60px] flex flex-col gap-[10px] md:mt-[80px] md:gap-[20px]">
+      <div className="mt-[36px] flex flex-col gap-[12px] md:mt-[80px] md:gap-[20px]">
         {features.rows.map((row, r) => (
           <div key={r} className="grid grid-cols-12 gap-[10px] md:grid-cols-10 md:gap-[20px]">
             {row.map((card, c) => (
-              <Reveal key={card.tag} delay={c * 0.08} className={cn("col-span-12 min-h-[440px]", spans[card.span])}>
+              <Reveal key={card.tag} delay={c * 0.08} className={cn("col-span-12 md:min-h-[440px]", spans[card.span])}>
                 <article className="flex h-full flex-col overflow-hidden rounded-[12px] border-[0.5px] border-black/30 [transform:translateZ(0)]">
-                  <div className="flex shrink-0 flex-col gap-[20px] p-[30px] md:gap-[10px] md:p-[20px] lg:gap-[20px] lg:p-[30px]">
+                  <div className="flex shrink-0 flex-col gap-[16px] p-[24px] pb-[28px] md:gap-[10px] md:p-[20px] lg:gap-[20px] lg:p-[30px]">
                     <div className="-ml-1 h-[30px] w-fit rounded-[20px] bg-white px-[12px] text-[12px] leading-[30px] tracking-[0.06em] text-black/55 uppercase">
                       {card.tag}
                     </div>
@@ -28,7 +28,7 @@ export function Features() {
                       {card.body}
                     </h3>
                   </div>
-                  <div className="drop-shadow-art flex min-h-0 flex-1 items-end px-[30px] md:px-[30px] lg:px-[60px]">
+                  <div className="drop-shadow-art flex min-h-0 flex-1 items-end px-[24px] md:px-[30px] lg:px-[60px]">
                     <div className="mask-fade-bottom w-full overflow-hidden rounded-t-[12px]">
                       <FeatureArt kind={card.art} />
                     </div>

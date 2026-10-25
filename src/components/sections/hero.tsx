@@ -7,21 +7,23 @@ import { hero } from "@/content/site";
  * shader background (CSS dapple as fallback), a thin serif line at the top
  * and the app window below it. The white curve
  * and download pill come from the DownloadDock, which overlaps the bottom.
+ * Phones and tablets stack the two and size the hero to them instead of the viewport,
+ * tucking the window's bottom edge under the curve.
  */
 export function Hero() {
   return (
     <section
       id="hero"
-      className="relative z-[1] -mb-[190px] h-[100svh] min-h-[640px] overflow-hidden bg-hero text-white md:-mb-[140px]"
+      className="relative z-[1] -mb-[160px] flex flex-col items-center overflow-hidden bg-hero px-4 pt-[104px] pb-[130px] text-white md:pt-[128px] lg:-mb-[140px] lg:block lg:h-[100svh] lg:min-h-[640px] lg:p-0"
     >
       <Dapple />
       <HeroCanvas className="pointer-events-none absolute inset-0 h-full w-full" />
 
-      <h1 className="absolute inset-x-6 top-[104px] text-center font-sans text-[28px] leading-[1.1] font-medium tracking-[-0.035em] text-balance md:inset-x-0 md:top-[7.8vw] md:text-[max(28px,2.7vw)]">
+      <h1 className="relative max-w-[22ch] text-center font-sans text-[28px] leading-[1.1] font-medium tracking-[-0.035em] text-balance lg:absolute lg:inset-x-0 lg:top-[max(96px,7.8vw)] lg:max-w-none md:text-[max(28px,2.7vw)]">
         {hero.headline}
       </h1>
 
-      <div className="absolute left-1/2 top-[max(200px,calc(50svh-110px))] w-[min(calc(100vw-32px),568px)] -translate-x-1/2 md:top-[14vw] md:w-[77.4vw]">
+      <div className="relative mt-[36px] w-full max-w-[568px] md:mt-[48px] md:max-w-[680px] lg:absolute lg:left-1/2 lg:mt-0 lg:top-[max(150px,14vw)] lg:w-[77.4vw] lg:max-w-none lg:-translate-x-1/2">
         <HeroWindow />
       </div>
 

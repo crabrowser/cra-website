@@ -5,7 +5,7 @@ import { DownloadButton } from "@/components/site/download-button";
 import { hero } from "@/content/site";
 
 /*
- * Dock height is 140px on desktop and 190px on phones. The hero's negative
+ * Dock height is 140px on desktop (lg) and 160px on phones and tablets. The hero's negative
  * bottom margin and the closing arc's offset use the same numbers.
  */
 
@@ -24,7 +24,7 @@ export function DownloadDock() {
     const container = el.parentElement;
     const heroEl = document.getElementById("hero");
     if (!container || !heroEl) return;
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
 
     const update = () => {
       if (!desktop.matches) {
@@ -59,16 +59,16 @@ export function DownloadDock() {
   return (
     <div
       ref={dock}
-      className="pointer-events-none relative z-40 h-[190px] overflow-x-clip md:sticky md:top-[calc(100svh-140px)] md:h-[140px]"
+      className="pointer-events-none relative z-40 h-[160px] overflow-clip lg:sticky lg:top-[calc(100svh-140px)] lg:h-[140px] lg:overflow-y-visible"
       style={{ ["--arc" as string]: 1, ["--note" as string]: 1, ["--float" as string]: 0 }}
     >
-      {/* The white curve. Scales to nothing (from its top edge) while the dock floats mid-page. */}
+      {/* The white curve. Clipped to the dock below lg so it cannot cover the next section. Scales to nothing (from its top edge) while the dock floats mid-page. */}
       <div
         aria-hidden
         className="absolute left-1/2 top-0 aspect-[2034/978] w-[220vw] origin-top rounded-[50%] bg-background shadow-[0_-1px_0_rgba(0,0,0,0.04)] md:w-[max(154vw,1980px)] lg:w-[max(141vw,1400px)]"
         style={{ transform: "translateX(-50%) scaleY(var(--arc))", opacity: "calc(0.2 + 0.8 * var(--arc))" }}
       />
-      <div className="pointer-events-auto absolute inset-x-0 top-[56px] flex justify-center md:top-[33px]">
+      <div className="pointer-events-auto absolute inset-x-0 top-[56px] flex justify-center lg:top-[33px]">
         <DownloadButton
           label={hero.cta}
           withNote

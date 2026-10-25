@@ -14,7 +14,7 @@ export function ArcParity() {
         <p className="p2-body lg:p1-body mt-[20px] max-w-[46ch] text-pretty text-black/60">{arc.lede}</p>
       </div>
 
-      <Reveal className="mx-auto mt-[48px] max-w-[960px] md:mt-[64px]">
+      <Reveal className="mx-auto mt-[32px] max-w-[960px] md:mt-[64px]">
         <div className="overflow-hidden rounded-[12px] border-[0.5px] border-black/30 bg-white/40">
           <div className="caption hidden grid-cols-[minmax(0,1fr)_28px_minmax(0,1.5fr)_120px] items-center gap-x-[16px] border-b-[0.5px] border-black/20 px-[28px] py-[14px] text-black/45 md:grid">
             <span>In Arc</span>
