@@ -17,7 +17,7 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "shipped", title: "Auto-archive and the Library", body: "Closed tabs are kept, searchable, and restorable." },
   { status: "shipped", title: "Import from Arc and Dia", body: "Sidebar, archive and settings, with merging by space name." },
   { status: "shipped", title: "Optional account", body: "Settings sync and sidebar backups when signed in." },
-  { status: "next", title: "Notarized builds", body: "Signed with a Developer ID so first launch needs no right-click." },
+  { status: "next", title: "Notarized builds", body: "Signed with a Developer ID so a regular download opens with no approval in System Settings." },
   { status: "next", title: "Split view", body: "Two tabs side by side inside one window, remembered per space." },
   { status: "next", title: "Little windows", body: "Links from other apps open in a small, disposable window that can be promoted into a space." },
   { status: "later", title: "Intel builds", body: "The build script pins Apple silicon today." },

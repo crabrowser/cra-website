@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
+import { CopyCommand } from "@/components/site/copy-command";
 import { breadcrumbLd, howToLd, pageMetadata, softwareLd } from "@/lib/seo";
 import { AppIcon } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
-import { site } from "@/content/site";
+import { install, site } from "@/content/site";
 import { latest } from "@/content/releases";
 
 export const metadata = pageMetadata({
@@ -22,32 +23,48 @@ export default function DownloadPage() {
           breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Download", path: "/download" }]),
           softwareLd(latest.date),
           howToLd("Install Cra on macOS", "Download, install and open Cra for the first time.", [
-            "Unzip the download and drag Cra to your Applications folder.",
-            "On first launch, right-click Cra, choose Open, then Open again in the dialog.",
+            ...install.dmg.steps,
             "Press ⌘T and type where you want to go, or import your sidebar from Arc or Dia.",
           ]),
         ]}
       />
       <div className="flex flex-col gap-[40px]">
-        <div className="flex flex-col items-start gap-[20px] rounded-[20px] border border-black/10 bg-white p-[28px] sm:flex-row sm:items-center">
-          <AppIcon className="size-20 shrink-0 drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]" />
-          <div className="flex flex-1 flex-col gap-[6px]">
-            <p className="text-[20px] font-medium">Cra {latest.version} for macOS</p>
-            <p className="p2-body text-black/60">Apple silicon · macOS 14 Sonoma or later · about 180 MB unpacked, most of it Chromium</p>
+        <div className="flex flex-col gap-[24px] rounded-[20px] border border-black/10 bg-white p-[28px]">
+          <div className="flex flex-col items-start gap-[20px] sm:flex-row sm:items-center">
+            <AppIcon className="size-20 shrink-0 drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]" />
+            <div className="flex flex-1 flex-col gap-[6px]">
+              <p className="text-[20px] font-medium">Cra {latest.version} for macOS</p>
+              <p className="p2-body text-black/60">Apple silicon · macOS 14 Sonoma or later · about 180 MB unpacked, most of it Chromium</p>
+            </div>
           </div>
-          <Button render={<a href={site.releasesUrl} target="_blank" rel="noreferrer" />} nativeButton={false} className="h-[50px] gap-3 rounded-full bg-black px-6 text-[17px] font-normal text-white hover:bg-[#424242]">
-            Download from GitHub
-            <ArrowDown data-icon="inline-end" className="size-[18px]" />
-          </Button>
+          <div className="flex flex-col gap-[10px]">
+            <p className="text-[16px] font-medium">{install.terminal.title}</p>
+            <p className="p2-body text-black/60">{install.terminal.body}</p>
+            <CopyCommand command={install.command} />
+          </div>
+          <div className="flex flex-col items-start gap-[12px] border-t border-black/10 pt-[24px] sm:flex-row sm:items-center sm:justify-between">
+            <p className="p2-body text-black/60">Prefer a regular download? It needs one approval in System Settings, explained below.</p>
+            <Button render={<a href={site.dmgUrl} />} nativeButton={false} className="h-[50px] shrink-0 gap-3 rounded-full bg-black px-6 text-[17px] font-normal text-white hover:bg-[#424242]">
+              Download Cra.dmg
+              <ArrowDown data-icon="inline-end" className="size-[18px]" />
+            </Button>
+          </div>
         </div>
 
         <div className="article">
-          <h2>Install</h2>
+          <h2 className="!mt-0">{install.dmg.title}</h2>
           <ol>
-            <li>Unzip the download and drag <strong>Cra</strong> to your Applications folder.</li>
-            <li>Early access builds are ad-hoc signed, not notarized. On first launch, right-click Cra, choose <strong>Open</strong>, then <strong>Open</strong> again in the dialog. macOS remembers the choice.</li>
+            {install.dmg.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
             <li>Press ⌘T and type where you want to go, or choose <strong>Import from Arc or Dia</strong> in the Cra menu to bring your sidebar over.</li>
           </ol>
+
+          <h2>Why does macOS ask?</h2>
+          <p>
+            {install.why} Read the <a href={site.installScriptUrl} target="_blank" rel="noreferrer">install script</a> or{" "}
+            <Link href="/build">build Cra from source</Link>.
+          </p>
 
           <h2>What you get</h2>
           <ul>

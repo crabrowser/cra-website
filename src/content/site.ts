@@ -14,6 +14,9 @@ export const site = {
   downloadUrl: "/download",
   githubUrl: "https://github.com/VictorKildahl/cra",
   releasesUrl: "https://github.com/VictorKildahl/cra/releases/latest",
+  /** Release assets carry no version in their names, so this always fetches the newest build. */
+  dmgUrl: "https://github.com/VictorKildahl/cra/releases/latest/download/Cra.dmg",
+  installScriptUrl: "https://github.com/VictorKildahl/cra/blob/main/scripts/install.sh",
   issuesUrl: "https://github.com/VictorKildahl/cra/issues",
   discussionsUrl: "https://github.com/VictorKildahl/cra/discussions",
   /* Set before launch: the address shown on the help and privacy pages. */
@@ -28,6 +31,29 @@ export const nav = [
   { label: "Features", href: "/#features" },
   { label: "Privacy", href: "/privacy" },
 ] as const;
+
+/**
+ * How to install. Builds are not notarized yet, so a browser download needs one
+ * Gatekeeper approval; curl downloads are never quarantined, so the Terminal line
+ * skips it. Shared by the download page, the help centre and structured data.
+ */
+export const install = {
+  command: "curl -fsSL https://raw.githubusercontent.com/VictorKildahl/cra/main/scripts/install.sh | bash",
+  terminal: {
+    title: "Easiest: one line in Terminal",
+    body: "Open Terminal (Applications → Utilities → Terminal), paste this and press Return. Cra lands in your Applications folder and opens, with no security prompts. Run the same line again any time to update.",
+  },
+  dmg: {
+    title: "Or install from the download",
+    steps: [
+      "Open Cra.dmg and drag Cra to your Applications folder.",
+      "Open Cra. macOS says it could not verify the app. Click Done.",
+      "Open System Settings → Privacy & Security, scroll down, and click Open Anyway next to “Cra was blocked”.",
+      "Confirm with Touch ID or your password, then click Open Anyway once more. You only do this once.",
+    ],
+  },
+  why: "Cra is an early, independent open-source project, so builds are not notarized by Apple yet. That is why macOS asks. Every line of the app is on GitHub, and the installer is a short script you can read first.",
+} as const;
 
 export const hero = {
   headline: "More than tabs. A calmer way to browse.",

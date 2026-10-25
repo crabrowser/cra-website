@@ -68,7 +68,7 @@ export function softwareLd(releaseDate: string) {
     datePublished: releaseDate,
     description: site.description,
     url: site.url,
-    downloadUrl: site.releasesUrl,
+    downloadUrl: site.dmgUrl,
     installUrl: `${site.url}/download`,
     releaseNotes: `${site.url}/release-notes`,
     screenshot: `${site.url}/opengraph-image`,

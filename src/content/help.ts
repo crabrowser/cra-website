@@ -8,8 +8,8 @@ export const guides: readonly Guide[] = [
     title: "Getting started",
     summary: "Install Cra, make a first space and bring your tabs over.",
     steps: [
-      "Download the build from the download page, unzip it and drag Cra to Applications.",
-      "Early access builds are ad-hoc signed. On first launch, right-click Cra and choose Open, then Open again in the dialog.",
+      "Easiest: paste the one-line command from the download page into Terminal. It installs Cra in Applications and opens it, with no security prompts.",
+      "Or download Cra.dmg and drag Cra to Applications. On first launch macOS says it could not verify the app: click Done, then System Settings → Privacy & Security → Open Anyway.",
       "Cra starts with one space. Press ⌘T and type where you want to go, or pick Import from Arc or Dia from the Cra menu to bring your existing sidebar.",
       "Press ⌘, for Settings: search engine, auto-archive window, whether new tabs open at the top of Today, and the toolbar.",
     ],
@@ -119,7 +119,7 @@ export const guides: readonly Guide[] = [
     title: "Troubleshooting",
     summary: "The usual fixes.",
     steps: [
-      "“Cra can’t be opened because it is from an unidentified developer”: early access builds are not notarized yet. Right-click the app, choose Open, then Open again.",
+      "“Apple could not verify Cra is free of malware”: early access builds are not notarized yet. Click Done, open System Settings → Privacy & Security, click Open Anyway and confirm. Or install with the Terminal command on the download page, which skips this.",
       "A page misbehaves: ⌘⇧R forces a refresh ignoring the cache, and ⌘⌥I opens the same DevTools as Chrome.",
       "The sidebar looks wrong after an import: restore a sidebar backup from Settings → Account, or quit Cra and restore one of the timestamped JSON copies in Application Support.",
       "Something else: open an issue on GitHub with the chromium.log from Application Support attached.",
