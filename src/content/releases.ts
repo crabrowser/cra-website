@@ -14,6 +14,39 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.4",
+    date: "2026-10-26",
+    title: "Copy, paste and clean corners",
+    summary:
+      "Copy and paste work in pages again, extensions from the Chrome Web Store show up in Settings, and the rounded page no longer has a light rim at its corners.",
+    highlights: [
+      {
+        title: "Copy and paste in pages",
+        body: "⌘C, ⌘V, ⌘X, ⌘A and ⌘Z reach the page again. Keys a page doesn’t use itself now go through the Edit menu, just like in any other Mac app.",
+      },
+      {
+        title: "Web Store extensions in Settings",
+        body: "Extensions you add from the Chrome Web Store are listed in Settings ▸ Extensions next to the ones you imported, and Remove… opens Chrome’s own page for them.",
+      },
+      {
+        title: "Arrow through the command bar",
+        body: "Moving through results with the arrow keys fills the field with the selected row, as in Arc and Chrome: the address for pages, the query for searches.",
+      },
+    ],
+    changes: {
+      added: ["Extensions installed from the Chrome Web Store are listed in Settings ▸ Extensions"],
+      changed: [
+        "Arrowing through command bar results shows the selected row in the field",
+        "Screen sharing opens Chrome’s picker for a tab, window or screen, with tab audio",
+      ],
+      fixed: [
+        "⌘C, ⌘V, ⌘X, ⌘A and ⌘Z did nothing in some pages",
+        "A light rim around the page’s rounded corners, most visible on dark pages",
+        "With the toolbar hidden, the page’s top corners were square instead of rounded",
+      ],
+    },
+  },
+  {
     version: "0.1.3",
     date: "2026-10-26",
     title: "Extensions that reach their apps",
