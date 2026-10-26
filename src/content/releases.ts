@@ -14,6 +14,28 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.5",
+    date: "2026-10-26",
+    title: "Sign in with Google",
+    summary:
+      "Google sign-in works again instead of saying the browser may not be secure, and a click on a space’s name folds its pinned tabs away, as in Arc.",
+    highlights: [
+      {
+        title: "Sign in with Google",
+        body: "Google refused to sign you in, saying “This browser or app may not be secure”. Pages could see an automation flag that Cra set for its extension buttons. They no longer see it, so Google accounts sign in like in any other browser.",
+      },
+      {
+        title: "Collapse pinned tabs",
+        body: "Click a space’s name to fold away its pinned tabs and click again to bring them back. The pinned tab you are on stays visible. The space menu has moved to a right-click, with Collapse and Expand Pinned Tabs at the top.",
+      },
+    ],
+    changes: {
+      added: ["Click a space’s name to collapse or expand its pinned tabs"],
+      changed: ["The space menu opens with a right-click on the space’s name"],
+      fixed: ["Google sign-in said “This browser or app may not be secure”"],
+    },
+  },
+  {
     version: "0.1.4",
     date: "2026-10-26",
     title: "Copy, paste and clean corners",
