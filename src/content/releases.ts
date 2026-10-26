@@ -14,6 +14,28 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.7",
+    date: "2026-10-26",
+    title: "Work sign-ins",
+    summary:
+      "Company single sign-on and password-protected sites work: Cra uses your Mac’s work login where your IT allows it, and asks for a username and password where a site needs one.",
+    highlights: [
+      {
+        title: "Single sign-on at work",
+        body: "If your company signs you in through Windows Integrated Authentication (ADFS and similar), Cra now uses your Mac’s Kerberos login for the servers your IT department has allowed for Chrome or Edge, so those sign-ins go through without a password.",
+      },
+      {
+        title: "Password prompts are back",
+        body: "Sites and intranet pages that ask for a username and password showed “Cra can’t reach this page”. They now show a sign-in dialog, and Cra offers to save the password afterwards.",
+      },
+    ],
+    changes: {
+      added: ["Kerberos single sign-on for the servers allowed in your Chrome or Edge policy (AuthServerAllowlist)"],
+      changed: [],
+      fixed: ["Sites that ask for a username and password failed with ERR_INVALID_AUTH_CREDENTIALS instead of showing a sign-in dialog"],
+    },
+  },
+  {
     version: "0.1.6",
     date: "2026-10-26",
     title: "Drag and drop that works",
