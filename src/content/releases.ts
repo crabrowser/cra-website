@@ -14,6 +14,36 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.8",
+    date: "2026-10-26",
+    title: "Video everywhere",
+    summary:
+      "Videos on X, Instagram, Reddit and news sites play: Cra now runs its own build of Chromium with the H.264 and AAC codecs. Extensions install straight from the Chrome Web Store, and sharing a tab in a video call can include its sound.",
+    highlights: [
+      {
+        title: "Videos play",
+        body: "Many sites showed “The media could not be played” because the Chromium engine Cra used left out the H.264 and AAC codecs most web video is made with. Cra now ships its own engine build with them, so video on X, Instagram, Reddit and news sites plays like it does in Chrome.",
+      },
+      {
+        title: "Install extensions from the Chrome Web Store",
+        body: "“Add to Chrome” works: the extension installs, starts right away and shows up in the Extensions menu and in Settings. Installing from the store used to make Cra quit.",
+      },
+      {
+        title: "Share a tab with its sound",
+        body: "When a site asks to share your screen, Cra shows Chrome’s picker, so you can share a single tab, a window or the whole screen, with the tab’s audio switched on. Before, Cra shared the entire screen.",
+      },
+    ],
+    changes: {
+      added: ["H.264, AAC and HEVC video and audio", "Chrome’s screen sharing picker, with “Share tab audio”"],
+      changed: ["Extensions installed from the Chrome Web Store appear in the Extensions menu and Settings"],
+      fixed: [
+        "“The media could not be played” on X, Instagram and other sites using MP4 or HLS video",
+        "Installing an extension from the Chrome Web Store made Cra quit",
+        "A blank Google new tab opened after installing an extension",
+      ],
+    },
+  },
+  {
     version: "0.1.7",
     date: "2026-10-26",
     title: "Work sign-ins",
