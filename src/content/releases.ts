@@ -14,6 +14,35 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.6",
+    date: "2026-10-26",
+    title: "Drag and drop that works",
+    summary:
+      "Dragging tabs and folders works everywhere in the sidebar again: the window no longer moves with the drag, long lists scroll as you drag, and items can be carried into another space.",
+    highlights: [
+      {
+        title: "Drags stay with the tab",
+        body: "Pressing a tab or folder in a long sidebar could drag the whole window along with it, so nothing landed where you aimed. Now the press always picks up the item and the window stays put.",
+      },
+      {
+        title: "The list scrolls while you drag",
+        body: "Hold a dragged tab near the top or bottom of the sidebar and the list scrolls, so Today and folders far down a long pinned list are within reach.",
+      },
+      {
+        title: "Move tabs and folders between spaces",
+        body: "Hold a dragged tab or folder over a space’s icon at the bottom of the sidebar and Cra switches to that space, so you can drop it exactly where you want it, new spaces included.",
+      },
+    ],
+    changes: {
+      added: ["Hovering a dragged item over a space’s icon switches to that space"],
+      changed: ["The sidebar scrolls while a drag is held near its top or bottom edge"],
+      fixed: [
+        "Dragging a tab or folder could move the window instead",
+        "With pinned tabs collapsed, tabs dragged within Today disappeared into the pinned list",
+      ],
+    },
+  },
+  {
     version: "0.1.5",
     date: "2026-10-26",
     title: "Sign in with Google",
