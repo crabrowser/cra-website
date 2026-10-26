@@ -19,7 +19,7 @@ export const site = {
   discussionsUrl: "https://github.com/VictorKildahl/cra/discussions",
   /** Optional public address for the help page and structured data; GitHub is the contact point when unset. */
   contactEmail: undefined as string | undefined,
-  version: "0.1.2",
+  version: "0.1.3",
   requirements: "Available for macOS 14 and later",
   year: 2026,
 } as const;

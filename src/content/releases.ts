@@ -14,6 +14,39 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.3",
+    date: "2026-10-26",
+    title: "Extensions that reach their apps",
+    summary:
+      "The first update the updater delivers by itself. Password managers and other extensions that talk to a desktop app now connect, the address bar sits at the top of the sidebar like Arc’s, and setup lets you choose where it goes.",
+    highlights: [
+      {
+        title: "Extensions that talk to their app",
+        body: "1Password, Bitwarden, Claude, Notion and other extensions that work with a desktop app now find it. Cra picks up the connections those apps set up for your other browsers, every time it starts.",
+      },
+      {
+        title: "The address bar in the sidebar",
+        body: "As in Arc, the toolbar above the page is off by default: the URL sits in a pill at the top of the sidebar, with back, forward and reload beside the sidebar toggle, and your pinned extensions and Copy Link in the pill. ⇧⌘D brings the toolbar back.",
+      },
+      {
+        title: "Make it yours",
+        body: "A new setup step picks your theme colour and where the address bar goes, in the sidebar or in a toolbar above the page, with a live preview of the window.",
+      },
+    ],
+    changes: {
+      added: ["Setup step for theme colour and address bar placement, with a live preview", "Pinned extensions and Copy Link in the sidebar’s URL pill"],
+      changed: [
+        "The toolbar is off by default, like Arc; settings from 0.1.0 follow Arc’s own View ▸ Show Toolbar once",
+        "The import screen fits up to eight categories",
+      ],
+      fixed: [
+        "Extensions that talk to a desktop app (1Password, Bitwarden and others) could not reach it",
+        "About Cra showed a fixed version number instead of the real one",
+        "The import screen’s notes could run into the category tiles",
+      ],
+    },
+  },
+  {
     version: "0.1.2",
     date: "2026-10-26",
     title: "Notarized, and it updates itself",
