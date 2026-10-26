@@ -14,6 +14,56 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.10",
+    date: "2026-10-26",
+    title: "Air Traffic Control",
+    summary:
+      "Cra moves to Chromium 156 with its latest security fixes, 1Password works properly, and two Arc favourites arrive: Air Traffic Control for links from other apps, and the Site Control Center.",
+    highlights: [
+      {
+        title: "Chromium 156",
+        body: "Cra now runs on Chromium 156, the current version with all its security fixes. Video keeps playing everywhere, and Cra checks every day for the next Chromium update.",
+      },
+      {
+        title: "1Password and other password managers",
+        body: "1Password’s inline menu opens, its sign-in goes through, and its own windows stay windows. Extensions now see Cra’s tabs as normal browser windows, the way they do in Chrome.",
+      },
+      {
+        title: "Air Traffic Control",
+        body: "Choose where links from other apps open: send Google Meet to your work space, everything else to a Little Window. Find it in Settings ▸ Tabs ▸ Links. Your Arc routes come along when you import.",
+      },
+      {
+        title: "Site Control Center",
+        body: "The sliders button at the end of the toolbar holds quick actions, your extensions (pin the ones you use to the toolbar) and the site’s settings, like in Arc.",
+      },
+      {
+        title: "Extension popups you can move",
+        body: "An extension’s popup opens in a small window under the toolbar. Drag it somewhere else and it opens there next time.",
+      },
+    ],
+    changes: {
+      added: [
+        "Air Traffic Control: route links from other apps to a space or a Little Window",
+        "Site Control Center in the toolbar and the address pill",
+        "Import from Zen: spaces, Essentials, pinned tabs and folders",
+        "Favorites: tile colours and custom icons",
+        "Drag several selected tabs at once",
+      ],
+      changed: [
+        "Chromium 156 (from 154), with the latest security fixes",
+        "Extension popups open in a window you can move",
+        "Windows that extensions open (sign-in, approvals, 1Password) stay windows instead of becoming tabs",
+      ],
+      fixed: [
+        "1Password’s inline menu did not open and its sign-in was refused",
+        "A sign-in or payment popup that closes itself now closes its tab",
+        "A background tab could stay visible over the current one",
+        "ChatGPT’s computer use took over Cra instead of Chrome",
+        "Dark favicons such as GitHub’s disappeared on dark favorite tiles",
+      ],
+    },
+  },
+  {
     version: "0.1.9",
     date: "2026-10-26",
     title: "Favorites per space",
