@@ -14,6 +14,44 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.2",
+    date: "2026-10-26",
+    title: "Notarized, and it updates itself",
+    summary:
+      "Cra is now signed and notarized by Apple, opens from a proper installer window, and keeps itself up to date. Download, drag to Applications, done.",
+    highlights: [
+      {
+        title: "Signed and notarized",
+        body: "Every build carries Cra’s Developer ID and Apple’s notarization ticket, so the download opens like any other Mac app. No more trip to Privacy & Security to click Open Anyway.",
+      },
+      {
+        title: "Automatic updates",
+        body: "Cra checks for a new version every 8 hours, downloads it in the background and installs it when you quit, or restarts into it on its own while you are away. Check for Updates… is in the Cra menu, and Settings ▸ Advanced turns it off.",
+      },
+      {
+        title: "A real installer window",
+        body: "Cra.dmg opens to a drag-to-install window: Cra on the left, Applications on the right, nothing else to read.",
+      },
+    ],
+    changes: {
+      added: [
+        "Automatic updates with Sparkle 2: background checks every 8 hours, install on quit or restart while idle, signed with EdDSA",
+        "Cra menu ▸ Check for Updates… and Settings ▸ Advanced ▸ Automatically update Cra",
+        "Drag-to-install DMG window",
+      ],
+      changed: ["Builds are signed with a Developer ID and notarized by Apple", "Copies of 0.1.0 and 0.1.1 update once by hand: download Cra.dmg again or rerun the install line"],
+      fixed: [],
+    },
+  },
+  {
+    version: "0.1.1",
+    date: "2026-10-25",
+    title: "Quit fix",
+    summary: "A same-day fix for Cra hanging on quit.",
+    highlights: [{ title: "Quitting no longer hangs", body: "Cra hangs up its DevTools connection before quitting, so ⌘Q closes it straight away." }],
+    changes: { added: [], changed: [], fixed: ["Quitting could hang while the DevTools connection was open"] },
+  },
+  {
     version: "0.1.0",
     date: "2026-10-25",
     title: "Early access",

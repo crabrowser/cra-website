@@ -8,8 +8,8 @@ export const guides: readonly Guide[] = [
     title: "Getting started",
     summary: "Install Cra, bring your browser over and make it your default.",
     steps: [
-      "Easiest: paste the one-line command from the download page into Terminal. It installs Cra in Applications and opens it, with no security prompts.",
-      "Or download Cra.dmg and drag Cra to Applications. On first launch macOS says it could not verify the app: click Done, then System Settings → Privacy & Security → Open Anyway.",
+      "Download Cra.dmg, open it and drag Cra to Applications. Cra is signed and notarized by Apple, so it opens like any other app.",
+      "Prefer Terminal? curl -fsSL https://raw.githubusercontent.com/VictorKildahl/cra/main/scripts/install.sh | bash puts the latest Cra in Applications and opens it.",
       "The first launch walks you through setting Cra as your default browser, turning on ad and tracker blocking, and importing from the browser you use now. Every step can be skipped.",
       "Press ⌘T and type where you want to go. Press ⌘, for Settings: search engine, auto-archive, Picture in Picture, Little Windows, extensions and shortcuts.",
     ],
@@ -178,7 +178,7 @@ export const guides: readonly Guide[] = [
     title: "Troubleshooting",
     summary: "The usual fixes.",
     steps: [
-      "“Apple could not verify Cra is free of malware”: early access builds are not notarized yet. Click Done, open System Settings → Privacy & Security, click Open Anyway and confirm. Or install with the Terminal command on the download page, which skips this.",
+      "“Apple could not verify Cra is free of malware”: you have a copy from before Cra was notarized (0.1.0 or 0.1.1). Download Cra.dmg again and replace it. To open the old copy anyway, click Done, then System Settings → Privacy & Security → Open Anyway.",
       "A page misbehaves: ⌘⇧R forces a refresh ignoring the cache, and ⌘⌥I opens the same DevTools as Chrome. If a site breaks only in Cra, try it with ad and tracker blocking off in Settings → Privacy.",
       "An extension does not show up: extensions load when Cra starts, so quit and reopen Cra after adding one.",
       "The sidebar looks wrong after an import: quit Cra and restore one of the timestamped JSON copies in Application Support.",
@@ -196,5 +196,5 @@ export const faq: readonly { q: string; a: string }[] = [
   { q: "Do I need an account?", a: "No. Cra has no account and no server. Everything lives on your Mac." },
   { q: "Does Cra collect analytics?", a: "The app collects none and has no telemetry. This website counts visits with a small self-hosted analytics script and sets no cookies; the privacy page lists exactly what it records." },
   { q: "Can I bring my tabs over?", a: "Yes, from Arc, Dia, Chrome, Brave, Edge, Opera, Vivaldi, Firefox, Zen and Safari, including passwords and sign-ins. Cra offers it on first launch." },
-  { q: "How do I update?", a: "Run the install line from the download page again, or download the latest Cra.dmg. Automatic updates are on the roadmap." },
+  { q: "How do I update?", a: "You don’t have to: from 0.1.2 on, Cra checks for updates every 8 hours and installs them when you quit, or choose Cra ▸ Check for Updates…. Copies of 0.1.0 and 0.1.1 need one manual update: download Cra.dmg again or rerun the install line." },
 ];

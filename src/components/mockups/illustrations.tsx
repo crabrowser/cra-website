@@ -93,7 +93,8 @@ const suggestions: Suggestion[] = [
   { title: "Copy URL", symbol: Command, trailing: "⇧⌘C" },
 ];
 
-function CommandBar({ highlight }: { highlight: string }) {
+/** The command bar, centred in its window; `at` pins its top-left corner instead (in points). */
+export function CommandBar({ highlight, at }: { highlight: string; at?: { left: number; top: number } }) {
   const rows = suggestions.length;
   const height = 60 + rows * 50 + (rows - 1) * 2 + 20;
   return (
@@ -102,8 +103,8 @@ function CommandBar({ highlight }: { highlight: string }) {
       style={{
         width: u(766),
         height: u(height),
-        left: `calc(50% - ${u(383)})`,
-        top: `calc(50% - ${u(height / 2 + 40)})`,
+        left: at ? u(at.left) : `calc(50% - ${u(383)})`,
+        top: at ? u(at.top) : `calc(50% - ${u(height / 2 + 40)})`,
         borderRadius: u(14),
         background: "rgb(255 255 255 / 0.86)",
         backdropFilter: "blur(30px) saturate(1.6)",

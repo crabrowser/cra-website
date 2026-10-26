@@ -10,8 +10,6 @@ export const site = {
     "Cra is a one-to-one replacement for Arc: a native macOS browser with a sidebar instead of a tab strip. Spaces, pinned tabs, split view, Little Windows, Arc's shortcuts, and your Arc sidebar imported in one go.",
   /** Public origin, used for canonical URLs, the sitemap and social cards. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://crabrowser.app",
-  /** The download pill goes to the download page; the page links to the releases. */
-  downloadUrl: "/download",
   githubUrl: "https://github.com/VictorKildahl/cra",
   releasesUrl: "https://github.com/VictorKildahl/cra/releases/latest",
   /** Release assets carry no version in their names, so this always fetches the newest build. */
@@ -21,7 +19,7 @@ export const site = {
   discussionsUrl: "https://github.com/VictorKildahl/cra/discussions",
   /** Optional public address for the help page and structured data; GitHub is the contact point when unset. */
   contactEmail: undefined as string | undefined,
-  version: "0.1.0",
+  version: "0.1.2",
   requirements: "Available for macOS 14 and later",
   year: 2026,
 } as const;
@@ -33,27 +31,92 @@ export const nav = [
 ] as const;
 
 /**
- * How to install. Builds are not notarized yet, so a browser download needs one
- * Gatekeeper approval; curl downloads are never quarantined, so the Terminal line
- * skips it. Shared by the download page, the help centre and structured data.
+ * How to install, for the help centre and structured data. Builds are signed
+ * with a Developer ID and notarized by Apple, so the DMG opens like any other app.
  */
 export const install = {
   command: "curl -fsSL https://raw.githubusercontent.com/VictorKildahl/cra/main/scripts/install.sh | bash",
-  terminal: {
-    title: "Easiest: one line in Terminal",
-    body: "Open Terminal (Applications → Utilities → Terminal), paste this and press Return. Cra lands in your Applications folder and opens, with no security prompts. Run the same line again any time to update.",
-  },
   dmg: {
-    title: "Or install from the download",
     steps: [
       "Open Cra.dmg and drag Cra to your Applications folder.",
-      "Open Cra. macOS says it could not verify the app. Click Done.",
-      "Open System Settings → Privacy & Security, scroll down, and click Open Anyway next to “Cra was blocked”.",
-      "Confirm with Touch ID or your password, then click Open Anyway once more. You only do this once.",
+      "Open Cra from Applications. It is signed and notarized by Apple, so it opens like any other app.",
     ],
   },
-  why: "Cra is an early, independent open-source project, so builds are not notarized by Apple yet. That is why macOS asks. Every line of the app is on GitHub, and the installer is a short script you can read first.",
 } as const;
+
+/** /download, modelled on diabrowser.com/download: one headline and one button. */
+export const download = {
+  titleLineOne: "Meet Cra,",
+  titleLineTwo: "a calmer way to browse",
+  cta: "Download Cra",
+  note: "Currently available on macOS 14 and later (Apple silicon). Free and open source.",
+} as const;
+
+/** One run of an install step: plain text, or a word set in black like Dia's guide. */
+export type RichText = readonly (string | { strong: string })[];
+
+/**
+ * The install guide at /download/thanks, after the download starts. Modelled
+ * on diabrowser.com/download/thanks: three numbered steps, then questions.
+ * `art` picks the illustration in install-art.tsx.
+ */
+export const thanks = {
+  notice: { started: "Your download will start automatically. If it doesn’t, click", direct: "Haven’t downloaded Cra yet?" },
+  titleLineOne: "Installing Cra",
+  titleLineTwo: "is as easy as",
+  steps: [
+    {
+      art: "dmg",
+      body: ["Open Cra.dmg and drag ", { strong: "Cra" }, " to ", { strong: "Applications" }, ". It’s signed and notarized by Apple, so it opens like any other app."],
+    },
+    {
+      art: "import",
+      body: [
+        "Import from your old browser. It’s optional, but bringing over your ",
+        { strong: "spaces, pinned tabs, passwords and extensions" },
+        " will make you feel right at home.",
+      ],
+    },
+    {
+      art: "commandBar",
+      body: ["Press ", { strong: "⌘T" }, " and type where you want to go. The command bar searches your tabs, your archive and every action in the app at once."],
+    },
+  ],
+  faqTitle: "FAQs",
+  faq: [
+    {
+      q: "What is Cra?",
+      a: "Cra is a native macOS browser with a sidebar instead of a tab strip: spaces, pinned tabs, split view, Little Windows and Arc’s shortcuts, on the same engine family as Chrome. It is free, open source and built to replace Arc one to one.",
+    },
+    {
+      q: "Can I bring my tabs over from Arc?",
+      a: "Yes. On first launch Cra offers to import your spaces, pinned tabs and favorites from Arc, and your tabs, passwords and sign-ins from Dia, Chrome, Brave, Edge, Opera, Vivaldi, Firefox, Zen and Safari, with extensions from the Chromium ones. Every step can be skipped.",
+    },
+    {
+      q: "What are the most important things to try after I install?",
+      a: "Press ⌘T and type where you want to go. Make a space for each project with the + at the bottom of the sidebar and switch with ⌃1 to ⌃9. Press ⌃⇧= for split view, and ⌘Y to find any tab you closed.",
+      link: { label: "All shortcuts", href: "/shortcuts" },
+    },
+    {
+      q: "What does Cra cost?",
+      a: "Nothing. Cra is free and open source under the MIT licence, with no account, no subscription and no usage caps.",
+    },
+    {
+      q: "Is my data private?",
+      a: "Cra has no account and no server, and the app collects no analytics. Your tabs, history and passwords stay on your Mac.",
+      link: { label: "How Cra handles privacy", href: "/privacy" },
+    },
+    {
+      q: "I have another question. Where can I find answers?",
+      a: "The help centre has a short guide to every part of the app. Something missing? Ask on GitHub.",
+      link: { label: "Help centre", href: "/help" },
+    },
+  ],
+} as const satisfies {
+  steps: readonly { art: string; body: RichText }[];
+  faq: readonly { q: string; a: string; link?: { label: string; href: string } }[];
+  [key: string]: unknown;
+};
 
 export const hero = {
   headline: "More than tabs. A calmer way to browse.",
