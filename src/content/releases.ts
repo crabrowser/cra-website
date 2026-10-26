@@ -14,6 +14,43 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.9",
+    date: "2026-10-26",
+    title: "Favorites per space",
+    summary:
+      "Each space has its own favorites, sites you imported keep you signed in after a restart, find in page shows how many matches there are, and the Local Network prompt says what it is for.",
+    highlights: [
+      {
+        title: "Favorites for each space",
+        body: "Favorites no longer follow you into every space: work and personal can each have their own. Your current favorites are kept in every space, so nothing disappears. Importing from Arc puts each profile’s favorites in its own spaces.",
+      },
+      {
+        title: "Stay signed in after importing",
+        body: "Sites whose sign-in came over in the import could sign you out every time Cra restarted. Cra now fixes those saved sign-ins once when it starts, and new imports no longer cause it.",
+      },
+      {
+        title: "Find in page counts matches",
+        body: "The find bar shows which match you are on and how many there are, like “2/7”, and clicking the page while it is open works as usual.",
+      },
+      {
+        title: "The Local Network prompt explains itself",
+        body: "The first time a site uses WebRTC, the technology behind video calls, Chromium hides your Mac’s local IP address behind a random name it announces on your network, and macOS asks first. The prompt used to show no reason. Now it does. Cra never scans your network on its own.",
+      },
+    ],
+    changes: {
+      added: ["Match count in find in page"],
+      changed: [
+        "Favorites belong to each space; existing favorites are kept in every space",
+        "Arc import brings each profile’s favorites into its spaces",
+        "The Local Network permission prompt says what the access is for",
+      ],
+      fixed: [
+        "Signed out of imported sites after every restart",
+        "A thin light line along dark site toolbars",
+      ],
+    },
+  },
+  {
     version: "0.1.8",
     date: "2026-10-26",
     title: "Video everywhere",
