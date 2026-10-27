@@ -19,8 +19,10 @@ export const site = {
   installScriptUrl: "https://github.com/VictorKildahl/cra/blob/main/scripts/install.sh",
   issuesUrl: "https://github.com/VictorKildahl/cra/issues",
   discussionsUrl: "https://github.com/VictorKildahl/cra/discussions",
+  /** GitHub Sponsors takes monthly and one-time sponsorships, with no fee on a personal account. */
+  sponsorUrl: "https://github.com/sponsors/VictorKildahl",
   /** Optional public address for the help page and structured data; GitHub is the contact point when unset. */
-  contactEmail: undefined as string | undefined,
+  contactEmail: "victor.petersen2@gmail.com" as string | undefined,
   /** The newest entry in releases.ts, so adding a release updates it. */
   version: latest.version,
   requirements: "Available for macOS 14 and later",
@@ -102,7 +104,8 @@ export const thanks = {
     },
     {
       q: "What does Cra cost?",
-      a: "Nothing. Cra is free and open source under the MIT licence, with no account, no subscription and no usage caps.",
+      a: "Nothing. Cra is free and open source under the MIT licence, with no account, no subscription and no usage caps. If it earns a place on your Mac, you can sponsor its development.",
+      link: { label: "Support Cra", href: "/support" },
     },
     {
       q: "Is my data private?",
@@ -277,6 +280,52 @@ export const privacy = {
   linkHref: "/privacy",
 } as const;
 
+/**
+ * The support band on the landing page and the /support page. Sponsoring buys
+ * nothing in the app: everything Cra does stays free for everyone.
+ */
+export const support = {
+  eyebrow: "Support Cra",
+  heading: "Free for everyone, paid for by the people who use it",
+  body: [
+    "Cra has no investors, no ads and no data to sell, so the only thing keeping it going is the people who use it. Arc ended because the company behind it moved on. Cra is open source so that can’t happen to your browser again.",
+    "Sponsoring pays for the Chromium updates, the Apple signing that lets Cra open like any other app, and the time it takes to keep up with a browser engine. Every feature stays free, whether you sponsor or not.",
+  ],
+  cta: "Sponsor Cra on GitHub",
+  linkLabel: "Where the money goes",
+  linkHref: "/support",
+  /** The progress bar from GitHub Sponsors; it stays hidden below `minPercent`. */
+  goal: {
+    minPercent: 20,
+    label: (percent: number, target: string) => `${percent}% of the way to ${target}`,
+    caption: "Sponsor goal",
+  },
+  page: {
+    title: "Keep Cra independent",
+    lede: "Cra is free and open source, built by one person in Denmark. Here is what it costs to keep a browser going and how you can help.",
+    costs: [
+      { item: "Chromium updates", body: "Every Chromium release is rebuilt with Cra’s patches and video codecs, tested, signed and shipped, often within days, because browser security fixes can’t wait." },
+      { item: "Apple Developer Program", body: "The membership that signs and notarizes Cra, so it opens without warnings and updates itself. Renewed every year." },
+      { item: "Build machines and hosting", body: "Chromium is a large build. Releases, this website and the update feed run on paid services." },
+      { item: "Time", body: "Arc parity, bug reports, new macOS versions and the engine underneath all of it. Sponsorships are what could make Cra a full-time job instead of an evening one." },
+    ],
+    ways: [
+      { title: "Sponsor monthly", body: "A few dollars a month on GitHub Sponsors is the most useful kind of help, because it is steady. You can cancel any time." },
+      { title: "Give once", body: "GitHub Sponsors takes one-time amounts too." },
+      { title: "Help without money", body: "Report bugs with the steps to repeat them, vote on issues, star the repository and tell the people who are leaving Arc." },
+    ],
+    promise: [
+      "Everything Cra does today stays free and open source under the MIT licence.",
+      "No ads, no telemetry and no selling of data, sponsored or not.",
+      "Sponsoring doesn’t unlock anything in the app. It keeps the app going.",
+    ],
+    business: {
+      title: "Using Cra at work?",
+      body: "If your company runs Cra on managed Macs, sponsoring as a company keeps the browser your team depends on maintained. Priority fixes and help with deployment (MDM policies, single sign-on) can be part of that. Get in touch to talk about it.",
+    },
+  },
+} as const;
+
 export const closing = {
   heading: "Ready for a calmer tab bar?",
   cta: "Download Cra for free",
@@ -308,11 +357,12 @@ export const footer = {
       title: "Project",
       links: [
         { label: "Roadmap", href: "/roadmap" },
+        { label: "Support Cra", href: "/support" },
         { label: "GitHub", href: site.githubUrl },
         { label: "Issues", href: site.issuesUrl },
         { label: "Discussions", href: site.discussionsUrl },
       ],
     },
   ],
-  credit: ["Designed and built", "in Copenhagen"],
+  credit: ["Designed and built", "in Denmark"],
 } as const;

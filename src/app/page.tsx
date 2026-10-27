@@ -5,6 +5,7 @@ import { ArcParity } from "@/components/sections/arc-parity";
 import { Steps } from "@/components/sections/steps";
 import { Features } from "@/components/sections/features";
 import { Privacy } from "@/components/sections/privacy";
+import { Support } from "@/components/sections/support";
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { DownloadDock } from "@/components/sections/download-dock";
 import { JsonLd } from "@/components/site/json-ld";
@@ -28,6 +29,7 @@ export default function Home() {
           <Steps />
           <Features />
           <Privacy />
+          <Support />
           <ClosingCta />
         </div>
       </main>

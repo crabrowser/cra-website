@@ -199,7 +199,7 @@ export const guides: readonly Guide[] = [
 ];
 
 export const faq: readonly { q: string; a: string; link?: { label: string; href: string } }[] = [
-  { q: "Is Cra free?", a: "Yes. Cra is free and open source under the MIT licence." },
+  { q: "Is Cra free?", a: "Yes. Cra is free and open source under the MIT licence. It is kept going by sponsors, and sponsoring unlocks nothing: every feature is free for everyone.", link: { label: "Support Cra", href: "/support" } },
   { q: "Which Macs does it run on?", a: "macOS 14 Sonoma or later on Apple silicon. Intel builds are on the roadmap; the build script pins arm64 today." },
   { q: "Is this Arc?", a: "No, it is a one-to-one replacement for it: Arc’s sidebar, spaces, Little Arc, split view and default shortcuts, rebuilt natively, with your Arc sidebar imported in one go. Easels, Boosts, Peek and Notes are not in yet. Cra is an independent project, not affiliated with The Browser Company." },
   { q: "What renders the pages?", a: "Chromium Embedded Framework, the same engine family as Chrome, with Chrome’s DevTools." },
