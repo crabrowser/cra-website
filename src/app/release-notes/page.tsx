@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
+import { ReleaseMedia } from "@/components/site/release-media";
 import { breadcrumbLd, pageMetadata, releaseLd } from "@/lib/seo";
 import { releases } from "@/content/releases";
 
@@ -33,6 +34,7 @@ export default function ReleaseNotesPage() {
               <section key={h.title}>
                 <h3>{h.title}</h3>
                 <p>{h.body}</p>
+                {h.media ? <ReleaseMedia media={h.media} /> : null}
               </section>
             ))}
             <p>

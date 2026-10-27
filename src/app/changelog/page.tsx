@@ -40,7 +40,10 @@ export default function ChangelogPage() {
               ) : null,
             )}
             <p>
-              <Link href={`/release-notes#v${r.version}`}>Release notes for {r.version}</Link>
+              <Link href={`/release-notes#v${r.version}`}>
+                Release notes for {r.version}
+                {r.highlights.some((h) => h.media) ? ", with clips" : null}
+              </Link>
             </p>
           </article>
         ))}

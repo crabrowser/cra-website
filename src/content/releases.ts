@@ -3,12 +3,28 @@
  * release notes page; `changes` feed the terse changelog.
  */
 
+/**
+ * A clip or still shown under a highlight. Files live in
+ * public/releases/<version>/ and are made by scripts/release-clip.sh, which
+ * prints this object. A `.mp4` src plays as a muted loop; anything else is an
+ * image. `width` and `height` are the file's pixel size; `density` is pixels
+ * per CSS pixel (default 2, a Retina capture), capped at the column width.
+ */
+export type ReleaseMedia = {
+  src: string;
+  poster?: string;
+  alt: string;
+  width: number;
+  height: number;
+  density?: number;
+};
+
 export type Release = {
   version: string;
   date: string;
   title: string;
   summary: string;
-  highlights: readonly { title: string; body: string }[];
+  highlights: readonly { title: string; body: string; media?: ReleaseMedia }[];
   changes: { added: readonly string[]; changed: readonly string[]; fixed: readonly string[] };
 };
 
@@ -23,10 +39,26 @@ export const releases: readonly Release[] = [
       {
         title: "Switching spaces no longer drags the window",
         body: "If the mouse moved a little while you clicked a space, Cra could drag the whole window instead of switching. Each space now has a wide button, like Arc’s, that lights up when you point at it or press it, and a press there never moves the window.",
+        media: {
+          src: "/releases/0.1.13/space-buttons.mp4",
+          poster: "/releases/0.1.13/space-buttons.jpg",
+          alt: "Pointing at the space buttons lights each one up",
+          width: 520,
+          height: 560,
+          density: 1.5,
+        },
       },
       {
         title: "Reorder spaces by dragging",
         body: "Press a space at the bottom of the sidebar and drag it left or right. The other spaces slide out of the way, and Cra remembers the new order.",
+        media: {
+          src: "/releases/0.1.13/reorder-spaces.mp4",
+          poster: "/releases/0.1.13/reorder-spaces.jpg",
+          alt: "Dragging a space button to the right; the other spaces slide out of the way",
+          width: 520,
+          height: 560,
+          density: 1.5,
+        },
       },
       {
         title: "Smoother tab switcher previews",
@@ -60,6 +92,13 @@ export const releases: readonly Release[] = [
       {
         title: "Dismiss download notices",
         body: "Each download notice has a close button. Closing it only hides the notice; the download carries on, and the Library still lists it. A notice also no longer gets stuck on “in progress” after its download has ended.",
+        media: {
+          src: "/releases/0.1.12/dismiss-notice.mp4",
+          poster: "/releases/0.1.12/dismiss-notice.jpg",
+          alt: "Closing a download notice with its close button",
+          width: 1200,
+          height: 500,
+        },
       },
       {
         title: "No more notch under the toolbar",
@@ -97,18 +136,44 @@ export const releases: readonly Release[] = [
       {
         title: "More windows, and incognito",
         body: "⌘N opens another window on the space you’re in, and ⇧⌘N opens an incognito window whose tabs are never saved. A tab moves between windows without reloading. Closing the last window keeps Cra as it was, so a Dock click brings it back.",
+        media: {
+          src: "/releases/0.1.11/incognito.jpg",
+          alt: "An incognito window, dark with its own Incognito space",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Profiles",
         body: "Settings ▸ Profiles lists your profiles and how many spaces use each. Create one there, then pick it for a space in Edit Space to keep its sign-ins and cookies apart.",
+        media: {
+          src: "/releases/0.1.11/profiles.png",
+          alt: "Settings ▸ Profiles listing the Default profile and the spaces that use it",
+          width: 1520,
+          height: 994,
+        },
       },
       {
         title: "Tab switcher",
         body: "Hold ⌃ and press Tab to flip through your five most recent tabs in the space, with a preview of each, like ⌘Tab for apps. Release ⌃ to switch, or press Esc to stay.",
+        media: {
+          src: "/releases/0.1.11/tab-switcher.mp4",
+          poster: "/releases/0.1.11/tab-switcher.jpg",
+          alt: "Holding Control and pressing Tab flips through previews of recent tabs",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Arc’s downloads",
         body: "A download flies into a bin on the Library button, and hovering the button shows your recent downloads. Chrome’s hidden download popup no longer swallows your next click.",
+        media: {
+          src: "/releases/0.1.11/downloads.mp4",
+          poster: "/releases/0.1.11/downloads.jpg",
+          alt: "A download flies into the Library button; hovering the button lists recent downloads",
+          width: 1520,
+          height: 968,
+        },
       },
     ],
     changes: {
@@ -152,6 +217,12 @@ export const releases: readonly Release[] = [
       {
         title: "Air Traffic Control",
         body: "Choose where links from other apps open: send Google Meet to your work space, everything else to a Little Window. Find it in Settings ▸ Tabs ▸ Links. Your Arc routes come along when you import.",
+        media: {
+          src: "/releases/0.1.10/air-traffic-control.png",
+          alt: "Air Traffic Control in Settings: a route that opens meet.google.com links in the most recent space, and Little Window as the default",
+          width: 1520,
+          height: 994,
+        },
       },
       {
         title: "Site Control Center",
@@ -194,6 +265,14 @@ export const releases: readonly Release[] = [
       {
         title: "Favorites for each space",
         body: "Favorites no longer follow you into every space: work and personal can each have their own. Your current favorites are kept in every space, so nothing disappears. Importing from Arc puts each profile’s favorites in its own spaces.",
+        media: {
+          src: "/releases/0.1.9/favorites-per-space.mp4",
+          poster: "/releases/0.1.9/favorites-per-space.jpg",
+          alt: "The favorites at the top of the sidebar change as you switch spaces",
+          width: 516,
+          height: 700,
+          density: 1.5,
+        },
       },
       {
         title: "Stay signed in after importing",
@@ -202,6 +281,13 @@ export const releases: readonly Release[] = [
       {
         title: "Find in page counts matches",
         body: "The find bar shows which match you are on and how many there are, like “2/7”, and clicking the page while it is open works as usual.",
+        media: {
+          src: "/releases/0.1.9/find-count.mp4",
+          poster: "/releases/0.1.9/find-count.jpg",
+          alt: "The find bar shows how many matches there are and which one you’re on",
+          width: 1300,
+          height: 900,
+        },
       },
       {
         title: "The Local Network prompt explains itself",
@@ -287,10 +373,24 @@ export const releases: readonly Release[] = [
       {
         title: "The list scrolls while you drag",
         body: "Hold a dragged tab near the top or bottom of the sidebar and the list scrolls, so Today and folders far down a long pinned list are within reach.",
+        media: {
+          src: "/releases/0.1.6/list-scrolls.mp4",
+          poster: "/releases/0.1.6/list-scrolls.jpg",
+          alt: "Dragging a tab towards the bottom of the sidebar scrolls the list",
+          width: 1100,
+          height: 1400,
+        },
       },
       {
         title: "Move tabs and folders between spaces",
         body: "Hold a dragged tab or folder over a space’s icon at the bottom of the sidebar and Cra switches to that space, so you can drop it exactly where you want it, new spaces included.",
+        media: {
+          src: "/releases/0.1.6/move-between-spaces.mp4",
+          poster: "/releases/0.1.6/move-between-spaces.jpg",
+          alt: "Dragging a tab onto another space’s button switches to that space and drops the tab there",
+          width: 1100,
+          height: 1400,
+        },
       },
     ],
     changes: {
@@ -316,6 +416,13 @@ export const releases: readonly Release[] = [
       {
         title: "Collapse pinned tabs",
         body: "Click a space’s name to fold away its pinned tabs and click again to bring them back. The pinned tab you are on stays visible. The space menu has moved to a right-click, with Collapse and Expand Pinned Tabs at the top.",
+        media: {
+          src: "/releases/0.1.5/collapse-pinned.mp4",
+          poster: "/releases/0.1.5/collapse-pinned.jpg",
+          alt: "Clicking the space name collapses the pinned tabs, keeping the open tab visible, and clicking again expands them",
+          width: 520,
+          height: 1100,
+        },
       },
     ],
     changes: {
@@ -342,6 +449,13 @@ export const releases: readonly Release[] = [
       {
         title: "Arrow through the command bar",
         body: "Moving through results with the arrow keys fills the field with the selected row, as in Arc and Chrome: the address for pages, the query for searches.",
+        media: {
+          src: "/releases/0.1.4/command-bar-arrows.mp4",
+          poster: "/releases/0.1.4/command-bar-arrows.jpg",
+          alt: "Arrowing through command bar results fills the field with each row’s address",
+          width: 1520,
+          height: 968,
+        },
       },
     ],
     changes: {
@@ -371,6 +485,13 @@ export const releases: readonly Release[] = [
       {
         title: "The address bar in the sidebar",
         body: "As in Arc, the toolbar above the page is off by default: the URL sits in a pill at the top of the sidebar, with back, forward and reload beside the sidebar toggle, and your pinned extensions and Copy Link in the pill. ⇧⌘D brings the toolbar back.",
+        media: {
+          src: "/releases/0.1.3/sidebar-address-bar.mp4",
+          poster: "/releases/0.1.3/sidebar-address-bar.jpg",
+          alt: "Hiding the toolbar moves the address and the page controls into the sidebar",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Make it yours",
@@ -438,18 +559,46 @@ export const releases: readonly Release[] = [
       {
         title: "Spaces, pinned tabs and Today",
         body: "Every space has its own pinned tabs, a Today list for the tabs you open along the way, a colour theme and an emoji. Favorites sit in a grid at the top and follow you across spaces.",
+        media: {
+          src: "/releases/0.1.0/spaces.mp4",
+          poster: "/releases/0.1.0/spaces.jpg",
+          alt: "Switching between four spaces in Cra; each has its own colours, favorites, pinned tabs and Today list",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "A command bar that learns",
         body: "⌘T searches open tabs, the archive, history, a bundled list of popular domains and every action in the app. It remembers what you pick for each query, so your choice climbs to the top next time.",
+        media: {
+          src: "/releases/0.1.0/command-bar.mp4",
+          poster: "/releases/0.1.0/command-bar.jpg",
+          alt: "Typing “web” in the command bar, arrowing through the results and switching to a tab in another space",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Split view",
         body: "⌃⇧= opens another page beside the current one, up to four panes. Drag the gaps to resize, flip between side by side and stacked, and the split stays in the sidebar like any tab.",
+        media: {
+          src: "/releases/0.1.0/split-view.mp4",
+          poster: "/releases/0.1.0/split-view.jpg",
+          alt: "Adding a split view and opening Wikipedia in the new pane next to the current page",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Little Windows",
         body: "Links from other apps open in a small window with no sidebar. Close it and the page goes to the archive; press ⌘O and it moves into a space with the page still live. ⌥⌘N opens an empty one.",
+        media: {
+          src: "/releases/0.1.0/little-windows.mp4",
+          poster: "/releases/0.1.0/little-windows.jpg",
+          alt: "A link opens in a Little Window, which is then moved into the sidebar as a tab",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Picture in Picture",
