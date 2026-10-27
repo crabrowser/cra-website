@@ -14,6 +14,61 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.11",
+    date: "2026-10-27",
+    title: "Your passwords, locked in your Keychain",
+    summary:
+      "Two security fixes, both reported by Rainatsu: Cra’s saved passwords and cookies are now protected by your Mac’s Keychain, and web pages can no longer run Cra’s scripting commands. Also new: more windows, incognito windows, profiles, the tab switcher and Arc’s downloads.",
+    highlights: [
+      {
+        title: "Passwords and cookies protected by your Keychain",
+        body: "Cra encrypted saved passwords and cookies with a key every copy of Cra shared, so anyone who could read your Cra folder could decrypt them, including passwords you imported from Chrome, Arc or Dia. They are now encrypted with a secret of Cra’s own in your Mac’s Keychain (“Cra Safe Storage”). The first time you open this version, Cra moves everything over before it starts. You stay signed in, and there is no password prompt. Reported by Rainatsu.",
+      },
+      {
+        title: "cra:// links are locked down",
+        body: "A page could open a cra:// link in a new tab and run Cra’s testing commands with one click: open local files, press keys, or send DevTools commands. Pages can no longer reach cra:// at all, and links from other apps only open the command bar or an http(s) page. The full scripting commands stay available from the shell after running defaults write dk.kildahl.cra scriptingURLs -bool YES. Reported by Rainatsu.",
+      },
+      {
+        title: "More windows, and incognito",
+        body: "⌘N opens another window on the space you’re in, and ⇧⌘N opens an incognito window whose tabs are never saved. A tab moves between windows without reloading. Closing the last window keeps Cra as it was, so a Dock click brings it back.",
+      },
+      {
+        title: "Profiles",
+        body: "Settings ▸ Profiles lists your profiles and how many spaces use each. Create one there, then pick it for a space in Edit Space to keep its sign-ins and cookies apart.",
+      },
+      {
+        title: "Tab switcher",
+        body: "Hold ⌃ and press Tab to flip through your five most recent tabs in the space, with a preview of each, like ⌘Tab for apps. Release ⌃ to switch, or press Esc to stay.",
+      },
+      {
+        title: "Arc’s downloads",
+        body: "A download flies into a bin on the Library button, and hovering the button shows your recent downloads. Chrome’s hidden download popup no longer swallows your next click.",
+      },
+    ],
+    changes: {
+      added: [
+        "New Window (⌘N) and New Incognito Window (⇧⌘N)",
+        "Profiles in Settings; each space can use its own profile",
+        "Tab switcher on ⌃Tab",
+        "Download animation and a recent-downloads list on the Library button",
+        "Arc’s tooltips across the sidebar, toolbar, Site Control Center and Picture in Picture",
+        "Pinned tabs: “Close and Keep Pinned” on the current tab, “Archive this tab” on the others",
+        "An Unmute button on muted tabs and a dot on tabs using your camera or microphone",
+      ],
+      changed: [
+        "Passwords and cookies are encrypted with Cra’s own secret in your Keychain; existing ones move over at first launch (reported by Rainatsu)",
+        "Links from other apps reach only cra://commandbar, cra://dismiss and cra://open with an http(s) URL; the other scripting commands need the scriptingURLs setting",
+        "Opening a new download now closes an older Cra that was still running in the background, so you always get the version you just installed",
+      ],
+      fixed: [
+        "Saved passwords and cookies, imported ones included, were encrypted with a key anyone could look up (reported by Rainatsu)",
+        "Web pages could run cra:// scripting commands through a new tab or popup (reported by Rainatsu)",
+        "Video fullscreen left an empty desktop behind in Mission Control",
+        "Chrome’s invisible download popup swallowed the next click after a download",
+      ],
+    },
+  },
+  {
     version: "0.1.10",
     date: "2026-10-26",
     title: "Air Traffic Control",
