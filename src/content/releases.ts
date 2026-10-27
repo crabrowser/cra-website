@@ -14,6 +14,39 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.12",
+    date: "2026-10-27",
+    title: "Downloads that outlive their tab",
+    summary:
+      "Closing a tab no longer cancels its downloads, download notices can be dismissed, and the page now meets the toolbar with a straight edge again.",
+    highlights: [
+      {
+        title: "Downloads keep going when you close their tab",
+        body: "Closing the tab that started a download used to cancel it. Cra now keeps the download running in the background until it finishes, like Chrome does. Quitting Cra still stops everything.",
+      },
+      {
+        title: "Dismiss download notices",
+        body: "Each download notice has a close button. Closing it only hides the notice; the download carries on, and the Library still lists it. A notice also no longer gets stuck on “in progress” after its download has ended.",
+      },
+      {
+        title: "No more notch under the toolbar",
+        body: "The page’s top corners were rounded, which left a small notch where the toolbar meets the page. The page now meets the toolbar with a straight edge.",
+      },
+    ],
+    changes: {
+      added: [
+        "A close button on download notices",
+      ],
+      changed: [
+        "Closing a tab no longer cancels its downloads; they finish in the background",
+      ],
+      fixed: [
+        "A small notch where the toolbar meets the page (the page’s top corners were rounded)",
+        "Download notices could stay “in progress” after the download ended",
+      ],
+    },
+  },
+  {
     version: "0.1.11",
     date: "2026-10-27",
     title: "Your passwords, locked in your Keychain",
