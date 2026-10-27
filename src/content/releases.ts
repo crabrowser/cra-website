@@ -34,7 +34,7 @@ export const releases: readonly Release[] = [
     date: "2026-10-27",
     title: "The Library moves into the sidebar",
     summary:
-      "The Library opens in the sidebar like Arc’s, web pages run in Chromium’s sandbox, and there are new settings for HTTPS-only browsing and sleeping tabs. GitHub live folders arrive, and extension popups no longer get stuck open.",
+      "The Library opens in the sidebar like Arc’s, web pages run in Chromium’s sandbox, passkeys work with Touch ID, and there are new settings for HTTPS-only browsing and sleeping tabs. GitHub live folders arrive, and extension popups no longer get stuck open.",
     highlights: [
       {
         title: "The Library opens in the sidebar",
@@ -50,6 +50,10 @@ export const releases: readonly Release[] = [
       {
         title: "Web pages run in a sandbox",
         body: "Cra now runs pages, video, network and storage in Chromium’s macOS sandbox, as Chrome does. If a page finds a way to break the engine, it is still walled off from your files and the rest of your Mac.",
+      },
+      {
+        title: "Passkeys with Touch ID",
+        body: "Sites that offer passkeys can now save one in Cra, and you sign in with Touch ID instead of a password. Passkeys on your phone (scan the QR code) and hardware security keys work too. Using passkeys from iCloud Keychain is waiting on Apple’s approval.",
       },
       {
         title: "Always use secure connections",
@@ -82,6 +86,7 @@ export const releases: readonly Release[] = [
     ],
     changes: {
       added: [
+        "Save passkeys on your Mac and sign in with Touch ID",
         "Always use secure connections (HTTPS-only) in Settings ▸ Privacy",
         "Sleep tabs you haven’t looked at for a while, in Settings ▸ Tabs",
         "GitHub live folders: New GitHub Live Folder on a space",
