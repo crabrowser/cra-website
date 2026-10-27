@@ -14,6 +14,39 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.13",
+    date: "2026-10-27",
+    title: "Drag your spaces into order",
+    summary:
+      "The space buttons at the bottom of the sidebar are bigger and easier to hit, a slightly shaky click no longer drags the whole window, and you can drag a space sideways to reorder it, like in Arc.",
+    highlights: [
+      {
+        title: "Switching spaces no longer drags the window",
+        body: "If the mouse moved a little while you clicked a space, Cra could drag the whole window instead of switching. Each space now has a wide button, like Arc’s, that lights up when you point at it or press it, and a press there never moves the window.",
+      },
+      {
+        title: "Reorder spaces by dragging",
+        body: "Press a space at the bottom of the sidebar and drag it left or right. The other spaces slide out of the way, and Cra remembers the new order.",
+      },
+      {
+        title: "Smoother tab switcher previews",
+        body: "Taking a tab’s preview for the tab switcher could make the page flash shrunk into its corner for a moment after switching tabs or loading a page. Previews are now taken without touching the page.",
+      },
+    ],
+    changes: {
+      added: [
+        "Drag a space sideways at the bottom of the sidebar to reorder your spaces",
+      ],
+      changed: [
+        "Space buttons are wider, like Arc’s, and show a background when you point at them or press them",
+      ],
+      fixed: [
+        "Clicking a space while the mouse moved slightly dragged the whole window",
+        "Pages briefly flashed shrunk into their corner after switching tabs or loading a page",
+      ],
+    },
+  },
+  {
     version: "0.1.12",
     date: "2026-10-27",
     title: "Downloads that outlive their tab",
