@@ -12,7 +12,6 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/build", priority: 0.5, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.5, changeFrequency: "yearly" },
   { path: "/security", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/compatibility", priority: 0.6, changeFrequency: "monthly" },
   { path: "/design-notes", priority: 0.4, changeFrequency: "yearly" },
   { path: "/roadmap", priority: 0.6, changeFrequency: "monthly" },
   { path: "/brand", priority: 0.3, changeFrequency: "yearly" },

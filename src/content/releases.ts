@@ -30,6 +30,77 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.14",
+    date: "2026-10-27",
+    title: "The Library moves into the sidebar",
+    summary:
+      "The Library opens in the sidebar like Arc’s, web pages run in Chromium’s sandbox, and there are new settings for HTTPS-only browsing and sleeping tabs. GitHub live folders arrive, and extension popups no longer get stuck open.",
+    highlights: [
+      {
+        title: "The Library opens in the sidebar",
+        body: "The Library button, ⇧⌘L and View Archive now turn the sidebar into the Library instead of opening a separate window, so it can’t get lost behind the browser. Pick Downloads or Archived Tabs on the left, and leave with the back arrow or Esc. ⇧⌘J opens Downloads directly.",
+        media: {
+          src: "/releases/0.1.14/library.mp4",
+          poster: "/releases/0.1.14/library.jpg",
+          alt: "Opening the Library from the sidebar, switching to Archived Tabs and going back with the arrow",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Web pages run in a sandbox",
+        body: "Cra now runs pages, video, network and storage in Chromium’s macOS sandbox, as Chrome does. If a page finds a way to break the engine, it is still walled off from your files and the rest of your Mac.",
+      },
+      {
+        title: "Always use secure connections",
+        body: "Turn this on in Settings ▸ Privacy and Cra loads every site over HTTPS. When a site doesn’t support it, Cra asks before opening the insecure page.",
+        media: {
+          src: "/releases/0.1.14/https-only.png",
+          alt: "Settings ▸ Privacy with the new Always use secure connections switch",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "Sleeping tabs",
+        body: "Settings ▸ Tabs can now put tabs to sleep when you haven’t looked at them for 15 minutes to 12 hours. A sleeping tab frees its memory and reloads when you open it. Tabs playing sound, recording, in Picture in Picture or holding something you typed stay awake. It’s off until you turn it on.",
+        media: {
+          src: "/releases/0.1.14/tab-sleep.png",
+          alt: "Settings ▸ Tabs with the new Sleep tabs I haven’t looked at in option",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "GitHub live folders",
+        body: "Right-click the sidebar or the space’s name and choose New GitHub Live Folder. The folder fills itself with your open pull requests and review requests, using the GitHub account you’re signed in to in that space, and keeps them up to date.",
+      },
+      {
+        title: "Extension popups close when you click away",
+        body: "An extension’s popup, such as a password manager’s, could stay open after you clicked elsewhere. It now closes when you click another part of Cra or switch apps.",
+      },
+    ],
+    changes: {
+      added: [
+        "Always use secure connections (HTTPS-only) in Settings ▸ Privacy",
+        "Sleep tabs you haven’t looked at for a while, in Settings ▸ Tabs",
+        "GitHub live folders: New GitHub Live Folder on a space",
+        "Check for Updates button and the time of the last check in Settings ▸ Advanced",
+        "Middle-click a tab in the sidebar to close it",
+      ],
+      changed: [
+        "The Library opens in the sidebar instead of its own window; ⇧⌘J opens Downloads",
+        "Web pages, video, network and storage run in Chromium’s macOS sandbox",
+        "A tab open in two windows stays put in both; the window you aren’t using shows a still of the page until you come back to it",
+      ],
+      fixed: [
+        "Extension popups could stay open after clicking elsewhere",
+        "⌘W on two pinned tabs in a row could hand the selection back and forth",
+        "The Library button showed downloads on hover but opened the archive on click",
+      ],
+    },
+  },
+  {
     version: "0.1.13",
     date: "2026-10-27",
     title: "Drag your spaces into order",

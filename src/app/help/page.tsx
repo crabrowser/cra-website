@@ -74,7 +74,7 @@ export default function HelpPage() {
       </section>
 
       <p className="mt-[48px] text-[15px] text-black/55">
-        See also the <Link href="/shortcuts" className="underline underline-offset-4">shortcuts</Link>, the <Link href="/privacy" className="underline underline-offset-4">privacy</Link>, <Link href="/security" className="underline underline-offset-4">security</Link> and <Link href="/compatibility" className="underline underline-offset-4">compatibility</Link> pages, and <Link href="/build" className="underline underline-offset-4">building from source</Link>.
+        See also the <Link href="/shortcuts" className="underline underline-offset-4">shortcuts</Link>, the <Link href="/privacy" className="underline underline-offset-4">privacy</Link> and <Link href="/security" className="underline underline-offset-4">security</Link> pages, and <Link href="/build" className="underline underline-offset-4">building from source</Link>.
       </p>
     </PageShell>
   );

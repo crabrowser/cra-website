@@ -1,7 +1,6 @@
 /**
  * The security page. Every line was checked against the shipped release named in
  * `checkedOn`, not against unreleased code. Text in `backticks` renders as code.
- * When the renderer sandbox ships, update `glance` and the "sandbox" section together.
  */
 
 export type SecurityStatus = "on" | "partial" | "off";
@@ -12,14 +11,14 @@ export const securityStatuses: Record<SecurityStatus, { label: string; dot: stri
   off: { label: "Not yet", dot: "bg-black/25" },
 };
 
-export const checkedOn = { version: "0.1.13", chromium: "156.0.8078.48", date: "27 October 2026" };
+export const checkedOn = { version: "0.1.14", chromium: "156.0.8078.48", date: "27 October 2026" };
 
 export const glance: readonly { label: string; status: SecurityStatus; note: string; href: string }[] = [
   { label: "Chromium security updates", status: "on", note: "Watched daily, shipped as a new engine build", href: "#updates" },
   { label: "Automatic updates", status: "on", note: "Signed by Cra, checked every 8 hours", href: "#updates" },
   { label: "Signed and notarized", status: "on", note: "Developer ID, notarized by Apple", href: "#signing" },
   { label: "Site isolation", status: "on", note: "Each site in its own process, as in Chrome", href: "#isolation" },
-  { label: "Sandbox for web pages", status: "off", note: "Being worked on", href: "#sandbox" },
+  { label: "Sandbox for web pages", status: "on", note: "Chromium’s macOS sandbox, since 0.1.14", href: "#sandbox" },
   { label: "Downloads marked for Gatekeeper", status: "on", note: "macOS checks downloaded apps before they open", href: "#downloads" },
   { label: "Phishing and malware warnings", status: "off", note: "No Google Safe Browsing", href: "#downloads" },
   { label: "Passwords and cookies encrypted", status: "on", note: "Key in your macOS Keychain", href: "#passwords" },
@@ -74,10 +73,9 @@ export const sections: readonly SecuritySection[] = [
   },
   {
     id: "sandbox",
-    title: "Sandbox for web pages: not yet",
+    title: "Sandbox for web pages",
     body: [
-      "Chrome runs each page’s process inside a macOS sandbox, so a page that exploits a bug in the engine still cannot read your files or start programs. Cra 0.1.13 does not: its page processes run with the sandbox off. This is the biggest gap between Cra and Chrome today. Turning it on is being worked on, and this page will say when it ships.",
-      "Until then, keeping Cra up to date matters more than usual, because a bug Chromium has fixed is only fixed for you once Cra ships it.",
+      "Since 0.1.14, Cra runs web pages inside Chromium’s macOS sandbox, as Chrome does, so a page that exploits a bug in the engine still cannot read your files or start programs. The processes for pages, the GPU, the network, storage and audio are all sandboxed; video capture is not, which is Chrome’s choice too. Cra 0.1.13 and earlier ran them with the sandbox off, so update if you haven’t.",
     ],
   },
   {

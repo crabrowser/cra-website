@@ -55,7 +55,7 @@ export default function SecurityPage() {
         ))}
 
         <p>
-          <a href={site.issuesUrl} target="_blank" rel="noreferrer">Open an issue on GitHub</a>. What works with Cra, from password managers to streaming, is on the <Link href="/compatibility">compatibility page</Link>.
+          <a href={site.issuesUrl} target="_blank" rel="noreferrer">Open an issue on GitHub</a>.
         </p>
       </div>
     </PageShell>

@@ -300,7 +300,6 @@ export const footer = {
         { label: "Build from source", href: "/build" },
         { label: "Privacy", href: "/privacy" },
         { label: "Security", href: "/security" },
-        { label: "Compatibility", href: "/compatibility" },
         { label: "Design notes", href: "/design-notes" },
         { label: "Brand assets", href: "/brand" },
       ],
