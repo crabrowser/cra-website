@@ -78,6 +78,13 @@ export const releases: readonly Release[] = [
       {
         title: "GitHub live folders",
         body: "Right-click the sidebar or the space’s name and choose New GitHub Live Folder. The folder fills itself with your open pull requests and review requests, using the GitHub account you’re signed in to in that space, and keeps them up to date.",
+        media: {
+          src: "/releases/0.1.14/live-folders.mp4",
+          poster: "/releases/0.1.14/live-folders.jpg",
+          alt: "Right-clicking the space’s name, choosing New GitHub Live Folder, the Pull Requests folder filling with pull requests and opening one",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Extension popups close when you click away",
