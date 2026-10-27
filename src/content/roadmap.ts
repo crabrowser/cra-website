@@ -27,6 +27,7 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "next", title: "GitHub live folders", body: "A folder that fills itself with your open pull requests, review requests and assigned issues, and empties as they close. Sign in with GitHub once; the folder stays current in every space." },
   { status: "later", title: "Homebrew", body: "brew install --cask cra." },
   { status: "later", title: "Intel builds", body: "The build script pins Apple silicon today." },
+  { status: "later", title: "Passkeys", body: "Sign in with passkeys saved in iCloud Keychain, or with a hardware security key, instead of a password." },
   { status: "later", title: "Sync between Macs", body: "Spaces and settings kept in step across your Macs." },
   { status: "not-planned", title: "Windows or Linux", body: "Cra is AppKit and SwiftUI around CEF. A port would be a different app." },
   { status: "not-planned", title: "Built-in AI assistant", body: "Cra stays a browser. Use the sites you already use." },
