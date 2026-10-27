@@ -1,0 +1,121 @@
+/**
+ * The security page. Every line was checked against the shipped release named in
+ * `checkedOn`, not against unreleased code. Text in `backticks` renders as code.
+ * When the renderer sandbox ships, update `glance` and the "sandbox" section together.
+ */
+
+export type SecurityStatus = "on" | "partial" | "off";
+
+export const securityStatuses: Record<SecurityStatus, { label: string; dot: string }> = {
+  on: { label: "On", dot: "bg-[#4fbe7e]" },
+  partial: { label: "Partly", dot: "bg-[#f6c34a]" },
+  off: { label: "Not yet", dot: "bg-black/25" },
+};
+
+export const checkedOn = { version: "0.1.13", chromium: "156.0.8078.48", date: "27 October 2026" };
+
+export const glance: readonly { label: string; status: SecurityStatus; note: string; href: string }[] = [
+  { label: "Chromium security updates", status: "on", note: "Watched daily, shipped as a new engine build", href: "#updates" },
+  { label: "Automatic updates", status: "on", note: "Signed by Cra, checked every 8 hours", href: "#updates" },
+  { label: "Signed and notarized", status: "on", note: "Developer ID, notarized by Apple", href: "#signing" },
+  { label: "Site isolation", status: "on", note: "Each site in its own process, as in Chrome", href: "#isolation" },
+  { label: "Sandbox for web pages", status: "off", note: "Being worked on", href: "#sandbox" },
+  { label: "Downloads marked for Gatekeeper", status: "on", note: "macOS checks downloaded apps before they open", href: "#downloads" },
+  { label: "Phishing and malware warnings", status: "off", note: "No Google Safe Browsing", href: "#downloads" },
+  { label: "Passwords and cookies encrypted", status: "on", note: "Key in your macOS Keychain", href: "#passwords" },
+  { label: "Separate profiles and incognito", status: "on", note: "Per space, and in incognito windows", href: "#profiles" },
+];
+
+export type SecuritySection = { id: string; title: string; body: readonly string[]; link?: { label: string; href: string } };
+
+export const sections: readonly SecuritySection[] = [
+  {
+    id: "updates",
+    title: "How Chromium security fixes reach you",
+    body: [
+      "Cra renders pages with Chromium Embedded Framework (CEF), a packaged version of Chromium, the engine inside Chrome. Cra builds its own copy of it to include H.264 and AAC video, so a Chromium fix reaches you when Cra ships a new engine, not when Chrome updates.",
+      "Every morning an automated check compares the engine in Cra with the newest stable CEF. When Cra is behind, it opens a public issue on GitHub saying so. A fix on the same Chromium version takes one to two hours to build; a new Chromium version takes three to four. The build is then signed, notarized and released.",
+      "CEF publishes its builds after Chrome’s, so Cra can never be ahead of Chrome and is usually some days behind it. Cra is made by one person, so there is no guaranteed turnaround. When the check first flagged Chromium 156, Cra shipped it the same day, in 0.1.10.",
+      "Cra checks for a new version every 8 hours and downloads it in the background. It installs when you quit Cra, or restarts into it while you’re away from your Mac. Choose Cra ▸ Check for Updates… to check now. Every update is signed with Cra’s own key, and Cra refuses one whose signature does not match.",
+    ],
+  },
+  {
+    id: "version",
+    title: "Which Chromium you are running",
+    body: [
+      "Three places show it: Settings ▸ Advanced, next to About; the first line of the Help menu; and Cra ▸ About Cra. Each release note says when the engine moved.",
+    ],
+    link: { label: "Release notes", href: "/release-notes" },
+  },
+  {
+    id: "update-privacy",
+    title: "What checking for updates sends",
+    body: [
+      "Cra downloads a short list of releases (`appcast.xml`) from Cra’s GitHub releases, and the update itself from there too. GitHub sees your IP address and the Cra version in the request. Sparkle, the updater Cra uses, can also send a profile of your Mac; Cra turns that off. There is no install id and no account.",
+      "Separately, Chromium keeps a few parts of itself up to date from Google’s servers, as Chrome does: the list of revoked certificates, the Widevine module for protected video, and similar data files. Those requests name the engine version and your macOS version, not the pages you visit.",
+    ],
+    link: { label: "Everything that leaves your Mac", href: "/privacy" },
+  },
+  {
+    id: "signing",
+    title: "Signed and notarized",
+    body: [
+      "Cra is signed with an Apple Developer ID and notarized by Apple, so macOS checks it for known malware before it first opens, and the hardened runtime is on. It keeps the same few exceptions as CEF’s reference app, because Chromium’s JavaScript engine compiles code as it runs.",
+      "Cra is open source under the MIT licence. Anyone can read the code and build the same app.",
+    ],
+    link: { label: "Build from source", href: "/build" },
+  },
+  {
+    id: "isolation",
+    title: "Site isolation",
+    body: [
+      "Cra runs Chromium’s site isolation unchanged: pages from different sites load in different processes, so a page cannot read another site’s data out of shared memory. Cra adds no switch that weakens it. Type `chrome://process-internals` in the command bar to see it say “Site Per Process”.",
+    ],
+  },
+  {
+    id: "sandbox",
+    title: "Sandbox for web pages: not yet",
+    body: [
+      "Chrome runs each page’s process inside a macOS sandbox, so a page that exploits a bug in the engine still cannot read your files or start programs. Cra 0.1.13 does not: its page processes run with the sandbox off. This is the biggest gap between Cra and Chrome today. Turning it on is being worked on, and this page will say when it ships.",
+      "Until then, keeping Cra up to date matters more than usual, because a bug Chromium has fixed is only fixed for you once Cra ships it.",
+    ],
+  },
+  {
+    id: "downloads",
+    title: "Downloads",
+    body: [
+      "Files you download are marked as downloaded from the internet, with the site they came from. When you open a downloaded app, macOS Gatekeeper checks its signature first and asks before running it, as it does for Safari and Chrome downloads.",
+      "Cra does not have Google Safe Browsing, the list Chrome uses to warn about phishing pages, malware sites and dangerous downloads. It needs access to Google’s Safe Browsing service, which builds of CEF like Cra’s do not have, so Cra shows no warning on a known phishing page. Cra’s ad and tracker blocking stops many malicious ad networks, but it is not a replacement.",
+    ],
+  },
+  {
+    id: "passwords",
+    title: "Passwords and cookies",
+    body: [
+      "Saved passwords, cookies and card numbers are encrypted, as in Chrome, with a key stored in your login Keychain under “Cra Safe Storage”, a key of Cra’s own rather than one shared with other Chromium apps.",
+    ],
+  },
+  {
+    id: "links",
+    title: "Links from other apps",
+    body: [
+      "Cra’s `cra://` links let you script Cra from Terminal. Web pages cannot use them at all, and other apps can only open a web address or the command bar. To script Cra from another app, allow it once with `defaults write dk.kildahl.cra scriptingURLs -bool YES`.",
+    ],
+    link: { label: "Scripting with cra://", href: "/help#scripting" },
+  },
+  {
+    id: "profiles",
+    title: "Separate profiles and incognito windows",
+    body: [
+      "A profile keeps its own cookies, sign-ins, site storage and cache. Create one in Settings ▸ Profiles, then choose it for a space in Edit Space. The space’s tabs are then signed in separately from your other spaces, so work and personal accounts stay apart, like Firefox containers. Each profile adds some memory while its tabs are open.",
+      "An incognito window (⇧⌘N) keeps cookies, site storage and cache in memory and throws them away when the last incognito window closes. Its pages are not added to history, its tabs are never saved, and the command bar in it does not show your other tabs or history. Files you download stay in your Downloads folder.",
+    ],
+  },
+  {
+    id: "report",
+    title: "Reporting a security problem",
+    body: [
+      "Open an issue on GitHub. If the details would put people at risk before a fix ships, open the issue without them and ask for a private channel. Reporters are credited in the release notes, as in Cra 0.1.11.",
+    ],
+  },
+];

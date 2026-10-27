@@ -35,7 +35,7 @@ export default function HelpPage() {
 
       <div className="grid gap-[14px] md:grid-cols-2">
         {guides.map((g) => (
-          <section key={g.slug} id={g.slug} className="scroll-mt-[120px] rounded-[20px] border border-black/10 bg-white p-[24px] md:p-[28px]">
+          <section key={g.slug} id={g.slug} className="min-w-0 scroll-mt-[120px] rounded-[20px] border border-black/10 bg-white p-[24px] [overflow-wrap:anywhere] md:p-[28px]">
             <h2 className="font-serif text-[28px] leading-[1.1]">{g.title}</h2>
             <p className="mt-[6px] text-[15px] text-black/55">{g.summary}</p>
             <ol className="mt-[18px] flex list-decimal flex-col gap-[10px] pl-[22px] text-[15.5px] leading-[1.55] text-black/75 marker:text-black/35">
@@ -59,14 +59,22 @@ export default function HelpPage() {
           {faq.map((item) => (
             <AccordionItem key={item.q} value={item.q} className="border-black/10">
               <AccordionTrigger className="py-[18px] text-[19px] font-normal hover:no-underline">{item.q}</AccordionTrigger>
-              <AccordionContent className="pb-[20px] text-[16px] leading-relaxed text-black/65">{item.a}</AccordionContent>
+              <AccordionContent className="pb-[20px] text-[16px] leading-relaxed text-black/65">
+                {item.a}
+                {item.link ? (
+                  <>
+                    {" "}
+                    <Link href={item.link.href} className="underline underline-offset-4">{item.link.label}</Link>
+                  </>
+                ) : null}
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
       </section>
 
       <p className="mt-[48px] text-[15px] text-black/55">
-        See also the <Link href="/shortcuts" className="underline underline-offset-4">shortcuts</Link>, the <Link href="/privacy" className="underline underline-offset-4">privacy page</Link> and <Link href="/build" className="underline underline-offset-4">building from source</Link>.
+        See also the <Link href="/shortcuts" className="underline underline-offset-4">shortcuts</Link>, the <Link href="/privacy" className="underline underline-offset-4">privacy</Link>, <Link href="/security" className="underline underline-offset-4">security</Link> and <Link href="/compatibility" className="underline underline-offset-4">compatibility</Link> pages, and <Link href="/build" className="underline underline-offset-4">building from source</Link>.
       </p>
     </PageShell>
   );

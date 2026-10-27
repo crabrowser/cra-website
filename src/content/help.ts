@@ -150,6 +150,17 @@ export const guides: readonly Guide[] = [
     ],
   },
   {
+    slug: "profiles",
+    title: "Profiles and incognito",
+    summary: "Keep accounts apart, or browse without leaving a trace.",
+    steps: [
+      "Settings → Profiles lists your profiles and the spaces that use each. Create Profile… adds one.",
+      "Pick a profile for a space in Edit Space. Its tabs get their own cookies, sign-ins and site data, so a Work space and a Personal space can be signed in to different accounts of the same site.",
+      "Spaces without a profile of their own share the Default profile. Deleting a profile is only possible once no space uses it.",
+      "⇧⌘N opens an incognito window. Its cookies and site data live in memory until the last incognito window closes, and its tabs and history are never saved.",
+    ],
+  },
+  {
     slug: "scripting",
     title: "Scripting with cra://",
     summary: "Drive the app from a shell or another app.",
@@ -187,7 +198,7 @@ export const guides: readonly Guide[] = [
   },
 ];
 
-export const faq: readonly { q: string; a: string }[] = [
+export const faq: readonly { q: string; a: string; link?: { label: string; href: string } }[] = [
   { q: "Is Cra free?", a: "Yes. Cra is free and open source under the MIT licence." },
   { q: "Which Macs does it run on?", a: "macOS 14 Sonoma or later on Apple silicon. Intel builds are on the roadmap; the build script pins arm64 today." },
   { q: "Is this Arc?", a: "No, it is a one-to-one replacement for it: Arc’s sidebar, spaces, Little Arc, split view and default shortcuts, rebuilt natively, with your Arc sidebar imported in one go. Easels, Boosts, Peek and Notes are not in yet. Cra is an independent project, not affiliated with The Browser Company." },
@@ -196,5 +207,8 @@ export const faq: readonly { q: string; a: string }[] = [
   { q: "Do I need an account?", a: "No. Cra has no account and no server. Everything lives on your Mac." },
   { q: "Does Cra collect analytics?", a: "The app collects none and has no telemetry. This website counts visits with a small self-hosted analytics script and sets no cookies; the privacy page lists exactly what it records." },
   { q: "Can I bring my tabs over?", a: "Yes, from Arc, Dia, Chrome, Brave, Edge, Opera, Vivaldi, Firefox, Zen and Safari, including passwords and sign-ins. Cra offers it on first launch." },
+  { q: "Can I keep work and personal accounts apart?", a: "Yes. Give a space its own profile in Edit Space and its cookies, sign-ins and site data stay separate from your other spaces, like Firefox containers. Settings → Profiles lists them.", link: { label: "Profiles and incognito", href: "/help#profiles" } },
+  { q: "Do my password manager, uBlock Origin and streaming sites work?", a: "1Password, Google sign-in, passkeys, uBlock Origin Lite, YouTube and Widevine-protected video work. uBlock Origin itself doesn’t, because current Chromium no longer runs Manifest V2 extensions. The compatibility page has the full list.", link: { label: "Compatibility", href: "/compatibility" } },
+  { q: "Which Chromium version am I running?", a: "Settings → Advanced shows it next to About, as does the first line of the Help menu. The security page explains how Chromium fixes reach Cra.", link: { label: "Security", href: "/security" } },
   { q: "How do I update?", a: "You don’t have to: from 0.1.2 on, Cra checks for updates every 8 hours and installs them when you quit, or choose Cra ▸ Check for Updates…. Copies of 0.1.0 and 0.1.1 need one manual update: download Cra.dmg again or rerun the install line." },
 ];

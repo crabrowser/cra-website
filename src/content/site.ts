@@ -110,6 +110,11 @@ export const thanks = {
       link: { label: "How Cra handles privacy", href: "/privacy" },
     },
     {
+      q: "Is Cra secure, and how fast does it get Chromium fixes?",
+      a: "An automated check looks for a new Chromium release every day, and Cra ships it as a signed, notarized update that installs on its own. Sites are isolated from each other as in Chrome. The sandbox for web pages is not on yet; the security page says what is and isn’t covered.",
+      link: { label: "How Cra handles security", href: "/security" },
+    },
+    {
       q: "I have another question. Where can I find answers?",
       a: "The help centre has a short guide to every part of the app. Something missing? Ask on GitHub.",
       link: { label: "Help centre", href: "/help" },
@@ -294,6 +299,8 @@ export const footer = {
         { label: "Help", href: "/help" },
         { label: "Build from source", href: "/build" },
         { label: "Privacy", href: "/privacy" },
+        { label: "Security", href: "/security" },
+        { label: "Compatibility", href: "/compatibility" },
         { label: "Design notes", href: "/design-notes" },
         { label: "Brand assets", href: "/brand" },
       ],

@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <PageShell eyebrow="Privacy" title="Yours alone, on your Mac" lede="Cra has no telemetry, no ads and no analytics. Here is exactly what it stores, what leaves your Mac and why.">
       <JsonLd data={breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Privacy", path: "/privacy" }])} />
       <div className="article">
-        <p className="caption !mt-0 text-black/50">Last updated 25 October 2026</p>
+        <p className="caption !mt-0 text-black/50">Last updated 27 October 2026</p>
 
         <h2>The short version</h2>
         <ul>
@@ -44,10 +44,11 @@ export default function PrivacyPage() {
           <li><strong>Searches.</strong> When you search from the command bar, the query goes to the engine chosen in Settings: Google by default, or DuckDuckGo, Bing or Kagi.</li>
           <li><strong>Suggestions.</strong> Command bar suggestions are computed on your Mac from your open tabs, archive, history and a bundled list of popular domains. Nothing you type is sent to a suggestion service.</li>
           <li><strong>Extensions.</strong> Installing from the Chrome Web Store talks to Google, as it does in Chrome. Each extension can see what its permissions allow, so install the ones you trust.</li>
-          <li><strong>Updates.</strong> Cra does not check for updates or phone home. New builds are announced on the <Link href="/release-notes">release notes</Link> page.</li>
+          <li><strong>Updates.</strong> Every 8 hours Cra downloads its list of releases from GitHub, and new versions from there too. GitHub sees your IP address and the Cra version; Cra sends no install id and turns off the updater’s Mac profile. What changed is on the <Link href="/release-notes">release notes</Link> page.</li>
+          <li><strong>Engine components.</strong> Chromium keeps a few parts of itself current from Google’s servers, as Chrome does: the list of revoked certificates, the Widevine module for protected video and similar data files. Those requests carry the engine and macOS versions, not your browsing. The <Link href="/security#update-privacy">security page</Link> has the details.</li>
         </ul>
 
-        <h2>Ad and tracker blocking</h2>
+        <h2 id="blocking" className="scroll-mt-[120px]">Ad and tracker blocking</h2>
         <p>
           Settings → Privacy → Block ads and trackers is on by default. Cra cancels requests to more than 22,000 known ad and tracker domains, and their subdomains, unless the request belongs to the site you are on, so logins and a site’s own content keep working. The check happens on your Mac against a list bundled with the app; nothing about the pages you visit is sent anywhere to decide.
         </p>
