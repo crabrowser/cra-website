@@ -1,11 +1,12 @@
-import { ArrowRight, Command, Search } from "lucide-react";
-import type { JSX, ReactNode } from "react";
+import { ArrowLeft, ArrowRight, CircleArrowDown, Command, Ellipsis, Search } from "lucide-react";
+import type { JSX } from "react";
 import type { Illustration } from "@/content/site";
 import { Kbd } from "@/components/site/kbd";
 import { CraWindow } from "./cra-window";
-import { favorites, studioPinned, studioToday } from "./demo";
+import { favorites, personalFavorites, studioPinned, studioToday, weekendFavorites } from "./demo";
 import {
   Canvas,
+  ContentCard,
   Favicon,
   PageLines,
   palette,
@@ -13,6 +14,7 @@ import {
   SpaceBackground,
   Sym,
   themes,
+  Toolbar,
   TrafficLights,
   u,
   WindowFrame,
@@ -45,7 +47,7 @@ const weekendToday: Row[] = [
 ];
 
 /** A window cropped to its sidebar, as each space looks when you land on it. */
-function SidebarPanel({ theme, pinned, today, x, y, z }: { theme: SpaceTheme; pinned: Row[]; today: Row[]; x: number; y: number; z: number }) {
+function SidebarPanel({ theme, favorites, pinned, today, x, y, z }: { theme: SpaceTheme; favorites: Site[]; pinned: Row[]; today: Row[]; x: number; y: number; z: number }) {
   const p = palette(theme);
   return (
     <WindowFrame style={{ left: u(x), top: u(y), width: u(268), height: u(560), right: "auto", bottom: "auto", zIndex: z }}>
@@ -61,9 +63,9 @@ function SpacesIllustration() {
   return (
     <div className="relative">
       <Canvas width={840} height={640}>
-        <SidebarPanel theme={themes.studio} pinned={studioPinned} today={studioToday.slice(1)} x={0} y={56} z={1} />
-        <SidebarPanel theme={themes.personal} pinned={personalPinned} today={personalToday} x={286} y={16} z={2} />
-        <SidebarPanel theme={themes.weekend} pinned={weekendPinned} today={weekendToday} x={572} y={56} z={1} />
+        <SidebarPanel theme={themes.studio} favorites={favorites} pinned={studioPinned} today={studioToday.slice(1)} x={0} y={56} z={1} />
+        <SidebarPanel theme={themes.personal} favorites={personalFavorites} pinned={personalPinned} today={personalToday} x={286} y={16} z={2} />
+        <SidebarPanel theme={themes.weekend} favorites={weekendFavorites} pinned={weekendPinned} today={weekendToday} x={572} y={56} z={1} />
       </Canvas>
       <div className="absolute -right-2 -bottom-3 flex items-center gap-1 rounded-full border bg-card px-3 py-1.5 text-xs font-medium shadow-lg sm:-right-4">
         <Kbd>⌃</Kbd>
@@ -189,93 +191,135 @@ function CommandBarIllustration() {
   );
 }
 
-/* ── Library window (ArchiveView), as macOS draws it in dark mode ── */
+/* ── The Library in the sidebar (LibraryView), open on Archived Tabs ── */
 
-type Archived = { title: string; url: string; site: Site; auto?: boolean; time: string };
+type Archived = { title: string; url: string; site: Site };
 
 const archive: { day: string; items: Archived[] }[] = [
   {
     day: "Today",
     items: [
-      { title: "Figma – Launch v2", url: "figma.com/design/launch-v2", site: "figma", time: "15.20" },
-      { title: "Colors – Tailwind CSS", url: "tailwindcss.com/docs/colors", site: "globe", auto: true, time: "09.02" },
+      { title: "Figma – Launch v2", url: "figma.com/design/launch-v2", site: "figma" },
+      { title: "Colors – Tailwind CSS", url: "tailwindcss.com/docs/colors", site: "globe" },
     ],
   },
   {
     day: "Yesterday",
     items: [
-      { title: "CRA-112 Little Window sizing", url: "linear.app/cra/issue/CRA-112", site: "linear", time: "22.41" },
-      { title: "Flight options to Lisbon", url: "google.com/travel/flights", site: "globe", auto: true, time: "18.05" },
-      { title: "Rijksmuseum", url: "rijksmuseum.nl/en", site: "globe", time: "13.30" },
+      { title: "CRA-112 Little Window sizing", url: "linear.app/cra/issue/CRA-112", site: "linear" },
+      { title: "Flight options to Lisbon", url: "google.com/travel/flights", site: "globe" },
+      { title: "Rijksmuseum", url: "rijksmuseum.nl/en", site: "globe" },
+      { title: "Hacker News", url: "news.ycombinator.com", site: "hackernews" },
     ],
   },
 ];
 
-const ink = "rgb(255 255 255 / 0.85)";
-const secondary = "rgb(255 255 255 / 0.55)";
-const tertiary = "rgb(255 255 255 / 0.3)";
-const hairline = "rgb(255 255 255 / 0.1)";
+/** The demo sidebar is 268 pt; the Library widens it by 70 pt (LibraryMetrics.extraWidth). */
+const librarySidebar = 268 + 70;
+/** LibraryMetrics.rail: the rail, its last point a hairline. */
+const libraryRail = 113;
+/** macOS's default accent, which fills the shown page's glyph. */
+const accent = "#0a7aff";
 
-function LibraryWindow({ children }: { children: ReactNode }) {
+/** SF Symbol archivebox.fill: lid and box in the accent colour, the handle cut out in white. */
+function ArchiveBoxGlyph() {
   return (
-    <WindowFrame style={{ background: "#2f2c2a", color: ink }}>
-      <TrafficLights top={9} left={9} />
-      <div className="flex items-center" style={{ height: u(32), paddingLeft: u(84), fontSize: u(13), fontWeight: 600, color: secondary }}>
-        Library
+    <svg viewBox="0 0 24 22" style={{ width: u(20), height: u(18) }} aria-hidden>
+      <rect x="1" y="1.5" width="22" height="5.5" rx="1.6" fill={accent} />
+      <path d="M2.6 8.6h18.8v9.4a3 3 0 0 1-3 3H5.6a3 3 0 0 1-3-3z" fill={accent} />
+      <rect x="8.6" y="11.2" width="6.8" height="2" rx="1" fill="#fff" />
+    </svg>
+  );
+}
+
+function RailButton({ label, selected, children }: { label: string; selected?: boolean; children: JSX.Element }) {
+  return (
+    <div
+      className="flex flex-col items-center"
+      style={{ width: u(97), height: u(80), borderRadius: u(12), background: selected ? "rgb(0 0 0 / 0.07)" : undefined }}
+    >
+      <span className="flex items-center justify-center" style={{ height: u(20), marginTop: u(21) }}>
+        {children}
+      </span>
+      <span style={{ marginTop: u(9), fontSize: u(12), fontWeight: 600, color: `rgb(0 0 0 / ${selected ? 0.82 : 0.6})` }}>{label}</span>
+    </div>
+  );
+}
+
+function LibrarySidebar() {
+  return (
+    <div className="absolute inset-y-0 left-0 flex" style={{ width: u(librarySidebar) }}>
+      <div
+        className="relative flex shrink-0 flex-col"
+        style={{ width: u(libraryRail - 1), background: "linear-gradient(90deg, rgb(0 0 0 / 0.02), rgb(0 0 0 / 0.045))", boxShadow: `${u(1)} 0 0 rgb(0 0 0 / 0.09)` }}
+      >
+        <div className="flex flex-1 flex-col items-center justify-center" style={{ gap: u(20), paddingTop: u(44) }}>
+          <RailButton label="Downloads">
+            <Sym icon={CircleArrowDown} size={16} weight={1.8} color="rgb(0 0 0 / 0.6)" />
+          </RailButton>
+          <RailButton label="Archived Tabs" selected>
+            <ArchiveBoxGlyph />
+          </RailButton>
+        </div>
+        <span className="flex items-center justify-center" style={{ width: u(32), height: u(32), margin: `0 0 ${u(8)} ${u(8)}` }}>
+          <Sym icon={ArrowLeft} size={15} weight={1.6} color="rgb(0 0 0 / 0.26)" />
+        </span>
       </div>
-      {children}
-    </WindowFrame>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-center" style={{ padding: `${u(10)} ${u(8)} 0 ${u(7)}`, gap: u(4) }}>
+          <span className="flex min-w-0 flex-1 items-center" style={{ height: u(36), padding: `0 ${u(12)}`, gap: u(10), borderRadius: u(12), background: "rgb(0 0 0 / 0.08)" }}>
+            <Sym icon={Search} size={13} weight={2} color="rgb(0 0 0 / 0.5)" />
+            <span className="truncate" style={{ fontSize: u(14), color: "rgb(0 0 0 / 0.3)" }}>
+              Search Archive…
+            </span>
+          </span>
+          <span className="flex shrink-0 items-center justify-center" style={{ width: u(36), height: u(36), borderRadius: u(12), background: "rgb(0 0 0 / 0.05)" }}>
+            <Sym icon={Ellipsis} size={14} weight={2} color="rgb(0 0 0 / 0.7)" />
+          </span>
+        </div>
+        {archive.map((group) => (
+          <section key={group.day}>
+            <h4 style={{ padding: `${u(18)} 0 ${u(6)} ${u(11)}`, fontSize: u(13), fontWeight: 600, color: "rgb(0 0 0 / 0.6)" }}>{group.day}</h4>
+            {group.items.map((a, i) => (
+              <div key={a.title} style={{ padding: `${u(2)} ${u(4)}` }}>
+                <div
+                  className="flex items-center"
+                  style={{ height: u(52), padding: `0 ${u(8)} 0 ${u(9)}`, gap: u(10), borderRadius: u(10), background: group.day === "Yesterday" && i === 0 ? "rgb(0 0 0 / 0.045)" : undefined }}
+                >
+                  <span className="flex shrink-0 items-center justify-center" style={{ width: u(24), height: u(24), borderRadius: u(6), background: "rgb(0 0 0 / 0.04)" }}>
+                    <Favicon site={a.site} />
+                  </span>
+                  <span className="flex min-w-0 flex-col" style={{ gap: u(1) }}>
+                    <span className="truncate" style={{ fontSize: u(14), color: "rgb(0 0 0 / 0.82)" }}>
+                      {a.title}
+                    </span>
+                    <span className="truncate" style={{ fontSize: u(12), color: "rgb(0 0 0 / 0.55)" }}>
+                      {a.url}
+                    </span>
+                  </span>
+                </div>
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
   );
 }
 
 function ArchiveIllustration() {
-  const count = archive.reduce((n, d) => n + d.items.length, 0);
+  const p = palette(themes.studio);
   return (
-    <Canvas width={720} height={480}>
-      <LibraryWindow>
-        <div className="flex items-center" style={{ height: u(48), padding: `0 ${u(14)}`, gap: u(8), fontSize: u(13) }}>
-          <Sym icon={Search} size={13} weight={2} color={secondary} />
-          <span style={{ color: tertiary }}>Search archived tabs</span>
-          <span className="ml-auto" style={{ fontSize: u(12), color: secondary }}>
-            {count} tabs
-          </span>
-          <span style={{ padding: `${u(4)} ${u(12)}`, borderRadius: u(7), background: "rgb(255 255 255 / 0.12)", boxShadow: `0 ${u(0.5)} 0 rgb(255 255 255 / 0.1) inset` }}>
-            Clear Archive
-          </span>
-        </div>
-        <div style={{ height: u(1), background: "rgb(0 0 0 / 0.5)" }} />
-        <div style={{ padding: `${u(6)} ${u(16)}` }}>
-          {archive.map((group) => (
-            <section key={group.day} style={{ marginBottom: u(22) }}>
-              <h4 style={{ fontSize: u(11), fontWeight: 700, color: secondary, padding: `${u(8)} 0 ${u(6)}`, borderBottom: `${u(1)} solid ${hairline}` }}>{group.day}</h4>
-              <div style={{ paddingTop: u(10) }}>
-                {group.items.map((a, i) => (
-                  <div
-                    key={a.title}
-                    className="flex items-center"
-                    style={{ height: u(48), gap: u(10), padding: `0 ${u(4)}`, borderTop: i ? `${u(1)} solid ${hairline}` : undefined }}
-                  >
-                    <Favicon site={a.site} p={palette(themes.personal)} />
-                    <span className="flex min-w-0 flex-col" style={{ gap: u(1) }}>
-                      <span className="truncate" style={{ fontSize: u(13) }}>
-                        {a.title}
-                      </span>
-                      <span className="truncate" style={{ fontSize: u(11), color: secondary }}>
-                        {a.url}
-                      </span>
-                    </span>
-                    <span className="ml-auto flex shrink-0 items-center" style={{ gap: u(10), fontSize: u(11) }}>
-                      <span style={{ color: secondary }}>🎨 Studio</span>
-                      {a.auto ? <span style={{ fontSize: u(10), color: tertiary }}>auto</span> : null}
-                      <span style={{ color: tertiary, minWidth: u(30), textAlign: "right" }}>{a.time}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-      </LibraryWindow>
+    <Canvas width={960} height={600}>
+      <WindowFrame>
+        <SpaceBackground p={p}>
+          <LibrarySidebar />
+          <ContentCard left={librarySidebar} toolbar={<Toolbar host="rijksmuseum.nl" path="/en" />}>
+            <ArticlePage />
+          </ContentCard>
+          <TrafficLights />
+        </SpaceBackground>
+      </WindowFrame>
     </Canvas>
   );
 }

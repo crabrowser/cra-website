@@ -13,6 +13,7 @@ export const shortcutGroups: readonly ShortcutGroup[] = [
     items: [
       { keys: ["⌘", "T"], label: "New tab", say: ["new tab"] },
       { keys: ["⌘", "N"], label: "New window" },
+      { keys: ["⌘", "⇧", "N"], label: "New incognito window", say: ["incognito"] },
       { keys: ["⌘", "⌥", "N"], label: "New Little Window", say: ["little window"] },
       { keys: ["⌘", "⇧", "T"], label: "Restore last closed tab", say: ["reopen", "undo close", "restore"] },
       { keys: ["⌘", "L"], label: "Open command bar, edit URL", say: ["url", "address", "command bar"] },
@@ -69,7 +70,7 @@ export const shortcutGroups: readonly ShortcutGroup[] = [
       { keys: ["⌘", "1–9"], label: "Go to tab 1 to 9", say: ["3. tab"] },
       { keys: ["⌘", "⌥", "↓"], label: "Next tab" },
       { keys: ["⌘", "⌥", "↑"], label: "Previous tab" },
-      { keys: ["⌃", "Tab"], label: "Toggle recent tabs" },
+      { keys: ["⌃", "Tab"], label: "Switch between recent tabs" },
       { keys: ["⌘", "⇧", "K"], label: "Clear Today", say: ["clear", "tidy"] },
       { keys: [], label: "Add to favorites", say: ["favorite", "top app"] },
       { keys: [], label: "Rename tab", say: ["rename"] },

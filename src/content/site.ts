@@ -25,7 +25,7 @@ export const site = {
   contactEmail: "victor.petersen2@gmail.com" as string | undefined,
   /** The newest entry in releases.ts, so adding a release updates it. */
   version: latest.version,
-  requirements: "Available for macOS 14 and later",
+  requirements: "Available for Apple silicon Macs on macOS 14 and later",
   year: 2026,
 } as const;
 
@@ -95,7 +95,7 @@ export const thanks = {
     },
     {
       q: "Can I bring my tabs over from Arc?",
-      a: "Yes. On first launch Cra offers to import your spaces, pinned tabs and favorites from Arc, and your tabs, passwords and sign-ins from Dia, Chrome, Brave, Edge, Opera, Vivaldi, Firefox, Zen and Safari, with extensions from the Chromium ones. Every step can be skipped.",
+      a: "Yes. On first launch Cra offers to import your spaces, pinned tabs and favorites from Arc, and your tabs, passwords and sign-ins from Dia, Chrome, Brave, Edge, Opera, Vivaldi, Helium, Firefox, Zen and Safari, with extensions from the Chromium ones. Every step can be skipped.",
     },
     {
       q: "What are the most important things to try after I install?",
@@ -114,7 +114,7 @@ export const thanks = {
     },
     {
       q: "Is Cra secure, and how fast does it get Chromium fixes?",
-      a: "An automated check looks for a new Chromium release every day, and Cra ships it as a signed, notarized update that installs on its own. Sites are isolated from each other as in Chrome. The sandbox for web pages is not on yet; the security page says what is and isn’t covered.",
+      a: "An automated check looks for a new Chromium release every day, and Cra ships it as a signed, notarized update that installs on its own. Sites are isolated from each other and web pages run in Chromium’s sandbox, as in Chrome. The security page says what is and isn’t covered.",
       link: { label: "How Cra handles security", href: "/security" },
     },
     {
@@ -154,12 +154,18 @@ export const arc = {
   lede: "Same sidebar, same shortcuts, same muscle memory. Bring your Arc spaces over in one go and keep browsing the way you already do.",
   rows: [
     { arc: "Spaces, pinned tabs and Today", cra: "The same sidebar, with a colour and emoji per space", keys: ["⌃", "1–9"] },
-    { arc: "Favorites", cra: "The grid at the top, shared by every space", keys: [] },
+    { arc: "Favorites", cra: "The grid at the top, a different set in each space", keys: [] },
     { arc: "Command bar", cra: "Tabs, archive, history and actions, ranked by what you pick", keys: ["⌘", "T"] },
     { arc: "Auto-archive", cra: "Today tabs tidy themselves after 12 hours to 30 days", keys: ["⌘", "Y"] },
+    { arc: "Library", cra: "Downloads and archived tabs, opened in the sidebar", keys: ["⇧", "⌘", "L"] },
+    { arc: "Tab switcher", cra: "Your five most recent tabs in the space, with previews", keys: ["⌃", "Tab"] },
     { arc: "Little Arc", cra: "Little Windows, promoted into a space with ⌘O", keys: ["⌥", "⌘", "N"] },
     { arc: "Split View", cra: "Up to four panes, side by side or stacked", keys: ["⌃", "⇧", "="] },
     { arc: "Picture in Picture", cra: "Pops out on its own when you leave a playing tab", keys: [] },
+    { arc: "Air Traffic Control", cra: "Links from other apps go to the space you choose", keys: [] },
+    { arc: "Site Control Center", cra: "Quick actions, your extensions and the site’s settings", keys: [] },
+    { arc: "Live Folders", cra: "Your GitHub pull requests and reviews, kept up to date", keys: [] },
+    { arc: "Profiles", cra: "A profile per space keeps sign-ins and cookies apart", keys: [] },
     { arc: "Developer Mode", cra: "The full URL and Chrome DevTools, per site", keys: ["⌃", "D"] },
     { arc: "Arc’s keyboard shortcuts", cra: "The same defaults, rebindable in Settings", keys: [] },
     { arc: "Your Arc sidebar", cra: "Spaces, pinned tabs, folders, favorites and archive, imported", keys: [] },
@@ -176,7 +182,7 @@ export const steps = {
     {
       number: "01",
       title: "Give every project its own space",
-      body: "Work, side project, weekend plans. Each space has its own pinned tabs, its own Today list and its own colour. Switch with ⌃1 to ⌃9 or glide across the dock at the bottom of the sidebar.",
+      body: "Work, side project, weekend plans. Each space has its own favorites, its own pinned tabs, its own Today list and its own colour. Switch with ⌃1 to ⌃9 or glide across the dock at the bottom of the sidebar.",
       illustration: "spaces",
     },
     {
@@ -188,7 +194,7 @@ export const steps = {
     {
       number: "03",
       title: "Tabs that clean up after themselves",
-      body: "Today tabs archive on their own after a window you choose, from 12 hours to 30 days. Nothing is lost. Press ⌘Y and every closed tab is still there, searchable, one click from coming back.",
+      body: "Today tabs archive on their own after a window you choose, from 12 hours to 30 days. Nothing is lost. Press ⌘Y and the Library opens in your sidebar with every closed tab, searchable and one click from coming back.",
       illustration: "archive",
     },
   ],
@@ -203,7 +209,7 @@ export const features = {
     [
       {
         tag: "Spaces",
-        body: "Create clean lines between work, side projects and life, each with its own pinned tabs, Today list and colour. Switch between them in a swipe.",
+        body: "Create clean lines between work, side projects and life, each with its own favorites, pinned tabs, Today list and colour. Switch between them in a swipe.",
         art: "spaces",
         span: 6,
       },
@@ -231,7 +237,7 @@ export const features = {
     [
       {
         tag: "Favorites and folders",
-        body: "Your top sites sit in a grid at the top of every space. Below them, nest tabs into folders, move whole folders between spaces, and archive the lot in one go.",
+        body: "Each space keeps its own top sites in a grid at the top. Below them, nest tabs into folders, move whole folders between spaces, and archive the lot in one go.",
         art: "folders",
         span: 6,
       },
@@ -245,15 +251,29 @@ export const features = {
     [
       {
         tag: "Extensions",
-        body: "Chrome extensions run as they do in Chrome. Install from the Chrome Web Store, load an unpacked folder, or bring yours over on import.",
+        body: "Chrome extensions run as they do in Chrome. Install from the Chrome Web Store or bring yours over on import, then pin the ones you use from the Site Control Center.",
         art: "extensions",
         span: 4,
       },
       {
         tag: "Import",
-        body: "Move in from Arc, Dia, Chrome, Brave, Edge, Firefox, Safari and more. Your spaces, tabs, favorites, passwords and sign-ins come along, so you start where you left off.",
+        body: "Move in from Arc, Dia, Chrome, Brave, Edge, Helium, Firefox, Safari and more. Your spaces, tabs, favorites, passwords and sign-ins come along, so you start where you left off.",
         art: "import",
         span: 6,
+      },
+    ],
+    [
+      {
+        tag: "Air Traffic Control",
+        body: "Choose where links from other apps land. Send Google Meet to your work space and everything else to a Little Window. Your Arc routes come along when you import.",
+        art: "routes",
+        span: 6,
+      },
+      {
+        tag: "App icon",
+        body: "Pick Segments, Midnight or Mono for your Dock, or drop in any image you like. Cra sizes it to sit with your other icons.",
+        art: "appIcon",
+        span: 4,
       },
     ],
   ],
@@ -269,6 +289,8 @@ export const privacy = {
     { label: "Ads", on: false },
     { label: "Account required", on: false },
     { label: "Ad and tracker blocking", on: true },
+    { label: "Passwords in your Keychain", on: true },
+    { label: "Sandboxed web pages", on: true },
     { label: "Local JSON storage", on: true },
     { label: "Open source", on: true },
   ],

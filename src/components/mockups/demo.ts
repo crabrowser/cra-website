@@ -7,6 +7,10 @@ import type { Row, Site } from "./primitives";
 
 export const favorites: Site[] = ["github", "figma", "linear", "notion", "vercel", "spotify", "wikipedia", "apple"];
 
+/** Favorites belong to a space, so the other demo spaces keep their own. */
+export const personalFavorites: Site[] = ["spotify", "notion", "wikipedia", "x"];
+export const weekendFavorites: Site[] = ["notion", "hackernews", "spotify"];
+
 export const studioPinned: Row[] = [
   { kind: "tab", title: "Cra — A calmer way to browse", site: "cra", selected: true },
   { kind: "folder", title: "Launch", open: true },

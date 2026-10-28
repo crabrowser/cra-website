@@ -20,7 +20,7 @@ export const guides: readonly Guide[] = [
     summary: "One sidebar per project, each with its own colour.",
     steps: [
       "Create a space from the + at the bottom of the sidebar or by typing “space” in the command bar.",
-      "Each space has its own pinned tabs and Today list. Favorites at the top are shared by every space.",
+      "Each space has its own favorites, pinned tabs and Today list.",
       "Switch with ⌃1 to ⌃9, ⌘⌥← and ⌘⌥→, or by clicking the emoji in the dock at the bottom.",
       "Edit a space’s name, colours and emoji from the command bar (“edit space”). One or two colours blend into the gradient; intensity and grain are adjustable.",
     ],
@@ -111,7 +111,7 @@ export const guides: readonly Guide[] = [
     steps: [
       "Cra offers to import on first launch. Later, choose Import in the Cra menu or Settings → Advanced → Import from Another Browser.",
       "From Arc and Dia, Cra brings your spaces, pinned tabs, folders, favorites and archive. Spaces with the same name merge and tabs you already have are skipped, so it is safe to run again.",
-      "From Chrome, Brave, Edge, Opera, Vivaldi and Chromium, each profile becomes a space with its bookmarks bar pinned and its last open tabs in Today. Passwords, sign-ins and extensions can come too; macOS asks once to unlock that browser’s saved data.",
+      "From Chrome, Brave, Edge, Opera, Vivaldi, Helium and Chromium, each profile becomes a space with its bookmarks bar pinned and its last open tabs in Today. Passwords, sign-ins and extensions can come too; macOS asks once to unlock that browser’s saved data.",
       "From Firefox and Zen, Cra brings bookmarks and open tabs. For passwords, export them from Firefox (Settings → Passwords → ⋯ → Export Passwords) and drop the file in.",
       "Safari keeps its data locked away, so export it first (File → Export Browsing Data to File in Safari) and drop the file in. Bookmarks and passwords come along.",
       "Everything is read on your Mac and written into Cra’s own files. Nothing is uploaded.",
@@ -206,7 +206,7 @@ export const faq: readonly { q: string; a: string; link?: { label: string; href:
   { q: "Do Chrome extensions work?", a: "Yes. Install them from the Chrome Web Store, load an unpacked folder, or import them from another Chromium browser." },
   { q: "Do I need an account?", a: "No. Cra has no account and no server. Everything lives on your Mac." },
   { q: "Does Cra collect analytics?", a: "The app collects none and has no telemetry. This website counts visits with a small self-hosted analytics script and sets no cookies; the privacy page lists exactly what it records." },
-  { q: "Can I bring my tabs over?", a: "Yes, from Arc, Dia, Chrome, Brave, Edge, Opera, Vivaldi, Firefox, Zen and Safari, including passwords and sign-ins. Cra offers it on first launch." },
+  { q: "Can I bring my tabs over?", a: "Yes, from Arc, Dia, Chrome, Brave, Edge, Opera, Vivaldi, Helium, Firefox, Zen and Safari, including passwords and sign-ins. Cra offers it on first launch." },
   { q: "Can I keep work and personal accounts apart?", a: "Yes. Give a space its own profile in Edit Space and its cookies, sign-ins and site data stay separate from your other spaces, like Firefox containers. Settings → Profiles lists them.", link: { label: "Profiles and incognito", href: "/help#profiles" } },
   { q: "Which Chromium version am I running?", a: "Settings → Advanced shows it next to About, as does the first line of the Help menu. The security page explains how Chromium fixes reach Cra.", link: { label: "Security", href: "/security" } },
   { q: "How do I update?", a: "You don’t have to: from 0.1.2 on, Cra checks for updates every 8 hours and installs them when you quit, or choose Cra ▸ Check for Updates…. Copies of 0.1.0 and 0.1.1 need one manual update: download Cra.dmg again or rerun the install line." },

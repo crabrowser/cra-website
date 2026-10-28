@@ -395,12 +395,13 @@ export function SpaceDock({ active, p, spaces = spaceOrder }: { active: number; 
   return (
     <div className="flex items-center" style={{ height: u(36), padding: `0 ${u(10)}`, marginTop: u(8), marginBottom: u(6) }}>
       <LibraryGlyph p={p} />
-      <div className="flex flex-1 items-center justify-center" style={{ gap: u(6) }}>
+      {/* SpaceDock.cell: 34 × 32 pt cells side by side with no gap, like Arc's dock. */}
+      <div className="flex flex-1 items-center justify-center">
         {spaces.map((s, i) => (
           <span
             key={s.name}
             className="flex items-center justify-center"
-            style={{ width: u(26), height: u(26), fontSize: u(13), opacity: i === active ? 1 : 0.45, filter: i === active ? undefined : "saturate(0.2)" }}
+            style={{ width: u(34), height: u(32), fontSize: u(13), opacity: i === active ? 1 : 0.45, filter: i === active ? undefined : "saturate(0.2)" }}
           >
             {s.emoji}
           </span>

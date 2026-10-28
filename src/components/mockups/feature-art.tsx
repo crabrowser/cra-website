@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, Link, Moon, Play, Puzzle, RotateCcw, RotateCw, Search, SlidersHorizontal, SpellCheck, Undo2, X, KeyRound, NotebookPen, Plus, PictureInPicture2, Columns2, ArrowLeft, ArrowRight } from "lucide-react";
+import { Camera, ChevronDown, ChevronsUpDown, CircleMinus, CornerDownRight, Ellipsis, Hammer, Link, Lock, Moon, Pin, Play, Puzzle, RotateCcw, RotateCw, ScanText, Search, Settings, Share, Shield, SlidersHorizontal, SpellCheck, Undo2, X, KeyRound, NotebookPen, Plus, PictureInPicture2, Columns2, ArrowLeft, ArrowRight } from "lucide-react";
 import type { CSSProperties, JSX, ReactNode } from "react";
 import type { FeatureArt as FeatureArtKind } from "@/content/site";
 import { favorites, studioPinned } from "./demo";
@@ -417,30 +417,72 @@ function ExtIcon({ e, size }: { e: (typeof extensions)[number]; size: number }) 
   );
 }
 
-/** A macOS menu: frosted panel, 13 pt items, the hovered one in the accent colour. */
-function MenuItem({ children, icon, hot, submenu }: { children: ReactNode; icon?: ReactNode; hot?: boolean; submenu?: boolean }) {
+/** The toolbar's sliders button: Arc's Site Control Center (SiteControlCenter.swift), light palette. */
+const scc = {
+  background: "#F4F4F5",
+  tile: "rgb(0 0 0 / 0.05)",
+  text: "#232325",
+  header: "#2A2A2C",
+  secondary: "#6E6E73",
+  divider: "rgb(0 0 0 / 0.1)",
+  accent: "#232325",
+  inactive: "#C7C7CC",
+};
+
+/** SiteControlCenterMetrics.tile: 48 × 32 pt, 7 pt corners. */
+function SccTile({ children, raised, pinned }: { children: ReactNode; raised?: boolean; pinned?: boolean }) {
   return (
-    <div
-      className="flex items-center"
-      style={{ height: u(24), padding: `0 ${u(9)}`, gap: u(7), borderRadius: u(6), fontSize: u(13), background: hot ? "#0a6cf5" : undefined, color: hot ? "#fff" : "rgb(0 0 0 / 0.85)" }}
+    <span
+      className="relative flex items-center justify-center"
+      style={{
+        width: u(48),
+        height: u(32),
+        borderRadius: u(7),
+        background: raised ? "linear-gradient(180deg, #FDFDFD, #EDEDED)" : scc.tile,
+        boxShadow: raised ? `inset 0 ${u(1)} 0 #fff, 0 0 0 ${u(0.5)} rgb(0 0 0 / 0.14)` : undefined,
+      }}
     >
-      <span className="flex shrink-0 justify-center" style={{ width: u(16) }}>
-        {icon}
-      </span>
-      <span className="truncate">{children}</span>
-      {submenu ? (
-        <span className="ml-auto">
-          <Sym icon={ChevronRight} size={10} weight={2.4} color="rgb(0 0 0 / 0.5)" />
+      {children}
+      {pinned ? (
+        <span
+          className="absolute flex items-center justify-center rounded-full"
+          style={{ left: u(37), top: u(21), width: u(14), height: u(14), background: scc.accent, boxShadow: `0 0 0 ${u(1)} ${scc.background}` }}
+        >
+          <Pin aria-hidden fill="#fff" strokeWidth={0} style={{ width: u(8), height: u(8), color: "#fff", transform: "rotate(45deg)" }} />
         </span>
       ) : null}
+    </span>
+  );
+}
+
+function SccSetting({ icon, title, subtitle, active }: { icon: typeof X; title: string; subtitle: string; active?: boolean }) {
+  return (
+    <div className="flex items-center" style={{ height: u(33), gap: u(8) }}>
+      <span className="flex shrink-0 items-center justify-center rounded-full" style={{ width: u(32), height: u(32), background: active ? scc.accent : scc.inactive }}>
+        <Sym icon={icon} size={12} weight={2.2} color={active ? "#fff" : "#3A3A3C"} fill={active ? "#fff" : "#3A3A3C"} />
+      </span>
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate" style={{ fontSize: u(14), fontWeight: 600, color: scc.text }}>
+          {title}
+        </span>
+        <span style={{ fontSize: u(13), color: scc.secondary }}>{subtitle}</span>
+      </span>
     </div>
   );
 }
 
+function SccHeader({ children }: { children: ReactNode }) {
+  return <div style={{ height: u(17), marginBottom: u(10), fontSize: u(14), fontWeight: 700, color: scc.header }}>{children}</div>;
+}
+
 function ExtensionsArt() {
   const dim = "rgb(0 0 0 / 0.6)";
+  const pinned = extensions.slice(0, 2);
+  // The popover hangs under the sliders button: 430 − 6 pt inset − Split View (34) − half the button (17).
+  const button = 430 - 6 - 34 - 17;
+  const left = 180;
   return (
-    <Canvas width={430} height={400}>
+    <Canvas width={430} height={450}>
       <Crop style={{ background: "#fff", borderRadius: `${u(6)} ${u(6)} 0 0` }}>
         <div className="flex items-center" style={{ height: u(32), boxShadow: `inset 0 ${u(-1)} 0 rgb(0 0 0 / 0.05)` }}>
           <span className="flex min-w-0 flex-1 items-center justify-center" style={{ gap: u(7), fontSize: u(13) }}>
@@ -451,7 +493,7 @@ function ExtensionsArt() {
             </span>
           </span>
           <span className="flex items-center" style={{ paddingRight: u(6) }}>
-            {extensions.slice(0, 2).map((e) => (
+            {pinned.map((e) => (
               <span key={e.name} className="flex items-center justify-center" style={{ width: u(34), height: u(26) }}>
                 <ExtIcon e={e} size={18} />
               </span>
@@ -469,28 +511,187 @@ function ExtensionsArt() {
         </div>
       </Crop>
       <div
-        className="absolute flex flex-col"
+        className="absolute"
         style={{
-          right: u(46),
-          top: u(36),
-          width: u(220),
-          padding: u(5),
-          borderRadius: u(10),
-          background: "rgb(246 246 246 / 0.9)",
-          backdropFilter: "blur(20px)",
-          boxShadow: `0 0 0 ${u(0.5)} rgb(0 0 0 / 0.2), 0 ${u(10)} ${u(30)} rgb(0 0 0 / 0.22)`,
+          left: u(left),
+          top: u(38),
+          width: u(236),
+          padding: `${u(9)} ${u(10)} ${u(10)}`,
+          borderRadius: u(11),
+          background: scc.background,
+          boxShadow: `0 0 0 ${u(0.5)} rgb(0 0 0 / 0.18), 0 ${u(10)} ${u(30)} rgb(0 0 0 / 0.2)`,
         }}
       >
-        {extensions.map((e, i) => (
-          <MenuItem key={e.name} hot={i === 2} icon={<ExtIcon e={e} size={16} />}>
-            {e.name}
-          </MenuItem>
-        ))}
-        <div style={{ height: u(1), margin: `${u(5)} ${u(10)}`, background: "rgb(0 0 0 / 0.1)" }} />
-        <MenuItem icon={<Sym icon={Plus} size={12} weight={2} color="rgb(0 0 0 / 0.7)" />}>Add Extension…</MenuItem>
-        <MenuItem>Manage Extensions…</MenuItem>
-        <MenuItem submenu>Pin Extensions…</MenuItem>
+        <span
+          aria-hidden
+          className="absolute"
+          style={{ left: u(button - left - 9), top: u(-8), width: u(18), height: u(9), background: scc.background, clipPath: "polygon(50% 0, 100% 100%, 0 100%)" }}
+        />
+        <div className="flex" style={{ gap: u(8), marginBottom: u(11) }}>
+          {[Share, Link, Camera, ScanText].map((icon, i) => (
+            <SccTile key={i} raised>
+              <Sym icon={icon} size={14} weight={1.7} color={scc.text} />
+            </SccTile>
+          ))}
+        </div>
+        <SccHeader>Extensions</SccHeader>
+        <div className="grid grid-cols-4" style={{ gap: u(8), marginBottom: u(15) }}>
+          {extensions.map((e, i) => (
+            <SccTile key={e.name} pinned={i < pinned.length}>
+              <ExtIcon e={e} size={16} />
+            </SccTile>
+          ))}
+          <SccTile>
+            <Sym icon={Plus} size={13} weight={2} color={scc.text} />
+          </SccTile>
+        </div>
+        <SccHeader>Settings</SccHeader>
+        <div className="flex flex-col" style={{ gap: u(10) }}>
+          <SccSetting icon={Hammer} title="Developer Mode" subtitle="Off" />
+          <SccSetting icon={Shield} title="Block Ads & Trackers" subtitle="On" active />
+          <SccSetting icon={Settings} title="Automatic Picture-In-Picture" subtitle="Allowed" active />
+        </div>
+        <div style={{ height: u(1), margin: `${u(13)} 0 ${u(12)}`, background: scc.divider }} />
+        <div className="flex items-center justify-between">
+          <span className="flex items-center" style={{ height: u(32), padding: `0 ${u(10)}`, gap: u(6), borderRadius: u(8), background: "rgb(0 0 0 / 0.05)", color: scc.text }}>
+            <Sym icon={Lock} size={11} weight={2.4} color={scc.text} />
+            <span style={{ fontSize: u(14), fontWeight: 600 }}>Secure</span>
+          </span>
+          <span className="flex items-center justify-center rounded-full" style={{ width: u(32), height: u(32), background: "rgb(0 0 0 / 0.08)" }}>
+            <Sym icon={Ellipsis} size={13} weight={2.6} color={scc.text} />
+          </span>
+        </div>
       </div>
+    </Canvas>
+  );
+}
+
+/* Air Traffic Control (AirTrafficControlView): the 508 × 440 pt sheet, in dark mode as captured. */
+const sheet = {
+  background: "#2f2d2c",
+  control: "rgb(255 255 255 / 0.11)",
+  field: "rgb(0 0 0 / 0.18)",
+  text: "rgb(255 255 255 / 0.88)",
+  secondary: "rgb(255 255 255 / 0.55)",
+  divider: "rgb(255 255 255 / 0.1)",
+};
+
+/** A pop-up button: the choice and ⌃⌄ at the right end. */
+function PopUp({ width, children }: { width: number; children: ReactNode }) {
+  return (
+    <span className="flex shrink-0 items-center" style={{ width: u(width), height: u(24), padding: `0 ${u(6)} 0 ${u(11)}`, borderRadius: u(6), background: sheet.control, fontSize: u(13) }}>
+      <span className="min-w-0 flex-1 truncate">{children}</span>
+      <Sym icon={ChevronsUpDown} size={10} weight={2.2} color={sheet.text} />
+    </span>
+  );
+}
+
+function RouteLabel({ icon, width, children }: { icon: typeof X; width: number; children: ReactNode }) {
+  return (
+    <span className="flex shrink-0 items-center" style={{ width: u(width), gap: u(6), fontSize: u(13), color: sheet.secondary }}>
+      <Sym icon={icon} size={11} weight={1.8} color={sheet.secondary} />
+      {children}
+    </span>
+  );
+}
+
+const routes = [
+  { url: "meet.google.com", to: "🎨 Studio" },
+  { url: "open.spotify.com", to: "🌱 Personal" },
+];
+
+function RoutesArt() {
+  return (
+    <Canvas width={560} height={380}>
+      <Crop style={{ left: u(26), right: u(26), top: u(28), background: sheet.background, color: sheet.text }}>
+        <div style={{ padding: `${u(8)} ${u(24)} 0` }}>
+          <div className="flex items-center" style={{ height: u(76) }}>
+            <span style={{ fontSize: u(13), fontWeight: 700 }}>Air Traffic Control</span>
+            <span className="ml-auto flex items-center justify-center" style={{ width: u(122), height: u(28), borderRadius: u(6), background: sheet.control, fontSize: u(13) }}>
+              New Route
+            </span>
+            <span className="flex items-center justify-center" style={{ width: u(32), height: u(32), marginLeft: u(24) }}>
+              <Sym icon={X} size={14} weight={1.3} color={sheet.secondary} />
+            </span>
+          </div>
+          <div style={{ height: u(1), background: sheet.divider }} />
+          <div className="flex flex-col" style={{ padding: `${u(24)} 0 0 ${u(31)}`, gap: u(24) }}>
+            {routes.map((r) => (
+              <div key={r.url} className="flex flex-col" style={{ gap: u(4) }}>
+                <div className="flex items-center" style={{ gap: u(8) }}>
+                  <RouteLabel icon={Link} width={49}>
+                    URL
+                  </RouteLabel>
+                  <PopUp width={110}>Contains</PopUp>
+                  <span className="flex items-center" style={{ width: u(210), height: u(24), padding: `0 ${u(7)}`, borderRadius: u(5), background: sheet.field, boxShadow: `inset 0 0 0 ${u(0.5)} rgb(255 255 255 / 0.14)`, fontSize: u(13) }}>
+                    {r.url}
+                  </span>
+                  <CircleMinus aria-hidden fill={sheet.secondary} strokeWidth={2.4} style={{ width: u(15), height: u(15), color: sheet.background }} />
+                </div>
+                <div className="flex items-center" style={{ gap: u(8), paddingLeft: u(74) }}>
+                  <RouteLabel icon={CornerDownRight} width={70}>
+                    Open in
+                  </RouteLabel>
+                  <PopUp width={165}>{r.to}</PopUp>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Crop>
+    </Canvas>
+  );
+}
+
+/* App Icon in Settings ▸ General (AppIconPicker): 56 pt icons on the macOS grid, dark as captured. */
+const appIcons = [
+  { name: "Segments", src: "/mockups/app-icons/segments.png", selected: true },
+  { name: "Midnight", src: "/mockups/app-icons/midnight.png" },
+  { name: "Mono", src: "/mockups/app-icons/mono.png" },
+];
+
+function AppIconArt() {
+  // AppIconManager.gridBody: the icon's body is 824 of the canvas's 1024 points.
+  const canvas = 56 / (824 / 1024);
+  const corner = (56 * 14.3) / 64;
+  const card = "rgb(255 255 255 / 0.06)";
+  return (
+    <Canvas width={380} height={300}>
+      <Crop style={{ background: "#2b2928", color: "rgb(255 255 255 / 0.88)" }}>
+        <div style={{ padding: `${u(28)} ${u(18)} 0` }}>
+          <div style={{ fontSize: u(13), fontWeight: 700, padding: `0 ${u(8)} ${u(8)}` }}>App Icon</div>
+          <div style={{ borderRadius: u(12), background: card }}>
+            <div className="flex" style={{ padding: `${u(8)} ${u(10)}` }}>
+              {[...appIcons, { name: "Custom", src: "", selected: false }].map((icon) => (
+                <div key={icon.name} className="flex flex-1 flex-col items-center">
+                  <span className="relative flex items-center justify-center" style={{ width: u(canvas), height: u(canvas) }}>
+                    {icon.src ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- Cra's own app icons, as the picker shows them
+                      <img alt="" src={icon.src} className="size-full" />
+                    ) : (
+                      <span
+                        className="flex items-center justify-center"
+                        style={{ width: u(56), height: u(56), borderRadius: u(corner), border: `${u(1.5)} dashed rgb(255 255 255 / 0.3)` }}
+                      >
+                        <Sym icon={Plus} size={16} weight={1.8} color="rgb(255 255 255 / 0.5)" />
+                      </span>
+                    )}
+                    {icon.selected ? (
+                      <span className="absolute" style={{ width: u(64), height: u(64), borderRadius: u(corner + 4), boxShadow: `inset 0 0 0 ${u(2.5)} #0a84ff` }} />
+                    ) : null}
+                  </span>
+                  <span style={{ fontSize: u(11), color: icon.selected ? "rgb(255 255 255 / 0.88)" : "rgb(255 255 255 / 0.55)" }}>{icon.name}</span>
+                </div>
+              ))}
+            </div>
+            <div style={{ height: u(1), margin: `0 ${u(10)}`, background: "rgb(255 255 255 / 0.08)" }} />
+            <div className="flex items-center justify-between" style={{ height: u(44), padding: `0 ${u(10)}`, fontSize: u(13) }}>
+              <span>Your own icon</span>
+              <span style={{ padding: `${u(3)} ${u(10)}`, borderRadius: u(6), background: "rgb(255 255 255 / 0.12)" }}>Choose Image…</span>
+            </div>
+          </div>
+        </div>
+      </Crop>
     </Canvas>
   );
 }
@@ -558,6 +759,8 @@ const map = {
   pip: PipArt,
   extensions: ExtensionsArt,
   import: ImportArt,
+  routes: RoutesArt,
+  appIcon: AppIconArt,
 } satisfies Record<FeatureArtKind, () => JSX.Element>;
 
 export function FeatureArt({ kind }: { kind: FeatureArtKind }) {
