@@ -30,6 +30,41 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.17",
+    date: "2026-10-28",
+    title: "Pages live inside the window",
+    // no clip: speed work; nothing on screen looks different
+    summary:
+      "Pages now sit inside Cra’s window, the way Arc and Dia do it, instead of in a separate window laid over it. Switching and closing tabs, swiping between spaces, scrolling the sidebar and typing in the command bar all take less work, and copy and paste, shortcuts and right-click menus behave the same as before.",
+    highlights: [
+      {
+        title: "Pages inside the window",
+        body: "Until now every page was its own window that Cra kept in place over the sidebar’s card. Now the page lives in the card itself, so it moves, resizes and animates with it. Switching between tabs holds Cra up about a third less than in 0.1.16, and closing a tab about a fifth less.",
+      },
+      {
+        title: "Smoother space swipes and sidebar scrolling",
+        body: "Swiping between spaces used to lay out every tab in every space again on each frame of the swipe. Now the sidebar slides without that, the new space’s page appears right away, and scrolling the sidebar holds Cra up about half as much.",
+      },
+      {
+        title: "A quicker command bar",
+        body: "The command bar used to go through all your tabs, archived tabs and history from scratch on every key you typed. It now prepares that once when it opens, so typing keeps up.",
+      },
+    ],
+    changes: {
+      added: [],
+      changed: [
+        "Pages are part of Cra’s window instead of separate windows over it",
+        "Space swipes and space switches slide the sidebar without laying it out on every frame",
+        "Tooltips in the sidebar no longer each need their own view",
+        "The command bar prepares its search when it opens instead of on every key",
+        "Switching tabs reuses the page’s card and toolbar",
+      ],
+      fixed: [
+        "Swiping between spaces and scrolling the sidebar could stutter",
+      ],
+    },
+  },
+  {
     version: "0.1.16",
     date: "2026-10-28",
     title: "A smoother Cra",
