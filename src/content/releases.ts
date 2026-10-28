@@ -30,6 +30,64 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.15",
+    date: "2026-10-28",
+    title: "Make Cra’s icon your own",
+    summary:
+      "Pick a different app icon for Cra, or use any image you like. The New Tab button can sit above your tabs, a reopened tab goes back into the folder it came from, and Cra can now import from Helium. Scrolling no longer stops dead after you swipe between spaces.",
+    highlights: [
+      {
+        title: "Choose Cra’s icon",
+        body: "Settings ▸ General ▸ App Icon has three icons to choose from (Segments, Midnight and Mono), or use an image of your own: click Choose Image… or drop it on Custom. Cra sizes it to match the other icons in the Dock, whether it’s a finished app icon, a logo or a photo, and the Dock keeps it after Cra quits.",
+        media: {
+          src: "/releases/0.1.15/app-icon.png",
+          alt: "Settings ▸ General with the new App Icon section: Segments, Midnight, Mono and a Custom tile",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "The New Tab button can lead your tabs",
+        body: "Turn on Settings ▸ Tabs ▸ Show the New Tab button above tabs and + New Tab sits at the top of Today, right under your pinned tabs, instead of after your last tab. Dragging a tab above your first tab still puts it at the top.",
+        media: {
+          src: "/releases/0.1.15/new-tab-button.png",
+          alt: "The sidebar with + New Tab above the Today tabs, just under the pinned tabs",
+          width: 520,
+          height: 600,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Reopened tabs go back into their folder",
+        body: "⇧⌘T and the archive in the Library used to put a closed tab back in Today or at the end of your pinned tabs. Now it goes back into the folder it was closed from, in its old place, as long as that folder is still there. A pull request you closed from a GitHub live folder comes back into the live folder.",
+      },
+      {
+        title: "Import from Helium",
+        body: "Helium joins the browsers Cra can import from: tabs, bookmarks, history, passwords, sign-ins and extensions, like the other Chromium browsers.",
+      },
+      {
+        title: "Scrolling after a space swipe",
+        body: "After you swiped between spaces, scrolling a page could stop dead the moment you lifted your fingers instead of gliding to a stop. Every new scroll now starts fresh.",
+      },
+    ],
+    changes: {
+      added: [
+        "Choose Cra’s app icon, or use your own image, in Settings ▸ General ▸ App Icon",
+        "Show the New Tab button above tabs, in Settings ▸ Tabs",
+        "Import from Helium",
+        "Help menu links: Cra Help, Release Notes, Report an Issue and Support Cra",
+      ],
+      changed: [
+        "⇧⌘T and the archive put a tab back into the folder it was closed from, live folders too",
+        "Live folders show the author under your own pull requests as well as other people’s",
+      ],
+      fixed: [
+        "Scrolling a page could stop dead after swiping between spaces",
+        "A Little Window’s page covered the window’s edge, and its corners didn’t match the window’s",
+      ],
+    },
+  },
+  {
     version: "0.1.14",
     date: "2026-10-27",
     title: "The Library moves into the sidebar",

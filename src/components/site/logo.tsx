@@ -32,7 +32,7 @@ function Ink({ part, colour, blend }: { part: BrandPart; colour: string; blend: 
 
 /** The Cra mark. Four-segment C by default. */
 export function LogoMark({ className, tone = "color", onDark = false, mark = "segments" }: MarkProps) {
-  const parts = marks[mark];
+  const parts: readonly BrandPart[] = marks[mark];
   return (
     <svg viewBox="0 0 64 64" aria-hidden className={cn("size-7", className)}>
       {tone === "color" ? parts.map((p, i) => <Outline key={`o${i}`} part={p} />) : null}
@@ -45,7 +45,7 @@ export function LogoMark({ className, tone = "color", onDark = false, mark = "se
 
 /** The macOS-style app icon: the mark on the sand tile with a soft shadow. */
 export function AppIcon({ className, mark = "segments" }: { className?: string; mark?: keyof typeof marks }) {
-  const parts = marks[mark];
+  const parts: readonly BrandPart[] = marks[mark];
   const id = `cra-tile-${mark}`;
   return (
     <svg viewBox="0 0 64 64" aria-hidden className={cn("size-16", className)}>

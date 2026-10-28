@@ -38,20 +38,5 @@ export const marks = {
       "w": 12,
       "layer": "l1"
     }
-  ],
-  "sticker-c": [
-    {
-      "kind": "stroke",
-      "d": "M36.64 22.51A15 15 0 1 0 36.64 45.49",
-      "w": 12,
-      "layer": "l1"
-    },
-    {
-      "kind": "dot",
-      "cx": 51,
-      "cy": 34,
-      "r": 6.6,
-      "layer": "l4"
-    }
   ]
 } as const satisfies Record<string, readonly BrandPart[]>;

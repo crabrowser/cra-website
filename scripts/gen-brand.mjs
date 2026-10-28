@@ -13,10 +13,6 @@ const marks = {
     { kind: "stroke", d: arc(32, 32, 18, -112, -182), w: 12, layer: "l3" },
     { kind: "stroke", d: arc(32, 32, 18, -52, -118), w: 12, layer: "l1" },
   ],
-  "sticker-c": [
-    { kind: "stroke", d: arc(27, 34, 15, -50, 50), w: 12, layer: "l1" },
-    { kind: "dot", cx: 51, cy: 34, r: 6.6, layer: "l4" },
-  ],
 };
 const outline = (p) => p.kind === "stroke"
   ? `<path d="${p.d}" fill="none" stroke="#fff" stroke-width="${p.w + 7}" stroke-linecap="round" stroke-linejoin="round"/>`
