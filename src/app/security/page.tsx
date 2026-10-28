@@ -4,7 +4,6 @@ import { JsonLd } from "@/components/site/json-ld";
 import { InlineCode, StatusPill } from "@/components/site/status-pill";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { checkedOn, glance, sections, securityStatuses } from "@/content/security";
-import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
   title: "Security",
@@ -54,9 +53,6 @@ export default function SecurityPage() {
           </section>
         ))}
 
-        <p>
-          <a href={site.issuesUrl} target="_blank" rel="noreferrer">Open an issue on GitHub</a>.
-        </p>
       </div>
     </PageShell>
   );
