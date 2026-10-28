@@ -9,7 +9,7 @@ export const site = {
   name: "Cra",
   tagline: "A calmer way to browse",
   description:
-    "Cra is a one-to-one replacement for Arc: a native macOS browser with a sidebar instead of a tab strip. Spaces, pinned tabs, split view, Little Windows, Arc's shortcuts, and your Arc sidebar imported in one go.",
+    "The free, open-source Arc replacement for macOS. Spaces, pinned tabs, split view and Arc's shortcuts, with your Arc sidebar imported in one go.",
   /** Public origin, used for canonical URLs, the sitemap and social cards. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://crabrowser.app",
   githubUrl: "https://github.com/VictorKildahl/cra",
