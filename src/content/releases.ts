@@ -30,6 +30,47 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.16",
+    date: "2026-10-28",
+    title: "A smoother Cra",
+    // no clip: speed and fixes; nothing on screen looks different
+    summary:
+      "Switching tabs, opening and closing them, hiding the sidebar and resizing the window all take far less work now, so Cra keeps up with you instead of stuttering. Escape takes a video out of fullscreen again, and a tab you moved to a second window keeps its page when you close that window.",
+    highlights: [
+      {
+        title: "Less waiting after every click",
+        body: "Cra used to do a lot of work after each tab switch: save your whole archive, redraw every row in the sidebar and resize pages you couldn’t see. Now it saves in the background, redraws only the rows that changed and leaves hidden pages alone until you open them. Switching tabs holds Cra up about half as long as before, and showing or hiding the sidebar about a fifth as long.",
+      },
+      {
+        title: "Smoother sidebar and window resizing",
+        body: "When the sidebar slides in or out, the page takes its new size once and moves with its card, instead of being laid out again on every frame. Resizing the window with many tabs open no longer stalls on the tabs you can’t see.",
+      },
+      {
+        title: "No more hiccups after a passkey sign-in",
+        body: "Once a site asked for a passkey, the browser engine checked your paired Bluetooth devices twice a second, holding Cra up for a moment each time, so pages could stutter while you scrolled. Cra now remembers the answer for a few seconds. Signing in with a passkey on your phone works as before.",
+      },
+      {
+        title: "Escape leaves fullscreen video",
+        body: "Pressing Escape didn’t take a video out of fullscreen; you had to use the video’s own button. Now it does, in Little Windows too.",
+      },
+    ],
+    changes: {
+      added: [],
+      changed: [
+        "Cra saves your sidebar and archive in the background, and the archive only when it changed",
+        "Pages in tabs you can’t see are resized when you open them, not every time the window changes",
+        "The sidebar redraws only the rows that changed",
+        "The page moves with the sidebar animation instead of being laid out on every frame",
+      ],
+      fixed: [
+        "Escape didn’t take a video out of fullscreen",
+        "Closing a second window reloaded the tabs you had moved there",
+        "Pages could stutter after a site asked for a passkey",
+        "Cra could crash while quitting",
+      ],
+    },
+  },
+  {
     version: "0.1.15",
     date: "2026-10-28",
     title: "Make Cra’s icon your own",
