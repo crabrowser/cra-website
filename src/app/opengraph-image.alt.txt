@@ -1,0 +1,1 @@
+Cra, the open-source Arc replacement: a native macOS browser with a sidebar instead of a tab strip

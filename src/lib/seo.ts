@@ -9,6 +9,9 @@ type PageMeta = {
   noIndex?: boolean;
 };
 
+/** The social card in app/opengraph-image.jpg; its alt text is app/opengraph-image.alt.txt. */
+const ogImageAlt = "Cra, the open-source Arc replacement: a native macOS browser with a sidebar instead of a tab strip";
+
 /** Metadata for a page: title, description, canonical and social tags derived from one place. */
 export function pageMetadata({ title, description, path, noIndex = false }: PageMeta): Metadata {
   const url = path === "/" ? "/" : path;
@@ -24,9 +27,9 @@ export function pageMetadata({ title, description, path, noIndex = false }: Page
       type: "website",
       siteName: site.name,
       locale: "en_GB",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` }],
+      images: [{ url: "/opengraph-image.jpg", width: 2400, height: 1260, alt: ogImageAlt }],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: ["/opengraph-image.jpg"] },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -75,7 +78,7 @@ export function softwareLd(releaseDate: string) {
     downloadUrl: site.dmgUrl,
     installUrl: `${site.url}/download`,
     releaseNotes: `${site.url}/release-notes`,
-    screenshot: `${site.url}/opengraph-image`,
+    screenshot: `${site.url}/opengraph-image.jpg`,
     image: `${site.url}/icon-512.png`,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
     isAccessibleForFree: true,
