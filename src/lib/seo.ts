@@ -15,7 +15,7 @@ const ogImageAlt = "Cra, the open-source Arc replacement: a native macOS browser
 /** Metadata for a page: title, description, canonical and social tags derived from one place. */
 export function pageMetadata({ title, description, path, noIndex = false }: PageMeta): Metadata {
   const url = path === "/" ? "/" : path;
-  const fullTitle = path === "/" ? site.title : `${title} — ${site.name}`;
+  const fullTitle = path === "/" ? site.title : `${title} - ${site.name}`;
   return {
     title: path === "/" ? { absolute: fullTitle } : title,
     description,
