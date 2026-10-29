@@ -369,6 +369,7 @@ export const footer = {
       title: "Resources",
       links: [
         { label: "Help", href: "/help" },
+        { label: "Blog", href: "/blog" },
         { label: "Build from source", href: "/build" },
         { label: "Privacy", href: "/privacy" },
         { label: "Security", href: "/security" },
