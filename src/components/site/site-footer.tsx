@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "./container";
+import { FeaturedOn } from "./featured-on";
 import { LogoMark } from "./logo";
 import { footer, site } from "@/content/site";
 
@@ -32,6 +33,7 @@ export function SiteFooter() {
               </ul>
             </div>
           ))}
+          <FeaturedOn className="col-span-2 min-w-0 md:ml-auto md:w-[260px]" />
         </nav>
         <div className="flex flex-col gap-[20px] pt-[20px] text-black/50 md:flex-row md:items-end md:justify-between">
           <p className="flex flex-col gap-[4px]">
