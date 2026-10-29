@@ -30,6 +30,66 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.18",
+    date: "2026-10-29",
+    title: "A sidebar built for speed",
+    summary:
+      "The sidebar, the toolbar and the command bar are rebuilt on the Mac’s own interface toolkit, so swiping between spaces and scrolling your tabs take a fraction of the work. The command bar suggests searches as you type, pinned extensions can wear a monochrome icon, and a batch of fixes from your reports: tab spacing, the Library button, extension popups that wandered and clicks that didn’t land.",
+    highlights: [
+      {
+        title: "A faster sidebar",
+        body: "Cra’s sidebar, toolbar and command bar were drawn with SwiftUI, which redid a lot of work on every frame of a swipe or scroll. They’re now plain AppKit views, the way Arc builds its own. Swiping between spaces takes about a quarter of the work it did in 0.1.17 and scrolling the sidebar about half, and the command bar and Library open with less of a wait.",
+      },
+      {
+        title: "Search suggestions in the command bar",
+        body: "As you type, your search engine’s suggestions fill the command bar up to five rows, after your tabs, history and commands, like Arc. Cra asks the search engine directly without cookies. Turn it off in Settings ▸ Advanced ▸ Show search suggestions.",
+      },
+      {
+        title: "Monochrome extension icons",
+        body: "A colourful extension icon can stand out next to Cra’s quiet toolbar. Right-click a pinned extension, or use Extensions ▸ Toolbar Icons, to draw it in the toolbar’s ink, swap it for a symbol or an image of your own, or go back to the original. Monochrome keeps the mark and drops the background, so Bitwarden becomes its shield.",
+        media: {
+          src: "/releases/0.1.18/extension-icons.png",
+          alt: "Cra’s toolbar with 1Password, React Developer Tools and Vercel pinned, all drawn in the toolbar’s grey ink",
+          width: 1000,
+          height: 96,
+        },
+      },
+      {
+        title: "Tabs with room to breathe",
+        body: "Highlighted tabs now leave a small gap between them, as in Arc, instead of touching. The Library button sits centred again, and while the open tab is scrolled out of view, a small pill at the edge of the list takes you back to it.",
+        media: {
+          src: "/releases/0.1.18/sidebar.png",
+          alt: "Cra’s sidebar with the selected tab highlighted, its rows spaced like Arc’s and the Library button centred in the bottom row",
+          width: 520,
+          height: 1100,
+        },
+      },
+      {
+        title: "Extension popups stay put",
+        body: "An extension’s popup could open a little to the left or right depending on where you clicked its button, drift when its page grew, and open in an old spot after you moved the window. It now hangs from the button’s edge every time, and if you drag it somewhere, it keeps that place next to its button.",
+      },
+    ],
+    changes: {
+      added: [
+        "Search suggestions from your search engine in the command bar",
+        "Monochrome, symbol or custom icons for pinned extensions",
+        "A pill that takes you back to the open tab when it’s scrolled out of view",
+      ],
+      changed: [
+        "The sidebar, toolbar and command bar are AppKit views",
+        "Highlighted tabs keep a gap between them, like Arc",
+        "GitHub live folders sign in through your company’s single sign-on and retry on their own after a failure",
+      ],
+      fixed: [
+        "Extension popups opened in different places",
+        "A click on a tab could be taken as a tiny drag and do nothing",
+        "The Library icon sat too low",
+        "A new window’s empty page had square corners",
+        "Cra could crash when a tab closed while it was still answering the browser engine",
+      ],
+    },
+  },
+  {
     version: "0.1.17",
     date: "2026-10-28",
     title: "Pages live inside the window",
