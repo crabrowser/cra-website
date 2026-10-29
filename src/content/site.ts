@@ -7,7 +7,8 @@ import { latest } from "@/content/releases";
 
 export const site = {
   name: "Cra",
-  tagline: "A calmer way to browse",
+  /** Homepage title; keep it under 60 characters so search results show it whole. */
+  title: "Cra — Free, open-source Arc replacement for macOS",
   description:
     "The free, open-source Arc replacement for macOS. Spaces, pinned tabs, split view and Arc's shortcuts, with your Arc sidebar imported in one go.",
   /** Public origin, used for canonical URLs, the sitemap and social cards. */
