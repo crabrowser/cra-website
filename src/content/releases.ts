@@ -30,6 +30,25 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.19",
+    date: "2026-10-29",
+    title: "Extension popups open right away",
+    // no clip: speed fix; the popup looks the same, it just opens sooner
+    summary:
+      "Clicking an extension in the toolbar used to keep you waiting about two seconds before its popup appeared. Cra now runs on a rebuilt browser engine that opens it right away, so Bitwarden, 1Password and every other extension popup are ready when you are.",
+    highlights: [
+      {
+        title: "Extension popups open right away",
+        body: "Every extension popup waited out a two-second timeout inside the browser engine, which was asking for details about the popup’s page that would never come. Cra now ships its own build of the engine with that wait removed for extension popups, so a popup opens in under half a second instead of more than two.",
+      },
+    ],
+    changes: {
+      added: [],
+      changed: ["Cra runs on a rebuilt browser engine"],
+      fixed: ["Extension popups took about two seconds to open"],
+    },
+  },
+  {
     version: "0.1.18",
     date: "2026-10-29",
     title: "A sidebar built for speed",
