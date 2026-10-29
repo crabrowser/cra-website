@@ -30,6 +30,81 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.20",
+    date: "2026-10-29",
+    title: "Peek, Site Search and instant extension popups",
+    summary:
+      "Two more of Arc’s features: Peek opens links to other sites in a preview over the page, and Site Search takes you straight to a search on YouTube, GitHub or Wikipedia with Tab. Favorites rearrange into a narrower grid, spaces stay drawn while you swipe, and extension popups open almost instantly. Much of this release comes from the community: Quinn Battersby sent seven pull requests, and drale2k’s wishlist (#12) asked for Peek, the favorites grid and the swipe fixes.",
+    highlights: [
+      {
+        title: "Peek",
+        body: "A link to another site in a favorite or pinned tab now opens in a Peek, Arc’s preview window over the page, so the tab you pinned stays where it is. Shift-click opens any link in one. Click outside it or press Escape to go back, or “Open in” to keep it as a tab. Both are in Settings ▸ Tabs. Asked for by drale2k in #12.",
+        media: {
+          src: "/releases/0.1.20/peek.mp4",
+          poster: "/releases/0.1.20/peek.jpg",
+          alt: "Clicking a story in a pinned Hacker News tab opens it in a Peek over the dimmed window; a click outside closes it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Site Search",
+        body: "Start typing a site in the command bar and press Tab to search it directly, as in Arc: YouTube, GitHub, Wikipedia, Google Drive, Reddit, Spotify and a dozen more. The site’s pill sits in front of the field and the suggestions take its colour. Backspace on the empty field takes you back to what you typed.",
+        media: {
+          src: "/releases/0.1.20/site-search.mp4",
+          poster: "/releases/0.1.20/site-search.jpg",
+          alt: "Typing “you” in the command bar offers Search YouTube; Tab turns it into a red YouTube pill and the search “lofi mix” is typed after it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Favorites fit a narrow sidebar",
+        body: "Favorites show four across while there is room and drop to two, then one, as the sidebar gets narrower, the way Arc lays them out. Swiping between spaces now draws the next space under your fingers instead of leaving it blank until you let go, and swipes work in the sidebar that slides in when it is hidden. From drale2k’s wishlist in #12.",
+        media: {
+          src: "/releases/0.1.20/favorites-grid.mp4",
+          poster: "/releases/0.1.20/favorites-grid.jpg",
+          alt: "Dragging the sidebar narrower turns the four-column favorites grid into two columns, and back",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Extension popups open almost instantly",
+        body: "Before showing an extension’s popup, the browser engine animated the extension’s icon into a toolbar Cra keeps hidden, and waited for that animation to finish. Cra’s engine build now skips it, so popups open in well under a fifth of a second instead of about a third, and they appear in place instead of flashing somewhere else first. Pressing Escape in a popup no longer quits Cra.",
+      },
+      {
+        title: "Contributions from Quinn Battersby",
+        body: "Quinn sent a run of fixes this week: a pinned extension’s right-click menu and icon style work in both toolbars (#14), the URL and the hidden sidebar’s top strip move the window when dragged (#15), extension popups opened by a shortcut land under their button and on its display (#16), closing tabs and tab sleeping no longer disturb a page you reopened (#17), the hidden sidebar slides in reliably when you move back to the edge, over the whole margin (#19), and popups stay open when you switch to another app (#20). Thank you, Quinn.",
+      },
+    ],
+    changes: {
+      added: [
+        "Peek for links to other sites in favorites and pinned tabs, and for Shift-clicked links (#12, drale2k)",
+        "Site Search in the command bar: type a site, press Tab",
+        "Favorites switch between four, two and one columns with the sidebar’s width (#12, drale2k)",
+        "Extension icon menus and styles in the compact and full toolbars (#14, Quinn Battersby)",
+      ],
+      changed: [
+        "Extension popups open several times faster and appear in place",
+        "The URL in the toolbar and the hidden sidebar’s top strip drag the window (#15, Quinn Battersby)",
+        "Extension popups stay open when you switch to another app (#20, Quinn Battersby)",
+        "The hidden sidebar slides in over the whole margin left of the page (#19, Quinn Battersby)",
+        "Cra runs on a rebuilt browser engine",
+      ],
+      fixed: [
+        "Pressing Escape in an extension popup quit Cra",
+        "The next space stayed blank while swiping until you let go (#12, drale2k)",
+        "Swiping between spaces did nothing in the hidden sidebar (#12, drale2k)",
+        "Popups opened from an extension’s shortcut landed away from its button or on the wrong display (#16, Quinn Battersby)",
+        "Closing a tab or a stale sleep check could disturb a page you had reopened (#17, Quinn Battersby)",
+        "The hidden sidebar sometimes didn’t slide in when the pointer came back quickly (#19, Quinn Battersby)",
+        "A link’s address showed in two bubbles at the bottom of the page",
+        "A tab’s close button looked thin and off-centre on non-Retina displays",
+      ],
+    },
+  },
+  {
     version: "0.1.19",
     date: "2026-10-29",
     title: "Extension popups open right away",
