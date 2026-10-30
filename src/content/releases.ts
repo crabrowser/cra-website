@@ -30,6 +30,77 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.21",
+    date: "2026-10-30",
+    title: "Pinned split views and a quick way to clear cookies",
+    summary:
+      "A split view can now be pinned like a tab, Clear Cookies and Clear Cache are a few keystrokes away in the command bar, and if you only use one space you can hide its header. ⌘Z brings back the tab you just closed, asked for by sashkohristov (#21), and Sagar Dagdu fixed extensions showing up in spaces with another profile (#22, #23).",
+    highlights: [
+      {
+        title: "Pin a split view",
+        body: "Drag a split view into Pinned, or press ⌘D with one of its pages open, and the whole split stays there like a pinned tab, as in Arc. ⌘W closes it and keeps it pinned, and each page goes back to where it was when you pinned it. A split row now drags as one item, and right-clicking it shows Arc’s split menu, with each page’s own options under Tab Options.",
+        media: {
+          src: "/releases/0.1.21/pinned-split.mp4",
+          poster: "/releases/0.1.21/pinned-split.jpg",
+          alt: "The Web browser | Changelog split is dragged from Today into Pinned as one row, then clicked to open both pages side by side",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Clear cookies and cache from the command bar",
+        body: "Type “clear” in the command bar for Clear Cache and Refresh and Clear Cookies and Refresh, the way Arc offers them. Cookies are cleared for the site you’re on, then the page reloads. Both are also in the View menu, and a command whose name you type now comes before the search row.",
+        media: {
+          src: "/releases/0.1.21/clear-cookies.mp4",
+          poster: "/releases/0.1.21/clear-cookies.jpg",
+          alt: "Typing “clear” in the command bar lists Clear Cache and Refresh and Clear Cookies and Refresh; “clear cook” puts Clear Cookies first and Return reloads the page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Hide the space header",
+        body: "If you only use one space, right-click its name and choose Hide Space Header, Arc’s option for people who don’t use spaces. The name and the space’s icon at the bottom of the sidebar go away; Show Space Header in the sidebar’s menu brings them back. It’s also in Settings ▸ Tabs.",
+        media: {
+          src: "/releases/0.1.21/hide-space-header.mp4",
+          poster: "/releases/0.1.21/hide-space-header.jpg",
+          alt: "Right-clicking the Studio header and choosing Hide Space Header removes the space’s name and its icon at the bottom of the sidebar",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "⌘Z brings back a closed tab",
+        body: "Press ⌘Z after closing a tab and it comes back, as in Arc. In a text field, ⌘Z still undoes your typing. Asked for by sashkohristov in #21.",
+      },
+      {
+        title: "Extensions follow the space’s profile",
+        body: "A space now shows only the extensions installed in its own profile, and clicking an extension from another profile no longer crashes Cra. Sagar Dagdu reported it in #22 and fixed it in #23. Thank you, Sagar.",
+      },
+    ],
+    changes: {
+      added: [
+        "Pinned split views: drag a split into Pinned or press ⌘D on one of its pages",
+        "Clear Cache and Refresh and Clear Cookies and Refresh in the command bar and the View menu",
+        "Hide Space Header when you have one space, also in Settings ▸ Tabs",
+        "⌘Z reopens the tab you closed last (#21, sashkohristov)",
+        "Arc’s split view menu, with each page’s options under Tab Options",
+      ],
+      changed: [
+        "A split view drags as one item in the sidebar",
+        "⌘W on a pinned split closes the whole split and keeps it pinned",
+        "Commands you name in the command bar come before the search row",
+        "Search suggestions stay on screen while the next ones load, and the command bar no longer moves as its list changes",
+        "Each space shows only its own profile’s extensions (#23, Sagar Dagdu)",
+      ],
+      fixed: [
+        "Clicking an extension from another profile crashed Cra (#22, Sagar Dagdu)",
+        "Picking “Stay” on a page’s “Leave site?” dialog crashed Cra",
+        "Dropping a split view into Pinned pulled one page out of it",
+      ],
+    },
+  },
+  {
     version: "0.1.20",
     date: "2026-10-29",
     title: "Peek, Site Search and instant extension popups",
