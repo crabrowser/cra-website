@@ -30,6 +30,59 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.22",
+    date: "2026-10-30",
+    title: "Edge-to-edge pages and Arc’s refresh button",
+    summary:
+      "Pages can now fill the window edge to edge, asked for by kcussiefil (#24). The refresh button turns and swaps to a stop button the way Arc’s does, so you can see a click or ⌘R land. DevTools stays open in every pane of a split view, and importing again makes new spaces instead of merging into old ones.",
+    highlights: [
+      {
+        title: "Pages edge to edge",
+        body: "Turn on Settings ▸ Tabs ▸ Pages fill the window edge to edge and the page loses its margin and rounded card, like a traditional browser, with the sidebar shown or hidden. Only the window’s own corners stay round. It’s off by default. Asked for by kcussiefil in #24. Thank you.",
+        media: {
+          src: "/releases/0.1.22/edge-to-edge.jpg",
+          alt: "A Cra window with the sidebar on the left and crabrowser.app filling the rest of the window up to its top, right and bottom edges, with no margin or rounded card",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The refresh button answers",
+        body: "Pressing refresh turns its arrow a quarter turn, as in Arc, and lets go when you release. When the page starts loading the arrow shrinks into a stop button, and grows back when it’s done, for ⌘R too. Before, the icon swapped without a trace and a quick reload looked like nothing happened.",
+        media: {
+          src: "/releases/0.1.22/refresh-button.mp4",
+          poster: "/releases/0.1.22/refresh-button.jpg",
+          alt: "The toolbar’s refresh arrow turns a quarter turn while it’s pressed, turns back on release and fades into a stop button while the page reloads, then the same swap plays for ⌘R",
+          width: 760,
+          height: 116,
+          density: 1,
+        },
+      },
+      {
+        title: "DevTools in every split pane",
+        body: "Open DevTools on two pages of a split view and both stay open, each docked in its own pane.",
+      },
+      {
+        title: "Importing makes new spaces",
+        body: "Importing from another browser now always adds its spaces as new ones, as in Dia, instead of merging them into spaces with the same name. A name that’s taken gets a number, so you can compare and keep what you want.",
+      },
+    ],
+    changes: {
+      added: [
+        "Pages fill the window edge to edge, in Settings ▸ Tabs (#24, kcussiefil)",
+        "The refresh button turns while pressed and fades into a stop button while a page loads, as in Arc",
+      ],
+      changed: [
+        "DevTools stays open in every pane of a split view",
+        "Importing adds new spaces every time; a taken name gets a number",
+        "Settings panes taller than the window scroll, and long checkbox labels wrap",
+      ],
+      fixed: [
+        "A tab restored at launch could stay blank and loading when an extension filters web requests",
+      ],
+    },
+  },
+  {
     version: "0.1.21",
     date: "2026-10-30",
     title: "Pinned split views and a quick way to clear cookies",
