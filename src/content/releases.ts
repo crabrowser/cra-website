@@ -30,6 +30,78 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.23",
+    date: "2026-10-31",
+    title: "Arc’s now-playing player, split favorites and folder previews",
+    summary:
+      "Music and videos playing in other tabs get Arc’s player at the bottom of the sidebar, with track controls and a volume slider. Split views can be favorites, and hovering a folder previews its tabs. Tab sleeping finally unloads tabs, Arc’s solid-colour themes import as they look in Arc, and tabs playing sound show a speaker. Most of this was reported in detail by Wladimir (#28–#33). Thank you, Wladimir.",
+    highlights: [
+      {
+        title: "Now playing",
+        body: "Leave a tab that’s playing music or a video and a card appears at the bottom of the sidebar, as in Arc. Hover it to see every tab that’s playing, with its title, play and pause, previous and next track, and a volume slider. Videos get a Picture in Picture button, and the cards follow your space’s light or dark look. Suggested by Wladimir in #33.",
+        media: {
+          src: "/releases/0.1.23/now-playing.mp4",
+          poster: "/releases/0.1.23/now-playing.jpg",
+          alt: "Two cards at the bottom of a dark sidebar, Focus Mix and Design Matters, Ep. 214; hovering opens the stack with titles and controls, the volume button opens a slider that is dragged down, and the stack folds back when the pointer leaves",
+          width: 520,
+          height: 640,
+        },
+      },
+      {
+        title: "Folder previews",
+        body: "Hover a closed folder and its tabs appear beside it, newest first, with a search field, as in Arc. Type to narrow them down and pick one without opening the folder. You can turn it off in Settings ▸ Tabs.",
+        media: {
+          src: "/releases/0.1.23/folder-preview.mp4",
+          poster: "/releases/0.1.23/folder-preview.jpg",
+          alt: "The pointer rests on the Reading list folder in the sidebar and a dark panel opens beside it listing Typography and Color theory; typing col narrows the list to Color theory",
+          width: 1060,
+          height: 720,
+        },
+      },
+      {
+        title: "Split views in Favorites",
+        body: "A split view can be a favorite: one tile with its pages side by side, like a pinned split.",
+        media: {
+          src: "/releases/0.1.23/split-favorite.png",
+          alt: "The favorites grid at the top of the sidebar, ending in a tile that shows the Linear and GitHub icons side by side",
+          width: 520,
+          height: 240,
+        },
+      },
+      {
+        title: "Tab sleeping that sleeps",
+        body: "“Sleep tabs I haven’t looked at in” never unloaded a tab: almost every site counted as holding typed text or asking before it closes. Now only text you actually typed, or a page’s own warning before closing, keeps a tab awake, and Cra’s log says why. Tracked down by Wladimir in #32.",
+      },
+      {
+        title: "Arc’s solid colours",
+        body: "Importing from Arc now brings spaces with a single colour across as that colour, drawn the way Arc draws it, instead of a random gradient. Reported by Wladimir in #30.",
+      },
+    ],
+    changes: {
+      added: [
+        "A now-playing player at the bottom of the sidebar, as in Arc (#33, Wladimir)",
+        "A speaker on tabs playing sound, between the icon and the title; click it to mute (#28, Wladimir)",
+        "A scroller for the tab list that shows while scrolling and can be dragged (#31, Wladimir)",
+        "Split views as favorites",
+        "Folder previews with search when hovering a closed folder, in Settings ▸ Tabs",
+        "Export Spaces and Pinned Tabs as a bookmarks file, in Settings ▸ Advanced",
+        "Peek can open from every tab, not only Favorites and Pinned tabs, in Settings ▸ Tabs (#12, Drazen)",
+      ],
+      changed: [
+        "Importing from Arc keeps solid-colour themes and gives spaces without a theme one default colour (#30, Wladimir)",
+        "Favorites with fewer than four tiles fill the row (#29, Wladimir)",
+        "The space dock fits many spaces by shrinking its icons, as in Arc",
+        "With the space header hidden, the tab list lines up with Arc in every case",
+        "Chromium 156.0.8078.80 (#27)",
+        "Cra’s own page script runs where websites can’t see it",
+      ],
+      fixed: [
+        "Tab sleeping unloads tabs again; only typed text or a page’s own warning keeps a tab awake (#32, Wladimir)",
+        "Buttons and tooltips no longer stay highlighted after the sidebar moves them under the pointer",
+      ],
+    },
+  },
+  {
     version: "0.1.22",
     date: "2026-10-30",
     title: "Edge-to-edge pages and Arc’s refresh button",
