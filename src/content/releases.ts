@@ -30,6 +30,71 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.25",
+    date: "2026-11-01",
+    title: "Edit pinned URLs and swipe into the Library",
+    summary:
+      "Pinned tabs and favorites can change the address they open, from a dialog built like Arc’s. Two fingers past your first space pull the Library in, and the Spaces page scrolls sideways when your spaces don’t fit. Extension settings open without a full-screen window sliding away. Thank you, Anoninz, for the pinned URL dialog and the menu idea, and Wladimir for tracking down the extension bugs.",
+    highlights: [
+      {
+        title: "Edit a pinned URL",
+        body: "Right-click a pinned tab or a favorite and choose Edit Pinned URL… to change the address it opens, in Arc’s dialog: “This is what opens first when you click this tab or its favicon.” Replace Pinned URL with Current pins the page you’ve navigated to instead. A tab still on its pinned page goes to the new address, and one you’ve browsed away keeps its page. Arc tucks both into an Edit Pinned Page submenu; Cra puts them right after Rename…, where they’re easier to find. Asked for in #54 and built in #55 by Anoninz, who also suggested the flatter menu. Thank you, Anoninz.",
+        media: {
+          src: "/releases/0.1.25/edit-pinned-url.mp4",
+          poster: "/releases/0.1.25/edit-pinned-url.jpg",
+          alt: "The pointer right-clicks the pinned VictorKildahl/cra tab, and the menu shows Unpin Tab, Add to Favorites, Rename…, Use Page Title, Edit Pinned URL… and Replace Pinned URL with Current; Edit Pinned URL… opens a navy dialog with the address selected, github.com/VictorKildahl/cra/releases is typed in and Save closes it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Swipe into the Library",
+        body: "Swipe two fingers right past your first space and the Library slides in like another space, with Downloads, Spaces and Archived Tabs, and the sidebar widens as it comes, as in Arc. Swipe back and you’re in your space again. It moves with your fingers and lands the way space swipes do, and pages hold still until it has landed. Two-finger touches on the tab list no longer flash its scroller.",
+        media: {
+          src: "/releases/0.1.25/library-swipe.mp4",
+          poster: "/releases/0.1.25/library-swipe.jpg",
+          alt: "A two-finger swipe on the Studio space's sidebar slides the Library in from the left, showing Downloads, Spaces and Archived Tabs beside an empty Downloads list, then a swipe the other way brings the Studio space back",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A Spaces page that scrolls",
+        body: "When your spaces don’t fit, the Spaces page scrolls sideways, with two fingers over any card or Shift and the mouse wheel, to the + for a new space. It leaves the page beside it 56 points, as in Arc, and follows the window when you resize it, and the theme editor sits beside its card.",
+        media: {
+          src: "/releases/0.1.25/spaces-scroll.mp4",
+          poster: "/releases/0.1.25/spaces-scroll.jpg",
+          alt: "On the Spaces page the Studio, Personal, Weekend and Reading cards scroll left under two fingers until the blue + for a new space shows, then scroll back to Studio",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Extension settings that behave",
+        body: "Opening an extension’s settings, like SwitchyOmega’s Options, no longer slides a full-screen Cra away to the desktop and back. If the settings are already open, the extension now brings that tab to the front instead of doing nothing or opening it twice. This needed a small change to Chromium, so Cra comes with an updated engine build. Reported by Wladimir in #38.",
+      },
+    ],
+    changes: {
+      added: [
+        "Edit Pinned URL… and Replace Pinned URL with Current for pinned tabs and favorites, right after Rename… (#54, #55, Anoninz)",
+        "Swipe two fingers past the first space to open the Library",
+        "The Spaces page scrolls sideways with two fingers or Shift and the wheel, and follows the window’s width",
+      ],
+      changed: [
+        "An extension’s settings page opens once: opening it again selects the open tab (#38, Wladimir)",
+        "The update cards’ icons stay visible on pale spaces",
+        "Chromium engine build cef-156.0.15-codecs2, with Cra’s two new patches",
+      ],
+      fixed: [
+        "Opening an extension’s settings in full screen slid the window away to the desktop and back (#38, Wladimir)",
+        "An extension couldn’t bring its open settings tab to the front (#38, Wladimir)",
+        "Chromium no longer crashes if an extension that is turned off is triggered anyway (#41, Wladimir)",
+        "Typing localhost:3000 in the command bar opened a broken address instead of http://localhost:3000 (#55, Anoninz)",
+        "The tab list’s scroller flashed on two-finger space swipes",
+      ],
+    },
+  },
+  {
     version: "0.1.24",
     date: "2026-11-01",
     title: "Arc’s space menu, tab search and developer bar",
