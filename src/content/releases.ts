@@ -30,6 +30,92 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.24",
+    date: "2026-11-01",
+    title: "Arc’s space menu, tab search and developer bar",
+    summary:
+      "The space header gets Arc’s ••• and its whole space menu, and typing % in the command bar searches the space’s open tabs. Developer mode has Arc’s striped bar, the sidebar keeps the active tab in view, and pages that are still loading no longer flash white in dark themes. Help ▸ Export Diagnostics collects what a bug report needs. Every issue in this release, #36 to #51, was reported by Wladimir, most with the cause already tracked down. Thank you, Wladimir.",
+    highlights: [
+      {
+        title: "Arc’s space menu",
+        body: "Hover a space’s name and Arc’s ••• appears beside it. It opens the same menu as in Arc: change the space’s icon to an emoji or a symbol, rename it in place, edit its theme colour, give it a profile or a new one, add a folder or a live folder, export the space into a folder, or delete it. Manage Spaces opens a new Spaces page in the Library. The header row itself now matches Arc too, with the chevron turning right when the space is collapsed. Asked for by Wladimir in #39 and #40.",
+        media: {
+          src: "/releases/0.1.24/space-menu.mp4",
+          poster: "/releases/0.1.24/space-menu.jpg",
+          alt: "The pointer moves onto the Studio space header, a chevron replaces the space's icon and ••• appears at the right; clicking ••• opens the space menu with Change Space Icon, Rename Space, Edit Theme Color, Set Profile, New Folder, Live Folders, Export into Folder, Manage Spaces and Delete Space, and Set Profile opens its submenu",
+          width: 1280,
+          height: 880,
+        },
+      },
+      {
+        title: "Search your tabs with %",
+        body: "Type % in the command bar and press Tab: a Tabs pill appears and whatever you type next searches only the open tabs of the space you’re in. Return switches to the tab. Backspace in an empty field puts the % back, and Escape returns the bar to how it opened. Arc has no tab search, so this is built from Arc’s own scoped search, the one behind site search. Asked for by Wladimir in #49.",
+        media: {
+          src: "/releases/0.1.24/tab-search.mp4",
+          poster: "/releases/0.1.24/tab-search.jpg",
+          alt: "The command bar opens over crabrowser.app; typing % shows Search Tabs with a Tab key hint, pressing Tab turns it into a Tabs pill listing the space's open tabs, typing in narrows them to Instrument Serif, Linear, Hacker News, Changelog and Wikipedia, each marked Switch to Tab, and Escape returns the bar to its plain search",
+          width: 1520,
+          height: 722,
+        },
+      },
+      {
+        title: "Arc’s developer bar",
+        body: "Sites you develop on get Arc’s developer bar: 40 points tall in the space’s colour, with its diagonal stripes, and the address edits in place with the whole URL selected. Toolbar buttons now take the first click after you’ve clicked in DevTools, the Extensions popover stays open on a long press, and DevTools docks a little sooner. Reported by Wladimir in #42.",
+      },
+      {
+        title: "The sidebar follows you",
+        body: "Whatever tab you open becomes visible in the sidebar: ⌘T’s New Tab row, a tab the command bar opens, the tab Escape goes back to, Next Tab. As in Arc, the list scrolls only as far as it has to and leaves a row that’s already showing alone, so a list you scrolled by hand stays put. The New Tab row now sits above Today, where Arc has it. Asked for by Wladimir in #47.",
+      },
+      {
+        title: "No white flash in dark themes",
+        body: "A tab that loads again, after sleeping or a relaunch, used to flash white before its page painted. Now the page area is black while websites are dark and white while they’re light, as in Arc, and the toolbar keeps the tab’s colour. Reported by Wladimir in #46.",
+      },
+      {
+        title: "Arc’s update cards",
+        body: "When an update is ready, and after Cra has updated, the card at the bottom of the sidebar is Arc’s: the same white card, the heart and the sparkles, with links to what’s new and to sponsoring Cra.",
+        media: {
+          src: "/releases/0.1.24/update-card.png",
+          alt: "A white card at the bottom of a light sidebar titled Cra updated! with a close button, a heart icon beside What’s new and a gift icon beside Sponsor Cra",
+          width: 520,
+          height: 250,
+        },
+      },
+      {
+        title: "Export Diagnostics",
+        body: "Help ▸ Export Diagnostics… saves a zip to attach to a GitHub issue: Cra’s log of what each tab’s page did, Chromium’s log, the GPU report, your extensions and the last week’s crash reports. Addresses are cut down to their site, your home folder to ~, and nothing is sent anywhere.",
+      },
+    ],
+    changes: {
+      added: [
+        "Arc’s ••• on the space header and its space menu: icon, rename, theme, profile, folders, export and delete (#40, Wladimir)",
+        "A Spaces page in the Library, from Manage Spaces… (#40, Wladimir)",
+        "% then Tab in the command bar searches the space’s open tabs (#49, Wladimir)",
+        "Help ▸ Export Diagnostics… and a log of what each tab’s page did",
+        "Picture in Picture from the now-playing player, which also shows the page’s live title",
+      ],
+      changed: [
+        "The space header row matches Arc: chevron size and direction, hover and icon (#39, Wladimir)",
+        "Developer mode has Arc’s 40 pt striped bar in the space’s colour, with in-place URL editing (#42, Wladimir)",
+        "The sidebar scrolls the active row into view, as little as Arc does, and the New Tab row sits above Today (#47, Wladimir)",
+        "The toolbar’s sidebar toggle and the command bar’s leading icon follow Arc’s rules (#50, Wladimir)",
+        "Loading pages sit on Arc’s black or white canvas instead of flashing white (#46, Wladimir)",
+        "The tab list’s scroller shows with “Show scroll bars: Always” or a mouse (#48, Wladimir)",
+        "Extensions turned off in chrome://extensions leave Cra’s toolbar (#41, Wladimir)",
+        "A newly installed extension shows in the Extensions popover at once (#43, Wladimir)",
+        "The “update ready” and “Cra updated” cards in the sidebar match Arc’s",
+        "Behind the scenes: a test layer that runs on every change, with recorded data-file fixtures and a core that doesn’t need AppKit (#44, #45, #51, Wladimir)",
+      ],
+      fixed: [
+        "A crash right after onboarding, when a setting was saved while Cra relaunched (#36, Wladimir)",
+        "The sidebar’s blur of what’s behind the window stays live instead of dropping out until a hover (#37, Wladimir)",
+        "Clicking an extension turned off in chrome://extensions could crash Cra (#41, Wladimir)",
+        "Toolbar buttons needed two or three clicks after a click in DevTools (#42, Wladimir)",
+        "Incognito tabs were written to disk while their window was open",
+        "YouTube’s icon never loaded in a new profile",
+      ],
+    },
+  },
+  {
     version: "0.1.23",
     date: "2026-10-31",
     title: "Arc’s now-playing player, split favorites and folder previews",
