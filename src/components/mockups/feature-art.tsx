@@ -130,7 +130,7 @@ function PinnedArt() {
             />
             <SidebarRow p={p} row={{ kind: "tab", title: "Hacker News", site: "hackernews" }} />
             <SidebarRow p={p} row={{ kind: "tab", title: "Are.na", site: "arena" }} />
-            <SidebarRow p={p} row={{ kind: "tab", title: "Cra — A calmer way to browse", site: "cra" }} />
+            <SidebarRow p={p} row={{ kind: "tab", title: "Cra - Free, open-source Arc replacement for macOS", site: "cra" }} />
           </div>
           <HelpTag style={{ left: u(214), top: u(124) }}>Back to pinned page</HelpTag>
         </SpaceBackground>
