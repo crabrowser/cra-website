@@ -48,6 +48,28 @@ export const releases: readonly Release[] = [
         },
       },
       {
+        title: "Every space side by side",
+        body: "Manage Spaces… in the space menu widens the sidebar into the Library’s Spaces page, as in Arc: every space is a card in its own colours with its pinned and Today tabs, a brush for its theme, a handle to reorder it and its own ••• menu, and a + at the end makes a new space. Asked for by Wladimir in #40.",
+        media: {
+          src: "/releases/0.1.24/manage-spaces.mp4",
+          poster: "/releases/0.1.24/manage-spaces.jpg",
+          alt: "In the Studio space's ••• menu the pointer picks Manage Spaces…, and the sidebar widens into the Spaces page: Studio, Personal, Weekend and Reading side by side as cards in their own colours, each with its tabs, a brush, a move handle and •••, and a blue + after the last card",
+          width: 1520,
+          height: 974,
+        },
+      },
+      {
+        title: "Arc’s theme editor",
+        body: "A card’s brush, or Edit Theme Color… in the space menu, opens Arc’s theme editor beside the sidebar: a colour pad where the angle picks the hue and the distance the saturation, Auto, Light and Dark, one to three colours, Arc’s swatches, a wave slider for the intensity and a dial for the grain. Every change shows in the space at once.",
+        media: {
+          src: "/releases/0.1.24/theme-editor.mp4",
+          poster: "/releases/0.1.24/theme-editor.jpg",
+          alt: "On the Spaces page the pointer clicks the brush on the dark Personal card and Arc's theme editor opens at the right with a dark colour pad, a row of swatches, a wave slider and a grain dial; clicking the pink swatch turns the Personal card and the editor pink, then the green swatch turns them green, and Escape closes the editor",
+          width: 1520,
+          height: 974,
+        },
+      },
+      {
         title: "Search your tabs with %",
         body: "Type % in the command bar and press Tab: a Tabs pill appears and whatever you type next searches only the open tabs of the space you’re in. Return switches to the tab. Backspace in an empty field puts the % back, and Escape returns the bar to how it opened. Arc has no tab search, so this is built from Arc’s own scoped search, the one behind site search. Asked for by Wladimir in #49.",
         media: {
@@ -88,7 +110,8 @@ export const releases: readonly Release[] = [
     changes: {
       added: [
         "Arc’s ••• on the space header and its space menu: icon, rename, theme, profile, folders, export and delete (#40, Wladimir)",
-        "A Spaces page in the Library, from Manage Spaces… (#40, Wladimir)",
+        "A Spaces page in the Library, from Manage Spaces…: every space as a card, to reorder or edit them (#40, Wladimir)",
+        "Arc’s theme editor, from a space card’s brush or Edit Theme Color… (#40, Wladimir)",
         "% then Tab in the command bar searches the space’s open tabs (#49, Wladimir)",
         "Help ▸ Export Diagnostics… and a log of what each tab’s page did",
         "Picture in Picture from the now-playing player, which also shows the page’s live title",
