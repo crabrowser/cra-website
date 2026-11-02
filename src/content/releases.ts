@@ -30,6 +30,115 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.27",
+    date: "2026-11-02",
+    title: "Arc’s Capture, live extension icons and Shift + wheel spaces",
+    summary:
+      "Capture puts the page on the clipboard with Arc’s Save toast, extension buttons follow their icon and badge as they change, and Shift + a mouse wheel over the sidebar switches spaces. ⌘W picks the next tab the way Arc does, context menus show their shortcuts, a Little Window’s page goes to any space with ⌃⌘1–9, and allowing the camera on Google Meet no longer crashes Cra. Thank you, Wladimir, Anoninz, yrshkd and Toji Fushiguro for the reports, and Quinn Battersby for the YouTube fix.",
+    highlights: [
+      {
+        title: "Capture like Arc",
+        body: "Capture this page, in the Site Control Center or with ⇧⌘2, now puts the page on the clipboard with the screenshot sound and says “Screenshot Copied to Clipboard” in Arc’s toast, with a Save button for when you want a file. Chromium draws the image, so it’s never blank, on any display and behind other windows, and Finder no longer opens. Share keeps the control center open under its list, and the lock badge shows the site’s certificate, or “Not Secure”. Reported by Wladimir in #90.",
+        media: {
+          src: "/releases/0.1.27/capture.mp4",
+          poster: "/releases/0.1.27/capture.jpg",
+          alt: "On crabrowser.app in the Studio space, ⇧⌘2 brings in a Screenshot Copied to Clipboard toast at the top right of the page; the pointer clicks its Save button and a Save As sheet set to Downloads opens over the page, then closes",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Extension icons and badges that change",
+        body: "Pinned extension buttons, the Site Control Center and the Extensions menu now follow what an extension sets while it runs: ZeroOmega’s profile ring, AdGuard’s paused shield, and the badge with a count or a warning, drawn the way Arc draws it. Extensions also follow the space’s profile: each profile keeps its own pinned buttons, an extension’s options page opens in a space on the profile that asked for it, and Export Diagnostics names the extension whose proxy is in force. An extension page restored at launch now loads instead of showing an error. Reported by Wladimir in #106 and #107.",
+        media: {
+          src: "/releases/0.1.27/badge.png",
+          alt: "The Site Control Center open under the toolbar: a pinned extension button and its tile under Extensions both carry a small red badge with the number 3, above Developer Mode, Block Ads & Trackers and the Secure lock",
+          width: 500,
+          height: 800,
+          density: 1.25,
+        },
+      },
+      {
+        title: "Shift + wheel switches spaces",
+        body: "Hold Shift and turn a mouse wheel over the sidebar, or tilt the wheel sideways, to move to the next or previous space, with Arc’s timing: one slow notch does nothing, a flick switches. Before your first space the Library slides in. Asked for by Anoninz in #93.",
+        media: {
+          src: "/releases/0.1.27/wheel-spaces.mp4",
+          poster: "/releases/0.1.27/wheel-spaces.jpg",
+          alt: "With the pointer over the sidebar, Shift + wheel flicks move from the Studio space to Personal and Weekend and back, and one more flick slides in the Library before the next returns to Studio",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Shortcuts in context menus",
+        body: "Right-click menus on tabs, favorites, spaces and splits show each item’s shortcut, your own from keybindings.json included, and the reload chevron in developer mode lists Clear Cookies and Refresh and Clear Cache and Refresh, as in Arc. Reported by Wladimir in #89.",
+        media: {
+          src: "/releases/0.1.27/context-menu.png",
+          alt: "The right-click menu of a pinned tab in the sidebar, with ⌘D next to Unpin Tab and ⇧⌘C next to Copy Link",
+          width: 918,
+          height: 1140,
+        },
+      },
+      {
+        title: "A performance recorder that stays on your Mac",
+        body: "Settings ▸ Performance shows what Cra records about its own speed on your Mac: freezes and what came just before them, CPU and memory per process, slow pages and crashed tabs. Nothing leaves the Mac; Help ▸ Export Diagnostics adds it as perf.json when you choose to send a report. Suggested by Wladimir in #91.",
+        media: {
+          src: "/releases/0.1.27/performance.png",
+          alt: "Settings ▸ Performance in dark mode: Record performance switched on, a finding about short stalls since launch, and main-thread counts for stalls, freezes, the longest pause and the typical pass",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "⌘W like Arc",
+        body: "Closing a tab now shows the tab you were on just before it, if its page is still loaded, and otherwise the Today tab above it on screen, as in Arc. Closing a pinned tab or the last Today tab leaves nothing selected instead of reloading a pinned tab. Reported by Anoninz in #105.",
+      },
+      {
+        title: "Little Windows to any space",
+        body: "In a Little Window, ⌃⌘1 to ⌃⌘9 send the page to that space. Every “Open in” now uses a window that already shows the space, as Arc does, instead of switching the window you used last. Asked for by Anoninz in #92.",
+      },
+      {
+        title: "Fixes from your reports",
+        body: "Allowing camera and microphone on Google Meet crashed Cra when macOS hadn’t given it access yet (#111, reported by yrshkd). ⌃Tab no longer lists closed pinned tabs, Return on a completed address switches to its open tab, Settings ▸ Privacy ▸ Clear Browsing Data also clears the command bar’s history, and a playing video goes to Picture in Picture when its window is covered (reported by Toji Fushiguro on X). A fresh YouTube tab in Theater mode opens at the top of the page (thank you, Quinn Battersby).",
+      },
+    ],
+    changes: {
+      added: [
+        "Capture puts the page on the clipboard with Arc’s Save toast (#90, Wladimir)",
+        "Live extension icons, titles and badges in the toolbar, the Site Control Center and the Extensions menu (#106, Wladimir)",
+        "Pinned extensions per profile (#107, Wladimir)",
+        "Shift + wheel or a sideways wheel over the sidebar switches spaces (#93, Anoninz)",
+        "⌃⌘1–9 send a Little Window’s page to that space (#92, Anoninz)",
+        "Shortcut glyphs in context menus; Clear Cookies and Clear Cache in the reload chevron (#89, Wladimir)",
+        "Settings ▸ Performance and perf.json in Export Diagnostics (#91, Wladimir)",
+        "cra.log and Export Diagnostics say which secure DNS mode and provider is in effect (#110, Wladimir)",
+        "Export Diagnostics names the extension that controls the proxy (#107, Wladimir)",
+      ],
+      changed: [
+        "⌘W shows the previous tab if its page is loaded, else the Today tab above, like Arc (#105, Anoninz)",
+        "“Open in <space>” uses a window that already shows the space (#92, Anoninz)",
+        "Capture no longer saves to Downloads or opens Finder; use Save on the toast (#90, Wladimir)",
+        "Share keeps the Site Control Center open, and the lock badge shows the certificate (#90, Wladimir)",
+        "An extension’s options page opens in a space on the profile that asked for it (#107, Wladimir)",
+        "Settings ▸ Privacy ▸ Clear Browsing Data opens Chrome’s dialog, which also clears the command bar’s history (Toji Fushiguro)",
+        "A playing video goes to Picture in Picture when its window is covered (Toji Fushiguro)",
+        "Pinned extension buttons are 16 pt and have no tooltip, as in Arc (#106, Wladimir)",
+        "Chromium engine build cef-156.0.15-codecs7",
+      ],
+      fixed: [
+        "Allowing camera and microphone on Google Meet crashed Cra (#111, yrshkd)",
+        "Capture this page saved a blank image on other displays or behind other windows (#90, Wladimir)",
+        "The toolbar could build once with the previous tab’s colour and buttons on a tab switch (#84, Wladimir)",
+        "⌃Tab listed closed pinned tabs (Toji Fushiguro)",
+        "Return on an address completed from an open tab opened a new tab instead of switching (Toji Fushiguro)",
+        "With Today empty, a gap stayed between the pinned tabs and New Tab (Toji Fushiguro)",
+        "A space that opened collapsed pointed its header chevron down",
+        "A fresh YouTube tab in Theater mode opened partway down the page (#126, Quinn Battersby)",
+        "An extension page restored at launch showed Chromium’s error page",
+      ],
+    },
+  },
+  {
     version: "0.1.26",
     date: "2026-11-02",
     title: "Background tabs, Arc’s toast and Move to Space",
