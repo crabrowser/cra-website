@@ -30,6 +30,118 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.26",
+    date: "2026-11-02",
+    title: "Background tabs, Arc’s toast and Move to Space",
+    summary:
+      "⌘Return in the command bar opens a page in the background and keeps the bar open, a tab you pick inside a closed folder shows up under it, and a tab you move to another space takes you with it. Confirmations share Arc’s one toast, downloads show their progress in the downloads list, and the toolbar, the developer bar and Picture in Picture behave like Arc’s. Thank you, Anoninz, Wladimir, Vidhanth, Jash and Michal, for the reports behind this release.",
+    highlights: [
+      {
+        title: "Open pages in the background",
+        body: "Type an address or a search in the command bar (⌘T) or the URL editor (⌘L) and press ⌘Return: the page opens in a new tab at the top of Today and the tab you’re on stays in front. The bar stays open with what you typed, so each ⌘Return opens one more, and a “Switch to Tab” row opens its page again instead of switching, as in Arc. ⌘Return did nothing before. Reported by Anoninz in #85.",
+        media: {
+          src: "/releases/0.1.26/background-tabs.mp4",
+          poster: "/releases/0.1.26/background-tabs.jpg",
+          alt: "In the Studio space, ⌘L opens the URL editor, wikipedia.org/wiki/Kerning is typed and ⌘Return is pressed twice; the bar stays open and Kerning – Wikipedia tabs appear in Today under New Tab",
+          width: 1100,
+          height: 700,
+          density: 1,
+        },
+      },
+      {
+        title: "One toast, Arc’s",
+        body: "With the sidebar hidden, a background tab says “New Tab Created” in Arc’s toast at the top of the page; another one while it’s up gives it a little bump. Copy URL, Copy URL as Markdown and Cannot Add New Pane now use the same toast instead of a message in the address field, light or dark with your space. The download cards in the corner are gone too: like Arc, Cra shows a download’s size, progress and speed, or “Failed to Download”, in the downloads list you get by hovering the Library button.",
+        media: {
+          src: "/releases/0.1.26/new-tab-toast.mp4",
+          poster: "/releases/0.1.26/new-tab-toast.jpg",
+          alt: "With the sidebar hidden, the URL editor opens over crabrowser.app, wikipedia.org/wiki/Serif is typed, ⌘Return is pressed and a pale New Tab Created toast springs in at the top right of the page while the editor stays open",
+          width: 1100,
+          height: 700,
+          density: 1,
+        },
+      },
+      {
+        title: "Tabs in closed folders stay in sight",
+        body: "Pick a pinned tab that lives in a closed folder, from the command bar or anywhere else, and it now shows up right under that folder, whose icon gets three dots, instead of hiding inside it. The folder stays closed, as in Arc; open it to see the rest, and close it again to keep just the tab you’re on. Reported by Anoninz in #85.",
+        media: {
+          src: "/releases/0.1.26/folder-peek.mp4",
+          poster: "/releases/0.1.26/folder-peek.jpg",
+          alt: "The URL editor finds Typography, a tab in the closed Reading list folder; Return on its Switch to Tab row opens the Typography article, and the tab appears under the still-closed Reading list folder in the sidebar",
+          width: 1100,
+          height: 700,
+          density: 1,
+        },
+      },
+      {
+        title: "Move a tab to a space and go with it",
+        body: "⌃⌘1 to ⌃⌘9 move the tab you’re on to that space’s Today and take the window there with it, and so do the command bar’s Move Tab to <space> and the sidebar’s Move to ▸ <space>, like Arc’s “Move to Today in”. A tab in a split brings its split along. Asked for by Anoninz in #86.",
+        media: {
+          src: "/releases/0.1.26/move-to-space.mp4",
+          poster: "/releases/0.1.26/move-to-space.jpg",
+          alt: "The OKLCH Color Picker tab is open in the light Studio space; ⌃⌘2 moves it and the window slides to the dark Personal space with the tab selected in its Today",
+          width: 1100,
+          height: 700,
+          density: 1,
+        },
+      },
+      {
+        title: "The Library button slides",
+        body: "The Library button and ⇧⌘L now slide the Library in and out the way swiping into it does, with the same spring, and a second press while it moves turns it around.",
+        media: {
+          src: "/releases/0.1.26/library-button.mp4",
+          poster: "/releases/0.1.26/library-button.jpg",
+          alt: "A click on the Library button slides the Library in with Downloads, Spaces and Archived Tabs, and a second click slides the Studio space back",
+          width: 1100,
+          height: 700,
+          density: 1,
+        },
+      },
+      {
+        title: "A toolbar like Arc’s",
+        body: "The address shows the site alone, with Show Full URL in its right-click menu for the whole address, and its link glyph is Arc’s Copy URL button with its own hover. A click on empty toolbar space no longer opens the command bar, and a click on the address while the bar is open closes it. In developer mode the bar has Arc’s Toggle Console, Toggle Network Panel and Inspect Element (⌥⌘J, ⌥⌘C), and every tab of the site shows its host under the title. The bar also keeps a tab’s colour while its page comes back instead of flashing white. Reported by Wladimir in #84 and #88.",
+      },
+      {
+        title: "Picture in Picture every time",
+        body: "Leaving a tab with a playing video now opens Picture in Picture every time, not once in a while, and Chrome’s own controls no longer show up under Cra’s after you resize the window. Reported by Michal Sambora on X.",
+      },
+      {
+        title: "Notifications, voice and Safe Browsing",
+        body: "Sites can send push notifications, voice input on sites that use the Web Speech API works on this Mac without sending audio anywhere, and Safe Browsing warns before known phishing and malware pages, with its lists updated once a day. Cra comes with an updated engine build for these.",
+      },
+    ],
+    changes: {
+      added: [
+        "⌘Return in the command bar and the URL editor opens the page in a background tab and keeps the bar open (#85, Anoninz)",
+        "A tab picked inside a closed folder shows under the folder, which gets three dots (#85, Anoninz)",
+        "Move Tab to Space 1–9 (⌃⌘1–9) and the command bar’s Move Tab to <space> move the tab and follow it (#86, Anoninz)",
+        "Show Full URL in the address’s right-click menu (#88, Wladimir)",
+        "Developer mode: Toggle Console, Toggle Network Panel and Inspect Element in the bar, the site’s host under each tab (#88, Wladimir)",
+        "Running, failed and cancelled downloads in the downloads list, with size and speed",
+        "Web Push notifications, on-device speech recognition and Safe Browsing",
+        "Dia 1.55’s spaces, favorites, pinned tabs and open tabs import from its encrypted sidebar",
+        "Help ▸ Export Diagnostics also reports page frame rates, display refresh rates and Stage Manager (#80, Jash Sayani)",
+      ],
+      changed: [
+        "Confirmations use Arc’s toast; the download cards are gone",
+        "The address shows the site alone, and its link glyph copies the URL (#88, Wladimir)",
+        "A click on empty toolbar space no longer opens the command bar; a click on the address closes an open one (#88, Wladimir)",
+        "The sidebar’s Move to ▸ <space> on the open tab follows it (#86, Anoninz)",
+        "The Library button and ⇧⌘L slide the Library like the swipe",
+        "A click on a closed folder that shows a tab under it closes it, as in Arc",
+        "Chromium engine build cef-156.0.15-codecs5",
+      ],
+      fixed: [
+        "⌘Return in the command bar did nothing (#85, Anoninz)",
+        "After a relaunch, tabs in a space on the Default profile loaded in another space’s profile (#81, Vidhanth)",
+        "With two windows, hovering the front window’s edge brought out the back window’s hidden sidebar (#82, Vidhanth)",
+        "The sidebar showed the window behind it sharp for a moment on activation, and solid themes went near-black in full screen (#83, Wladimir)",
+        "The toolbar flashed white on a tab switch (#84, Wladimir)",
+        "Clicking an extension’s button while its popup was open closed and reopened it (#87, Wladimir)",
+        "Picture in Picture opened only now and then when leaving a video tab, and showed Chrome’s controls after a resize (Michal Sambora)",
+      ],
+    },
+  },
+  {
     version: "0.1.25",
     date: "2026-11-01",
     title: "Edit pinned URLs and swipe into the Library",
