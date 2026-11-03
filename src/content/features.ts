@@ -267,6 +267,15 @@ const entries: readonly Entry[] = [
     src: "/releases/0.1.25/edit-pinned-url.mp4",
   },
   {
+    id: "back-to-pinned",
+    title: "Back to the pinned page",
+    line: "A slash says a pinned tab has wandered; its icon takes it home.",
+    body: "When a pinned tab leaves its page, a slash sits between its icon and its name. Hover the icon to see “Back to Pinned URL” and the pinned page’s own icon, and click to go back. Hold ⌘ and click to keep the page you were on as a new Today tab while the pinned tab goes home.",
+    category: "tabs",
+    gem: true,
+    src: "/releases/0.1.28/pinned-back.mp4",
+  },
+  {
     id: "pinned-split",
     title: "Pin a split view",
     line: "Two pages side by side, pinned like one tab.",
@@ -344,6 +353,14 @@ const entries: readonly Entry[] = [
   },
 
   // Look & feel
+  {
+    id: "loading-bar",
+    title: "A loading bar up top",
+    line: "A thin bar at the top middle of the window while a page loads.",
+    body: "While a page loads, a thin bar runs at the top middle of the window, above the page, as in Arc. Contributed by Kevin McKelvin.",
+    category: "look",
+    src: "/releases/0.1.28/loading-bar.mp4",
+  },
   {
     id: "theme-editor",
     title: "Arc’s theme editor",

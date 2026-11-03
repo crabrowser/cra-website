@@ -30,6 +30,138 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.28",
+    date: "2026-11-03",
+    title: "Pinned tabs and closing like Arc, notifications, Arc’s loading bar",
+    summary:
+      "A pinned tab that leaves its page now shows Arc’s slash and goes back with a click on its icon, and every close button, ⌘W and split behaves the way Arc’s do. Sites can ask to send notifications, a loading bar runs at the top of the window, tabs rest the way Arc lets them, and an Arc import keeps each space on its own profile. Thank you, Wladimir, Anoninz and Toji Fushiguro for the reports, and Kevin McKelvin for the loading bar.",
+    highlights: [
+      {
+        title: "Pinned tabs that keep their page",
+        body: "When a pinned tab leaves its page, a slash between its icon and its name says so. Hover the icon to see “Back to Pinned URL” and the pinned page’s own icon; a click takes the tab back. Hold ⌘ for “Separate From Pinned Tab”, which moves the page into a new Today tab first. Closing a pinned tab brings back its own name and icon, and inside folders the highlight starts after the indent. Reported by Wladimir in #139.",
+        media: {
+          src: "/releases/0.1.28/pinned-back.mp4",
+          poster: "/releases/0.1.28/pinned-back.jpg",
+          alt: "In the Studio space the pinned Cra tab has moved to another page, so a slash sits between its icon and its name; the pointer hovers the icon, the line under the name reads Back to Pinned URL, and a click takes the tab back to crabrowser.app",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Closing like Arc",
+        body: "Every close button now follows Arc: a pinned tab shows a minus that unloads it and keeps it pinned while it’s open, away from its page or showing under a closed folder, and an ✕ that archives it otherwise; a Today tab archives. Each button closes only its own row, and ⌘W takes every picked tab, archiving them all if one is a Today tab. A pinned split has one button at its end, an open Today split an ✕ in each pane, and an open split draws its panes as pills. A typed address on another site opens a new tab from a pinned tab, links to another site open Peek, and the tab shows the peeked page’s icon. Reported by Wladimir in #139.",
+      },
+      {
+        title: "Arc’s loading bar",
+        body: "A thin loading bar runs at the top middle of the window while a page loads, as in Arc. Thank you, Kevin McKelvin, for #130.",
+        media: {
+          src: "/releases/0.1.28/loading-bar.mp4",
+          poster: "/releases/0.1.28/loading-bar.jpg",
+          alt: "A hard reload of the Instrument Serif page on Google Fonts: a short dark bar grows and fades at the top middle of the window, above the toolbar",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Site scopes that bounce and glow",
+        body: "Tab into a site’s search in the command bar and the bar bounces with Arc’s glow behind it. ⌥Return opens a suggestion as a split, the search engines are Chromium’s own (keywords included, editable in Settings), ⌘ over New Tab offers to paste and go, and ⇧⌘⌫ opens Clear Browsing Data, which now also clears archive entries in its range. Asked for by Toji Fushiguro on X.",
+        media: {
+          src: "/releases/0.1.28/scope-glow.mp4",
+          poster: "/releases/0.1.28/scope-glow.jpg",
+          alt: "⌘T opens the command bar, wiki is typed, and Tab turns it into a Wikipedia search: an orange Wikipedia pill appears, the bar bounces and a warm glow fades behind it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Folders that open on a hinge",
+        body: "Folder icons open and close on Arc’s hinge as their tabs show and hide. Asked for by Toji Fushiguro on X.",
+        media: {
+          src: "/releases/0.1.28/folder-hinge.mp4",
+          poster: "/releases/0.1.28/folder-hinge.jpg",
+          alt: "In the sidebar the Reading list folder is clicked: its icon tilts open while Typography and Color theory slide in below, then a second click closes it again",
+          width: 560,
+          height: 520,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Picked tabs move together",
+        body: "Tabs picked with ⇧ or ⌘ and dragged onto another space’s icon, or into its list, all move there, in their order.",
+        media: {
+          src: "/releases/0.1.28/drag-picked.mp4",
+          poster: "/releases/0.1.28/drag-picked.jpg",
+          alt: "Hacker News and Are.na are picked in the Studio space and dragged together onto the Personal space’s icon in the dock; the sidebar switches to Personal, where both tabs now sit under its pinned tabs",
+          width: 560,
+          height: 1400,
+        },
+      },
+      {
+        title: "Notifications",
+        body: "Sites can ask to send notifications, with Cra’s permission sheet, and a click on one opens its page. Notification blocks Cra saved quietly before are reset to Ask once. macOS asks twice the first time, for Cra and for its helper.",
+      },
+      {
+        title: "Each space keeps its Arc profile",
+        body: "An Arc import now puts every space on its own Cra profile, with that profile’s sign-ins, pinned extensions and extensions. Spaces an earlier import left on Default can go back with Settings ▸ Profiles ▸ Rebuild from Arc…. Reported by Wladimir in #131.",
+      },
+      {
+        title: "A Secure DNS menu",
+        body: "Settings ▸ Privacy has a Secure DNS menu next to “Always use secure connections”: Automatic, Off, Google, Cloudflare, Quad9, OpenDNS, CleanBrowsing, DNS4EU or your own. It’s the same setting as chrome://settings, and it applies at once. Asked for by Wladimir in #133.",
+        media: {
+          src: "/releases/0.1.28/secure-dns.png",
+          alt: "Settings ▸ Privacy in dark mode: Block ads and trackers, Always use secure connections, and a Secure DNS row set to Automatic, above Clear Browsing Data",
+          width: 1556,
+          height: 1018,
+        },
+      },
+      {
+        title: "Tabs rest like Arc",
+        body: "Background tabs freeze after 30 minutes and sleep after 4 hours, as in Arc, and the 10 tabs you used last never do. There’s no setting for it any more. Pages also start faster: Cra no longer captures or probes a page while it loads. Reported by Wladimir in #136.",
+      },
+      {
+        title: "Fixes from your reports",
+        body: "Picture in Picture plays on a click on play, resizes from every edge and shows resize cursors with another app in front (#134). The permission sheet says what a page asks for, in Chrome’s words, in tabs and Little Windows (#137, reported by Anoninz). The developer bar’s Console and Network switch DevTools to that panel instead of closing it (#138). The fullscreen sidebar’s tint is built the way AppKit builds it (#132), and the performance recorder counts freezes and passes the way its reports say (#135). Reported by Wladimir.",
+      },
+    ],
+    changes: {
+      added: [
+        "Arc’s slash on a pinned tab away from its page; its icon goes back, ⌘ separates the page into a Today tab (#139, Wladimir)",
+        "Web notifications: sites can ask, and a click opens the page",
+        "A loading bar at the top middle of the window (#130, Kevin McKelvin)",
+        "Settings ▸ Privacy ▸ Secure DNS (#133, Wladimir)",
+        "Settings ▸ Profiles ▸ Rebuild from Arc… (#131, Wladimir)",
+        "⌥Return opens a command bar suggestion as a split (Toji Fushiguro)",
+        "⌘ + New Tab pastes and goes; ⇧⌘⌫ opens Clear Browsing Data (Toji Fushiguro)",
+        "The tab a Peek came from shows the peeked page’s icon (#139, Wladimir)",
+      ],
+      changed: [
+        "Close buttons, ⌘W and split buttons work as in Arc; each button closes only its row (#139, Wladimir)",
+        "A pinned tab goes back to its own name and icon when closed (#139, Wladimir)",
+        "Only developer-mode sites and pull requests show a line under the tab’s name (#139, Wladimir)",
+        "Rows sit 8 pt from the sidebar edge and nested rows step 16 pt, as in Arc (#139, Wladimir)",
+        "A typed address on another site opens a new tab from a pinned tab; Peek opens for links to another host (#139, Wladimir)",
+        "The command bar bounces and glows when you Tab into a site’s search (Toji Fushiguro)",
+        "Search engines are Chromium’s, keywords included (Toji Fushiguro)",
+        "Folder icons open on Arc’s hinge (Toji Fushiguro)",
+        "An Arc import keeps each space on its own profile (#131, Wladimir)",
+        "Tabs freeze after 30 minutes and sleep after 4 hours, the 10 most recent never; the setting is gone (#136, Wladimir)",
+        "Picked tabs dragged to another space all move",
+        "The permission sheet names what a page asks for, in Chrome’s words (#137, Anoninz)",
+        "Chromium engine build cef-156.0.15-codecs10",
+      ],
+      fixed: [
+        "Pages started slower while Cra captured and probed them during load (#136, Wladimir)",
+        "Picture in Picture dragged instead of playing, and couldn’t be resized from its edges (#134, Wladimir)",
+        "Console and Network in the developer bar closed DevTools (#138, Wladimir)",
+        "The fullscreen sidebar could rest too dark after a swipe (#132, Wladimir)",
+        "The performance recorder split one wake into several passes and could hang on a real freeze (#135, Wladimir)",
+        "Little Windows blocked notifications for a site without asking (#137, Anoninz)",
+        "Clear Browsing Data kept archive entries from the cleared range (Toji Fushiguro)",
+        "Closing a pinned tab kept the last page’s name (#139, Wladimir)",
+      ],
+    },
+  },
+  {
     version: "0.1.27",
     date: "2026-11-02",
     title: "Arc’s Capture, live extension icons and Shift + wheel spaces",
