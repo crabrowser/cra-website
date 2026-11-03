@@ -278,10 +278,9 @@ const entries: readonly Entry[] = [
   {
     id: "tab-sleep",
     title: "Sleeping tabs",
-    line: "Tabs you haven’t looked at give their memory back.",
-    body: "Settings ▸ Tabs can put tabs to sleep when you haven’t looked at them for 15 minutes to 12 hours. A sleeping tab frees its memory and reloads when you open it. Tabs playing sound, recording, in Picture in Picture or holding something you typed stay awake.",
+    line: "Tabs you haven’t looked at stop working and give their memory back, like in Arc.",
+    body: "Like Arc, with nothing to set up: a tab you haven’t looked at for 30 minutes is frozen, and after 4 hours it frees its memory and reloads when you open it. The 10 tabs you used last are never touched, and neither are tabs playing sound, recording, on a call, holding something you typed or allowed to send notifications.",
     category: "tabs",
-    src: "/releases/0.1.14/tab-sleep.png",
   },
 
   // Windows & media
