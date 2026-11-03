@@ -32,7 +32,7 @@ export const site = {
 
 export const nav = [
   { label: "What's New", href: "/release-notes" },
-  { label: "Features", href: "/#features" },
+  { label: "Features", href: "/features" },
   { label: "Privacy", href: "/privacy" },
 ] as const;
 
@@ -207,6 +207,7 @@ export type Illustration = (typeof steps.items)[number]["illustration"];
 
 export const features = {
   heading: "Built for how you actually browse",
+  wallLink: "See everything Cra can do",
   /** Rows of cards; `span` is out of 10 columns, like the reference layout. */
   rows: [
     [

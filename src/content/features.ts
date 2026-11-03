@@ -1,0 +1,524 @@
+import { releases, type ReleaseMedia } from "@/content/releases";
+
+/**
+ * The feature wall on /features: everything Cra does, for people who never
+ * found half of Arc. Clips and stills come from the release notes, so every
+ * picture is the real app; `src` names the file and the rest of the media
+ * (size, poster, alt) is looked up in releases.ts.
+ */
+
+export const categories = [
+  { id: "spaces", label: "Spaces & sidebar" },
+  { id: "command", label: "Command bar" },
+  { id: "tabs", label: "Tabs & folders" },
+  { id: "windows", label: "Windows & media" },
+  { id: "look", label: "Look & feel" },
+  { id: "tools", label: "Tools & privacy" },
+] as const;
+
+export type CategoryId = (typeof categories)[number]["id"];
+
+type Entry = {
+  /** Anchor for /features#<id>, which opens the feature. */
+  id: string;
+  title: string;
+  /** One line on the tile. */
+  line: string;
+  /** The longer explanation in the opened feature. */
+  body: string;
+  category: CategoryId;
+  /** Chords that trigger it, e.g. [["⌘", "T"]]. */
+  keys?: readonly (readonly string[])[];
+  /** Things most Arc users never found. */
+  gem?: boolean;
+  /** Arc has no such feature. */
+  craOnly?: boolean;
+  /** A clip or still from public/releases/; without one the tile shows its keys. */
+  src?: string;
+  /** A clip recorded for this page alone, in public/features/ (with <name>.jpg and <name>-tile.jpg). */
+  clip?: { name: string; alt: string; width: number; height: number; density?: number };
+};
+
+export type Feature = Omit<Entry, "src"> & {
+  media?: ReleaseMedia;
+  since?: string;
+  /** A frame from the middle of the clip, so the wall shows the feature at work. */
+  tilePoster?: string;
+};
+
+const entries: readonly Entry[] = [
+  // Spaces & sidebar
+  {
+    id: "spaces",
+    title: "Spaces",
+    line: "A space for work, one for home, each with its own pinned tabs, colour and icon.",
+    body: "Every space has its own pinned tabs, a Today list for the tabs you open along the way, a colour theme and an emoji. Swipe two fingers across the sidebar, or press ⌃1 to ⌃9, to move between them.",
+    category: "spaces",
+    keys: [["⌃", "1–9"]],
+    src: "/releases/0.1.0/spaces.mp4",
+  },
+  {
+    id: "shift-wheel",
+    title: "Shift + wheel switches spaces",
+    line: "No trackpad? Hold Shift and flick the mouse wheel over the sidebar.",
+    body: "Hold Shift and turn a mouse wheel over the sidebar, or tilt the wheel sideways, to move to the next or previous space, with Arc’s timing: one slow notch does nothing, a flick switches. Before your first space the Library slides in.",
+    category: "spaces",
+    gem: true,
+    src: "/releases/0.1.27/wheel-spaces.mp4",
+  },
+  {
+    id: "favorites-per-space",
+    title: "Favorites for each space",
+    line: "The grid at the top can be different in every space.",
+    body: "Work and personal can each have their own favorites. Favorites show four across while there is room and drop to two, then one, as the sidebar gets narrower, the way Arc lays them out.",
+    category: "spaces",
+    src: "/releases/0.1.9/favorites-per-space.mp4",
+  },
+  {
+    id: "space-menu",
+    title: "The space menu",
+    line: "Hover a space’s name for ••• : icon, name, theme, profile, folders.",
+    body: "Hover a space’s name and Arc’s ••• appears beside it. Change the space’s icon to an emoji or a symbol, rename it in place, edit its theme colour, give it a profile or a new one, add a folder or a live folder, export the space into a folder, or delete it.",
+    category: "spaces",
+    src: "/releases/0.1.24/space-menu.mp4",
+  },
+  {
+    id: "manage-spaces",
+    title: "Every space side by side",
+    line: "Manage Spaces… lays every space out as a card you can reorder and restyle.",
+    body: "Manage Spaces… in the space menu widens the sidebar into the Library’s Spaces page: every space is a card in its own colours with its pinned and Today tabs, a brush for its theme, a handle to reorder it and its own ••• menu, and a + at the end makes a new space.",
+    category: "spaces",
+    src: "/releases/0.1.24/manage-spaces.mp4",
+  },
+  {
+    id: "drag-to-space",
+    title: "Drag a tab into another space",
+    line: "Hold a dragged tab over a space’s icon and Cra takes you there.",
+    body: "Hold a dragged tab or folder over a space’s icon at the bottom of the sidebar and Cra switches to that space, so you can drop it exactly where you want it, new spaces included. Hold it near the top or bottom of the list and the list scrolls.",
+    category: "spaces",
+    gem: true,
+    src: "/releases/0.1.6/move-between-spaces.mp4",
+  },
+  {
+    id: "move-to-space",
+    title: "Move a tab to a space and go with it",
+    line: "⌃⌘1–9 sends the tab you’re on to that space, and you with it.",
+    body: "⌃⌘1 to ⌃⌘9 move the tab you’re on to that space’s Today and take the window there with it, and so do the command bar’s Move Tab to <space> and the sidebar’s Move to ▸ <space>. A tab in a split brings its split along.",
+    category: "spaces",
+    keys: [["⌃", "⌘", "1–9"]],
+    gem: true,
+    src: "/releases/0.1.26/move-to-space.mp4",
+  },
+  {
+    id: "collapse-pinned",
+    title: "Fold away pinned tabs",
+    line: "Click a space’s name to tuck its pinned tabs out of the way.",
+    body: "Click a space’s name to fold away its pinned tabs and click again to bring them back. The pinned tab you are on stays visible.",
+    category: "spaces",
+    gem: true,
+    src: "/releases/0.1.5/collapse-pinned.mp4",
+  },
+  {
+    id: "reorder-spaces",
+    title: "Reorder spaces by dragging",
+    line: "Press a space’s icon and drag it left or right.",
+    body: "Press a space at the bottom of the sidebar and drag it left or right. The other spaces slide out of the way, and Cra remembers the new order.",
+    category: "spaces",
+    src: "/releases/0.1.13/reorder-spaces.mp4",
+  },
+  {
+    id: "hide-space-header",
+    title: "One space, no header",
+    line: "Don’t use spaces? Hide the header and it’s just your tabs.",
+    body: "If you only use one space, right-click its name and choose Hide Space Header, Arc’s option for people who don’t use spaces. The name and the space’s icon at the bottom of the sidebar go away. It’s also in Settings ▸ Tabs.",
+    category: "spaces",
+    src: "/releases/0.1.21/hide-space-header.mp4",
+  },
+  {
+    id: "library",
+    title: "Swipe into the Library",
+    line: "Downloads, your spaces and archived tabs, one swipe past your first space.",
+    body: "Swipe two fingers right past your first space and the Library slides in like another space, with Downloads, Spaces and Archived Tabs, and the sidebar widens as it comes. The Library button and ⇧⌘L open it too.",
+    category: "spaces",
+    keys: [["⇧", "⌘", "L"]],
+    src: "/releases/0.1.25/library-swipe.mp4",
+  },
+  {
+    id: "profiles",
+    title: "A profile per space",
+    line: "Keep work sign-ins and cookies apart from personal ones.",
+    body: "Settings ▸ Profiles lists your profiles and how many spaces use each. Give a space its own profile and its sign-ins, cookies and extensions stay apart from the rest.",
+    category: "spaces",
+    src: "/releases/0.1.11/profiles.png",
+  },
+
+  // Command bar
+  {
+    id: "command-bar",
+    title: "A command bar that learns",
+    line: "Tabs, archive, history and every action, ranked by what you pick.",
+    body: "⌘T searches open tabs, the archive, history, a bundled list of popular domains and every action in the app. It remembers what you pick for each query, so your choice climbs to the top next time.",
+    category: "command",
+    keys: [["⌘", "T"]],
+    src: "/releases/0.1.0/command-bar.mp4",
+  },
+  {
+    id: "site-search",
+    title: "Site Search",
+    line: "Type “youtube”, press Tab, and you’re searching YouTube.",
+    body: "Start typing a site in the command bar and press Tab to search it directly: YouTube, GitHub, Wikipedia, Google Drive, Reddit, Spotify and a dozen more. The site’s pill sits in front of the field and the suggestions take its colour.",
+    category: "command",
+    keys: [["Tab"]],
+    gem: true,
+    src: "/releases/0.1.20/site-search.mp4",
+  },
+  {
+    id: "tab-search",
+    title: "Search your tabs with %",
+    line: "Type % and Tab to search only the tabs in this space.",
+    body: "Type % in the command bar and press Tab: a Tabs pill appears and whatever you type next searches only the open tabs of the space you’re in. Return switches to the tab. Arc has no tab search, so this is built from Arc’s own scoped search.",
+    category: "command",
+    keys: [["%", "Tab"]],
+    gem: true,
+    craOnly: true,
+    src: "/releases/0.1.24/tab-search.mp4",
+  },
+  {
+    id: "background-tabs",
+    title: "Open pages in the background",
+    line: "⌘Return opens the page behind the one you’re reading.",
+    body: "Type an address or a search in the command bar or the URL editor and press ⌘Return: the page opens in a new tab at the top of Today and the tab you’re on stays in front. The bar stays open with what you typed, so each ⌘Return opens one more.",
+    category: "command",
+    keys: [["⌘", "↩"]],
+    gem: true,
+    src: "/releases/0.1.26/background-tabs.mp4",
+  },
+  {
+    id: "clear-cookies",
+    title: "Clear cookies for one site",
+    line: "Type “clear” in the command bar when a site gets stuck.",
+    body: "Type “clear” in the command bar for Clear Cache and Refresh and Clear Cookies and Refresh. Cookies are cleared for the site you’re on, then the page reloads. Both are also in the View menu.",
+    category: "command",
+    gem: true,
+    src: "/releases/0.1.21/clear-cookies.mp4",
+  },
+
+  // Tabs & folders
+  {
+    id: "today",
+    title: "Tabs that tidy themselves",
+    line: "Today tabs go to the archive after 12 hours to 30 days.",
+    body: "Pinned tabs stay; everything in Today is archived after a while you choose, from 12 hours to 30 days. Nothing is lost: archived tabs are in the Library and in the command bar, and ⌘Y shows them with your history.",
+    category: "tabs",
+    keys: [["⌘", "Y"]],
+    clip: {
+      name: "archive",
+      alt: "⌘Y slides the Library into the sidebar on Archived Tabs: Kerning – Wikipedia under Today, The Linear Method and Figma Community under Yesterday, then older days, and the pointer moves down the list",
+      width: 1100,
+      height: 700,
+      density: 1,
+    },
+  },
+  {
+    id: "peek",
+    title: "Peek",
+    line: "Shift-click any link to read it over the page, then let it go.",
+    body: "A link to another site in a favorite or pinned tab opens in a Peek, a preview window over the page, so the tab you pinned stays where it is. Shift-click opens any link in one. Click outside it or press Escape to go back, or “Open in” to keep it as a tab.",
+    category: "tabs",
+    keys: [["⇧", "click"]],
+    gem: true,
+    src: "/releases/0.1.20/peek.mp4",
+  },
+  {
+    id: "tab-switcher",
+    title: "Tab switcher",
+    line: "⌃Tab flips through your five most recent tabs, with previews.",
+    body: "Hold ⌃ and press Tab to flip through your five most recent tabs in the space, with a preview of each, like ⌘Tab for apps. Release ⌃ to switch, or press Esc to stay.",
+    category: "tabs",
+    keys: [["⌃", "Tab"]],
+    gem: true,
+    src: "/releases/0.1.11/tab-switcher.mp4",
+  },
+  {
+    id: "folder-preview",
+    title: "Folder previews",
+    line: "Hover a closed folder to search its tabs without opening it.",
+    body: "Hover a closed folder and its tabs appear beside it, newest first, with a search field. Type to narrow them down and pick one without opening the folder. Pick a tab inside a closed folder from anywhere and it shows right under the folder.",
+    category: "tabs",
+    gem: true,
+    src: "/releases/0.1.23/folder-preview.mp4",
+  },
+  {
+    id: "live-folders",
+    title: "GitHub live folders",
+    line: "A folder that fills itself with your pull requests and reviews.",
+    body: "Right-click the sidebar or the space’s name and choose New GitHub Live Folder. The folder fills itself with your open pull requests and review requests, using the GitHub account you’re signed in to in that space, and keeps them up to date.",
+    category: "tabs",
+    gem: true,
+    src: "/releases/0.1.14/live-folders.mp4",
+  },
+  {
+    id: "edit-pinned-url",
+    title: "Edit a pinned URL",
+    line: "Choose the page a pinned tab goes back to.",
+    body: "Right-click a pinned tab or a favorite and choose Edit Pinned URL… to change the address it opens. Replace Pinned URL with Current pins the page you’ve navigated to instead. A tab still on its pinned page goes to the new address, and one you’ve browsed away keeps its page.",
+    category: "tabs",
+    gem: true,
+    src: "/releases/0.1.25/edit-pinned-url.mp4",
+  },
+  {
+    id: "pinned-split",
+    title: "Pin a split view",
+    line: "Two pages side by side, pinned like one tab.",
+    body: "Drag a split view into Pinned, or press ⌘D with one of its pages open, and the whole split stays there like a pinned tab. ⌘W closes it and keeps it pinned. A split view can be a favorite too.",
+    category: "tabs",
+    keys: [["⌘", "D"]],
+    src: "/releases/0.1.21/pinned-split.mp4",
+  },
+  {
+    id: "tab-sleep",
+    title: "Sleeping tabs",
+    line: "Tabs you haven’t looked at give their memory back.",
+    body: "Settings ▸ Tabs can put tabs to sleep when you haven’t looked at them for 15 minutes to 12 hours. A sleeping tab frees its memory and reloads when you open it. Tabs playing sound, recording, in Picture in Picture or holding something you typed stay awake.",
+    category: "tabs",
+    src: "/releases/0.1.14/tab-sleep.png",
+  },
+
+  // Windows & media
+  {
+    id: "split-view",
+    title: "Split view",
+    line: "Up to four pages in one tab, side by side or stacked.",
+    body: "⌃⇧= opens another page beside the current one, up to four panes. Drag the gaps to resize, flip between side by side and stacked, and the split stays in the sidebar like any tab.",
+    category: "windows",
+    keys: [["⌃", "⇧", "="]],
+    src: "/releases/0.1.0/split-view.mp4",
+  },
+  {
+    id: "little-windows",
+    title: "Little Windows",
+    line: "Links from other apps open small; ⌘O keeps them.",
+    body: "Links from other apps open in a small window with no sidebar. Close it and the page goes to the archive; press ⌘O and it moves into a space with the page still live. ⌥⌘N opens an empty one.",
+    category: "windows",
+    keys: [["⌥", "⌘", "N"], ["⌘", "O"]],
+    src: "/releases/0.1.0/little-windows.mp4",
+  },
+  {
+    id: "air-traffic-control",
+    title: "Air Traffic Control",
+    line: "Send Meet links to your work space and everything else to a Little Window.",
+    body: "Choose where links from other apps open: send Google Meet to your work space, everything else to a Little Window. Find it in Settings ▸ Tabs ▸ Links. Your Arc routes come along when you import.",
+    category: "windows",
+    gem: true,
+    src: "/releases/0.1.10/air-traffic-control.png",
+  },
+  {
+    id: "now-playing",
+    title: "Now playing",
+    line: "Leave a tab that’s playing and its controls wait in the sidebar.",
+    body: "Leave a tab that’s playing music or a video and a card appears at the bottom of the sidebar. Hover it to see every tab that’s playing, with play and pause, previous and next track, a volume slider and, for videos, Picture in Picture.",
+    category: "windows",
+    src: "/releases/0.1.23/now-playing.mp4",
+  },
+  {
+    id: "pip",
+    title: "Picture in Picture by itself",
+    line: "Switch away from a playing video and it pops out.",
+    body: "Leave a tab with a video playing and it floats in Picture in Picture on its own, so you keep watching while you browse. Back to Tab in its controls takes you to the page it came from.",
+    category: "windows",
+    clip: {
+      name: "pip",
+      alt: "Big Buck Bunny plays in a tab; ⌃Tab switches to crabrowser.app and the video floats on in a Picture in Picture window above Cra, then ⌃Tab back puts it into its page again",
+      width: 1120,
+      height: 970,
+      density: 1,
+    },
+  },
+  {
+    id: "incognito",
+    title: "More windows, and incognito",
+    line: "⌘N for another window, ⇧⌘N for one that’s never saved.",
+    body: "⌘N opens another window on the space you’re in, and ⇧⌘N opens an incognito window whose tabs are never saved. A tab moves between windows without reloading.",
+    category: "windows",
+    keys: [["⌘", "N"], ["⇧", "⌘", "N"]],
+    src: "/releases/0.1.11/incognito.jpg",
+  },
+
+  // Look & feel
+  {
+    id: "theme-editor",
+    title: "Arc’s theme editor",
+    line: "Pick a space’s colours, gradient and grain on Arc’s colour pad.",
+    body: "A card’s brush, or Edit Theme Color… in the space menu, opens the theme editor beside the sidebar: a colour pad where the angle picks the hue and the distance the saturation, Auto, Light and Dark, one to three colours, a wave slider for the intensity and a dial for the grain.",
+    category: "look",
+    src: "/releases/0.1.24/theme-editor.mp4",
+  },
+  {
+    id: "sidebar-address-bar",
+    title: "No toolbar, unless you want one",
+    line: "The address lives in the sidebar; ⇧⌘D brings the toolbar back.",
+    body: "The toolbar above the page is off by default: the URL sits in a pill at the top of the sidebar, with back, forward and reload beside the sidebar toggle, and your pinned extensions and Copy Link in the pill. ⇧⌘D brings the toolbar back, and ⌘S hides the sidebar.",
+    category: "look",
+    keys: [["⇧", "⌘", "D"], ["⌘", "S"]],
+    src: "/releases/0.1.3/sidebar-address-bar.mp4",
+  },
+  {
+    id: "edge-to-edge",
+    title: "Pages edge to edge",
+    line: "Drop the margin and rounded card if you like a classic browser.",
+    body: "Turn on Settings ▸ Tabs ▸ Pages fill the window edge to edge and the page loses its margin and rounded card, with the sidebar shown or hidden. Only the window’s own corners stay round. It’s off by default.",
+    category: "look",
+    src: "/releases/0.1.22/edge-to-edge.jpg",
+  },
+  {
+    id: "app-icon",
+    title: "Choose Cra’s icon",
+    line: "Three icons, or drop in an image of your own.",
+    body: "Settings ▸ General ▸ App Icon has Segments, Midnight and Mono, or use an image of your own. Cra sizes it to match the other icons in the Dock, and the Dock keeps it after Cra quits.",
+    category: "look",
+    src: "/releases/0.1.15/app-icon.png",
+  },
+  {
+    id: "extension-icons",
+    title: "Quiet extension icons",
+    line: "Draw a loud extension icon in the toolbar’s ink, or swap it for a symbol.",
+    body: "Right-click a pinned extension, or use Extensions ▸ Toolbar Icons, to draw it in the toolbar’s ink, swap it for a symbol or an image of your own, or go back to the original. Badges and icons still follow what the extension sets while it runs.",
+    category: "look",
+    src: "/releases/0.1.18/extension-icons.png",
+  },
+
+  // Tools & privacy
+  {
+    id: "capture",
+    title: "Capture",
+    line: "⇧⌘2 puts the page on your clipboard, with a Save button if you want a file.",
+    body: "Capture this page, in the Site Control Center or with ⇧⌘2, puts the page on the clipboard with the screenshot sound and says “Screenshot Copied to Clipboard”, with a Save button for when you want a file.",
+    category: "tools",
+    keys: [["⇧", "⌘", "2"]],
+    gem: true,
+    src: "/releases/0.1.27/capture.mp4",
+  },
+  {
+    id: "copy-markdown",
+    title: "Copy the link as Markdown",
+    line: "⌥⇧⌘C copies [Page title](url), ready to paste.",
+    body: "⇧⌘C copies the page’s address. Add ⌥ and you get the title and the address as a Markdown link, ready for notes, issues and chats.",
+    category: "tools",
+    keys: [["⇧", "⌘", "C"], ["⌥", "⇧", "⌘", "C"]],
+    gem: true,
+    clip: {
+      name: "markdown",
+      alt: "On crabrowser.app, ⇧⌘C shows “Copied Current URL” in a toast at the top right of the page, then ⌥⇧⌘C shows “Copied URL as Markdown”",
+      width: 560,
+      height: 340,
+      density: 1,
+    },
+  },
+  {
+    id: "developer-mode",
+    title: "Developer Mode",
+    line: "The full URL and Chrome DevTools, per site.",
+    body: "⌃D turns on Developer Mode for the site you’re on: the full URL, a reload menu with Clear Cookies and Clear Cache, and Chrome DevTools with ⌥⌘I.",
+    category: "tools",
+    keys: [["⌃", "D"], ["⌥", "⌘", "I"]],
+    clip: {
+      name: "devmode",
+      alt: "On crabrowser.app, ⌃D turns the address bar purple with the full https://crabrowser.app/ address and the developer buttons, ⌥⌘I opens Chrome DevTools docked beside the page, then DevTools closes and ⌃D turns Developer Mode off",
+      width: 1100,
+      height: 700,
+      density: 1,
+    },
+  },
+  {
+    id: "context-menus",
+    title: "Shortcuts everywhere",
+    line: "Arc’s shortcuts, shown in every menu and rebindable in Settings.",
+    body: "Cra ships Arc’s keyboard shortcuts. Right-click menus on tabs, favorites, spaces and splits show each item’s shortcut, and Settings records new ones, your own from keybindings.json included.",
+    category: "tools",
+    src: "/releases/0.1.27/context-menu.png",
+  },
+  {
+    id: "downloads",
+    title: "Downloads in the Library",
+    line: "A download flies into the Library button; hover it to see your recent ones.",
+    body: "A download flies into a bin on the Library button, and hovering the button shows your recent downloads with their size, progress and speed. ⇧⌘J opens Downloads in the Library.",
+    category: "tools",
+    keys: [["⇧", "⌘", "J"]],
+    src: "/releases/0.1.11/downloads.mp4",
+  },
+  {
+    id: "find",
+    title: "Find in page, counted",
+    line: "⌘F shows which match you are on, like “2/7”.",
+    body: "The find bar shows which match you are on and how many there are, and clicking the page while it is open works as usual.",
+    category: "tools",
+    keys: [["⌘", "F"]],
+    src: "/releases/0.1.9/find-count.mp4",
+  },
+  {
+    id: "https-only",
+    title: "Always use secure connections",
+    line: "Every site over HTTPS, and a question before an insecure one.",
+    body: "Turn this on in Settings ▸ Privacy and Cra loads every site over HTTPS. When a site doesn’t support it, Cra asks before opening the insecure page. Ads and trackers are blocked by a built-in list, on by default.",
+    category: "tools",
+    src: "/releases/0.1.14/https-only.png",
+  },
+  {
+    id: "performance",
+    title: "A performance recorder on your Mac",
+    line: "See what slowed Cra down. Nothing leaves the Mac.",
+    body: "Settings ▸ Performance shows what Cra records about its own speed: freezes and what came just before them, CPU and memory per process, slow pages and crashed tabs. Help ▸ Export Diagnostics adds it when you choose to send a report.",
+    category: "tools",
+    craOnly: true,
+    src: "/releases/0.1.27/performance.png",
+  },
+  {
+    id: "import",
+    title: "Bring your Arc sidebar",
+    line: "Spaces, pinned tabs, folders, favorites and archive, imported in one go.",
+    body: "Cra imports your Arc sidebar as it is: spaces, pinned tabs, folders, favorites, the archive and your Air Traffic Control routes. Coming from somewhere else? Cra imports from Chrome, Safari, Firefox, Zen, Dia and other browsers too.",
+    category: "tools",
+    clip: {
+      name: "import",
+      alt: "Import from Arc or Dia… opens “Import now to get connected”; Arc is picked, “Select spaces to import” lists Home, Work, archived tabs and settings beside a preview, “Importing from Arc” ticks off spaces, tabs, favorites and the archive, and Cra switches to the imported Home space with its tabs in the sidebar",
+      width: 1100,
+      height: 700,
+      density: 1,
+    },
+  },
+];
+
+const media = new Map(
+  releases.flatMap((r) => r.highlights.flatMap((h) => (h.media ? [[h.media.src, { media: h.media, since: r.version }] as const] : []))),
+);
+
+export const featureList: readonly Feature[] = entries.map(({ src, clip, ...entry }) => {
+  if (clip) {
+    const { name, ...rest } = clip;
+    return { ...entry, media: { src: `/features/${name}.mp4`, poster: `/features/${name}.jpg`, ...rest }, tilePoster: `/features/${name}-tile.jpg` };
+  }
+  if (!src) return entry;
+  const found = media.get(src);
+  if (!found) throw new Error(`features.ts: no release media at ${src}`);
+  const [, version, name] = src.match(/^\/releases\/([^/]+)\/(.+)\.mp4$/) ?? [];
+  return { ...entry, ...found, ...(name ? { tilePoster: `/features/${version}-${name}.jpg` } : {}) };
+});
+
+/**
+ * Tile posters in public/features/ are made from the clips with
+ *   ffmpeg -ss <65% of duration> -i <clip> -frames:v 1 -vf "scale='min(760,iw)':-2" -q:v 4 public/features/<version>-<name>.jpg
+ */
+
+/** The tour at the top of the page, played in this order. */
+export const tour: readonly string[] = ["spaces", "command-bar", "split-view", "little-windows", "peek"];
+
+export const featuresPage = {
+  eyebrow: "Feature wall",
+  title: "Everything Cra can do",
+  lede: "Most people used a fraction of Arc. Here is the rest, every clip recorded in Cra itself. Hover a tile to play it, click to read more.",
+  tourHeading: "Start here",
+  wallHeading: "And everything else",
+  gemsLabel: "Hidden gems",
+  gemsHint: "Things most Arc users never found",
+  allLabel: "Everything",
+} as const;
