@@ -362,8 +362,9 @@ export const releases: readonly Release[] = [
           src: "/releases/0.1.24/tab-search.mp4",
           poster: "/releases/0.1.24/tab-search.jpg",
           alt: "The command bar opens over crabrowser.app; typing % shows Search Tabs with a Tab key hint, pressing Tab turns it into a Tabs pill listing the space's open tabs, typing in narrows them to Instrument Serif, Linear, Hacker News, Changelog and Wikipedia, each marked Switch to Tab, and Escape returns the bar to its plain search",
-          width: 1520,
-          height: 722,
+          width: 1100,
+          height: 700,
+          density: 1,
         },
       },
       {
@@ -573,9 +574,10 @@ export const releases: readonly Release[] = [
         media: {
           src: "/releases/0.1.21/clear-cookies.mp4",
           poster: "/releases/0.1.21/clear-cookies.jpg",
-          alt: "Typing “clear” in the command bar lists Clear Cache and Refresh and Clear Cookies and Refresh; “clear cook” puts Clear Cookies first and Return reloads the page",
-          width: 1520,
-          height: 968,
+          alt: "Typing “clear” in the command bar lists Clear Cache and Refresh, Clear Cookies and Refresh and Clear Today; “clear cook” puts Clear Cookies and Refresh first and Return reloads the page",
+          width: 1100,
+          height: 700,
+          density: 1,
         },
       },
       {
@@ -644,9 +646,10 @@ export const releases: readonly Release[] = [
         media: {
           src: "/releases/0.1.20/site-search.mp4",
           poster: "/releases/0.1.20/site-search.jpg",
-          alt: "Typing “you” in the command bar offers Search YouTube; Tab turns it into a red YouTube pill and the search “lofi mix” is typed after it",
-          width: 1520,
-          height: 968,
+          alt: "Typing “yout” in the command bar completes youtube.com and offers Search YouTube with a Tab key hint; Tab turns it into a red YouTube pill and the search “lofi mix” is typed after it",
+          width: 1100,
+          height: 700,
+          density: 1,
         },
       },
       {
@@ -1414,9 +1417,10 @@ export const releases: readonly Release[] = [
         media: {
           src: "/releases/0.1.4/command-bar-arrows.mp4",
           poster: "/releases/0.1.4/command-bar-arrows.jpg",
-          alt: "Arrowing through command bar results fills the field with each row’s address",
-          width: 1520,
-          height: 968,
+          alt: "⌘T opens the command bar with five recent pages; the down arrow moves through Apple, Hypertext, Color theory and Notion, filling the field with each one’s address, the up arrow goes back to Color theory, and Escape closes the bar",
+          width: 1100,
+          height: 700,
+          density: 1,
         },
       },
     ],
@@ -1535,7 +1539,7 @@ export const releases: readonly Release[] = [
         media: {
           src: "/releases/0.1.0/command-bar.mp4",
           poster: "/releases/0.1.0/command-bar.jpg",
-          alt: "Typing “web” in the command bar, arrowing through the results and switching to a tab in another space",
+          alt: "⌘T opens the command bar over crabrowser.app; typing “web b” keeps five rows: the search, Web browser marked Switch to Tab, Arc (web browser) in the Reading space and two search suggestions. The arrows fill the field with each row’s address, and Return on Arc (web browser) switches to the Reading space",
           width: 1520,
           height: 968,
         },
