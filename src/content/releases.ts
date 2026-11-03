@@ -34,7 +34,7 @@ export const releases: readonly Release[] = [
     date: "2026-11-03",
     title: "Pinned tabs and closing like Arc, notifications, Arc’s loading bar",
     summary:
-      "A pinned tab that leaves its page now shows Arc’s slash and goes back with a click on its icon, and every close button, ⌘W and split behaves the way Arc’s do. Sites can ask to send notifications, a loading bar runs at the top of the window, tabs rest the way Arc lets them, and an Arc import keeps each space on its own profile. Thank you, Wladimir, Anoninz and Toji Fushiguro for the reports, and Kevin McKelvin for the loading bar.",
+      "A pinned tab that leaves its page now shows Arc’s slash and goes back with a click on its icon, and every close button, ⌘W and split behaves the way Arc’s do. Sites can ask to send notifications, a loading bar runs at the top of the window, tabs rest the way Arc lets them, and an Arc import keeps each space on its own profile. Thank you, Wladimir, Anoninz and Abhi Kanani for the reports, and Kevin McKelvin for the loading bar.",
     highlights: [
       {
         title: "Pinned tabs that keep their page",
@@ -64,7 +64,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Site scopes that bounce and glow",
-        body: "Tab into a site’s search in the command bar and the bar bounces with Arc’s glow behind it. ⌥Return opens a suggestion as a split, the search engines are Chromium’s own (keywords included, editable in Settings), ⌘ over New Tab offers to paste and go, and ⇧⌘⌫ opens Clear Browsing Data, which now also clears archive entries in its range. Asked for by Toji Fushiguro on X.",
+        body: "Tab into a site’s search in the command bar and the bar bounces with Arc’s glow behind it. ⌥Return opens a suggestion as a split, the search engines are Chromium’s own (keywords included, editable in Settings), ⌘ over New Tab offers to paste and go, and ⇧⌘⌫ opens Clear Browsing Data, which now also clears archive entries in its range. Asked for by Abhi Kanani on X.",
         media: {
           src: "/releases/0.1.28/scope-glow.mp4",
           poster: "/releases/0.1.28/scope-glow.jpg",
@@ -75,7 +75,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Folders that open on a hinge",
-        body: "Folder icons open and close on Arc’s hinge as their tabs show and hide. Asked for by Toji Fushiguro on X.",
+        body: "Folder icons open and close on Arc’s hinge as their tabs show and hide. Asked for by Abhi Kanani on X.",
         media: {
           src: "/releases/0.1.28/folder-hinge.mp4",
           poster: "/releases/0.1.28/folder-hinge.jpg",
@@ -130,8 +130,8 @@ export const releases: readonly Release[] = [
         "A loading bar at the top middle of the window (#130, Kevin McKelvin)",
         "Settings ▸ Privacy ▸ Secure DNS (#133, Wladimir)",
         "Settings ▸ Profiles ▸ Rebuild from Arc… (#131, Wladimir)",
-        "⌥Return opens a command bar suggestion as a split (Toji Fushiguro)",
-        "⌘ + New Tab pastes and goes; ⇧⌘⌫ opens Clear Browsing Data (Toji Fushiguro)",
+        "⌥Return opens a command bar suggestion as a split (Abhi Kanani)",
+        "⌘ + New Tab pastes and goes; ⇧⌘⌫ opens Clear Browsing Data (Abhi Kanani)",
         "The tab a Peek came from shows the peeked page’s icon (#139, Wladimir)",
       ],
       changed: [
@@ -140,9 +140,9 @@ export const releases: readonly Release[] = [
         "Only developer-mode sites and pull requests show a line under the tab’s name (#139, Wladimir)",
         "Rows sit 8 pt from the sidebar edge and nested rows step 16 pt, as in Arc (#139, Wladimir)",
         "A typed address on another site opens a new tab from a pinned tab; Peek opens for links to another host (#139, Wladimir)",
-        "The command bar bounces and glows when you Tab into a site’s search (Toji Fushiguro)",
-        "Search engines are Chromium’s, keywords included (Toji Fushiguro)",
-        "Folder icons open on Arc’s hinge (Toji Fushiguro)",
+        "The command bar bounces and glows when you Tab into a site’s search (Abhi Kanani)",
+        "Search engines are Chromium’s, keywords included (Abhi Kanani)",
+        "Folder icons open on Arc’s hinge (Abhi Kanani)",
         "An Arc import keeps each space on its own profile (#131, Wladimir)",
         "Tabs freeze after 30 minutes and sleep after 4 hours, the 10 most recent never; the setting is gone (#136, Wladimir)",
         "Picked tabs dragged to another space all move",
@@ -156,7 +156,7 @@ export const releases: readonly Release[] = [
         "The fullscreen sidebar could rest too dark after a swipe (#132, Wladimir)",
         "The performance recorder split one wake into several passes and could hang on a real freeze (#135, Wladimir)",
         "Little Windows blocked notifications for a site without asking (#137, Anoninz)",
-        "Clear Browsing Data kept archive entries from the cleared range (Toji Fushiguro)",
+        "Clear Browsing Data kept archive entries from the cleared range (Abhi Kanani)",
         "Closing a pinned tab kept the last page’s name (#139, Wladimir)",
       ],
     },
@@ -166,7 +166,7 @@ export const releases: readonly Release[] = [
     date: "2026-11-02",
     title: "Arc’s Capture, live extension icons and Shift + wheel spaces",
     summary:
-      "Capture puts the page on the clipboard with Arc’s Save toast, extension buttons follow their icon and badge as they change, and Shift + a mouse wheel over the sidebar switches spaces. ⌘W picks the next tab the way Arc does, context menus show their shortcuts, a Little Window’s page goes to any space with ⌃⌘1–9, and allowing the camera on Google Meet no longer crashes Cra. Thank you, Wladimir, Anoninz, yrshkd and Toji Fushiguro for the reports, and Quinn Battersby for the YouTube fix.",
+      "Capture puts the page on the clipboard with Arc’s Save toast, extension buttons follow their icon and badge as they change, and Shift + a mouse wheel over the sidebar switches spaces. ⌘W picks the next tab the way Arc does, context menus show their shortcuts, a Little Window’s page goes to any space with ⌃⌘1–9, and allowing the camera on Google Meet no longer crashes Cra. Thank you, Wladimir, Anoninz, yrshkd and Abhi Kanani for the reports, and Quinn Battersby for the YouTube fix.",
     highlights: [
       {
         title: "Capture like Arc",
@@ -231,7 +231,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes from your reports",
-        body: "Allowing camera and microphone on Google Meet crashed Cra when macOS hadn’t given it access yet (#111, reported by yrshkd). ⌃Tab no longer lists closed pinned tabs, Return on a completed address switches to its open tab, Settings ▸ Privacy ▸ Clear Browsing Data also clears the command bar’s history, and a playing video goes to Picture in Picture when its window is covered (reported by Toji Fushiguro on X). A fresh YouTube tab in Theater mode opens at the top of the page (thank you, Quinn Battersby).",
+        body: "Allowing camera and microphone on Google Meet crashed Cra when macOS hadn’t given it access yet (#111, reported by yrshkd). ⌃Tab no longer lists closed pinned tabs, Return on a completed address switches to its open tab, Settings ▸ Privacy ▸ Clear Browsing Data also clears the command bar’s history, and a playing video goes to Picture in Picture when its window is covered (reported by Abhi Kanani on X). A fresh YouTube tab in Theater mode opens at the top of the page (thank you, Quinn Battersby).",
       },
     ],
     changes: {
@@ -252,8 +252,8 @@ export const releases: readonly Release[] = [
         "Capture no longer saves to Downloads or opens Finder; use Save on the toast (#90, Wladimir)",
         "Share keeps the Site Control Center open, and the lock badge shows the certificate (#90, Wladimir)",
         "An extension’s options page opens in a space on the profile that asked for it (#107, Wladimir)",
-        "Settings ▸ Privacy ▸ Clear Browsing Data opens Chrome’s dialog, which also clears the command bar’s history (Toji Fushiguro)",
-        "A playing video goes to Picture in Picture when its window is covered (Toji Fushiguro)",
+        "Settings ▸ Privacy ▸ Clear Browsing Data opens Chrome’s dialog, which also clears the command bar’s history (Abhi Kanani)",
+        "A playing video goes to Picture in Picture when its window is covered (Abhi Kanani)",
         "Pinned extension buttons are 16 pt and have no tooltip, as in Arc (#106, Wladimir)",
         "Chromium engine build cef-156.0.15-codecs7",
       ],
@@ -261,9 +261,9 @@ export const releases: readonly Release[] = [
         "Allowing camera and microphone on Google Meet crashed Cra (#111, yrshkd)",
         "Capture this page saved a blank image on other displays or behind other windows (#90, Wladimir)",
         "The toolbar could build once with the previous tab’s colour and buttons on a tab switch (#84, Wladimir)",
-        "⌃Tab listed closed pinned tabs (Toji Fushiguro)",
-        "Return on an address completed from an open tab opened a new tab instead of switching (Toji Fushiguro)",
-        "With Today empty, a gap stayed between the pinned tabs and New Tab (Toji Fushiguro)",
+        "⌃Tab listed closed pinned tabs (Abhi Kanani)",
+        "Return on an address completed from an open tab opened a new tab instead of switching (Abhi Kanani)",
+        "With Today empty, a gap stayed between the pinned tabs and New Tab (Abhi Kanani)",
         "A space that opened collapsed pointed its header chevron down",
         "A fresh YouTube tab in Theater mode opened partway down the page (#126, Quinn Battersby)",
         "An extension page restored at launch showed Chromium’s error page",
