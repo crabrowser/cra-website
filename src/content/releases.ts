@@ -30,6 +30,122 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.30",
+    date: "2026-11-04",
+    title: "Capture like Arc, favorites you drag into place, Arc’s colour picker",
+    summary:
+      "⇧⌘2 now opens Arc’s Capture: click an element or drag a region, then copy, save or send it. Favorites move aside live as you drag one, the space colour editor uses Arc’s own presets everywhere, and a split’s focused pane gets Arc’s ring and full bar. Little Windows keep the sign-ins of the profile they show, and tabs use 37 % less memory at 20 tabs. Thank you, Anoninz, Wladimir, Vidhanth and yrshkd for the issues, and Haseeb Rizvi, Marc-André Julien and Abhi Kanani for the reports on X.",
+    highlights: [
+      {
+        title: "Capture, as in Arc",
+        body: "⇧⌘2, or the camera in the Site Control Center, greys the page and rings the element under the pointer. Click to take that element or drag to take a region, then Copy, Save…, Send via iMessage… or Retake from the menu beside it; ⌘C and ⌘S work too, and Esc leaves. Asked for by Haseeb Rizvi on X.",
+        media: {
+          src: "/releases/0.1.30/capture.mp4",
+          poster: "/releases/0.1.30/capture.jpg",
+          alt: "On crabrowser.app ⇧⌘2 greys the page and shows Click or drag to capture a portion of this page; the ring follows the pointer onto the window picture in the page, then a drag across it keeps that region in colour and a menu with Copy, Save…, Send via iMessage… and Retake opens beside it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Drag favorites into place",
+        body: "Drag a favorite and the others slide aside to open a slot under the pointer; let go and it lands there, across rows too. A tab dragged in from the list opens a slot the same way, and a new row when it needs one. Reported by yrshkd in #176.",
+        media: {
+          src: "/releases/0.1.30/favorites-reorder.mp4",
+          poster: "/releases/0.1.30/favorites-reorder.jpg",
+          alt: "In the Studio favorites grid the GitHub tile is picked up; Figma, Linear and Notion close up behind it, and as it moves down to the second row the tiles slide aside to open a slot, where it lands",
+          width: 512,
+          height: 316,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Arc’s colour picker, everywhere",
+        body: "Edit Space shows the same editor as Edit Theme Color…, with Arc’s own preset colours on five pages, one to three colours, Auto, Light or Dark, the grain and the intensity. A new space starts on one colour. Every change shows in the sidebar at once and is written when you save; Cancel puts the old colours back. Planned with Wladimir in #170.",
+        media: {
+          src: "/releases/0.1.30/space-colour.mp4",
+          poster: "/releases/0.1.30/space-colour.jpg",
+          alt: "The Edit Space sheet for Studio: a click on a red preset turns the whole sidebar and the preview card red, a blue preset turns them blue, and + adds a second colour to the pad",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Split panes like Arc’s",
+        body: "The focused pane of a split carries ← → ↻, the address, its pinned extensions, the Site Control Center and the split options, inside Arc’s ring; the others show their full bar while the pointer is over it. A narrow pane drops its controls in Arc’s order, the bars stay with the toolbar hidden, and the panes cast Arc’s shadow. Reported by Wladimir in #178.",
+        media: {
+          src: "/releases/0.1.30/split-focus.mp4",
+          poster: "/releases/0.1.30/split-focus.jpg",
+          alt: "A split of a Wikipedia page and Linear’s changelog: clicking into each pane in turn moves a thin ring to it and gives its bar the reload button",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Little Windows keep their sign-ins",
+        body: "A Little Window opens in the profile of the space you used last and keeps it, with that profile’s sign-ins, as Little Arc does. Once you have more than one profile, its address shows the profile; click it to load the page in another one. A Peek uses its tab’s profile, and links from a Little Window stay in its profile. Reported by Anoninz in #172.",
+        media: {
+          src: "/releases/0.1.30/little-window-profile.png",
+          alt: "A Little Window on Wikipedia’s Web browser article; in its address pill a Work chip with the profile smiley and a chevron, and on the right Open in Studio ⌘O",
+          width: 1520,
+          height: 1014,
+        },
+      },
+      {
+        title: "37 % less memory at 20 tabs",
+        body: "Every tab used to preload a hidden address-bar popup from Chrome that Cra never shows. It’s gone: 20 tabs went from about 2 GB to 1.3 GB on the same pages, and the graphics process from 872 to 377 MB. Extension popups still open as before.",
+      },
+      {
+        title: "Menus that follow macOS",
+        body: "Right-click menus, sheets, alerts, popovers and the Site Control Center now follow macOS’s light or dark, as Arc’s do, instead of turning white over a light space on a dark Mac. A one-colour theme keeps its look when macOS switches. Reported by Wladimir in #171.",
+      },
+      {
+        title: "Pinned extensions that leave room for the address",
+        body: "With the toolbar hidden, pinned extensions stay in the sidebar’s address while it still has room, and move to their own row of tiles above the favorites when there are more, as in Arc. With the toolbar on, a narrow window hides pins from the front until the address fits. Reported by Marc-André Julien on X.",
+      },
+      {
+        title: "Your keyboard and your language",
+        body: "Shortcuts turned on in macOS’s Keyboard settings, such as ⌘Space to switch input sources, now work while a page has focus (#174). Cra’s Chromium takes your macOS language the way Chrome and Arc do, so speech without a set language gets a matching voice (#167). Both reported by Anoninz.",
+      },
+      {
+        title: "For tools and contributors",
+        body: "cra://open takes space=<id>, so a browser picker can send a link to a given space and its profile, in a Little Window too (#168, Vidhanth). The repository has a justfile: `just` lists every development script, one recipe each (#169, Wladimir).",
+      },
+      {
+        title: "Fixes from your reports",
+        body: "Shift + wheel pages spaces the same way as Arc with natural scrolling on (#93, Anoninz). Restoring a window from the Dock no longer flashes the sidebar matte or sharp before it lands (#156, Wladimir). From Abhi Kanani on X: the command bar follows the space’s light or dark and keeps its glow on the bar near the top of the screen, open folders on dark themes are opaque like Arc’s, Picture in Picture can be thrown into a corner with two fingers, and a split of a pinned tab playing a video puts that tab to sleep instead of into Picture in Picture.",
+      },
+    ],
+    changes: {
+      added: [
+        "Capture: ⇧⌘2 or the Site Control Center’s camera, click an element or drag a region, then copy, save or send it (Haseeb Rizvi)",
+        "A profile chip in a Little Window’s address to show and change its profile (#172, Anoninz)",
+        "cra://open?space=<id> opens a link in that space, and little=1 in its profile (#168, Vidhanth)",
+        "Two fingers throw Picture in Picture into a screen corner (Abhi Kanani)",
+        "A justfile with one recipe per development script (#169, Wladimir)",
+      ],
+      changed: [
+        "Favorites reorder by dragging, with the tiles moving aside live (#176, yrshkd)",
+        "Edit Space uses Arc’s colour editor and presets; a new space starts on one colour; changes preview live and are written on Save (#170, Wladimir)",
+        "Split panes: the focused pane has the full bar and Arc’s ring, the others show it on hover, bars stay with the toolbar hidden, panes cast Arc’s shadow (#178, Wladimir)",
+        "Little Windows open in the profile of the space used last and keep it; Peeks use their tab’s profile (#172, Anoninz)",
+        "Menus, sheets, alerts, popovers and the Site Control Center follow macOS’s appearance (#171, Wladimir)",
+        "Pinned extensions move to a row above the favorites when the sidebar’s address runs out of room (Marc-André Julien)",
+        "Chromium’s language follows macOS (#167, Anoninz)",
+        "The command bar follows the space’s light or dark (Abhi Kanani)",
+        "Folders take Arc’s opaque palette tones on dark themes (Abhi Kanani)",
+        "A split of a pinned tab playing a video puts the pinned tab to sleep (Abhi Kanani)",
+        "Tabs no longer preload Chrome’s hidden address-bar popup: 37 % less memory at 20 tabs",
+      ],
+      fixed: [
+        "macOS keyboard shortcuts such as ⌘Space work while a page has focus (#174, Anoninz)",
+        "Shift + wheel pages spaces the right way with natural scrolling (#93, Anoninz)",
+        "No matte or sharp sidebar flash while a window comes back from the Dock (#156, Wladimir)",
+        "The command bar’s glow stays on the bar near the top of the screen (Abhi Kanani)",
+      ],
+    },
+  },
+  {
     version: "0.1.29",
     date: "2026-11-04",
     title: "Peek like Arc’s, space themes with a light and a dark half, Arc’s space tooltip",

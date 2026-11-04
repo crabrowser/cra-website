@@ -423,12 +423,12 @@ const entries: readonly Entry[] = [
   {
     id: "capture",
     title: "Capture",
-    line: "⇧⌘2 puts the page on your clipboard, with a Save button if you want a file.",
-    body: "Capture this page, in the Site Control Center or with ⇧⌘2, puts the page on the clipboard with the screenshot sound and says “Screenshot Copied to Clipboard”, with a Save button for when you want a file.",
+    line: "⇧⌘2, then click an element or drag a region to copy, save or send it.",
+    body: "⇧⌘2, or the camera in the Site Control Center, greys the page and rings the element under the pointer, as Arc’s Capture does. Click to take that element or drag to take a region, then Copy, Save…, Send via iMessage… or Retake from the menu beside it. ⌘C and ⌘S work there too, and Esc leaves.",
     category: "tools",
     keys: [["⇧", "⌘", "2"]],
     gem: true,
-    src: "/releases/0.1.27/capture.mp4",
+    src: "/releases/0.1.30/capture.mp4",
   },
   {
     id: "copy-markdown",
