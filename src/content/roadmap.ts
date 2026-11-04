@@ -43,6 +43,7 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "next", title: "Notes", body: "Arc’s notes: a quick page of text that lives in the sidebar next to your tabs." },
   { status: "next", title: "Media in the Library", body: "The Library page Arc keeps for images and videos you’ve downloaded or captured." },
   { status: "later", title: "Homebrew", body: "brew install --cask cra." },
+  { status: "later", title: "Tidy Tabs", body: "Arc’s Tidy button: once Today holds more than four tabs, one click sorts them into folders of related tabs. Arc asks an AI model; Cra would group by site and by the tabs you opened together, on your Mac, with no AI." },
   { status: "later", title: "Intel builds", body: "The build script pins Apple silicon today." },
   { status: "next", title: "Passkeys in iCloud Keychain", body: "Use the passkeys you already keep in iCloud Keychain. Waiting on Apple, which grants that permission to each browser." },
   { status: "next", title: "Fingerprinting protection", body: "Make it harder for sites to recognise you from your browser’s quirks when cookies are blocked." },
