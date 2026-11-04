@@ -30,6 +30,122 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.29",
+    date: "2026-11-04",
+    title: "Peek like Arc’s, space themes with a light and a dark half, Arc’s space tooltip",
+    summary:
+      "Peek is now Arc’s card, with its own bar and Close, Expand and Add To Split beside it, and it moves the way Arc’s does. Spaces on Auto get a light and a dark half that follow macOS, favorites can be shared by every space on a profile, and a space can change profile the way Arc does it. Thank you, Wladimir and neolytic for the issues, and Abhi Kanani for the reports on X.",
+    highlights: [
+      {
+        title: "Peek, built like Arc’s",
+        body: "Shift-click a link, or click a link to another site in a pinned tab or favorite, and it opens in a card over the page: its own bar with back, forward and the address, and Close, Expand and Add To Split beside it. The page behind dims, and the card grows in and out on Arc’s own curves. Links inside the Peek stay in it, ⇧⌘T brings back a Peek you just closed, and Add To Split from a pinned tab makes a new split in Today and leaves the pinned tab where it is. Reported by Abhi Kanani on X.",
+        media: {
+          src: "/releases/0.1.29/peek.mp4",
+          poster: "/releases/0.1.29/peek.jpg",
+          alt: "In the Studio space a Shift-click on Features in crabrowser.app’s menu opens the page in a card over the dimmed page: it grows in from the whole page area, with its own bar and Close, Expand and Add To Split buttons beside it; ⌘W sends it back out",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Space themes with a light and a dark half",
+        body: "A space set to Auto has a light half and a dark half and shows the one macOS asks for, switching live, as Arc’s Auto themes do. An Arc import keeps both halves, and Dark gives a dark tint of your colours instead of the raw colour. Asked for by neolytic in #155.",
+        media: {
+          src: "/releases/0.1.29/theme-halves.mp4",
+          poster: "/releases/0.1.29/theme-halves.jpg",
+          alt: "The Studio space is on Auto: its sidebar shows the dark half, navy, and when macOS switches to light it turns to the light half, lavender to pink, while the page stays as it is",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s space tooltip",
+        body: "Hover a space in the dock to see its profile and its ⌃ shortcut, in the space’s own colours. Every tooltip in a window now takes the focused space’s tones. Reported by Wladimir in #152.",
+        media: {
+          src: "/releases/0.1.29/space-tooltip.mp4",
+          poster: "/releases/0.1.29/space-tooltip.jpg",
+          alt: "The pointer moves along the space dock at the bottom of the sidebar; above each icon a tooltip shows the space’s name, a Default profile pill with Arc’s smiley, and its ⌃ shortcut, in the space’s own colours",
+          width: 600,
+          height: 480,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Drag to add Favorites",
+        body: "A space with no favorites shows Arc’s card where the tiles go. Drop a tab on it and it becomes the first favorite; the ✕ hides the card for that space. Reported by Wladimir in #157.",
+        media: {
+          src: "/releases/0.1.29/drag-to-favorites.mp4",
+          poster: "/releases/0.1.29/drag-to-favorites.jpg",
+          alt: "The Weekend space has no favorites, so a dashed card reads Drag to add Favorites; the Faroe Islands tab is dragged from Today onto it and becomes the first favorite in its place",
+          width: 600,
+          height: 640,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Favorites shared by a profile",
+        body: "Settings ▸ Tabs ▸ Spaces ▸ Share Favorites across Spaces with the same profile gives every space on a profile one list of favorites, exactly as Arc keeps them. It’s off by default, so favorites stay per space until you turn it on. Asked for by neolytic in #154.",
+      },
+      {
+        title: "Profiles the way Arc does them",
+        body: "A space’s sign-ins belong to its profile, as in Arc. New Space now starts on the profile of the space you’re in, Spaces ▸ Change Profile moves a space to another profile, and a new profile asks “Which Spaces should use this Profile?”.",
+        media: {
+          src: "/releases/0.1.29/change-profile.png",
+          alt: "The Change Studio’s Profile dialog over the window: the space’s icon with a profile badge, a note that each profile has different browser data, a Default profile pill, and Cancel and Change Profile buttons",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A Share button on the copy toast",
+        body: "“Copied Current URL” has Arc’s Share button, in windows and Little Windows, and ⇧⌘C in a Little Window now shows the toast too. Reported by Abhi Kanani on X.",
+        media: {
+          src: "/releases/0.1.29/copy-share.mp4",
+          poster: "/releases/0.1.29/copy-share.jpg",
+          alt: "⇧⌘C on a Wikipedia page: a green Copied Current URL toast appears at the top right of the page with a Share button at its end",
+          width: 1100,
+          height: 420,
+        },
+      },
+      {
+        title: "Tab sleeping you can tune",
+        body: "Settings ▸ Tabs ▸ Tab Cleanup has “Force tabs out of memory after:” (on at 4 hours, as before) and “Force tabs out of memory when the Mac is short of memory” (off). A sleeping tab now keeps its history and scroll position, and a tab in a call stays awake. Designed with Wladimir in #153.",
+      },
+      {
+        title: "Fixes from your reports",
+        body: "With macOS’s Reduce transparency on, the sidebar is one flat colour like Arc’s instead of blurring and stepping on activation (#156, Wladimir; the blur dropping on activation without it is still open). Closing Picture in Picture with its ✕ pauses the video, the command bar’s glow stays on the bar, and Shift-click in a Little Window opens the link there, as in Little Arc (Abhi Kanani on X).",
+      },
+    ],
+    changes: {
+      added: [
+        "Peek as a card with its own bar and Close, Expand and Add To Split (Abhi Kanani)",
+        "⇧⌘T right after closing a Peek brings it back",
+        "Space themes on Auto have a light and a dark half that follow macOS (#155, neolytic)",
+        "Share Favorites across Spaces with the same profile, off by default (#154, neolytic)",
+        "Arc’s “Drag to add Favorites” card in a space with no favorites (#157, Wladimir)",
+        "Spaces ▸ Change Profile and “Which Spaces should use this Profile?”",
+        "A Share button on the “Copied Current URL” toast (Abhi Kanani)",
+        "Settings ▸ Tabs ▸ Tab Cleanup: force tabs out of memory after a time, or when the Mac is short of memory (#153, Wladimir)",
+      ],
+      changed: [
+        "Peek opens and closes on Arc’s curves, drawn on Core Animation (Abhi Kanani)",
+        "A same-site link that opens a new tab, and window.open, peek from a pinned tab, as in Arc",
+        "Add To Split from a pinned tab makes a new split in Today and leaves the pinned tab alone",
+        "The space tooltip shows the space’s profile and ⌃ keys; every tooltip takes the space’s tones (#152, Wladimir)",
+        "New Space starts on the focused space’s profile",
+        "A sleeping tab keeps its history and scroll position; a tab in a call stays awake (#153, Wladimir)",
+        "The sidebar follows Reduce transparency like Arc (#156, Wladimir)",
+        "Shift-click in a Little Window opens the link there; ⇧⌘C shows the toast (Abhi Kanani)",
+        "Chromium engine build cef-156.0.15-codecs11",
+      ],
+      fixed: [
+        "Closing Picture in Picture with its ✕ pauses the video (Abhi Kanani)",
+        "The command bar’s glow stays on the bar after Tab empties the list (Abhi Kanani)",
+        "One sidebar refresh per theme change instead of three (#156, Wladimir)",
+      ],
+    },
+  },
+  {
     version: "0.1.28",
     date: "2026-11-03",
     title: "Pinned tabs and closing like Arc, notifications, Arc’s loading bar",
