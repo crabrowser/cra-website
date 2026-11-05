@@ -91,6 +91,20 @@ export const guides: readonly Guide[] = [
       "To use an extension you built or downloaded, choose Settings → Extensions → Add Unpacked Extension and pick the folder that holds manifest.json.",
       "Extensions you have in Chrome, Brave, Edge or another Chromium browser can come along when you import.",
       "Run an extension from the menu, or pin it so its icon sits in the toolbar. Removing one is in Settings → Extensions. Extensions load when Cra starts.",
+      "An extension that opens a side panel, such as MetaMask, shows it beside the page. Drag its edge to resize it; its ✕ or the extension’s button closes it.",
+    ],
+  },
+  {
+    slug: "protected-media",
+    title: "Spotify, Netflix and other protected media",
+    summary: "Why some services play in Safari’s engine inside Cra.",
+    steps: [
+      "Spotify, Netflix, Disney+, Prime Video, Max, Hulu, Apple TV, Apple Music and other services protect their media with DRM. Their licence servers refuse Chromium browsers that lack Google’s Verified Media Path certificate, which is paid and which Cra doesn’t have, so in Cra’s Chromium they skip tracks or show errors such as Disney+’s error 83.",
+      "So their players open in Safari’s engine (WebKit) inside Cra, where Apple’s FairPlay plays them. The page sits in your tab, split view, Little Window and Picture in Picture like any other. Everything else stays in Chromium.",
+      "The first time a service plays, a note says so; Why? opens the Site Control Center, which shows a Protected Media card for the page.",
+      "What’s different on those pages: you sign in to each service once more, because Safari’s engine keeps its own cookies (one store per profile); Chrome extensions, including password managers’ autofill, don’t run there; Develop → Developer Tools opens Web Inspector; and a video goes full screen the way it does in Safari.",
+      "Another site that asks for DRM gets a Safari’s Engine switch in its Site Control Center. Turn it on and the site plays in Safari’s engine from then on; turn it off on a listed service to take it back to Chromium.",
+      "Nothing about this leaves your Mac: FairPlay comes with macOS, and Cra sends nothing to anyone to make it work.",
     ],
   },
   {

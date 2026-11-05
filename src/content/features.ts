@@ -293,6 +293,23 @@ const entries: readonly Entry[] = [
     src: "/releases/0.1.21/pinned-split.mp4",
   },
   {
+    id: "tidy-tabs",
+    title: "Tidy Tabs",
+    line: "One click sorts Today into named groups, on your Mac’s own Apple Intelligence.",
+    body: "Hover the Today divider once it holds six tabs and Tidy appears beside Clear, as in Arc Max. The Mac’s own model sorts the loose tabs under named groups, and ⌘Z undoes it. Settings ▸ Max also has Tidy Tab Titles, which gives a tab you pin a short name, and Tidy Downloads, which gives a finished download a readable one. Nothing leaves the Mac, and the features show only with Apple Intelligence on.",
+    category: "tabs",
+    gem: true,
+    src: "/releases/0.1.31/tidy-tabs.mp4",
+  },
+  {
+    id: "background-links",
+    title: "Links in background tabs",
+    line: "Open Link in New Tab can leave you on the page you’re reading.",
+    body: "Turn on Settings ▸ Tabs ▸ “Open links in new tabs in the background” and a page’s Open Link in New Tab adds the tab to the sidebar while you stay on the page, scroll and focus kept. The menu’s second item becomes Open Link in Foreground Tab. ⌘-click always opens in the background, ⇧⌘-click always switches.",
+    category: "tabs",
+    src: "/releases/0.1.31/background-links.mp4",
+  },
+  {
     id: "tab-sleep",
     title: "Sleeping tabs",
     line: "Tabs you haven’t looked at stop working and give their memory back, like in Arc.",
@@ -335,6 +352,14 @@ const entries: readonly Entry[] = [
     body: "Leave a tab that’s playing music or a video and a card appears at the bottom of the sidebar. Hover it to see every tab that’s playing, with play and pause, previous and next track, a volume slider and, for videos, Picture in Picture.",
     category: "windows",
     src: "/releases/0.1.23/now-playing.mp4",
+  },
+  {
+    id: "protected-media",
+    title: "Spotify, Netflix and Disney+",
+    line: "DRM services play in Safari’s engine inside Cra, with Apple’s FairPlay.",
+    body: "The big streaming services refuse Chromium browsers without Google’s paid Verified Media Path certificate. Cra opens their players in Safari’s engine instead, where FairPlay plays them, in a tab, split view, Little Window or Picture in Picture. Any other site that asks for DRM gets a Safari’s Engine switch in the Site Control Center.",
+    category: "windows",
+    src: "/releases/0.1.31/protected-media.mp4",
   },
   {
     id: "pip",
@@ -460,6 +485,14 @@ const entries: readonly Entry[] = [
       height: 700,
       density: 1,
     },
+  },
+  {
+    id: "side-panels",
+    title: "Extension side panels",
+    line: "MetaMask and other side-panel extensions open beside the page.",
+    body: "An extension that uses Chrome’s side panel, such as MetaMask, opens it in a card to the right of the page: one per window, kept across tab switches, resizable, with a close button. Arc never showed these, so MetaMask’s button did nothing there.",
+    category: "tools",
+    craOnly: true,
   },
   {
     id: "context-menus",

@@ -30,6 +30,90 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.31",
+    date: "2026-11-05",
+    title: "Spotify and Netflix play, Tidy Tabs on your Mac, extension side panels",
+    summary:
+      "Spotify, Netflix, Disney+, Prime Video and the other big services now play: their pages open in Safari’s engine inside Cra, where Apple’s FairPlay plays them. Arc Max’s Tidy Tabs, Tidy Tab Titles and Tidy Downloads arrive on your Mac’s own Apple Intelligence, with nothing sent anywhere. MetaMask opens its wallet in a side panel beside the page, links can open in background tabs, and a split view takes a name. Thank you, gritsp and DaddioTime for #66, Quinn Battersby, Wladimir and Balajitechlabs for the issues, Jake Allen for the pull request, and Michal Sambora for the report on X.",
+    highlights: [
+      {
+        title: "Spotify, Netflix and Disney+ play",
+        body: "Their licence servers refuse Chromium browsers without Google’s paid Verified Media Path certificate, which is why Disney+ showed error 83 and Spotify skipped tracks. Their players now open in Safari’s engine inside Cra, where Apple’s FairPlay plays them, in your tab, split view, Little Window or Picture in Picture. More than twenty services are listed, Prime Video and Amazon Music on Amazon’s stores among them; any other site that asks for DRM gets a Safari’s Engine switch in its Site Control Center. The first time a service plays, a note says so, and Why? shows what differs there: you sign in once more, and extensions don’t run. Reported by gritsp in #66, with Prime Video from DaddioTime.",
+        media: {
+          src: "/releases/0.1.31/protected-media.mp4",
+          poster: "/releases/0.1.31/protected-media.jpg",
+          alt: "In the Studio space a click on the Spotify favorite opens open.spotify.com; a note slides in at the top right saying Spotify plays with Safari’s engine, and Why? opens the Site Control Center with a Protected Media card listing what that means and a Safari’s Engine switch",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Tidy Tabs, on your Mac’s Apple Intelligence",
+        body: "Hover the Today divider once Today holds six tabs and Arc’s Tidy appears beside Clear. A click asks the Mac’s own model to sort the loose tabs: the line squiggles and the broom sweeps, then the tabs slide under named groups. ⌘Z undoes it. Settings ▸ Max, laid out like Arc’s, also has Tidy Tab Titles (a tab you pin gets a short name, with Arc’s sparkle) and Tidy Downloads (a finished download gets a readable name, and ↶ puts the old one back). It all runs on the Mac and shows only with Apple Intelligence on. Every tab also gets Arc’s tidy titles for 52 sites, so “Jupiter - Wikipedia” reads “Jupiter”.",
+        media: {
+          src: "/releases/0.1.31/tidy-tabs.mp4",
+          poster: "/releases/0.1.31/tidy-tabs.jpg",
+          alt: "Today holds nine tabs: Jupiter, Saturn, Mars, two Google Fonts pages, SwiftUI, Swift.org and more. Hovering the divider shows Tidy beside Clear; a click and the tabs slide under Planets, Fonts and Swift headers",
+          width: 520,
+          height: 860,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Extension side panels",
+        body: "MetaMask’s toolbar button did nothing, in Cra as in Arc: MetaMask opens in Chrome’s side panel, which Cra never showed. Side panels now open in a card to the right of the page, one per window, kept across tab switches and resizable, with the extension’s icon, name and a close button. A split’s panes keep their room; a window too narrow for both hides the panel until it is wide enough. Reported by Michal Sambora on X.",
+      },
+      {
+        title: "Links in background tabs",
+        body: "Settings ▸ Tabs ▸ “Open links in new tabs in the background”, off by default as in Arc. With it on, a page’s Open Link in New Tab leaves you on the page, scroll and focus kept, and the menu’s second item becomes Open Link in Foreground Tab. ⌘-click and ⇧⌘-click keep their meaning. Asked for by Quinn Battersby in #183.",
+        media: {
+          src: "/releases/0.1.31/background-links.mp4",
+          poster: "/releases/0.1.31/background-links.jpg",
+          alt: "On Wikipedia’s Typography article, a right-click on a link offers Open Link in New Tab and Open Link in Foreground Tab; choosing the first adds Typesetting to Today while the article stays in front, and a second link adds Writing the same way",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Name a split view",
+        body: "Rename… on a split edits its name in the row, as in Arc: a renamed split shows a pane count and the name, Reset Name and Icon puts the panes back, and an open renamed split in Today has one ✕. Thank you, Jake Allen, for the pull request (#179).",
+      },
+      {
+        title: "Developer Mode and Little Windows where you expect them",
+        body: "Developer Mode now shows its bar with the toolbar hidden, Cra’s default, as Arc does (#185). A link from an app that is full screen opens the Little Window over that app, as Little Arc does, instead of switching to the desktop (#186). Both reported by Balajitechlabs.",
+      },
+      {
+        title: "Fixes",
+        body: "The command bar follows macOS’s light or dark again, as Arc’s does: dark over a light space on a dark Mac (#187, Wladimir). A tab closed with DevTools open no longer leaves its page on screen when the page asks “Leave site?”. Picture in Picture glides under two fingers instead of stepping, and the pointer rides along. A collapsed space header keeps its icon, Check for Updates… is a command, dark-theme folders get back Cra’s earlier colour, now opaque, and the empty favorites card shows its top edge.",
+      },
+    ],
+    changes: {
+      added: [
+        "Spotify, Netflix, Disney+, Prime Video, Max, Hulu, Apple TV, Apple Music and other DRM services open in Safari’s engine and play with FairPlay (#66, gritsp, DaddioTime)",
+        "A Safari’s Engine switch in the Site Control Center for any site that asks for DRM",
+        "Tidy Tabs, Tidy Tab Titles and Tidy Downloads on the Mac’s Apple Intelligence, in Settings ▸ Max",
+        "Arc’s tidy titles for 52 sites on every tab",
+        "Extension side panels: MetaMask’s button opens its wallet beside the page (Michal Sambora)",
+        "Open links in new tabs in the background, in Settings ▸ Tabs (#183, Quinn Battersby)",
+        "Rename a split view; the row shows a pane count and the name (#179, Jake Allen)",
+        "Check for Updates… in the command bar and Shortcuts settings",
+      ],
+      changed: [
+        "The command bar follows macOS’s light or dark, as Arc’s (#187, Wladimir)",
+        "Developer Mode shows its bar with the toolbar hidden (#185, Balajitechlabs)",
+        "Little Windows open over another app’s full-screen window (#186, Balajitechlabs)",
+        "Picture in Picture follows two fingers smoothly and keeps the pointer on it",
+        "A collapsed space header keeps its icon and shows the chevron on hover",
+        "Dark-theme folders keep Cra’s earlier colour, now opaque",
+      ],
+      fixed: [
+        "A tab closed with DevTools open closes its page even when the page asks “Leave site?”",
+        "The empty favorites card shows its top dashed edge",
+        "CraCore’s tests compile with Xcode 27.2 (#179, Jake Allen)",
+      ],
+    },
+  },
+  {
     version: "0.1.30",
     date: "2026-11-04",
     title: "Capture like Arc, favorites you drag into place, Arc’s colour picker",

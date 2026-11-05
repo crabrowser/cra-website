@@ -173,7 +173,7 @@ export const arc = {
     { arc: "Arc’s keyboard shortcuts", cra: "The same defaults, rebindable in Settings", keys: [] },
     { arc: "Your Arc sidebar", cra: "Spaces, pinned tabs, folders, favorites and archive, imported", keys: [] },
   ],
-  notYet: "Not in Cra yet: Easels, Boosts and Notes. Arc Max will not be, because Cra has no built-in AI.",
+  notYet: "Not in Cra yet: Easels, Boosts and Notes. Of Arc Max, Tidy Tabs, Tidy Tab Titles and Tidy Downloads run on your Mac’s own Apple Intelligence; nothing goes to an AI server.",
   disclaimer: "Arc is a trademark of The Browser Company. Cra is an independent project and is not affiliated with it.",
   linkLabel: "How importing from Arc works",
   linkHref: "/help#import",

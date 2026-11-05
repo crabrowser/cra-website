@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: "/whats-new", destination: "/release-notes", permanent: true },
       { source: "/releases", destination: "/release-notes", permanent: true },
       { source: "/docs", destination: "/help", permanent: true },
+      // The app links help pages as /help/<guide>; the guides are sections of /help.
+      { source: "/help/:slug", destination: "/help#:slug", permanent: false },
       { source: "/faq", destination: "/help#faq", permanent: true },
       { source: "/keyboard", destination: "/shortcuts", permanent: true },
       { source: "/source", destination: "/build", permanent: true },
