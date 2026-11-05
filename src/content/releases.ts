@@ -49,13 +49,37 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Tidy Tabs, on your Mac’s Apple Intelligence",
-        body: "Hover the Today divider once Today holds six tabs and Arc’s Tidy appears beside Clear. A click asks the Mac’s own model to sort the loose tabs: the line squiggles and the broom sweeps, then the tabs slide under named groups. ⌘Z undoes it. Settings ▸ Max, laid out like Arc’s, also has Tidy Tab Titles (a tab you pin gets a short name, with Arc’s sparkle) and Tidy Downloads (a finished download gets a readable name, and ↶ puts the old one back). It all runs on the Mac and shows only with Apple Intelligence on. Every tab also gets Arc’s tidy titles for 52 sites, so “Jupiter - Wikipedia” reads “Jupiter”.",
+        body: "Hover the Today divider once Today holds six tabs and Arc’s Tidy appears beside Clear. A click asks the Mac’s own model to sort the loose tabs: the line squiggles and the broom sweeps, then the tabs slide under named groups. ⌘Z undoes it. It runs on the Mac, nothing is sent anywhere, and it shows only with Apple Intelligence on; Settings ▸ Max, laid out like Arc’s, turns it and the two below on and off. Every tab also gets Arc’s tidy titles for 52 sites, so “Jupiter - Wikipedia” reads “Jupiter”.",
         media: {
           src: "/releases/0.1.31/tidy-tabs.mp4",
           poster: "/releases/0.1.31/tidy-tabs.jpg",
           alt: "Today holds nine tabs: Jupiter, Saturn, Mars, two Google Fonts pages, SwiftUI, Swift.org and more. Hovering the divider shows Tidy beside Clear; a click and the tabs slide under Planets, Fonts and Swift headers",
           width: 520,
           height: 860,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Tidy Tab Titles",
+        body: "Turn it on in Settings ▸ Max and a tab you pin gets a short name from the Mac’s model, played the way Arc plays it: a soft sweep turns the old title into the new one, sparkles cross the row, and “Double-click to rename” shows under it for a moment. Reset Name and Icon puts the page title back.",
+        media: {
+          src: "/releases/0.1.31/tidy-titles.mp4",
+          poster: "/releases/0.1.31/tidy-titles.jpg",
+          alt: "The Swift.org documentation tab is pinned and lands under Reading list with its long page title; a sweep with sparkles turns its title into Swift Docs, with Double-click to rename under it",
+          width: 520,
+          height: 720,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Tidy Downloads",
+        body: "With Tidy Downloads on, a finished download gets a readable name from its file name, the page and the site, and Arc’s card springs out of the download bin to say so: the new name, the old one struck through, ↶ to put it back and ✕. It stays while the pointer is on it; a click shows the file in Finder.",
+        media: {
+          src: "/releases/0.1.31/tidy-downloads.mp4",
+          poster: "/releases/0.1.31/tidy-downloads.jpg",
+          alt: "A download of GitHub’s Spoon-Knife repository finishes and a card springs out of the download bin at the sidebar’s foot: Download renamed to: Spoon Knife Demo.zip, with Spoon-Knife-main.zip struck through, and undo and close buttons",
+          width: 520,
+          height: 760,
           density: 1.5,
         },
       },
