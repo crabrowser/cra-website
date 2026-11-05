@@ -95,6 +95,19 @@ export const guides: readonly Guide[] = [
     ],
   },
   {
+    slug: "1password",
+    title: "1Password",
+    summary: "Connect the extension to the 1Password app once, and it unlocks with Touch ID.",
+    steps: [
+      "Install 1Password for Mac, then the 1Password extension from the Chrome Web Store (the puzzle piece in the toolbar opens it).",
+      "1Password connects its extension to the app only in browsers on its own list, and Cra isn’t on that list yet. Until you add Cra, the extension asks you to sign in to it separately and can’t unlock with the app.",
+      "To add Cra: open and unlock 1Password, choose Settings → Browser → Add Browser, and pick Cra in your Applications folder. Cra has to be in Applications for 1Password to accept it.",
+      "From then on the extension unlocks when the app does, Touch ID included, and your accounts appear in it without signing in again.",
+      "If the extension still asks you to sign in, check that Cra is listed under Settings → Browser in 1Password, then quit and reopen Cra.",
+      "Pages that play in Safari’s engine (see Spotify, Netflix and other protected media) don’t run extensions, so 1Password doesn’t fill there.",
+    ],
+  },
+  {
     slug: "protected-media",
     title: "Spotify, Netflix and other protected media",
     summary: "Why some services play in Safari’s engine inside Cra.",
