@@ -30,6 +30,176 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.32",
+    date: "2026-11-06",
+    title: "Peek grows out of the link, a download folder per profile, Meet’s picture-in-picture",
+    summary:
+      "Peek now grows out of the link you clicked and closes back into it, and a new-tab link inside a Peek opens a tab in your space, both as in Arc. Tab on the empty command bar lists Arc’s actions, each profile picks its own download folder, a tab dropped on a pinned tab makes a split, and Edit Space… gets Arc’s icon picker. Leaving a Google Meet call opens its picture-in-picture window, Picture in Picture stays over other apps’ full-screen windows, and background tabs hand back about 40 % of their GPU memory. Thank you, franvz9, Balajitechlabs, yrshkd, Wladimir, Lee Crawfurd, Matteo Cultrera and sashkohristov for the issues, and Quinn Battersby and Daddio for the pull requests.",
+    highlights: [
+      {
+        title: "Peek grows out of the link",
+        body: "Arc’s Peek starts as a picture of the link you clicked, grows into the card while that picture fades, and on close shrinks back into the link. Cra’s card grew out of the whole page. It now plays Arc’s motion, measured frame by frame on Arc: the card’s centre and width ease out, its height trails, the buttons ride the corner, and closing goes back to wherever the link is now. Reported by franvz9 in #204.",
+        media: {
+          src: "/releases/0.1.32/peek-from-link.mp4",
+          poster: "/releases/0.1.32/peek-from-link.jpg",
+          alt: "On Wikipedia’s Typography article a shift-click on the small link “legible” grows a picture of the link into a Peek card of the Legibility article; Escape shrinks the card back into the link",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Links in a Peek open in your space",
+        body: "A link that opens a new tab, clicked inside a Peek, opened yet another Little Window. As in Arc, the Peek now closes and the link opens as a selected tab in Today, right below the tab the Peek came from. ⌘-click makes a background tab and keeps the Peek open. Reported by franvz9 in #202.",
+        media: {
+          src: "/releases/0.1.32/peek-links.mp4",
+          poster: "/releases/0.1.32/peek-links.jpg",
+          alt: "In the Personal space a shift-click on Zealand in the Copenhagen article opens a Peek; clicking Greenland inside it, a link that opens a new tab, closes the Peek and adds Greenland as a selected tab right below Copenhagen in Today",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Tab in the command bar lists actions",
+        body: "In Arc, ⌘T then Tab puts an Actions pill in front of the field and lists the browser’s actions with their shortcuts. Cra swallowed that Tab. Now Tab on the empty bar enters Actions: commands, space switches and moves, the ones you use most first; typing narrows them, and Backspace or Escape leaves. Reported by Balajitechlabs in #195.",
+        media: {
+          src: "/releases/0.1.32/command-bar-actions.mp4",
+          poster: "/releases/0.1.32/command-bar-actions.jpg",
+          alt: "⌘T opens the command bar; Tab puts an Actions pill before the field and lists New Incognito Window, New Little Window, Restore Last Closed Tab and more with their shortcuts; typing spl narrows it to Add Split View and the other split actions",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A download folder per profile",
+        body: "Settings ▸ Profiles has Arc’s Download location: a Downloads card with one picker per profile, set to a folder, or to Ask Where to Save so every download asks first, in a sheet on Cra’s window. Cancelling the sheet cancels the download, and the Library’s Open Downloads Folder opens the window’s profile folder. Asked for by yrshkd in #190.",
+        media: {
+          src: "/releases/0.1.32/download-location.mp4",
+          poster: "/releases/0.1.32/download-location.jpg",
+          alt: "Settings ▸ Profiles shows a Downloads card; the Default profile’s Download location picker opens with Downloads, Ask Where to Save Each File and Other…, and Ask Where to Save Each File is chosen",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "Drop a tab on a pinned tab for a split",
+        body: "Arc makes a split wherever the tab you drop onto sits, and has no drop that makes a folder. A tab dropped on a pinned tab now offers the same split as one dropped on a Today tab: the pinned tab stays pinned and the split opens in Today with a copy of it. Cra’s own New Folder drop is gone; New Folder with N Items stays on the menu for a selection. Reported by yrshkd in #191.",
+        media: {
+          src: "/releases/0.1.32/pinned-split-drop.mp4",
+          poster: "/releases/0.1.32/pinned-split-drop.jpg",
+          alt: "In the Personal space the Yr tab is dragged from Today onto the pinned Hacker News tab; the row shows a split preview, and on release a Yr and Hacker News split appears in Today while Hacker News stays pinned",
+          width: 520,
+          height: 700,
+          density: 1.5,
+        },
+      },
+      {
+        title: "The colour editor answers the pointer",
+        body: "In the space colour editor the swatches and the pad’s knobs grow a little under the pointer and shrink while pressed, the arrows and buttons brighten, and the pointer turns into a hand over the knobs, as in Arc. Reported by Wladimir in #189.",
+        media: {
+          src: "/releases/0.1.32/colour-editor-hover.mp4",
+          poster: "/releases/0.1.32/colour-editor-hover.jpg",
+          alt: "In Edit Space the pointer runs along the row of colour swatches, each one growing as it passes; a press on the green one shrinks it and turns the space green, then a knob on the colour pad is dragged",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Back to Pinned URL slides in",
+        body: "On a pinned tab that has moved away from its URL, hovering the icon now slides the title up while “Back to Pinned URL” fades in under it, and back out the same way, as in Arc, instead of swapping in one frame. Reported by Wladimir in #189.",
+        media: {
+          src: "/releases/0.1.32/pinned-url-slide.mp4",
+          poster: "/releases/0.1.32/pinned-url-slide.jpg",
+          alt: "The pinned Cra tab now shows Wikipedia; as the pointer reaches its icon the title slides up and Back to Pinned URL fades in under it, then slides away when the pointer leaves",
+          width: 520,
+          height: 560,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Edit Space… keeps the icon",
+        body: "Saving Edit Space… on an imported space put a 🌱 on top of its symbol. The sheet now keeps the icon as it is, and an icon well beside the name opens Arc’s icon picker, with emoji, symbols and Remove Icon. Spaces the bug already stacked are repaired when Cra loads them. Reported by franvz9 in #205.",
+        media: {
+          src: "/releases/0.1.32/space-icon-picker.mp4",
+          poster: "/releases/0.1.32/space-icon-picker.jpg",
+          alt: "Edit Space opens for Studio; a click on the icon well beside the name opens a picker with Emoji and Icon tabs, the Icon tab shows symbols, the palette symbol is picked and saved, and the Studio header shows it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        // no clip: needs a signed-in Google Meet call, which the demo profile can't film
+        title: "Meet’s automatic picture-in-picture",
+        body: "Leaving a Google Meet call’s tab now opens Meet’s own picture-in-picture window of the call, and coming back closes it, the way Arc and Chrome do it, with Chrome’s one-time question per site. Tabs using the camera or microphone now show the red recording dot in the sidebar, tab sleeping leaves them alone, and the sidebar player’s track buttons work on a page’s first load. Reported by Matteo Cultrera in #198.",
+      },
+      {
+        // no clip: shows only over another app's full-screen Space, outside an app-only recording
+        title: "Picture in Picture over full-screen apps",
+        body: "A Picture in Picture window went missing when another app was full screen. Like Arc’s, it now stays on top there too, and a click on its controls no longer pulls Cra forward. Reported by sashkohristov in #206.",
+      },
+      {
+        title: "Capture scrolls",
+        body: "Capture now lets the page scroll under it, as Arc’s does: the wheel goes to the page and the picture follows, so you can bring the part you want into view before you drag. Reported by Balajitechlabs in #195.",
+        media: {
+          src: "/releases/0.1.32/capture-scroll.mp4",
+          poster: "/releases/0.1.32/capture-scroll.jpg",
+          alt: "Capture dims Wikipedia’s Typography article with “Click or drag to capture a portion of this page”; two fingers scroll the article down and back up while Capture stays on",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        // no clip: the Little Window looks the same; what changed is that ⌥⌘N works while another app is in front
+        title: "Little Window from any app",
+        body: "⌥⌘N opens a Little Window from every app, full-screen ones too, as Arc’s “Open Little Arc when I press ⌥⌘N”, with a switch in Settings ▸ Tabs ▸ Links. A Peek’s Back, Forward and Refresh and the Little Window’s strip now work after a click in the page, where they did nothing before. Reported by Balajitechlabs in #195.",
+      },
+      {
+        title: "Background tabs give back their GPU memory",
+        body: "Every tab Cra had shown kept about 15 MB in the GPU process for its last frame. Background tabs now hand their tiles back as Chrome’s do: with 20 visited tabs the GPU process went from 386 MB to about 235 MB, and switching back to a tab still shows it straight away. Reported by Balajitechlabs in #195.",
+      },
+      {
+        title: "Web Store extensions stay on",
+        body: "Extensions copied in from Arc, Dia or Chrome could turn off after a reload with “cannot verify the source”. They now become the Chrome Web Store’s own installs on a profile’s first page load, so they update from the store and stay on; one the store won’t take keeps loading from its folder. The store’s install download no longer lands in Downloads. Reported by franvz9 in #203.",
+      },
+      {
+        title: "Fixes",
+        body: "⇧⌘C copies the URL before the page sees it, so Google Docs no longer takes it for word count (#194, Lee Crawfurd), and ⇧⌘V pastes and matches style in pages (#192, yrshkd). A Today tab’s ✕ no longer disappears as the pointer reaches it (#196, Lee Crawfurd). The sidebar keeps its active look through a full-screen Space switch and builds its blur like AppKit’s (#156, Wladimir). Windows reopen on their own display with the last resize kept at quit (#201, thank you, Quinn Battersby), Tidy Downloads’ card keeps its strike inside and its blue readable on a dark space (#197, thank you, Quinn Battersby), and Settings shows extensions’ translated descriptions instead of __MSG_ keys (#200, thank you, Daddio).",
+      },
+    ],
+    changes: {
+      added: [
+        "Download location per profile: a folder or Ask Where to Save, in Settings ▸ Profiles (#190, yrshkd)",
+        "Tab on the empty command bar lists actions, as Arc’s (#195, Balajitechlabs)",
+        "⌥⌘N opens a Little Window from any app, with a switch in Settings ▸ Tabs (#195, Balajitechlabs)",
+        "Leaving a Google Meet call opens its picture-in-picture window (#198, Matteo Cultrera)",
+        "A red recording dot on tabs that use the camera or microphone (#198)",
+        "Arc’s icon picker in Edit Space… (#205, franvz9)",
+      ],
+      changed: [
+        "Peek grows out of the clicked link and closes back into it (#204, franvz9)",
+        "A new-tab link inside a Peek opens a tab in the space (#202, franvz9)",
+        "A tab dropped on a pinned tab offers a split view instead of a folder (#191, yrshkd)",
+        "The colour editor’s swatches and knobs react to the pointer; Back to Pinned URL slides in (#189, Wladimir)",
+        "Capture lets the page scroll (#195, Balajitechlabs)",
+        "Background tabs give their GPU memory back, about 40 % less with 20 tabs (#195, Balajitechlabs)",
+        "Imported Web Store extensions become the store’s own installs (#203, franvz9)",
+        "The sidebar’s blur is built like AppKit’s (#156, Wladimir)",
+      ],
+      fixed: [
+        "Picture in Picture stays over other apps’ full-screen windows (#206, sashkohristov)",
+        "Peek and Little Window bar buttons work after a click in the page (#195, Balajitechlabs)",
+        "Edit Space… no longer stacks 🌱 on a space’s symbol (#205, franvz9)",
+        "Extensions no longer turn off after a reload with “cannot verify the source” (#203, franvz9)",
+        "⇧⌘C copies the URL in Google Docs (#194, Lee Crawfurd)",
+        "⇧⌘V pastes and matches style in pages (#192, yrshkd)",
+        "A Today tab’s close button keeps its hover (#196, Lee Crawfurd)",
+        "The sidebar keeps its active look through a full-screen Space switch (#156, Wladimir)",
+        "Windows reopen on their own display, with the last resize kept at quit (#201, Quinn Battersby)",
+        "Tidy Downloads’ card: the strike stays inside and the blue reads on a dark space (#197, Quinn Battersby)",
+        "Settings shows extensions’ translated descriptions (#200, Daddio)",
+      ],
+    },
+  },
+  {
     version: "0.1.31",
     date: "2026-11-05",
     title: "Spotify and Netflix play, Tidy Tabs on your Mac, extension side panels",
