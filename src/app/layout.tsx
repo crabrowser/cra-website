@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import Script from "next/script";
+import { Analytics } from "@/components/site/analytics";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -67,9 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
-        {process.env.NODE_ENV !== "development" && process.env.NEXT_PUBLIC_PHANTOM_HOST && (
-          <Script defer src="/phantom.js" data-website-id="6036fc85-f159-4ecb-8fb1-b2d1c527f351" />
-        )}
+        <Analytics enabled={process.env.NODE_ENV !== "development" && !!process.env.NEXT_PUBLIC_PHANTOM_HOST} />
       </body>
     </html>
   );
