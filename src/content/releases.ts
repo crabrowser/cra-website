@@ -30,6 +30,159 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.33",
+    date: "2026-11-06",
+    title: "Blank Window, tabs you drag out, Arc’s right-click menu",
+    summary:
+      "⌃⌘N opens a Blank Window with a sidebar of its own, and a tab dragged out of the window opens in one, both as in Arc. A page’s right-click menu is now Chromium’s own with Arc’s items and extension icons, a link to Spotify or another app opens the app instead of a blank tab, and a space on Auto follows macOS between light and dark again. The page behind a Peek draws back as it fades, a Peek leaves the window its shadow and its edges, a closed folder opens on the first click, a collapsed pinned section keeps the last pinned tab in sight, and Settings ▸ Profiles shows the languages websites see. Thank you, MbpMelborp, yrshkd, Fred Blaise, quguai, neolytic, Wladimir and Grigoriy for the issues, and Grigoriy for four pull requests.",
+    highlights: [
+      {
+        title: "Blank Window",
+        body: "File ▸ Blank Window (⌃⌘N) opens a window with a sidebar of its own, “This Window”: no spaces, favorites or pinned tabs load in it, and its tabs show in no space. It comes back after a relaunch, and closing it closes its tabs, as in Arc. Hover its sidebar for “Move to…”, which sends its tabs to the top of a space’s Today in the main window. Asked for by MbpMelborp in #220.",
+        media: {
+          src: "/releases/0.1.33/blank-window.mp4",
+          poster: "/releases/0.1.33/blank-window.jpg",
+          alt: "⌃⌘N opens a light Blank Window over the Studio window, its sidebar reading This Window with only New Tab; en.wikipedia.org/wiki/Hiking is typed in its command bar and the page opens as its one tab",
+          width: 1520,
+          height: 988,
+        },
+      },
+      {
+        title: "Drag a tab out of the window",
+        body: "Let go of a sidebar tab outside every Cra window and it moves into a new Blank Window, the size of the one it left and centred where you dropped it, with its page as it was. A tab dropped on another window’s sidebar moves there and opens. Asked for by MbpMelborp in #219.",
+        media: {
+          src: "/releases/0.1.33/tab-drag-out.mp4",
+          poster: "/releases/0.1.33/tab-drag-out.jpg",
+          alt: "The Instrument Serif tab is dragged from the Studio window’s sidebar out past the window’s left edge; let go there, it opens in a new Blank Window of the same size, its sidebar listing only that tab",
+          width: 1520,
+          height: 686,
+        },
+      },
+      {
+        title: "Arc’s right-click menu",
+        body: "A page’s right-click menu is now Chromium’s own Mac menu, as in Chrome and Arc, so it has extension icons, Look Up, Writing Tools, Speech, Services and AutoFill. Its items are Arc’s: Open Link in Little Window where Arc has Little Arc, one Inspect on the element, Translate with Save As… and Print…, and Search Google for Image.",
+        media: {
+          src: "/releases/0.1.33/context-menu.mp4",
+          poster: "/releases/0.1.33/context-menu.jpg",
+          alt: "A right-click on the link Typographer (typewriter) on Wikipedia’s Typography article opens Cra’s menu with Arc’s items: Open Link in New Tab, Background Tab, New Window, Little Window and Incognito Window, Save Link As…, Copy Link Address, Copy, Copy Link to Highlight, Search Google, Inspect, Speech, Writing Tools and Services, highlighted one by one",
+          width: 1520,
+          height: 1030,
+        },
+      },
+      {
+        title: "Links to apps open the app",
+        body: "Spotify’s “Open in Desktop app”, and any other link to an app that opens in a new tab or window, made a blank tab. As in Arc, it now asks “Open Spotify?” over the page and macOS opens the app, with no tab. Reported by yrshkd in #207.",
+        media: {
+          src: "/releases/0.1.33/app-link.mp4",
+          poster: "/releases/0.1.33/app-link.jpg",
+          alt: "On Spotify’s The Dark Side of the Moon album page the More button opens a menu; Open in Desktop app brings up an Open Spotify? sheet over the page with Cancel and Open Spotify, and no new tab appears",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Auto spaces follow macOS again",
+        body: "Since 0.1.30, a space set to Auto with one colour was saved as a fixed light or dark look, so it stopped changing with macOS. Auto now always keeps a light and a dark half and switches with the system, one colour or two. The test for this is now locked, so a later change can’t rewrite it along with the behaviour. A space edited on 0.1.30–0.1.32 may be stuck: open its theme editor and pick Auto once more. Reported by neolytic in #155.",
+        media: {
+          src: "/releases/0.1.33/auto-theme.mp4",
+          poster: "/releases/0.1.33/auto-theme.jpg",
+          alt: "In the Studio space’s theme editor Auto is picked and then the green swatch; the sidebar turns light green, switches to its dark half when macOS goes dark, and back to light green when it goes light",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The page behind a Peek draws back",
+        body: "Opening a Peek now draws the page behind it back a little as it fades, its margins widening while the sidebar stays still, and closing brings it back in one motion. With pages edge to edge it only fades. Thank you, Grigoriy, for #221.",
+        media: {
+          src: "/releases/0.1.33/peek-backdrop.mp4",
+          poster: "/releases/0.1.33/peek-backdrop.jpg",
+          alt: "A shift-click on the link legible in Wikipedia’s Typography article opens a Peek of the Legibility article while the page behind fades and draws back a little from the edges",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A Peek keeps the window’s shadow and edges",
+        body: "With a Peek open, the browser window keeps its full shadow and coloured traffic lights, as in Arc, where the Peek is a card inside the window. Its edges stay with the window: a drag from them resizes it with the Peek open, and the card follows. Thank you, Grigoriy, for #222.",
+        media: {
+          src: "/releases/0.1.33/peek-resize.mp4",
+          poster: "/releases/0.1.33/peek-resize.jpg",
+          alt: "With a Peek of Legibility open, the window keeps its shadow and coloured traffic lights; a drag from the window’s right edge widens it and then narrows it, the Peek card following, without closing the Peek",
+          width: 1520,
+          height: 940,
+        },
+      },
+      {
+        title: "A closed folder opens on the first click",
+        body: "A closed folder keeps its open tab in sight under it. Clicking that folder didn’t open it, as in Arc, so the rest of the folder was out of reach until the tab closed. A click now always opens it. Asked for by Grigoriy in #213.",
+        media: {
+          src: "/releases/0.1.33/folder-open.mp4",
+          poster: "/releases/0.1.33/folder-open.jpg",
+          alt: "In the Studio sidebar the Roadmap tab inside the Launch folder is selected; a click closes Launch, which keeps Roadmap in sight under it, and a second click on the closed folder opens it again",
+          width: 540,
+          height: 820,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Collapsed pinned tabs keep the last one in sight",
+        body: "With the pinned section collapsed (a click on the space’s name), the open pinned tab’s row vanished the moment you picked a favorite. Like Arc, the window now keeps the last pinned tab you had in sight until you collapse the section again or close the tab.",
+        media: {
+          src: "/releases/0.1.33/pinned-peek.mp4",
+          poster: "/releases/0.1.33/pinned-peek.jpg",
+          alt: "A click on the Studio space name collapses its pinned tabs to the open one, Cra; picking the GitHub and then the Figma favorite keeps the Cra row in sight",
+          width: 540,
+          height: 820,
+          density: 1.5,
+        },
+      },
+      {
+        title: "Website languages per profile",
+        body: "Settings ▸ Profiles has a Languages card: the languages websites show their pages in for each profile, most wanted first, and Change… opens Chromium’s language settings for that profile. The command bar has Language Settings. Cra itself stays in English. Asked for by quguai in #209.",
+        media: {
+          src: "/releases/0.1.33/profile-languages.png",
+          alt: "Settings ▸ Profiles with a Languages card under Downloads: the Default profile lists English (United Kingdom), English (United States), English, with a Change… button",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "Fixes",
+        body: "Tabs on one host, such as AWS consoles or localhost apps, keep their own favicons (#211, Fred Blaise). Shortcuts follow the keyboard layout, so ⌘- zooms out on Turkish Q (#212, yrshkd), and a middle click in a split pane no longer closes a tab (#208, yrshkd). Arc’s GitHub live folder imports as a live folder that refreshes (#215, Fred Blaise), and a GitHub live folder signed out by single sign-on says so instead of emptying. A download an extension’s popup starts now saves (#218, Wladimir). An extension popup’s close button closes it (#216), and an extension imported from another browser keeps its files until its Web Store copy is in place (#217), thank you, Grigoriy. An Arc sidebar that lists an item twice imports instead of crashing, and Cra writes nothing to a site’s DevTools console.",
+      },
+    ],
+    changes: {
+      added: [
+        "Blank Window (⌃⌘N), with Move to… (#220, MbpMelborp)",
+        "A tab dragged out of the window opens in a Blank Window (#219, MbpMelborp)",
+        "A Languages card in Settings ▸ Profiles and Language Settings in the command bar (#209, quguai)",
+      ],
+      changed: [
+        "A page’s right-click menu is Chromium’s own with Arc’s items and extension icons",
+        "A link to another app opens the app after asking, not a blank tab (#207, yrshkd)",
+        "The page behind a Peek draws back as it fades (#221, Grigoriy)",
+        "A Peek keeps the window’s shadow, traffic lights and resizable edges (#222, Grigoriy)",
+        "A click opens a closed folder that keeps its open tab in sight (#213, Grigoriy)",
+        "A collapsed pinned section keeps the last pinned tab in sight",
+        "CEF cef-156.0.15-codecs16",
+      ],
+      fixed: [
+        "A space on Auto follows macOS with one colour again (#155, neolytic)",
+        "Tabs on one host keep their own favicons (#211, Fred Blaise)",
+        "Shortcuts follow the keyboard layout (#212, yrshkd)",
+        "A middle click on a page never closes a tab (#208, yrshkd)",
+        "Arc’s GitHub live folder imports as a live folder (#215, Fred Blaise)",
+        "A GitHub live folder signed out by SSO says so",
+        "A download from an extension’s popup saves (#218, Wladimir)",
+        "An extension popup’s close button closes it (#216, Grigoriy)",
+        "Imported extension files stay until the store copy is verified (#217, Grigoriy)",
+        "An Arc sidebar that lists an item twice imports",
+        "Cra writes nothing to a site’s DevTools console",
+      ],
+    },
+  },
+  {
     version: "0.1.32",
     date: "2026-11-06",
     title: "Peek grows out of the link, a download folder per profile, Meet’s picture-in-picture",
