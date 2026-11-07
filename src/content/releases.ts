@@ -30,6 +30,80 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.34",
+    date: "2026-11-07",
+    title: "Arc’s dialog sheets, GitLab live folders, pinned splits by drop",
+    summary:
+      "Every confirmation in Cra is now Arc’s dialog card on a sheet, from Delete Space to permission prompts. Live Folders ▸ GitLab… adds a folder of your merge requests, a tab dropped on a pinned tab becomes a pinned split in its place, and the Site Control Center is there without any extensions. Quitting while an extension installs from the Web Store no longer crashes. Thank you, Grigoriy, for two pull requests, and Jake Allen, Wladimir, Balajitechlabs, franvz9 and Fred Blaise for the reports.",
+    highlights: [
+      {
+        title: "Arc’s dialog sheets",
+        body: "Confirmations, profile dialogs, permission prompts, the Open-application prompt and Cra’s own error messages are Arc’s dialog card, shown as a real sheet on the window as in Arc: the dark card, Arc’s buttons with their keys, Esc and Return, the hover, and a red Delete where something goes away. Measured against Arc’s Quit, Delete Space and Delete Live Folder sheets. Thank you, Grigoriy, for #224.",
+        media: {
+          src: "/releases/0.1.34/dialog-sheet.mp4",
+          poster: "/releases/0.1.34/dialog-sheet.jpg",
+          alt: "A right-click on the Studio space’s name opens its menu; Delete Space brings down Arc’s dark dialog card as a sheet on the window, “Delete your “Studio” Space?”, with Cancel (Esc) and a red Delete (Return); the pointer hovers Delete, then Cancel, and cancels",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "GitLab live folders",
+        body: "Live Folders ▸ GitLab… in the sidebar’s menu asks for your GitLab’s address, or nothing for GitLab.com, and adds a live folder of your merge requests, built as Arc’s GitHub folder: the same folder menu, filters, hidden items and refresh. It signs in with the space’s profile, and you can add one per GitLab instance. Thank you, Grigoriy, for #223.",
+        media: {
+          src: "/releases/0.1.34/gitlab-folder.mp4",
+          poster: "/releases/0.1.34/gitlab-folder.jpg",
+          alt: "A right-click on the Studio space’s name opens its menu; Live Folders ▸ GitLab… brings up the “Add a GitLab Live Folder” sheet with an address field showing https://gitlab.com; Add Folder puts a Merge Requests live folder at the top of the space, which asks to sign back in to GitLab",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Drop a tab on a pinned tab for a pinned split",
+        body: "Dropping a tab on a pinned tab in the sidebar now makes the split where the pinned tab was, with both tabs moved into it, as in Arc: a pinned split, no copies. A pinned tab dropped on a Today tab makes a Today split, and the split opens on the tab you dragged. Reported by Jake Allen in #180.",
+        media: {
+          src: "/releases/0.1.34/pinned-split.mp4",
+          poster: "/releases/0.1.34/pinned-split.jpg",
+          alt: "The Today tab Instrument Serif is dragged up the Studio sidebar and dropped on the pinned Hacker News tab; the row becomes a pinned split of Hacker News and Instrument Serif in Hacker News’s place, and the page opens split in two",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Site Control Center without extensions",
+        body: "With no extension installed, the sliders button was missing from the sidebar’s URL field and the toolbar, so Share, Boost, Capture and the site’s settings were out of reach. As in Arc, it’s always there now. Reported by Balajitechlabs in #226.",
+        media: {
+          src: "/releases/0.1.34/site-controls.mp4",
+          poster: "/releases/0.1.34/site-controls.jpg",
+          alt: "With the toolbar hidden and no extensions installed, hovering the sidebar’s crabrowser.app field shows the link and sliders buttons; a click on the sliders opens the Site Control Center with Share, Copy Link, Capture and Boost, Extensions with its +, and the site’s settings",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Fixes",
+        body: "Quitting while an extension imported from another browser was installing from the Web Store crashed Cra on the way out; the install’s hidden page now closes with its profile (#227, franvz9 and Fred Blaise, with analysis from Wladimir). Tab sleeping says in its log why it passed a page over, counts a page asked again apart from a new one, and a page it put to sleep no longer records a history visit (#214, Wladimir). A WebKit video played again within two seconds of a pause shows as playing in the sidebar player.",
+      },
+    ],
+    changes: {
+      added: [
+        "Live Folders ▸ GitLab…: GitLab live folders, one per instance (#223, Grigoriy)",
+      ],
+      changed: [
+        "Every confirmation, profile dialog, permission prompt and error is Arc’s dialog card on a sheet (#224, Grigoriy)",
+        "A tab dropped on a pinned tab makes a pinned split in its place (#180, Jake Allen)",
+        "The Site Control Center’s sliders show without extensions (#226, Balajitechlabs)",
+        "Tab sleeping logs why it passed a page over and counts retries apart (#214, Wladimir)",
+        "CEF cef-156.0.15-codecs17",
+      ],
+      fixed: [
+        "Quitting while an extension installs from the Web Store no longer crashes (#227, franvz9, Fred Blaise)",
+        "A slept page’s load end no longer records a history visit (#214, Wladimir)",
+        "A WebKit video played again within 2 s of a pause shows as playing in the sidebar player",
+      ],
+    },
+  },
+  {
     version: "0.1.33",
     date: "2026-11-06",
     title: "Blank Window, tabs you drag out, Arc’s right-click menu",
