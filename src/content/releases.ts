@@ -32,10 +32,14 @@ export const releases: readonly Release[] = [
   {
     version: "0.1.36",
     date: "2026-11-08",
-    title: "Folder icons, space dots and Open Link in Split View",
+    title: "Cra for Intel Macs",
     summary:
-      "Folders get Arc’s icon picker, a space without an icon is Arc’s dot in the dock, and a link’s right-click menu can open it in Split View. A page that takes long to answer now says so, an update waiting behind a hidden sidebar shows as a toast, and Cra can start on a new tab. Links handed off from Safari on your iPhone open in Cra, and Cra now comes ready-made for Intel Macs. Thank you, Grigoriy, Quinn Battersby and jerry699, for pull requests, and TearsOfCloud, Markús Kötterheinrich, Quinn Battersby, Markkojak, prithsr and carbonado for the reports.",
+      "Cra now runs on Intel Macs. From this release on, every version comes in two downloads, one for Apple silicon and one for Intel, with the same Chromium, the same patches and automatic updates. Also new: Arc’s icon picker for folders, Arc’s dots for spaces without an icon, Open Link in Split View, a toast when a page takes long to answer or an update waits behind a hidden sidebar, and an option to start on a new tab. Links handed off from Safari on your iPhone open in Cra. Thank you, Grigoriy, Quinn Battersby and jerry699, for pull requests, and TearsOfCloud, Markús Kötterheinrich, Quinn Battersby, Markkojak, prithsr and carbonado for the reports.",
     highlights: [
+      {
+        title: "Cra for Intel Macs",
+        body: "Cra is no longer Apple silicon only. Every release now ships a build for Intel Macs, made from the same code with Cra’s own Chromium and all its patches, signed and notarized by Apple, and updating itself from its own feed. On crabrowser.app/download, choose “Download Cra for Intel”; the install command picks the right build for your Mac on its own. Requires macOS 14 or later. Thank you, jerry699, for the Intel work in #235 and for asking in #236.",
+      },
       {
         title: "Folder icons",
         body: "Right-click a folder ▸ Change Icon… for Arc’s picker of 24 symbols. The symbol sits on the folder’s front panel and turns with it as the folder opens, drawn the way Arc draws it, as are the GitHub and GitLab live folder marks. Thank you, Grigoriy, for #250.",
@@ -102,23 +106,19 @@ export const releases: readonly Release[] = [
         },
       },
       {
-        title: "Intel Macs",
-        body: "Every release now comes for Intel Macs too: Download Cra for Intel on the download page, or the install command, which picks the build for your Mac. It has Cra’s own Chromium with every patch, and updates itself from its own feed. Thank you, jerry699, for #235 and #236.",
-      },
-      {
         title: "Fixes",
         body: "App Shortcuts set in System Settings for Hide or Show Sidebar work, because the View menu retitles its rows as soon as the sidebar changes (#253, Markkojak). An extension that brings a tab forward no longer raises a Cra window on another monitor over the app you’re using (#239, prithsr). Pages handed off from Safari on your iPhone open in Cra, following Air Traffic Control (#254, Quinn Battersby). The “Cra updated!” card stays open after What’s new, so Sponsor Cra is still a click away.",
       },
     ],
     changes: {
       added: [
+        "Cra for Intel Macs: Cra-Intel.dmg and Cra-Intel.zip with their own update feed (#235, #236, jerry699)",
         "Folder icons: Change Icon… with Arc’s 24 symbols (#250, Grigoriy)",
         "Open Link in Split View in a link’s right-click menu (#257, Markús Kötterheinrich)",
         "A toast for a page still waiting for its first response, with Stop Loading (#256, Quinn Battersby)",
         "An update toast while the sidebar is hidden",
         "Settings ▸ Advanced: When opening Cra, start on a new tab (carbonado)",
         "iPhone Safari Handoff opens in Cra (#254, Quinn Battersby)",
-        "Intel downloads: Cra-Intel.dmg and Cra-Intel.zip with their own update feed (#236, jerry699)",
       ],
       changed: [
         "Spaces without an icon show Arc’s dot, and a squeezed dock shows dots (#252, TearsOfCloud)",
