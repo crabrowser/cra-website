@@ -89,6 +89,7 @@ export const guides: readonly Guide[] = [
     steps: [
       "Open the Chrome Web Store from the extensions menu (the puzzle piece in the toolbar) and install as you would in Chrome.",
       "To use an extension you built or downloaded, choose Settings → Extensions → Add Unpacked Extension and pick the folder that holds manifest.json.",
+      "Manifest V2 extensions work in Cra. uBlock Origin is no longer in the Chrome Web Store: download its Chromium build from its GitHub releases, unzip it, and add the folder with Add Unpacked Extension.",
       "Extensions you have in Chrome, Brave, Edge or another Chromium browser can come along when you import.",
       "Run an extension from the menu, or pin it so its icon sits in the toolbar. Removing one is in Settings → Extensions. Extensions load when Cra starts.",
       "An extension that opens a side panel, such as MetaMask, shows it beside the page. Drag its edge to resize it; its ✕ or the extension’s button closes it.",

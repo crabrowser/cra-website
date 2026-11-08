@@ -30,6 +30,132 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.35",
+    date: "2026-11-08",
+    title: "Boosts, Easels and the rest of Arc’s Library",
+    summary:
+      "A side-by-side sweep of Arc found what Cra was still missing, and this release fills it in: Boosts with Arc’s editor, Easels, Arc’s Library pages for Media, Easels, Boosts, Downloads and Archived Tabs, Previews for Gmail and Google Calendar favorites, AppleScript, and dozens of Arc’s menu items and settings. uBlock Origin and other Manifest V2 extensions run again, a Peek waits on its tab, and Picture in Picture looks like Arc’s. Thank you, Grigoriy, for two pull requests, jerry699 for Intel support, and Wladimir, franvz9, Balajitechlabs, Fred Blaise and Benjamin Wood for the reports.",
+    highlights: [
+      {
+        title: "Boosts",
+        body: "Type “New Boost” in the command bar on any site for Arc’s Boost editor: a colour for the page, its fonts, size and case, Zap to click away what you don’t want, and Code for your own CSS and JavaScript, with Arc’s eyedropper to pick an element and its hammer for DevTools. The editor grows in and widens for Code as Arc’s does, measured frame by frame. Library ▸ Boosts lists them with each site’s icon; hover for the switch, right-click to rename or delete.",
+        media: {
+          src: "/releases/0.1.35/boost-editor.mp4",
+          poster: "/releases/0.1.35/boost-editor.jpg",
+          alt: "On crabrowser.app, New Boost grows the Boost editor in at the window’s right; the colour knob is dragged and the page turns green, then purple, then brown; a font is picked and the headings change; Code widens the editor to its CSS panel",
+          width: 1520,
+          height: 1382,
+        },
+      },
+      {
+        title: "Easels",
+        body: "File ▸ New Easel (⌃⇧E) opens a canvas over the space’s backdrop with Arc’s tools: pictures, text, ellipses, rectangles, arrows and freehand, the text pill’s +, Aa and −, and Duplicate. A picked picture shows Arc’s outline and corner handles and resizes from its corners keeping its shape. The capture menu sends a capture to a new or existing easel.",
+        media: {
+          src: "/releases/0.1.35/easel-tools.mp4",
+          poster: "/releases/0.1.35/easel-tools.jpg",
+          alt: "On a new Untitled Easel, a rectangle is drawn and then resized from its corner, an ellipse drawn beside it, a freehand zigzag below, an arrow, and a line of text",
+          width: 1520,
+          height: 1382,
+        },
+      },
+      {
+        title: "Library ▸ Easels",
+        body: "Your easels as Arc shows them: cards with each easel drawn small, its pink squiggle and title. A click opens it in Peek on a black canvas, ⤢ makes it a tab, and right-click deletes it.",
+        media: {
+          src: "/releases/0.1.35/easels-library.mp4",
+          poster: "/releases/0.1.35/easels-library.jpg",
+          alt: "Library ▸ Easels shows two easel cards with small drawings; a click on the second opens it in Peek, on a black canvas with a close and an expand button beside it",
+          width: 1520,
+          height: 1382,
+        },
+      },
+      {
+        title: "Library ▸ Media",
+        body: "Turn on Media in the Library and your recent screenshots, pictures and videos show in Arc’s grid, videos with a ▶. A click opens Arc’s preview over the dimmed window, grown out of the thumbnail: ‹ › or the arrow keys step through, Esc closes, and Open in Preview hands it to the Mac. Right-click for Copy Image, Send via iMessage, AirDrop, Show in Finder and Hide from Cra. Right-click the Media button to choose the folders. Nothing leaves your Mac.",
+        media: {
+          src: "/releases/0.1.35/media-preview.mp4",
+          poster: "/releases/0.1.35/media-preview.jpg",
+          alt: "Library ▸ Media shows a grid of screenshots; a click grows one into a large preview over the dimmed window, with its name, age and Open in Preview; the arrow keys step to the next pictures and Esc closes it",
+          width: 1520,
+          height: 1382,
+        },
+      },
+      {
+        title: "Arc’s Library pages",
+        body: "Downloads and Archived Tabs get Arc’s Filter: how a tab was closed, which space or Little Window it was in, which profile a file came from. An archived tab shows Arc’s bin and restore buttons on hover, Downloads lists files still downloading with their progress (#245, franvz9), and the Library’s colours follow your space. Nothing in the sidebar shows through the open Library any more.",
+        media: {
+          src: "/releases/0.1.35/library-filter.mp4",
+          poster: "/releases/0.1.35/library-filter.jpg",
+          alt: "Library ▸ Boosts: hovering Readable HN shows its switch, which turns it off and on again; Archived Tabs: hovering a tab shows a bin and a restore arrow, Filter opens Arc’s panel and Auto-Closed narrows the list",
+          width: 900,
+          height: 1100,
+        },
+      },
+      {
+        title: "Previews for Gmail and Google Calendar",
+        body: "Hover a Gmail favorite for your unread mail in Arc’s card, with the sender, age, subject and first lines; a click opens the mail, ＋ writes a new one. A Google Calendar favorite shows today’s timeline, counts down to your next meeting on the tile, offers a Join link from two minutes before a call, and Join Meeting (⌃⌘J) opens the call. Its right-click menu has Arc’s Live Calendar settings. Both read with your space’s own Google sign-in.",
+        media: {
+          src: "/releases/0.1.35/favorite-previews.mp4",
+          poster: "/releases/0.1.35/favorite-previews.jpg",
+          alt: "A dark card beside the favorites lists sample unread mail, each with a sender, age, subject and two lines, and a ＋ button; then a Calendar card shows today’s timeline with meetings and Join buttons",
+          width: 1400,
+          height: 1000,
+        },
+      },
+      {
+        title: "uBlock Origin and Manifest V2",
+        body: "Cra’s Chromium build keeps Manifest V2 extensions working, so uBlock Origin and other MV2 extensions install, import and run again; get uBlock Origin from its GitHub releases and add it with Settings ▸ Extensions ▸ Add Unpacked Extension. localhost, 127.0.0.1 and *.localhost open in Developer Mode, as in Arc. Thank you, Balajitechlabs, for #228.",
+      },
+      {
+        title: "Peek waits on its tab",
+        body: "A link opened from inside a Peek no longer closes it: as in Arc, the Peek waits on its tab and comes back with it, at the same page and scroll, when you return. Clicking another tab’s row hides it rather than closing it. Thank you, franvz9, for #242.",
+      },
+      {
+        title: "Arc’s menus and settings",
+        body: "Stay On Top, Save Page As (⇧⌘S), Copy URL as Quote (⌃⇧⌘C), Copy URL without trackers, Use Selection to Find and Jump to Selection (⌘J), Reveal Tab (⌃Space), Archive Tabs Below, Collapse Pinned Tabs and All Folders, Appearance for websites, Cast…, Capture Full Page and Portrait Mode, Open in Split View, Change Icon… and Share ▸ on tab rows, Help ▸ Essential Keyboard Shortcuts, Show Little Window “Open In” Menu (⇧⌘O), ⌘{ ⌘} F12 ⌘9 and ⌃⇧1–4. Settings gain Block cookie banners, website theme data, window dragging from the top of webpages, sound effects, restoring windows, Archive Little Windows after, and Your Data and Settings per profile. AppleScript uses Arc’s dictionary, with JavaScript off by default. Keep Cra in the menu bar after ⌘Q is a new opt-in (#231, Balajitechlabs).",
+      },
+      {
+        title: "Picture in Picture and the sidebar",
+        body: "Picture in Picture loses Chrome’s strip and gets Arc’s top bar, scrim and size limits (#246, Wladimir). The mouse’s back and forward buttons over the sidebar switch spaces (#233, Fred Blaise), a hovered tab’s name runs up to its ✕ (#243, Wladimir), live folder emblems turn with the folder (#234, Grigoriy), and live folders get Arc’s Pull Requests submenu and repository filters (#229, Grigoriy). The sidebar’s ⌘S slide and the toolbar’s right-hand spacing follow Arc’s, measured again.",
+      },
+      {
+        title: "Fixes",
+        body: "While a Chrome “started debugging this browser” bar showed, clicks landed one bar too low (#241, Benjamin Wood). Tab sleeping kept a slept tab’s colours, closes more under critical memory pressure and logs one line per pass (#237, Wladimir). Cra builds on Intel Macs from source, with an Intel CEF published (#235, jerry699). CEF 156.0.26 (Chromium 156.0.8078.88).",
+      },
+    ],
+    changes: {
+      added: [
+        "Boosts: New Boost, the editor, Zap, CSS/JS with the eyedropper and hammer, Library ▸ Boosts",
+        "Easels: File ▸ New Easel (⌃⇧E), Library ▸ Easels, capture to an easel, resizing pictures",
+        "Library ▸ Media with Arc’s preview and menu",
+        "Previews for Gmail and Google Calendar favorites, Live Calendar and Join Meeting (⌃⌘J)",
+        "Arc’s Filter on Downloads and Archived Tabs",
+        "AppleScript with Arc’s dictionary",
+        "Arc’s menu items: Stay On Top, Save Page As, Copy URL as Quote, Reveal Tab, Archive Tabs Below, Cast…, Essential Keyboard Shortcuts and more",
+        "Settings: Block cookie banners, website theme data, window dragging from the top of pages, sound effects, restore windows, Archive Little Windows after",
+        "Keep Cra in the menu bar after ⌘Q (#231, Balajitechlabs)",
+        "Mouse back/forward over the sidebar switch spaces (#233, Fred Blaise)",
+        "Intel builds from source (#235, jerry699)",
+      ],
+      changed: [
+        "Manifest V2 extensions such as uBlock Origin run again; localhost opens in Developer Mode (#228, Balajitechlabs)",
+        "A Peek waits on its tab and comes back with it (#242, franvz9)",
+        "Library ▸ Downloads lists running downloads (#245, franvz9)",
+        "Picture in Picture: Arc’s top bar, scrim and size limits (#246, Wladimir)",
+        "A hovered tab’s name runs up to its ✕ (#243, Wladimir)",
+        "Live folder menus and emblems (#229, #234, Grigoriy)",
+        "Toolbar right-hand spacing and the sidebar’s ⌘S slide as Arc’s (#88, Wladimir)",
+        "CEF 156.0.26 (Chromium 156.0.8078.88), cef-156.0.26-codecs2",
+      ],
+      fixed: [
+        "Clicks landed one bar low under Chrome’s debugging bar (#241, Benjamin Wood)",
+        "A slept tab kept a white toolbar after waking (#237, Wladimir)",
+        "A Chromium page played again within 2 s of a pause shows as playing",
+        "Sidebar favorites showed their tooltips and previews through the open Library",
+      ],
+    },
+  },
+  {
     version: "0.1.34",
     date: "2026-11-07",
     title: "Arc’s dialog sheets, GitLab live folders, pinned splits by drop",
