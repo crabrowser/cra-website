@@ -16,7 +16,8 @@ export const categories = [
   { id: "tools", label: "Tools & privacy" },
 ] as const;
 
-export type CategoryId = (typeof categories)[number]["id"];
+export type CategoryId = (typeof categories)[number]["id"
+];
 
 type Entry = {
   /** Anchor for /features#<id>, which opens the feature. */
@@ -336,6 +337,16 @@ const entries: readonly Entry[] = [
     category: "tabs",
   },
 
+  {
+    id: "favorite-previews",
+    title: "Gmail and Calendar previews",
+    line: "Hover a Gmail favorite for your unread mail, Calendar for today’s meetings.",
+    body: "Hover a Gmail favorite for your unread mail; a click opens it. A Google Calendar favorite shows today’s timeline, counts down to your next meeting on its tile and offers a Join link from two minutes before a call. ⌃⌘J joins the next call. Both use the Google sign-in of that space.",
+    category: "tabs",
+    keys: [["⌃", "⌘", "J"]],
+    gem: true,
+    src: "/releases/0.1.35/favorite-previews.mp4",
+  },
   // Windows & media
   {
     id: "split-view",
@@ -481,6 +492,15 @@ const entries: readonly Entry[] = [
     src: "/releases/0.1.18/extension-icons.png",
   },
 
+  {
+    id: "boosts",
+    title: "Boosts",
+    line: "Restyle any site: its colours, fonts and size, or your own CSS and JavaScript.",
+    body: "Type “New Boost” in the command bar on any site. Turn the colour knob to re-tint the page, pick a font, size and case, Zap away the parts you never want to see, or open Code for your own CSS and JavaScript, with an eyedropper to pick an element. Library ▸ Boosts lists them; hover one for its switch.",
+    category: "look",
+    gem: true,
+    src: "/releases/0.1.35/boost-editor.mp4",
+  },
   // Tools & privacy
   {
     id: "capture",
@@ -595,6 +615,33 @@ const entries: readonly Entry[] = [
       height: 700,
       density: 1,
     },
+  },
+  {
+    id: "easels",
+    title: "Easels",
+    line: "A canvas for pictures, captures, notes and arrows, kept in the Library.",
+    body: "File ▸ New Easel (⌃⇧E) opens a canvas with pictures, text, shapes, arrows and freehand. Paste or drop pictures and resize them from their corners, or send a capture straight to an easel from the capture menu. Library ▸ Easels shows them all and opens one in Peek.",
+    category: "tools",
+    keys: [["⌃", "⇧", "E"]],
+    gem: true,
+    src: "/releases/0.1.35/easel-tools.mp4",
+  },
+  {
+    id: "media-library",
+    title: "Media in the Library",
+    line: "Your recent screenshots, pictures and videos, a click from any page.",
+    body: "Turn on Media in the Library and your recent screenshots, pictures and videos show in a grid. A click opens a large preview; the arrow keys step through, and you can drag a picture straight into a page. Right-click the Media button to choose the folders. Nothing leaves your Mac.",
+    category: "tools",
+    gem: true,
+    src: "/releases/0.1.35/media-preview.mp4",
+  },
+  {
+    id: "library-filter",
+    title: "Library filters",
+    line: "Filter archived tabs by how they closed and where they were.",
+    body: "Filter on Archived Tabs narrows the list to tabs closed automatically or by hand, and to one space or Little Windows; on Downloads, to one profile. Hover an archived tab to restore it or remove it for good.",
+    category: "tools",
+    src: "/releases/0.1.35/library-filter.mp4",
   },
 ];
 
