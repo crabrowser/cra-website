@@ -30,6 +30,108 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.36",
+    date: "2026-11-08",
+    title: "Folder icons, space dots and Open Link in Split View",
+    summary:
+      "Folders get Arc’s icon picker, a space without an icon is Arc’s dot in the dock, and a link’s right-click menu can open it in Split View. A page that takes long to answer now says so, an update waiting behind a hidden sidebar shows as a toast, and Cra can start on a new tab. Links handed off from Safari on your iPhone open in Cra, and Cra now comes ready-made for Intel Macs. Thank you, Grigoriy, Quinn Battersby and jerry699, for pull requests, and TearsOfCloud, Markús Kötterheinrich, Quinn Battersby, Markkojak, prithsr and carbonado for the reports.",
+    highlights: [
+      {
+        title: "Folder icons",
+        body: "Right-click a folder ▸ Change Icon… for Arc’s picker of 24 symbols. The symbol sits on the folder’s front panel and turns with it as the folder opens, drawn the way Arc draws it, as are the GitHub and GitLab live folder marks. Thank you, Grigoriy, for #250.",
+        media: {
+          src: "/releases/0.1.36/folder-icons.mp4",
+          poster: "/releases/0.1.36/folder-icons.jpg",
+          alt: "A right-click on the Launch folder opens its menu; Change Icon… opens Arc’s picker of 24 symbols under the folder; the pointer passes the heart and the planet and picks the bolt, which appears on the folder’s front panel",
+          width: 1120,
+          height: 840,
+        },
+      },
+      {
+        title: "Dots for spaces",
+        body: "Remove a space’s icon and the dock shows Arc’s dot for it: black on a light space, white on a dark one, stronger for the space you’re in. When there are too many spaces for the dock, every space but the open one becomes a small dot, as in Arc. Arc spaces imported without an icon stay that way. Thank you, TearsOfCloud, for #252.",
+        media: {
+          src: "/releases/0.1.36/space-dots.mp4",
+          poster: "/releases/0.1.36/space-dots.jpg",
+          alt: "The space dock with two spaces that have no icon: each shows a dot; clicks move from the palette space to the dark space’s white dot, the tent, the light space’s dark dot and back",
+          width: 900,
+          height: 640,
+        },
+      },
+      {
+        title: "Open Link in Split View",
+        body: "Right-click a link ▸ Open Link in Split View opens it as a new pane beside the page you’re on, up to four panes. From a pinned tab the split opens in Today, as Add Split View does. Arc never had this item; ⌥-click still downloads the link. Thank you, Markús Kötterheinrich, for #257.",
+        media: {
+          src: "/releases/0.1.36/link-split.mp4",
+          poster: "/releases/0.1.36/link-split.jpg",
+          alt: "On a page of reading notes, a right-click on the Color theory link opens the link menu; Open Link in Split View opens Wikipedia’s Color theory as a pane beside the notes",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A page that takes long to answer",
+        body: "When a site accepts the connection but sends nothing for 10 seconds, a toast says “Still waiting for <site> to respond”, with Stop Loading, instead of a blank page. It goes as soon as the page arrives. Thank you, Quinn Battersby, for #256.",
+        media: {
+          src: "/releases/0.1.36/slow-response.mp4",
+          poster: "/releases/0.1.36/slow-response.jpg",
+          alt: "A new tab for example.com stays blank while the site doesn’t answer; after 10 seconds a toast at the top right says “Still waiting for example.com to respond” with a Stop Loading button",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Updates with the sidebar hidden",
+        body: "The “An update is ready!” banner lives in the sidebar, so with the sidebar hidden it now comes as a toast in the window in front, with Restart (or Update, when automatic updates are off). It shows once a launch for each update.",
+        media: {
+          src: "/releases/0.1.36/update-toast.mp4",
+          poster: "/releases/0.1.36/update-toast.jpg",
+          alt: "With the sidebar hidden, a toast slides in at the top right of the window: “An update is ready!” with Restart and a close button",
+          width: 1100,
+          height: 520,
+        },
+      },
+      {
+        title: "Start on a new tab",
+        body: "Settings ▸ Advanced ▸ When opening Cra, start on a new tab: Cra opens with your tabs where they were, none of them loaded, and the command bar waiting for a new tab. Off by default, as Arc always opens on your last tab. chrome://settings no longer shows On startup, as in Arc: CEF reset it at every launch and Cra restores its own tabs. Thank you, carbonado, for asking.",
+        media: {
+          src: "/releases/0.1.36/start-new-tab.png",
+          alt: "Cra just opened: the sidebar keeps every tab with none selected, no page is loaded, and the command bar waits for a new tab with suggestions",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Intel Macs",
+        body: "Every release now comes for Intel Macs too: Download Cra for Intel on the download page, or the install command, which picks the build for your Mac. It has Cra’s own Chromium with every patch, and updates itself from its own feed. Thank you, jerry699, for #235 and #236.",
+      },
+      {
+        title: "Fixes",
+        body: "App Shortcuts set in System Settings for Hide or Show Sidebar work, because the View menu retitles its rows as soon as the sidebar changes (#253, Markkojak). An extension that brings a tab forward no longer raises a Cra window on another monitor over the app you’re using (#239, prithsr). Pages handed off from Safari on your iPhone open in Cra, following Air Traffic Control (#254, Quinn Battersby). The “Cra updated!” card stays open after What’s new, so Sponsor Cra is still a click away.",
+      },
+    ],
+    changes: {
+      added: [
+        "Folder icons: Change Icon… with Arc’s 24 symbols (#250, Grigoriy)",
+        "Open Link in Split View in a link’s right-click menu (#257, Markús Kötterheinrich)",
+        "A toast for a page still waiting for its first response, with Stop Loading (#256, Quinn Battersby)",
+        "An update toast while the sidebar is hidden",
+        "Settings ▸ Advanced: When opening Cra, start on a new tab (carbonado)",
+        "iPhone Safari Handoff opens in Cra (#254, Quinn Battersby)",
+        "Intel downloads: Cra-Intel.dmg and Cra-Intel.zip with their own update feed (#236, jerry699)",
+      ],
+      changed: [
+        "Spaces without an icon show Arc’s dot, and a squeezed dock shows dots (#252, TearsOfCloud)",
+        "chrome://settings has no On startup page, as in Arc; CEF cef-156.0.26-codecs3 (carbonado)",
+        "The “Cra updated!” card stays open after What’s new",
+      ],
+      fixed: [
+        "App Shortcuts for Hide/Show Sidebar, Toolbar and Pinned Tabs did nothing (#253, Markkojak)",
+        "An extension activating a tab raised a Cra window on another monitor (#239, prithsr)",
+      ],
+    },
+  },
+  {
     version: "0.1.35",
     date: "2026-11-08",
     title: "Boosts, Easels and the rest of Arc’s Library",

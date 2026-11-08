@@ -17,6 +17,8 @@ export const site = {
   releasesUrl: "https://github.com/VictorKildahl/cra/releases/latest",
   /** Release assets carry no version in their names, so this always fetches the newest build. */
   dmgUrl: "https://github.com/VictorKildahl/cra/releases/latest/download/Cra.dmg",
+  /** The Intel build, from 0.1.36 on; browsers can’t tell an Intel Mac apart, so the download page links it. */
+  dmgIntelUrl: "https://github.com/VictorKildahl/cra/releases/latest/download/Cra-Intel.dmg",
   installScriptUrl: "https://github.com/VictorKildahl/cra/blob/main/scripts/install.sh",
   issuesUrl: "https://github.com/VictorKildahl/cra/issues",
   discussionsUrl: "https://github.com/VictorKildahl/cra/discussions",
@@ -26,7 +28,7 @@ export const site = {
   contactEmail: "victor.petersen2@gmail.com" as string | undefined,
   /** The newest entry in releases.ts, so adding a release updates it. */
   version: latest.version,
-  requirements: "Available for Apple silicon Macs on macOS 14 and later",
+  requirements: "Available for Apple silicon and Intel Macs on macOS 14 and later",
   year: 2026,
 } as const;
 
@@ -55,7 +57,8 @@ export const download = {
   titleLineOne: "Meet Cra,",
   titleLineTwo: "a calmer way to browse",
   cta: "Download Cra",
-  note: "Currently available on macOS 14 and later (Apple silicon). Free and open source.",
+  note: "Available on macOS 14 and later, for Apple silicon and Intel Macs. Free and open source.",
+  intel: "On an Intel Mac? Download Cra for Intel",
 } as const;
 
 /** One run of an install step: plain text, or a word set in black like Dia's guide. */
@@ -173,7 +176,7 @@ export const arc = {
     { arc: "Arc’s keyboard shortcuts", cra: "The same defaults, rebindable in Settings", keys: [] },
     { arc: "Your Arc sidebar", cra: "Spaces, pinned tabs, folders, favorites and archive, imported", keys: [] },
   ],
-  notYet: "Not in Cra yet: Easels, Boosts and Notes. Of Arc Max, Tidy Tabs, Tidy Tab Titles and Tidy Downloads run on your Mac’s own Apple Intelligence; nothing goes to an AI server.",
+  notYet: "Not in Cra: Notes, which Arc stopped making; Easels hold text, pictures and drawings instead. Of Arc Max, Tidy Tabs, Tidy Tab Titles and Tidy Downloads run on your Mac’s own Apple Intelligence; nothing goes to an AI server.",
   disclaimer: "Arc is a trademark of The Browser Company. Cra is an independent project and is not affiliated with it.",
   linkLabel: "How importing from Arc works",
   linkHref: "/help#import",

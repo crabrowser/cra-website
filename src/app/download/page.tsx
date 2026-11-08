@@ -47,6 +47,9 @@ export default function DownloadPage() {
             />
           </div>
           <p className="mt-[24px] max-w-[55ch] text-center text-[16px] leading-[20px] text-balance text-black/50 md:mt-[40px]">{download.note}</p>
+          <a href={site.dmgIntelUrl} className="mt-[12px] text-[16px] leading-[20px] text-black/50 underline underline-offset-4 hover:text-black/80">
+            {download.intel}
+          </a>
         </section>
       </main>
       <SiteFooter />

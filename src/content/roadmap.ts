@@ -46,7 +46,7 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "shipped", title: "Tidy Tabs", body: "Arc Max’s Tidy button, Tidy Tab Titles and Tidy Downloads, on your Mac’s own Apple Intelligence: once Today holds six tabs, one click sorts them under named groups. Nothing is sent anywhere, and the features stay hidden when Apple Intelligence is off." },
   { status: "next", title: "Cra MCP server", body: "A local MCP server so the agents you already run, like Claude Code or Cursor, can read and drive your open tabs and signed-in sessions instead of starting a blank headless browser. Off until you turn it on, reachable only from your Mac, and Cra still has no AI of its own." },
   { status: "later", title: "Homebrew", body: "brew install --cask cra." },
-  { status: "next", title: "Intel builds", body: "Cra already builds from source on Intel Macs with its own Chromium; a ready-made Intel download is next." },
+  { status: "shipped", title: "Intel builds", body: "A ready-made download for Intel Macs, with Cra’s own Chromium and automatic updates, next to the Apple silicon one." },
   { status: "next", title: "Passkeys in iCloud Keychain", body: "Use the passkeys you already keep in iCloud Keychain. Waiting on Apple, which grants that permission to each browser." },
   { status: "next", title: "Fingerprinting protection", body: "Make it harder for sites to recognise you from your browser’s quirks when cookies are blocked." },
   { status: "later", title: "Sync between Macs", body: "Spaces and settings kept in step across your Macs." },

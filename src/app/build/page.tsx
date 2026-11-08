@@ -17,7 +17,7 @@ export default function BuildPage() {
       <div className="article">
         <h2 className="!mt-0">Requirements</h2>
         <ul>
-          <li>macOS 14 or later on Apple silicon. The fetch script pins the arm64 CEF build; Intel is on the <Link href="/roadmap">roadmap</Link>.</li>
+          <li>macOS 14 or later, on Apple silicon or Intel. The fetch script pins Cra’s CEF build for your Mac’s CPU.</li>
           <li>Xcode 16 or later, for the Swift 5.10 toolchain and the macOS 14 SDK.</li>
           <li>CMake, for the CEF C++ wrapper: <code>brew install cmake</code>.</li>
           <li>About 1 GB of disk for the CEF distribution and build products.</li>
