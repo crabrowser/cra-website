@@ -32,15 +32,22 @@ export async function getSponsors(): Promise<Sponsor[]> {
   cacheLife("hours");
 
   const token = process.env.GITHUB_TOKEN;
-  if (!token) return [];
+  if (!token) {
+    console.error("sponsors: no GITHUB_TOKEN");
+    return [];
+  }
   try {
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ query: sponsorsQuery }),
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      console.error(`sponsors: GitHub answered ${res.status} ${(await res.text()).slice(0, 300)}`);
+      return [];
+    }
     const json = await res.json();
+    if (json?.errors) console.error(`sponsors: ${JSON.stringify(json.errors).slice(0, 500)}`);
     const nodes: SponsorshipNode[] = json?.data?.user?.sponsorshipsAsMaintainer?.nodes ?? [];
     const oneTimeSince = Date.now() - support.sponsors.oneTimeDays * 86_400_000;
     const seen = new Set<string>();
@@ -53,7 +60,8 @@ export async function getSponsors(): Promise<Sponsor[]> {
       const company = !n.isOneTimePayment && (n.tier?.monthlyPriceInDollars ?? 0) >= support.sponsors.companyMonthly;
       return [{ login: e.login, name: e.name || e.login, avatar: e.avatarUrl, company }];
     });
-  } catch {
+  } catch (error) {
+    console.error("sponsors:", error);
     return [];
   }
 }
