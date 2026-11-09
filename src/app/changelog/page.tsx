@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { releases } from "@/content/releases";
+import { releases, releaseSlug } from "@/content/releases";
 
 export const metadata = pageMetadata({
   title: "Changelog",
@@ -40,7 +40,7 @@ export default function ChangelogPage() {
               ) : null,
             )}
             <p>
-              <Link href={`/release-notes#v${r.version}`}>
+              <Link href={`/release-notes/${releaseSlug(r)}`}>
                 Release notes for {r.version}
                 {r.highlights.some((h) => h.media) ? ", with clips" : null}
               </Link>

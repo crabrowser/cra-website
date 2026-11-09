@@ -7,14 +7,17 @@ type PageMeta = {
   /** Route path, starting with a slash. Drives the canonical URL and social URL. */
   path: string;
   noIndex?: boolean;
+  /** A social image other than the site card, such as a release's first clip poster. */
+  image?: { url: string; width: number; height: number; alt: string };
 };
 
 /** The social card in app/opengraph-image.jpg; its alt text is app/opengraph-image.alt.txt. */
 const ogImageAlt = "Cra, the open-source Arc replacement: a native macOS browser with a sidebar instead of a tab strip";
 
 /** Metadata for a page: title, description, canonical and social tags derived from one place. */
-export function pageMetadata({ title, description, path, noIndex = false }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, noIndex = false, image }: PageMeta): Metadata {
   const url = path === "/" ? "/" : path;
+  const social = image ?? { url: "/opengraph-image.jpg", width: 2400, height: 1260, alt: ogImageAlt };
   const fullTitle = path === "/" ? site.title : `${title} - ${site.name}`;
   return {
     title: path === "/" ? { absolute: fullTitle } : title,
@@ -27,9 +30,9 @@ export function pageMetadata({ title, description, path, noIndex = false }: Page
       type: "website",
       siteName: site.name,
       locale: "en_GB",
-      images: [{ url: "/opengraph-image.jpg", width: 2400, height: 1260, alt: ogImageAlt }],
+      images: [social],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: ["/opengraph-image.jpg"] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [social.url] },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -130,7 +133,7 @@ export function howToLd(name: string, description: string, steps: readonly strin
   };
 }
 
-export function releaseLd(version: string, date: string, title: string, summary: string) {
+export function releaseLd(version: string, date: string, title: string, summary: string, path: string) {
   return {
     "@context": "https://schema.org",
     "@type": "TechArticle",
@@ -138,7 +141,7 @@ export function releaseLd(version: string, date: string, title: string, summary:
     description: summary,
     datePublished: date,
     dateModified: date,
-    url: `${site.url}/release-notes#v${version}`,
+    url: `${site.url}${path}`,
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: { "@type": "ImageObject", url: `${site.url}/icon-512.png` } },
     about: { "@type": "SoftwareApplication", name: site.name, softwareVersion: version },

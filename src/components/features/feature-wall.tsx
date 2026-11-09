@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { FeatureMedia, KeysArt, isSmall } from "@/components/features/feature-media";
 import { categories, featuresPage, type CategoryId, type Feature } from "@/content/features";
+import { releasePath } from "@/content/releases";
 
 type Filter = CategoryId | "all";
 
@@ -333,7 +334,7 @@ function Detail({ feature }: { feature: Feature }) {
           ))}
           {feature.since ? (
             <Link
-              href={`/release-notes#v${feature.since}`}
+              href={releasePath(feature.since)}
               className="text-[14px] whitespace-nowrap text-black/50 underline decoration-black/25 underline-offset-[3px] transition-colors hover:text-black hover:decoration-current"
             >
               Since Cra {feature.since}

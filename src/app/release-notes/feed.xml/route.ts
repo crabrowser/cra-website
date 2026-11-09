@@ -1,4 +1,4 @@
-import { releases } from "@/content/releases";
+import { releases, releaseSlug } from "@/content/releases";
 import { site } from "@/content/site";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -7,10 +7,12 @@ const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").rep
 export function GET() {
   const items = releases
     .map((r) => {
-      const body = [r.summary, ...r.highlights.map((h) => `${h.title}: ${h.body}`)].join("\n\n");
+      const highlight = (h: (typeof r.highlights)[number]) =>
+        [`${h.title}:${h.body ? ` ${h.body}` : ""}`, ...(h.items ?? []).map((item) => `- ${item}`)].join("\n");
+      const body = [r.summary, ...r.highlights.map(highlight)].join("\n\n");
       return `    <item>
       <title>${escape(`${site.name} ${r.version}: ${r.title}`)}</title>
-      <link>${site.url}/release-notes#v${r.version}</link>
+      <link>${site.url}/release-notes/${releaseSlug(r)}</link>
       <guid isPermaLink="false">${site.name.toLowerCase()}-${r.version}</guid>
       <pubDate>${new Date(r.date).toUTCString()}</pubDate>
       <description>${escape(body)}</description>

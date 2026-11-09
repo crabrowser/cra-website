@@ -23,15 +23,37 @@ export type Release = {
   version: string;
   date: string;
   title: string;
+  /**
+   * The whole release in a paragraph, for the feed, search engines and the
+   * GitHub notes. The release page shows only its first two sentences as the
+   * intro (or `lede`, when those run long) and its "Thank you" sentences at the end.
+   */
   summary: string;
-  highlights: readonly { title: string; body: string; media?: ReleaseMedia }[];
+  /** The page's intro when the summary's first sentences don't make a short one. */
+  lede?: string;
+  /**
+   * `body` is prose for one feature. A run of fixes or small changes goes in
+   * `items`, one fix per item with its credit, never as a paragraph of
+   * sentences; `body` can then introduce the list or be left out.
+   */
+  highlights: readonly { title: string; body?: string; items?: readonly string[]; media?: ReleaseMedia }[];
   changes: { added: readonly string[]; changed: readonly string[]; fixed: readonly string[] };
+  /**
+   * Public GitHub sponsors this release thanks, shown with their avatars under
+   * the summary. Keep the thank-you sentence with their @login in `summary` too:
+   * cra's scripts/sponsors.py reads it to know who has been thanked.
+   */
+  sponsors?: readonly { login: string; name: string }[];
 };
 
 export const releases: readonly Release[] = [
   {
     version: "0.1.37",
     date: "2026-11-09",
+    sponsors: [
+      { login: "jelenajansson", name: "Jelena Jansson" },
+      { login: "jake-dev-99", name: "Jake Allen" },
+    ],
     title: "Back to where the link came from",
     summary:
       "Back on a tab a link opened now closes it and takes you to the tab it came from, and every tab keeps its back and forward list across a relaunch, as in Arc. The sidebar was measured against Arc again: it goes as narrow as Arc’s with Arc’s narrow header, snaps and drags shut like Arc’s, comes out of hiding on Arc’s timing and spring, and its + opens Arc’s creation menu. Downloads pause, resume and cancel from their row, the page menu has Arc’s one “Open Link in New Tab”, File has Share…, the command bar has Arc’s sizes, and there’s a Violet app icon. Thank you, Jelena Jansson and Jake Allen (@jelenajansson, @jake-dev-99), for sponsoring Cra; Grigoriy, Peter Rojs and Fred Blaise for pull requests; and Wladimir, Fred Blaise, Bas van Zanten, franvz9, Mike Gray, Yunus Johnson, Markús Kötterheinrich, Markkojak, Michal Černý, croax and Jelena Jansson for the reports.",
@@ -171,7 +193,23 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes",
-        body: "Cra no longer comes to the front by itself every five minutes when a Google Calendar favorite refreshes, or when a page opens behind (#274, Fred Blaise). A tab dragged out of a space keeps the space’s profile, so it stays signed in (#288, Bas van Zanten). A page behind the tab you’re reading waits until its tab is shown to ask for the camera or microphone, as in Chrome (#286, Wladimir). A Little Window from a full-screen window opens over it, not on a black screen of its own (#277, Wladimir). No more grey flash over a full-screen window every minute or two (#261, Wladimir). Tab sleeping works after the Mac wakes: muted YouTube tabs no longer count as playing (#275, Wladimir). A space swipe flick ticks like a slow one (#260, Wladimir). Picture in Picture never shows Chromium’s controls under Cra’s, and its buttons follow Arc’s sizes (#262, Wladimir). Tab Cleanup can wait 90 or 180 days, and a setting from a newer Cra no longer resets settings.json (#278, Wladimir). Tabs on one site keep their own icons after a relaunch, GitLab’s pipeline icons included (#291, Grigoriy). Extensions get the right tab back from chrome.tabs.create, which Dashlane’s device check needs (#292, croax). Claude in Chrome’s side panel can reach its extension (#265, Michal Černý). Option+← and → from Logi Options+ switch spaces over the sidebar (#285, Fred Blaise). Easel text blocks pick with one click and edit with two, and deleting an Easel asks Arc’s question (#270, Grigoriy). Settings’ sidebar selection sits inset and panes no longer scroll under the header (#269, Peter Rojs).",
+        items: [
+          "Cra no longer comes to the front by itself every five minutes when a Google Calendar favorite refreshes, or when a page opens behind (#274, Fred Blaise).",
+          "A tab dragged out of a space keeps the space’s profile, so it stays signed in (#288, Bas van Zanten).",
+          "A page behind the tab you’re reading waits until its tab is shown to ask for the camera or microphone, as in Chrome (#286, Wladimir).",
+          "A Little Window from a full-screen window opens over it, not on a black screen of its own (#277, Wladimir).",
+          "No more grey flash over a full-screen window every minute or two (#261, Wladimir).",
+          "Tab sleeping works after the Mac wakes: muted YouTube tabs no longer count as playing (#275, Wladimir).",
+          "A space swipe flick ticks like a slow one (#260, Wladimir).",
+          "Picture in Picture never shows Chromium’s controls under Cra’s, and its buttons follow Arc’s sizes (#262, Wladimir).",
+          "Tab Cleanup can wait 90 or 180 days, and a setting from a newer Cra no longer resets settings.json (#278, Wladimir).",
+          "Tabs on one site keep their own icons after a relaunch, GitLab’s pipeline icons included (#291, Grigoriy).",
+          "Extensions get the right tab back from chrome.tabs.create, which Dashlane’s device check needs (#292, croax).",
+          "Claude in Chrome’s side panel can reach its extension (#265, Michal Černý).",
+          "Option+← and → from Logi Options+ switch spaces over the sidebar (#285, Fred Blaise).",
+          "Easel text blocks pick with one click and edit with two, and deleting an Easel asks Arc’s question (#270, Grigoriy).",
+          "Settings’ sidebar selection sits inset and panes no longer scroll under the header (#269, Peter Rojs).",
+        ],
       },
     ],
     changes: {
@@ -293,7 +331,12 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes",
-        body: "App Shortcuts set in System Settings for Hide or Show Sidebar work, because the View menu retitles its rows as soon as the sidebar changes (#253, Markkojak). An extension that brings a tab forward no longer raises a Cra window on another monitor over the app you’re using (#239, prithsr). Pages handed off from Safari on your iPhone open in Cra, following Air Traffic Control (#254, Quinn Battersby). The “Cra updated!” card stays open after What’s new, so Sponsor Cra is still a click away.",
+        items: [
+          "App Shortcuts set in System Settings for Hide or Show Sidebar work, because the View menu retitles its rows as soon as the sidebar changes (#253, Markkojak).",
+          "An extension that brings a tab forward no longer raises a Cra window on another monitor over the app you’re using (#239, prithsr).",
+          "Pages handed off from Safari on your iPhone open in Cra, following Air Traffic Control (#254, Quinn Battersby).",
+          "The “Cra updated!” card stays open after What’s new, so Sponsor Cra is still a click away.",
+        ],
       },
     ],
     changes: {
@@ -319,6 +362,7 @@ export const releases: readonly Release[] = [
   },
   {
     version: "0.1.35",
+    lede: "A side-by-side sweep of Arc found what Cra was still missing, and this release fills it in: Boosts, Easels, Arc’s Library pages, Previews for Gmail and Google Calendar, and AppleScript. uBlock Origin and other Manifest V2 extensions run again.",
     date: "2026-11-08",
     title: "Boosts, Easels and the rest of Arc’s Library",
     summary:
@@ -404,11 +448,23 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Picture in Picture and the sidebar",
-        body: "Picture in Picture loses Chrome’s strip and gets Arc’s top bar, scrim and size limits (#246, Wladimir). The mouse’s back and forward buttons over the sidebar switch spaces (#233, Fred Blaise), a hovered tab’s name runs up to its ✕ (#243, Wladimir), live folder emblems turn with the folder (#234, Grigoriy), and live folders get Arc’s Pull Requests submenu and repository filters (#229, Grigoriy). The sidebar’s ⌘S slide and the toolbar’s right-hand spacing follow Arc’s, measured again.",
+        items: [
+          "Picture in Picture loses Chrome’s strip and gets Arc’s top bar, scrim and size limits (#246, Wladimir).",
+          "The mouse’s back and forward buttons over the sidebar switch spaces (#233, Fred Blaise).",
+          "A hovered tab’s name runs up to its ✕ (#243, Wladimir).",
+          "Live folder emblems turn with the folder (#234, Grigoriy).",
+          "Live folders get Arc’s Pull Requests submenu and repository filters (#229, Grigoriy).",
+          "The sidebar’s ⌘S slide and the toolbar’s right-hand spacing follow Arc’s, measured again.",
+        ],
       },
       {
         title: "Fixes",
-        body: "While a Chrome “started debugging this browser” bar showed, clicks landed one bar too low (#241, Benjamin Wood). Tab sleeping kept a slept tab’s colours, closes more under critical memory pressure and logs one line per pass (#237, Wladimir). Cra builds on Intel Macs from source, with an Intel CEF published (#235, jerry699). CEF 156.0.26 (Chromium 156.0.8078.88).",
+        items: [
+          "While a Chrome “started debugging this browser” bar showed, clicks landed one bar too low (#241, Benjamin Wood).",
+          "Tab sleeping kept a slept tab’s colours, closes more under critical memory pressure and logs one line per pass (#237, Wladimir).",
+          "Cra builds on Intel Macs from source, with an Intel CEF published (#235, jerry699).",
+          "CEF 156.0.26 (Chromium 156.0.8078.88).",
+        ],
       },
     ],
     changes: {
@@ -496,7 +552,11 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes",
-        body: "Quitting while an extension imported from another browser was installing from the Web Store crashed Cra on the way out; the install’s hidden page now closes with its profile (#227, franvz9 and Fred Blaise, with analysis from Wladimir). Tab sleeping says in its log why it passed a page over, counts a page asked again apart from a new one, and a page it put to sleep no longer records a history visit (#214, Wladimir). A WebKit video played again within two seconds of a pause shows as playing in the sidebar player.",
+        items: [
+          "Quitting while an extension imported from another browser was installing from the Web Store crashed Cra on the way out; the install’s hidden page now closes with its profile (#227, franvz9 and Fred Blaise, with analysis from Wladimir).",
+          "Tab sleeping says in its log why it passed a page over, counts a page asked again apart from a new one, and a page it put to sleep no longer records a history visit (#214, Wladimir).",
+          "A WebKit video played again within two seconds of a pause shows as playing in the sidebar player.",
+        ],
       },
     ],
     changes: {
@@ -637,7 +697,18 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes",
-        body: "Tabs on one host, such as AWS consoles or localhost apps, keep their own favicons (#211, Fred Blaise). Shortcuts follow the keyboard layout, so ⌘- zooms out on Turkish Q (#212, yrshkd), and a middle click in a split pane no longer closes a tab (#208, yrshkd). Arc’s GitHub live folder imports as a live folder that refreshes (#215, Fred Blaise), and a GitHub live folder signed out by single sign-on says so instead of emptying. A download an extension’s popup starts now saves (#218, Wladimir). An extension popup’s close button closes it (#216), and an extension imported from another browser keeps its files until its Web Store copy is in place (#217), thank you, Grigoriy. An Arc sidebar that lists an item twice imports instead of crashing, and Cra writes nothing to a site’s DevTools console.",
+        items: [
+          "Tabs on one host, such as AWS consoles or localhost apps, keep their own favicons (#211, Fred Blaise).",
+          "Shortcuts follow the keyboard layout, so ⌘- zooms out on Turkish Q (#212, yrshkd).",
+          "A middle click in a split pane no longer closes a tab (#208, yrshkd).",
+          "Arc’s GitHub live folder imports as a live folder that refreshes (#215, Fred Blaise).",
+          "A GitHub live folder signed out by single sign-on says so instead of emptying.",
+          "A download an extension’s popup starts now saves (#218, Wladimir).",
+          "An extension popup’s close button closes it (#216, Grigoriy).",
+          "An extension imported from another browser keeps its files until its Web Store copy is in place (#217, Grigoriy).",
+          "An Arc sidebar that lists an item twice imports instead of crashing.",
+          "Cra writes nothing to a site’s DevTools console.",
+        ],
       },
     ],
     changes: {
@@ -803,7 +874,15 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes",
-        body: "⇧⌘C copies the URL before the page sees it, so Google Docs no longer takes it for word count (#194, Lee Crawfurd), and ⇧⌘V pastes and matches style in pages (#192, yrshkd). A Today tab’s ✕ no longer disappears as the pointer reaches it (#196, Lee Crawfurd). The sidebar keeps its active look through a full-screen Space switch and builds its blur like AppKit’s (#156, Wladimir). Windows reopen on their own display with the last resize kept at quit (#201, thank you, Quinn Battersby), Tidy Downloads’ card keeps its strike inside and its blue readable on a dark space (#197, thank you, Quinn Battersby), and Settings shows extensions’ translated descriptions instead of __MSG_ keys (#200, thank you, Daddio).",
+        items: [
+          "⇧⌘C copies the URL before the page sees it, so Google Docs no longer takes it for word count (#194, Lee Crawfurd).",
+          "⇧⌘V pastes and matches style in pages (#192, yrshkd).",
+          "A Today tab’s ✕ no longer disappears as the pointer reaches it (#196, Lee Crawfurd).",
+          "The sidebar keeps its active look through a full-screen Space switch and builds its blur like AppKit’s (#156, Wladimir).",
+          "Windows reopen on their own display with the last resize kept at quit (#201, Quinn Battersby).",
+          "Tidy Downloads’ card keeps its strike inside and its blue readable on a dark space (#197, Quinn Battersby).",
+          "Settings shows extensions’ translated descriptions instead of __MSG_ keys (#200, Daddio).",
+        ],
       },
     ],
     changes: {
@@ -919,7 +998,15 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes",
-        body: "The command bar follows macOS’s light or dark again, as Arc’s does: dark over a light space on a dark Mac (#187, Wladimir). A tab closed with DevTools open no longer leaves its page on screen when the page asks “Leave site?”. Picture in Picture glides under two fingers instead of stepping, and the pointer rides along. A collapsed space header keeps its icon, Check for Updates… is a command, dark-theme folders get back Cra’s earlier colour, now opaque, and the empty favorites card shows its top edge.",
+        items: [
+          "The command bar follows macOS’s light or dark again, as Arc’s does: dark over a light space on a dark Mac (#187, Wladimir).",
+          "A tab closed with DevTools open no longer leaves its page on screen when the page asks “Leave site?”.",
+          "Picture in Picture glides under two fingers instead of stepping, and the pointer rides along.",
+          "A collapsed space header keeps its icon.",
+          "Check for Updates… is a command.",
+          "Dark-theme folders get back Cra’s earlier colour, now opaque.",
+          "The empty favorites card shows its top edge.",
+        ],
       },
     ],
     changes: {
@@ -1032,7 +1119,14 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes from your reports",
-        body: "Shift + wheel pages spaces the same way as Arc with natural scrolling on (#93, Anoninz). Restoring a window from the Dock no longer flashes the sidebar matte or sharp before it lands (#156, Wladimir). From Abhi Kanani on X: the command bar follows the space’s light or dark and keeps its glow on the bar near the top of the screen, open folders on dark themes are opaque like Arc’s, Picture in Picture can be thrown into a corner with two fingers, and a split of a pinned tab playing a video puts that tab to sleep instead of into Picture in Picture.",
+        items: [
+          "Shift + wheel pages spaces the same way as Arc with natural scrolling on (#93, Anoninz).",
+          "Restoring a window from the Dock no longer flashes the sidebar matte or sharp before it lands (#156, Wladimir).",
+          "The command bar follows the space’s light or dark and keeps its glow on the bar near the top of the screen (Abhi Kanani on X).",
+          "Open folders on dark themes are opaque like Arc’s (Abhi Kanani on X).",
+          "Picture in Picture can be thrown into a corner with two fingers (Abhi Kanani on X).",
+          "A split of a pinned tab playing a video puts that tab to sleep instead of into Picture in Picture (Abhi Kanani on X).",
+        ],
       },
     ],
     changes: {
@@ -1148,7 +1242,12 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes from your reports",
-        body: "With macOS’s Reduce transparency on, the sidebar is one flat colour like Arc’s instead of blurring and stepping on activation (#156, Wladimir; the blur dropping on activation without it is still open). Closing Picture in Picture with its ✕ pauses the video, the command bar’s glow stays on the bar, and Shift-click in a Little Window opens the link there, as in Little Arc (Abhi Kanani on X).",
+        items: [
+          "With macOS’s Reduce transparency on, the sidebar is one flat colour like Arc’s instead of blurring and stepping on activation (#156, Wladimir; the blur dropping on activation without it is still open).",
+          "Closing Picture in Picture with its ✕ pauses the video (Abhi Kanani on X).",
+          "The command bar’s glow stays on the bar (Abhi Kanani on X).",
+          "Shift-click in a Little Window opens the link there, as in Little Arc (Abhi Kanani on X).",
+        ],
       },
     ],
     changes: {
@@ -1271,7 +1370,13 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes from your reports",
-        body: "Picture in Picture plays on a click on play, resizes from every edge and shows resize cursors with another app in front (#134). The permission sheet says what a page asks for, in Chrome’s words, in tabs and Little Windows (#137, reported by Anoninz). The developer bar’s Console and Network switch DevTools to that panel instead of closing it (#138). The fullscreen sidebar’s tint is built the way AppKit builds it (#132), and the performance recorder counts freezes and passes the way its reports say (#135). Reported by Wladimir.",
+        items: [
+          "Picture in Picture plays on a click on play, resizes from every edge and shows resize cursors with another app in front (#134, Wladimir).",
+          "The permission sheet says what a page asks for, in Chrome’s words, in tabs and Little Windows (#137, Anoninz).",
+          "The developer bar’s Console and Network switch DevTools to that panel instead of closing it (#138, Wladimir).",
+          "The fullscreen sidebar’s tint is built the way AppKit builds it (#132, Wladimir).",
+          "The performance recorder counts freezes and passes the way its reports say (#135, Wladimir).",
+        ],
       },
     ],
     changes: {
@@ -1382,7 +1487,14 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Fixes from your reports",
-        body: "Allowing camera and microphone on Google Meet crashed Cra when macOS hadn’t given it access yet (#111, reported by yrshkd). ⌃Tab no longer lists closed pinned tabs, Return on a completed address switches to its open tab, Settings ▸ Privacy ▸ Clear Browsing Data also clears the command bar’s history, and a playing video goes to Picture in Picture when its window is covered (reported by Abhi Kanani on X). A fresh YouTube tab in Theater mode opens at the top of the page (thank you, Quinn Battersby).",
+        items: [
+          "Allowing camera and microphone on Google Meet crashed Cra when macOS hadn’t given it access yet (#111, yrshkd).",
+          "⌃Tab no longer lists closed pinned tabs (Abhi Kanani on X).",
+          "Return on a completed address switches to its open tab (Abhi Kanani on X).",
+          "Settings ▸ Privacy ▸ Clear Browsing Data also clears the command bar’s history (Abhi Kanani on X).",
+          "A playing video goes to Picture in Picture when its window is covered (Abhi Kanani on X).",
+          "A fresh YouTube tab in Theater mode opens at the top of the page (Quinn Battersby).",
+        ],
       },
     ],
     changes: {
@@ -1952,7 +2064,15 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Contributions from Quinn Battersby",
-        body: "Quinn sent a run of fixes this week: a pinned extension’s right-click menu and icon style work in both toolbars (#14), the URL and the hidden sidebar’s top strip move the window when dragged (#15), extension popups opened by a shortcut land under their button and on its display (#16), closing tabs and tab sleeping no longer disturb a page you reopened (#17), the hidden sidebar slides in reliably when you move back to the edge, over the whole margin (#19), and popups stay open when you switch to another app (#20). Thank you, Quinn.",
+        body: "Quinn sent a run of fixes this week. Thank you, Quinn.",
+        items: [
+          "A pinned extension’s right-click menu and icon style work in both toolbars (#14).",
+          "The URL and the hidden sidebar’s top strip move the window when dragged (#15).",
+          "Extension popups opened by a shortcut land under their button and on its display (#16).",
+          "Closing tabs and tab sleeping no longer disturb a page you reopened (#17).",
+          "The hidden sidebar slides in reliably when you move back to the edge, over the whole margin (#19).",
+          "Popups stay open when you switch to another app (#20).",
+        ],
       },
     ],
     changes: {
@@ -2900,3 +3020,26 @@ export const releases: readonly Release[] = [
 ];
 
 export const latest = releases[0];
+
+/**
+ * A release's page slug, Dia style: the version with dashes, then the title,
+ * as in `0-1-37-back-to-where-the-link-came-from`. Retitling a shipped release
+ * moves its page; /release-notes/<version> always finds it (next.config.ts).
+ */
+export function releaseSlug(release: Release): string {
+  const title = release.title
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[’'`]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `${release.version.replaceAll(".", "-")}-${title}`;
+}
+
+/** The page for one release, by version. Unknown versions get the latest release. */
+export function releasePath(version: string): string {
+  const release = releases.find((r) => r.version === version);
+  return release ? `/release-notes/${releaseSlug(release)}` : "/release-notes";
+}
+

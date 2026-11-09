@@ -27,7 +27,8 @@ export async function SponsorWall() {
   );
 }
 
-function SponsorList({ sponsors, size }: { sponsors: Sponsor[]; size: number }) {
+/** Sponsors as avatars over their names, each linking to their GitHub profile. */
+export function SponsorList({ sponsors, size }: { sponsors: Sponsor[]; size: number }) {
   return (
     <ul className="!mt-[28px] !list-none !pl-0 flex flex-wrap justify-center gap-x-[4px] gap-y-[18px]">
       {sponsors.map((s) => (

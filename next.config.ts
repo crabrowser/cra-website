@@ -1,4 +1,14 @@
 import type { NextConfig } from "next";
+import { releases, releaseSlug } from "./src/content/releases";
+import { clipShapeProblems } from "./src/content/release-media-rules";
+
+// A new release's clips must fill the release page's 11:7 stage; refuse to build otherwise.
+const clipProblems = clipShapeProblems(releases);
+if (clipProblems.length) {
+  throw new Error(
+    `Release clips in an odd shape (see src/content/release-media-rules.ts; record the whole clip window and encode with scripts/release-clip.sh):\n  ${clipProblems.join("\n  ")}`,
+  );
+}
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -26,6 +36,14 @@ const nextConfig: NextConfig = {
       { source: "/release-notes/latest", destination: "/release-notes", permanent: true },
       { source: "/whats-new", destination: "/release-notes", permanent: true },
       { source: "/releases", destination: "/release-notes", permanent: true },
+      // A release by version alone (/release-notes/0.1.37, v0.1.37, 0-1-37) goes to its page.
+      ...releases.flatMap((r) =>
+        [r.version, `v${r.version}`, r.version.replaceAll(".", "-")].map((v) => ({
+          source: `/release-notes/${v}`,
+          destination: `/release-notes/${releaseSlug(r)}`,
+          permanent: true,
+        })),
+      ),
       { source: "/docs", destination: "/help", permanent: true },
       // The app links help pages as /help/<guide>; the guides are sections of /help.
       { source: "/help/:slug", destination: "/help#:slug", permanent: false },

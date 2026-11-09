@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { latest } from "@/content/releases";
+import { latest, releases, releaseSlug } from "@/content/releases";
 import { getArticles } from "./blog/_lib/spook";
 
 const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/download", priority: 0.9, changeFrequency: "weekly" },
   { path: "/features", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/release-notes", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/release-notes/all", priority: 0.5, changeFrequency: "weekly" },
   { path: "/changelog", priority: 0.6, changeFrequency: "weekly" },
   { path: "/shortcuts", priority: 0.6, changeFrequency: "monthly" },
   { path: "/help", priority: 0.7, changeFrequency: "monthly" },
@@ -21,7 +21,11 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
 ];
 
-/** Site pages plus every Spook blog post, so one sitemap covers the lot. */
+/**
+ * Site pages, one page per release, plus every Spook blog post, so one sitemap
+ * covers the lot. /release-notes itself is left out: it shows the newest release
+ * and names that release's page as canonical, and a sitemap lists canonical URLs only.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date(latest.date);
   const posts = (await getArticles()).map((a) => ({
@@ -30,5 +34,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
-  return [...routes.map((r) => ({ url: `${site.url}${r.path}`, lastModified, changeFrequency: r.changeFrequency, priority: r.priority })), ...posts];
+  const releasePages = releases.map((r) => ({
+    url: `${site.url}/release-notes/${releaseSlug(r)}`,
+    lastModified: new Date(r.date),
+    changeFrequency: "yearly" as const,
+    priority: r === latest ? 0.8 : 0.5,
+  }));
+  return [
+    ...routes.map((r) => ({ url: `${site.url}${r.path}`, lastModified, changeFrequency: r.changeFrequency, priority: r.priority })),
+    ...releasePages,
+    ...posts,
+  ];
 }
