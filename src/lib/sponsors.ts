@@ -7,11 +7,12 @@ export type Sponsor = { login: string; name: string; avatar: string; company: bo
 
 const query = `query { user(login: "VictorKildahl") { sponsorsListing { activeGoal { kind percentComplete targetValue } } } }`;
 
-// No includePrivate: private sponsorships never leave GitHub.
+// No includePrivate: private sponsorships never leave GitHub. Organization fields need read:org,
+// which the site's token lacks, so login and avatar come through Actor and only users bring a name.
 const sponsorsQuery = `query { user(login: "VictorKildahl") {
   sponsorshipsAsMaintainer(first: 100, activeOnly: false, orderBy: { field: CREATED_AT, direction: ASC }) {
     nodes { createdAt isActive isOneTimePayment privacyLevel tier { monthlyPriceInDollars }
-      sponsorEntity { ... on User { login name avatarUrl(size: 192) } ... on Organization { login name avatarUrl(size: 192) } } } } } }`;
+      sponsorEntity { ... on Actor { login avatarUrl(size: 192) } ... on User { name } } } } } }`;
 
 type SponsorshipNode = {
   createdAt: string;
@@ -19,7 +20,7 @@ type SponsorshipNode = {
   isOneTimePayment: boolean;
   privacyLevel: "PUBLIC" | "PRIVATE";
   tier: { monthlyPriceInDollars: number } | null;
-  sponsorEntity: { login: string; name: string | null; avatarUrl: string } | null;
+  sponsorEntity: { login: string; name?: string | null; avatarUrl: string } | null;
 };
 
 /**
