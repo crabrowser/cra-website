@@ -278,7 +278,7 @@ export const features = {
       },
       {
         tag: "App icon",
-        body: "Pick Segments, Midnight or Mono for your Dock, or drop in any image you like. Cra sizes it to sit with your other icons.",
+        body: "Pick Segments, Midnight, Mono or Violet for your Dock, or drop in any image you like. Cra sizes it to sit with your other icons.",
         art: "appIcon",
         span: 4,
       },

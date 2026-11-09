@@ -648,6 +648,7 @@ const appIcons = [
   { name: "Segments", src: "/mockups/app-icons/segments.png", selected: true },
   { name: "Midnight", src: "/mockups/app-icons/midnight.png" },
   { name: "Mono", src: "/mockups/app-icons/mono.png" },
+  { name: "Violet", src: "/mockups/app-icons/violet.png" },
 ];
 
 function AppIconArt() {
