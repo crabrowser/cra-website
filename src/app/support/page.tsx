@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SponsorButton } from "@/components/site/sponsor-button";
 import { SponsorGoal } from "@/components/site/sponsor-goal";
+import { SponsorWall } from "@/components/site/sponsor-wall";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
@@ -21,7 +22,11 @@ export default function SupportPage() {
       <JsonLd data={breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Support Cra", path: "/support" }])} />
       <SponsorGoal className="mb-[24px]" />
       <SponsorButton />
-      <div className="article mt-[48px]">
+      <div className="mt-[72px] empty:hidden">
+        <SponsorWall />
+      </div>
+      {/* More air between sections than the shared article style gives (2em). */}
+      <div className="article mt-[96px] [&_h2:not(:first-child)]:!mt-[96px]">
         <h2 className="!mt-0">Where the money goes</h2>
         <table>
           <tbody>

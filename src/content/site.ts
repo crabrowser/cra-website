@@ -329,6 +329,18 @@ export const support = {
     label: (percent: number, target: string) => `${percent}% of the way to ${target}`,
     caption: "Sponsor goal",
   },
+  /**
+   * Public GitHub sponsors on /support. Private sponsorships are never fetched.
+   * Monthly sponsors stay while they sponsor, one-time sponsors for `oneTimeDays`;
+   * monthly sponsors at `companyMonthly` or more get the Company tier's logo row.
+   */
+  sponsors: {
+    title: "Sponsored by",
+    body: "The people keeping Cra going. Monthly sponsors are here for as long as they sponsor, one-time sponsors for a year. Sponsors who choose to be private on GitHub never appear.",
+    companyMonthly: 100,
+    oneTimeDays: 365,
+    join: "Join them on GitHub Sponsors",
+  },
   page: {
     title: "Keep Cra independent",
     lede: "Cra is free and open source, built by one person in Denmark. Here is what it costs to keep a browser going and how you can help.",
@@ -350,7 +362,7 @@ export const support = {
     ],
     business: {
       title: "Using Cra at work?",
-      body: "If your company runs Cra on managed Macs, sponsoring as a company keeps the browser your team depends on maintained. Priority fixes and help with deployment (MDM policies, single sign-on) can be part of that. Get in touch to talk about it.",
+      body: "If your company runs Cra on managed Macs, sponsoring as a company keeps the browser your team depends on maintained. Priority fixes and help rolling Cra out across your team can be part of that. Get in touch to talk about it.",
     },
   },
 } as const;

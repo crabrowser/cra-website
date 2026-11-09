@@ -1,8 +1,62 @@
 import { cacheLife } from "next/cache";
+import { support } from "@/content/site";
 
 export type SponsorGoal = { percent: number; target: number; kind: "amount" | "sponsors" };
 
+export type Sponsor = { login: string; name: string; avatar: string; company: boolean };
+
 const query = `query { user(login: "VictorKildahl") { sponsorsListing { activeGoal { kind percentComplete targetValue } } } }`;
+
+// No includePrivate: private sponsorships never leave GitHub.
+const sponsorsQuery = `query { user(login: "VictorKildahl") {
+  sponsorshipsAsMaintainer(first: 100, activeOnly: false, orderBy: { field: CREATED_AT, direction: ASC }) {
+    nodes { createdAt isActive isOneTimePayment privacyLevel tier { monthlyPriceInDollars }
+      sponsorEntity { ... on User { login name avatarUrl(size: 192) } ... on Organization { login name avatarUrl(size: 192) } } } } } }`;
+
+type SponsorshipNode = {
+  createdAt: string;
+  isActive: boolean;
+  isOneTimePayment: boolean;
+  privacyLevel: "PUBLIC" | "PRIVATE";
+  tier: { monthlyPriceInDollars: number } | null;
+  sponsorEntity: { login: string; name: string | null; avatarUrl: string } | null;
+};
+
+/**
+ * Who sponsors Cra right now, oldest first, read on the server once an hour like
+ * the goal. Monthly sponsors count while active, one-time sponsors for
+ * `support.sponsors.oneTimeDays`. Empty without GITHUB_TOKEN or when GitHub fails.
+ */
+export async function getSponsors(): Promise<Sponsor[]> {
+  "use cache";
+  cacheLife("hours");
+
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return [];
+  try {
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ query: sponsorsQuery }),
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    const nodes: SponsorshipNode[] = json?.data?.user?.sponsorshipsAsMaintainer?.nodes ?? [];
+    const oneTimeSince = Date.now() - support.sponsors.oneTimeDays * 86_400_000;
+    const seen = new Set<string>();
+    return nodes.flatMap((n) => {
+      const e = n.sponsorEntity;
+      if (!e || n.privacyLevel !== "PUBLIC" || seen.has(e.login)) return [];
+      const current = n.isOneTimePayment ? Date.parse(n.createdAt) >= oneTimeSince : n.isActive;
+      if (!current) return [];
+      seen.add(e.login);
+      const company = !n.isOneTimePayment && (n.tier?.monthlyPriceInDollars ?? 0) >= support.sponsors.companyMonthly;
+      return [{ login: e.login, name: e.name || e.login, avatar: e.avatarUrl, company }];
+    });
+  } catch {
+    return [];
+  }
+}
 
 /**
  * The GitHub Sponsors goal, read on the server once an hour so visitors never
