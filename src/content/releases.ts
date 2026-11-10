@@ -48,6 +48,259 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.38",
+    date: "2026-11-10",
+    sponsors: [{ login: "rabbit-roger", name: "rabbit-roger" }],
+    title: "Translate, sync and the whole screen",
+    lede: "Translate any page with Arc’s button and popover, keep the sidebar and settings the same on every Mac, and let a full-screen page fill the screen edge to edge.",
+    summary:
+      "Pages in another language get Arc’s translate button and popover, the sidebar, settings and shortcuts sync between your Macs through iCloud or a folder, and full screen with the sidebar hidden fills the screen edge to edge, with the sidebar a push of the pointer away, even over a full-screen video. The agents you already run can use Cra through a local MCP server you turn on, live folders take plugins with Jira as the first, a playing music favorite floats Arc’s notes, and Option-click opens a link in Split View. Each space can pick its own search engine, ⌘T can keep to the space you’re in, and you can now help with opt-in usage stats and crash reports. Thank you, rabbit-roger (@rabbit-roger), for sponsoring Cra; Peter Nielsen, Daddio, Grigoriy, Nuwan Perera, Ben Breslow, Sagar Dagdu and Quinn Battersby for pull requests; and Artik, Boris Smiyan, Abhishek Kanani, johnklayton2001-arch, franvz9, Németh Gábor and adhiboud for the reports.",
+    highlights: [
+      {
+        title: "Translate a page",
+        body: "When a page isn’t in your language, the URL field says “Translation Available” and the toolbar gets Arc’s translate button. Click either for Arc’s popover: translate the page, show the original, or never translate the site. Chromium does the translating, as in Chrome. Thank you, Artik, for #310.",
+        media: {
+          src: "/releases/0.1.38/translate.mp4",
+          poster: "/releases/0.1.38/translate.jpg",
+          alt: "A French article on typography; the URL field says Translation Available, a click opens Arc’s popover asking to translate the page to English, and Translate turns the page into “Typography in everyday life” with a Translated to English badge",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Full screen, edge to edge",
+        body: "With the sidebar hidden, a full-screen window now gives the whole screen to the page, square corners and no margin, as in Arc. Push the pointer to the left edge and the sidebar slides out over the page, and over a video playing full screen too. Thank you, Boris Smiyan, for #315.",
+        media: {
+          src: "/releases/0.1.38/fullscreen.mp4",
+          poster: "/releases/0.1.38/fullscreen.jpg",
+          alt: "A full-screen window with the sidebar hidden fills the whole screen with the page; the pointer goes to the left edge, the sidebar slides out over the page, and slides away when the pointer leaves",
+          width: 1520,
+          height: 950,
+        },
+      },
+      {
+        // no clip: the clip copy is unsigned, so its Sync card says it can’t use iCloud
+        title: "Sync between your Macs",
+        body: "Settings ▸ General ▸ Sync keeps your spaces, pinned tabs, settings and shortcuts the same on every Mac, through iCloud or a folder you pick, such as one in Dropbox. Nothing goes through a server of Cra’s. Thank you, Peter Nielsen, for #289.",
+      },
+      {
+        // no clip: an off switch in Settings ▸ Advanced; the MCP row couldn’t be turned on in a clip copy
+        title: "Agents in Cra",
+        body: "Settings ▸ Advanced ▸ MCP lets the agents you already run, like Claude Code or Cursor, read and use your open tabs with your sign-ins, instead of a blank headless browser. It’s off until you turn it on, reachable only from your Mac, and every agent asks once before it can connect. Running scripts in pages and reading history are separate switches. Thank you, Daddio, for #193.",
+      },
+      {
+        title: "Live folder plugins, and Jira",
+        body: "Live folders now run plugins: GitHub, GitLab and a new Jira folder that fills itself with your Jira issues, using the account you’re signed in to in that space. Settings ▸ Plugins installs more from a ZIP, each limited to the sites it names. Thank you, Grigoriy, for #294.",
+        media: {
+          src: "/releases/0.1.38/plugins.png",
+          alt: "Settings ▸ Plugins with the built-in GitHub, GitLab and Jira live folder plugins switched on, and Add Plugin… and Reload Plugins below",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "Music notes",
+        body: "A favorite playing music on Spotify, Apple Music, SoundCloud, YouTube Music and the like floats Arc’s little notes up out of its tile, and they stop the moment it’s paused or muted. Thank you, Nuwan Perera, for #303 and #304.",
+        media: {
+          src: "/releases/0.1.38/music-notes.mp4",
+          poster: "/releases/0.1.38/music-notes.jpg",
+          alt: "A click on a music favorite opens a live radio page; Play starts it and little music notes float up out of the favorite’s tile",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Favorites outlined in their logo’s colours",
+        body: "Settings ▸ Tabs ▸ “Outline the open favorite in its logo’s colors” rings the open favorite in colours from its own icon; black-and-white logos get an ink outline. It’s off by default, which keeps Arc’s neutral rim. Thank you, Ben Breslow, for #267.",
+        media: {
+          src: "/releases/0.1.38/logo-outline.mp4",
+          poster: "/releases/0.1.38/logo-outline.jpg",
+          alt: "Clicking through favorites: the open one gets an outline in its logo’s colours, Figma’s, Spotify’s green, Apple’s blue, and an ink outline for GitHub",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Option-click opens Split View",
+        body: "Option-click a link and it opens beside the page in Split View, as in Arc, instead of downloading it, which is what Chromium does. ⌘⌥-click opens it in a split too. Thank you, Abhishek Kanani, for #298.",
+        media: {
+          src: "/releases/0.1.38/option-click.mp4",
+          poster: "/releases/0.1.38/option-click.jpg",
+          alt: "On a page of reading notes, an Option-click on Grid systems opens it in Split View beside the notes",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A search engine for each space",
+        body: "Right-click a space, or open Edit Space, and pick its search engine: DuckDuckGo for work, Google at home. Spaces left on Default follow the one in Settings. Thank you, johnklayton2001-arch, for #306.",
+        media: {
+          src: "/releases/0.1.38/space-search-engine.mp4",
+          poster: "/releases/0.1.38/space-search-engine.jpg",
+          alt: "A right-click on the Studio space header opens its menu; Search Engine shows Default (Google) ticked, then Ecosia, Qwant, DuckDuckGo, Yahoo Search, Google, Microsoft Bing, Perplexity and Brave",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "⌘T in this space only",
+        body: "Settings ▸ Advanced ▸ “Search only the current space’s tabs” keeps the command bar’s open tabs to the space you’re in. A page open only in another space shows as history instead. It’s off by default, as in Arc. Thank you, johnklayton2001-arch, for #307.",
+        media: {
+          src: "/releases/0.1.38/command-bar-scope.png",
+          alt: "Settings ▸ Advanced with “Search only the current space’s tabs” ticked under Address Bar",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "Address bar, in Settings",
+        body: "Settings ▸ Tabs starts with the choice onboarding gives you: the address bar in the sidebar, as in Arc, or in a toolbar above the page. Thank you, johnklayton2001-arch, for #305.",
+        media: {
+          src: "/releases/0.1.38/address-bar.png",
+          alt: "Settings ▸ Tabs starting with Address Bar: At the top of the sidebar, or In a toolbar above the page",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "A space with no colour",
+        body: "In the theme editor, − takes away the last colour, and with none left the space gets Arc’s colourless theme, a soft violet tint in light and dark. Thank you, Abhishek Kanani, for #300.",
+        media: {
+          src: "/releases/0.1.38/theme-no-colour.mp4",
+          poster: "/releases/0.1.38/theme-no-colour.jpg",
+          alt: "In the theme editor, − takes away one colour, then the last, leaving “Tap to pick a color for this space”; the editor closes on Arc’s colourless theme",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The Library at Arc’s width",
+        body: "The Library opens 417 pt wide however narrow you keep the tab sidebar, as in Arc, and gives way to the page in a window narrower than Arc allows. Thank you, franvz9, for #302.",
+        media: {
+          src: "/releases/0.1.38/library-width.mp4",
+          poster: "/releases/0.1.38/library-width.jpg",
+          alt: "With a narrow tab sidebar, a click on the Library button opens the Library at Arc’s 417 pt beside the page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The (i) in ⌘T",
+        body: "The (i) at the end of the command bar’s field now does what it does in Arc: it explains that your search engine sees what you type for suggestions, with a way to Search Settings… and a Dismiss that hides it for good. Thank you, Abhishek Kanani, for #314.",
+        media: {
+          src: "/releases/0.1.38/command-bar-notice.mp4",
+          poster: "/releases/0.1.38/command-bar-notice.jpg",
+          alt: "⌘T opens the command bar; a click on the (i) at the end of the field shows “We talk to your search engine to help us suggest results” with Search Settings… and Dismiss",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Dots that show their icon",
+        body: "When the space dock is squeezed into dots, the one under the pointer widens and shows its icon, as in Arc. Thank you, Németh Gábor, for asking in #252.",
+        media: {
+          src: "/releases/0.1.38/dock-hover.mp4",
+          poster: "/releases/0.1.38/dock-hover.jpg",
+          alt: "A space dock squeezed into dots by twelve spaces; as the pointer moves along, each dot under it widens and shows its emoji, with the space’s name above",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "⌘S without the jump",
+        body: "While ⌘S slides the sidebar in or out, the page and the toolbar stay where they are instead of jumping at the right edge. Thank you, Sagar Dagdu, for #317 and the fix in #318.",
+        media: {
+          src: "/releases/0.1.38/sidebar-slide.mp4",
+          poster: "/releases/0.1.38/sidebar-slide.jpg",
+          alt: "On a release board page, ⌘S slides the sidebar out and back in while the page and its right-aligned buttons stay still",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Capture a Peek",
+        body: "⌘⇧2 over a Peek captures the Peek’s page, in the Peek. ⌘⇧ and a digit can also be recorded as a shortcut again. Thank you, Grigoriy, for #320 and #321.",
+        media: {
+          src: "/releases/0.1.38/peek-capture.mp4",
+          poster: "/releases/0.1.38/peek-capture.jpg",
+          alt: "Shift-click opens Grid systems in a Peek; ⌘⇧2 dims the Peek with “Drag to capture a portion of this page”, a drag picks a paragraph and the capture menu offers Copy, Save…, Send To…, New Easel and Retake",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Copy every picked link",
+        body: "⌘- or ⇧-click tabs in the sidebar, then ⇧⌘C: every picked link is copied, one per line, in sidebar order and without trackers. Thank you, adhiboud, for #322.",
+        media: {
+          src: "/releases/0.1.38/copy-links.mp4",
+          poster: "/releases/0.1.38/copy-links.jpg",
+          alt: "⌘-clicks pick Hacker News, Are.na and Instrument Serif in the sidebar; ⇧⌘C shows Arc’s “Copied item links” toast",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Help improve Cra, if you like",
+        body: "Setup and Settings ▸ Privacy now ask whether to send anonymous daily usage stats and crash reports. Both are off unless you turn them on, never include the sites you visit, and Show What’s Sent lists every field. They go to crabrowser.app and nowhere else.",
+        media: {
+          src: "/releases/0.1.38/sharing.png",
+          alt: "Settings ▸ Privacy ▸ Data: Share anonymous usage stats, off, and Crash reports, Ask each time, with what is sent explained and a Show What’s Sent button",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "Fixes",
+        items: [
+          "A full-screen window can’t be dragged inside its Space, and the traffic lights follow it in and out of full screen (#308, franvz9).",
+          "Picture in Picture opens again on the display you left it on, and a space picked in a Little Window stays with that window (#316, Boris Smiyan).",
+          "With the sidebar hidden, the floating sidebar slides out in front of a Peek, not behind it (#295, Artik).",
+          "An Easel expanded from a Peek shows the space’s backdrop, not a black canvas (#309, Grigoriy).",
+          "An extension loaded unpacked no longer shows up twice after a restart (#299, Abhishek Kanani).",
+          "An extension popup’s red close button can be clicked to its lower edge (#296, Quinn Battersby).",
+          "A quick swipe right after leaving the Library goes on to the next space, and swipes over the Library’s lists work.",
+          "The built-in GitHub, GitLab and Jira live folders work in a copy of Cra opened straight from Downloads or the disk image.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Translate a page: Arc’s toolbar button, “Translation Available” in the URL field and Arc’s popover; CEF cef-156.0.26-codecs7 (#310, Artik)",
+        "Sync the sidebar, settings and shortcuts through iCloud or a folder (#289, Peter Nielsen)",
+        "A local MCP server for your agents, off by default (#193, Daddio)",
+        "Live folder plugins with GitHub, GitLab and Jira, installed from a ZIP in Settings ▸ Plugins (#294, Grigoriy)",
+        "Music notes over a playing music favorite (#303, Nuwan Perera)",
+        "Opt-in: outline the open favorite in its logo’s colours (#267, Ben Breslow)",
+        "Option-click opens a link in Split View (#298, Abhishek Kanani)",
+        "A search engine for each space (#306, johnklayton2001-arch)",
+        "Settings ▸ Advanced: search only the current space’s tabs in ⌘T (#307, johnklayton2001-arch)",
+        "Settings ▸ Tabs: choose where the address bar goes (#305, johnklayton2001-arch)",
+        "⇧⌘C copies every picked tab’s link (#322, adhiboud)",
+        "Opt-in daily usage stats and crash reports, asked in setup",
+      ],
+      changed: [
+        "Full screen with the sidebar hidden fills the screen; the edge reveals the sidebar over full-screen video (#315, Boris Smiyan)",
+        "The theme editor’s − empties the pad to Arc’s colourless theme (#300, Abhishek Kanani)",
+        "The Library is Arc’s 417 pt wide and gives way to the page in narrow windows (#302, franvz9)",
+        "The command bar’s (i) opens Arc’s search-suggestions notice (#314, Abhishek Kanani)",
+        "A hovered squeezed dock dot takes the wide cell and shows its icon (#252, Németh Gábor)",
+        "⌘⇧2 over a Peek captures the Peek (#320, Grigoriy)",
+        "Picture in Picture remembers its display; a Little Window’s space pick stays in that window (#316, Boris Smiyan)",
+      ],
+      fixed: [
+        "The page and toolbar jumped while ⌘S slid the sidebar (#317, Sagar Dagdu)",
+        "A full-screen window could be dragged inside its Space (#308, franvz9)",
+        "The floating sidebar opened behind a Peek (#295, Artik)",
+        "An Easel expanded from a Peek showed a black canvas (#309, Grigoriy)",
+        "An unpacked extension with a copy in Cra’s Extensions folder loaded twice (#299, Abhishek Kanani)",
+        "The extension popup’s close button lost clicks at its lower edge (#296, Quinn Battersby)",
+        "⌘⇧2 was recorded as ⌘⇧@ (#321, Grigoriy)",
+        "A swipe right after leaving the Library rubber-banded, and the Library’s lists took swipes",
+        "Built-in live folder plugins were refused when Cra ran from a path under /private, such as a translocated copy",
+      ],
+    },
+  },
+  {
     version: "0.1.37",
     date: "2026-11-09",
     sponsors: [
