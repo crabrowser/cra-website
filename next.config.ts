@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { releases, releaseSlug } from "./src/content/releases";
+import { releasePath, releases, releaseSlug } from "./src/content/releases";
 import { clipShapeProblems } from "./src/content/release-media-rules";
 
 // A new release's clips must fill the release page's 11:7 stage; refuse to build otherwise.
@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
       { source: "/release-notes/latest", destination: "/release-notes", permanent: true },
       { source: "/whats-new", destination: "/release-notes", permanent: true },
       { source: "/releases", destination: "/release-notes", permanent: true },
+      // A retitled release's old page, linked from GitHub before the title changed.
+      { source: "/release-notes/0-1-38-translate-sync-and-the-whole-screen", destination: releasePath("0.1.38"), permanent: true },
       // A release by version alone (/release-notes/0.1.37, v0.1.37, 0-1-37) goes to its page.
       ...releases.flatMap((r) =>
         [r.version, `v${r.version}`, r.version.replaceAll(".", "-")].map((v) => ({

@@ -227,8 +227,8 @@ export function ReleaseArticle({ release }: { release: Release }) {
   const index = releases.indexOf(release);
   const path = `/release-notes/${releaseSlug(release)}`;
   const past = releases.slice(index + 1);
-  // Highlights with a clip are features, and so is the first one, the release's headline story.
-  const isFeature = (h: Highlight, i: number) => Boolean(h.media) || i === 0;
+  // Highlights with a clip are features, and so are the first one and any marked `lead`, the headline stories.
+  const isFeature = (h: Highlight, i: number) => Boolean(h.media) || i === 0 || Boolean(h.lead);
   const features = release.highlights.filter(isFeature);
   const others = release.highlights.filter((h, i) => !isFeature(h, i));
   const thanks = releaseThanks(release);

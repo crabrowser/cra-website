@@ -36,7 +36,8 @@ export type Release = {
    * `items`, one fix per item with its credit, never as a paragraph of
    * sentences; `body` can then introduce the list or be left out.
    */
-  highlights: readonly { title: string; body?: string; items?: readonly string[]; media?: ReleaseMedia }[];
+  /** `lead` shows a highlight with no clip as one of the page's features, as a headline story. */
+  highlights: readonly { title: string; body?: string; items?: readonly string[]; media?: ReleaseMedia; lead?: boolean }[];
   changes: { added: readonly string[]; changed: readonly string[]; fixed: readonly string[] };
   /**
    * Public GitHub sponsors this release thanks, shown with their avatars under
@@ -51,11 +52,23 @@ export const releases: readonly Release[] = [
     version: "0.1.38",
     date: "2026-11-10",
     sponsors: [{ login: "rabbit-roger", name: "rabbit-roger" }],
-    title: "Translate, sync and the whole screen",
-    lede: "Translate any page with Arc’s button and popover, keep the sidebar and settings the same on every Mac, and let a full-screen page fill the screen edge to edge.",
+    title: "iCloud sync and agents in Cra",
+    lede: "Your spaces, settings and shortcuts now sync between your Macs through iCloud, and the AI agents you already run can use Cra through its own MCP server. Pages also translate with Arc’s popover, and full screen goes edge to edge.",
     summary:
-      "Pages in another language get Arc’s translate button and popover, the sidebar, settings and shortcuts sync between your Macs through iCloud or a folder, and full screen with the sidebar hidden fills the screen edge to edge, with the sidebar a push of the pointer away, even over a full-screen video. The agents you already run can use Cra through a local MCP server you turn on, live folders take plugins with Jira as the first, a playing music favorite floats Arc’s notes, and Option-click opens a link in Split View. Each space can pick its own search engine, ⌘T can keep to the space you’re in, and you can now help with opt-in usage stats and crash reports. Thank you, rabbit-roger (@rabbit-roger), for sponsoring Cra; Peter Nielsen, Daddio, Grigoriy, Nuwan Perera, Ben Breslow, Sagar Dagdu and Quinn Battersby for pull requests; and Artik, Boris Smiyan, Abhishek Kanani, johnklayton2001-arch, franvz9, Németh Gábor and adhiboud for the reports.",
+      "Your spaces, pinned tabs, settings and shortcuts now sync between your Macs through iCloud, or a folder you pick, and the AI agents you already run, like Claude Code or Cursor, can use Cra itself through a built-in MCP server you turn on. Pages in another language get Arc’s translate button and popover, and full screen with the sidebar hidden fills the screen edge to edge, with the sidebar a push of the pointer away, even over a full-screen video. Live folders take plugins with Jira as the first, a playing music favorite floats Arc’s notes, Option-click opens a link in Split View, each space can pick its own search engine, ⌘T can keep to the space you’re in, and you can now help with opt-in usage stats and crash reports. Thank you, rabbit-roger (@rabbit-roger), for sponsoring Cra; Peter Nielsen, Daddio, Grigoriy, Nuwan Perera, Ben Breslow, Sagar Dagdu and Quinn Battersby for pull requests; and Artik, Boris Smiyan, Abhishek Kanani, johnklayton2001-arch, franvz9, Németh Gábor and adhiboud for the reports.",
     highlights: [
+      {
+        // no clip: the clip copy is unsigned, so its Sync card says it can’t use iCloud
+        title: "Sync your Macs through iCloud",
+        lead: true,
+        body: "Turn on Settings ▸ General ▸ Sync with iCloud and your spaces, pinned tabs, favorites, folders, settings and shortcuts stay the same on every Mac signed in to your Apple Account. Rather not use iCloud? Pick a folder in Dropbox, OneDrive or a similar service instead. It all goes through your own iCloud or folder, never a server of Cra’s, and logins, cookies, history and extensions stay on each Mac. Thank you, Peter Nielsen, for #289.",
+      },
+      {
+        // no clip: an off switch in Settings ▸ Advanced; the MCP row couldn’t be turned on in a clip copy
+        title: "Let your AI agents use Cra (MCP)",
+        lead: true,
+        body: "Cra now has a built-in MCP server, so the AI agents you already run, like Claude Code, Cursor or Codex, can use your real browser: read your open tabs, open pages, click, type and fill forms, signed in where you are, instead of starting a blank headless browser. Turn it on in Settings ▸ Advanced ▸ MCP and paste Copy MCP Configuration into your agent. It’s off until you do, reachable only from your Mac, and each agent asks once before it can connect. Running scripts in pages and reading your history are separate switches. Cra itself still has no AI. Thank you, Daddio, for #193.",
+      },
       {
         title: "Translate a page",
         body: "When a page isn’t in your language, the URL field says “Translation Available” and the toolbar gets Arc’s translate button. Click either for Arc’s popover: translate the page, show the original, or never translate the site. Chromium does the translating, as in Chrome. Thank you, Artik, for #310.",
@@ -77,16 +90,6 @@ export const releases: readonly Release[] = [
           width: 1520,
           height: 950,
         },
-      },
-      {
-        // no clip: the clip copy is unsigned, so its Sync card says it can’t use iCloud
-        title: "Sync between your Macs",
-        body: "Settings ▸ General ▸ Sync keeps your spaces, pinned tabs, settings and shortcuts the same on every Mac, through iCloud or a folder you pick, such as one in Dropbox. Nothing goes through a server of Cra’s. Thank you, Peter Nielsen, for #289.",
-      },
-      {
-        // no clip: an off switch in Settings ▸ Advanced; the MCP row couldn’t be turned on in a clip copy
-        title: "Agents in Cra",
-        body: "Settings ▸ Advanced ▸ MCP lets the agents you already run, like Claude Code or Cursor, read and use your open tabs with your sign-ins, instead of a blank headless browser. It’s off until you turn it on, reachable only from your Mac, and every agent asks once before it can connect. Running scripts in pages and reading history are separate switches. Thank you, Daddio, for #193.",
       },
       {
         title: "Live folder plugins, and Jira",
@@ -265,9 +268,9 @@ export const releases: readonly Release[] = [
     ],
     changes: {
       added: [
+        "Sync spaces, settings and shortcuts between Macs through iCloud or a folder (#289, Peter Nielsen)",
+        "A built-in MCP server so your AI agents can use Cra, off by default (#193, Daddio)",
         "Translate a page: Arc’s toolbar button, “Translation Available” in the URL field and Arc’s popover; CEF cef-156.0.26-codecs7 (#310, Artik)",
-        "Sync the sidebar, settings and shortcuts through iCloud or a folder (#289, Peter Nielsen)",
-        "A local MCP server for your agents, off by default (#193, Daddio)",
         "Live folder plugins with GitHub, GitLab and Jira, installed from a ZIP in Settings ▸ Plugins (#294, Grigoriy)",
         "Music notes over a playing music favorite (#303, Nuwan Perera)",
         "Opt-in: outline the open favorite in its logo’s colours (#267, Ben Breslow)",
