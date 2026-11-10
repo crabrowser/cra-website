@@ -53,5 +53,5 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "not-planned", title: "Windows or Linux", body: "Cra is AppKit and SwiftUI around CEF. A port would be a different app." },
   { status: "not-planned", title: "Built-in AI assistant", body: "Cra stays a browser. Use the sites you already use." },
   { status: "not-planned", title: "Notes", body: "Arc stopped making new notes; Easels hold text, pictures and drawings instead." },
-  { status: "not-planned", title: "Telemetry", body: "There is nothing to turn off." },
+  { status: "next", title: "Opt-in usage stats and crash reports", body: "Off until you turn them on, in setup or Settings → Privacy. Anonymous daily stats and crash reports, never the sites you visit, so crashes and slow spots get fixed sooner." },
 ];

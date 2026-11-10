@@ -113,7 +113,7 @@ export const thanks = {
     },
     {
       q: "Is my data private?",
-      a: "Cra has no account and no server, and the app collects no analytics. Your tabs, history and passwords stay on your Mac.",
+      a: "Cra has no account, and it shares nothing about how you use it unless you turn on anonymous usage stats. Your tabs, history and passwords stay on your Mac.",
       link: { label: "How Cra handles privacy", href: "/privacy" },
     },
     {
@@ -292,7 +292,7 @@ export const privacy = {
   headingTop: "Yours alone",
   headingBottom: "on your Mac",
   toggles: [
-    { label: "Telemetry", on: false },
+    { label: "Sharing without asking", on: false },
     { label: "Ads", on: false },
     { label: "Account required", on: false },
     { label: "Ad and tracker blocking", on: true },
@@ -302,7 +302,7 @@ export const privacy = {
     { label: "Open source", on: true },
   ],
   body: [
-    "Cra has no account and no server. Your spaces, tabs and archive are plain JSON files in Application Support that you can read, back up or delete, and the command bar's suggestions are computed on your Mac.",
+    "Cra has no account, and shares nothing unless you choose to. Your spaces, tabs and archive are plain JSON files in Application Support that you can read, back up or delete, and the command bar's suggestions are computed on your Mac.",
     "A built-in blocker cancels requests to more than 22,000 known ad and tracker domains, unless they belong to the site you are on. No ads, no analytics, nothing sold.",
   ],
   linkLabel: "Read the privacy page",
@@ -357,7 +357,7 @@ export const support = {
     ],
     promise: [
       "Everything Cra does today stays free and open source under the MIT licence.",
-      "No ads, no telemetry and no selling of data, sponsored or not.",
+      "No ads, no tracking and no selling of data, sponsored or not.",
       "Sponsoring doesn’t unlock anything in the app. It keeps the app going.",
     ],
     business: {

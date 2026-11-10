@@ -5,24 +5,25 @@ import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Privacy",
-  description: "What Cra stores on your Mac, what leaves it, and how ad and tracker blocking works. No account, no server, no telemetry.",
+  description: "What Cra stores on your Mac, what leaves it, what you can choose to share, and how ad and tracker blocking works. No account, and nothing shared unless you turn it on.",
   path: "/privacy",
 });
 
 export default function PrivacyPage() {
   return (
-    <PageShell eyebrow="Privacy" title="Yours alone, on your Mac" lede="Cra has no telemetry, no ads and no analytics. Here is exactly what it stores, what leaves your Mac and why.">
+    <PageShell eyebrow="Privacy" title="Yours alone, on your Mac" lede="Cra has no ads and no tracking, and it shares nothing about how you use it unless you turn that on. Here is exactly what it stores, what leaves your Mac and why.">
       <JsonLd data={breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Privacy", path: "/privacy" }])} />
       <div className="article">
-        <p className="caption !mt-0 text-black/50">Last updated 27 October 2026</p>
+        <p className="caption !mt-0 text-black/50">Last updated 10 November 2026</p>
 
         <h2>The short version</h2>
         <ul>
-          <li>Cra has no account and no server. Nothing about you is sent to Cra, because there is nowhere to send it.</li>
+          <li>Cra has no account. What you browse is never sent to Cra.</li>
+          <li>You can choose to share anonymous usage stats and crash reports to help improve Cra. They are off until you turn them on, and never include the sites you visit or anything that identifies you. <a href="#sharing">What they hold</a>.</li>
           <li>Your sidebar, archive and settings are plain files on your Mac.</li>
           <li>Pages you visit talk to the sites you visit, as in any browser. Searches go to the engine you chose.</li>
           <li>Ads and trackers are blocked by default, from a list that ships inside the app.</li>
-          <li>This website sets no cookies. It counts visits with a self-hosted analytics script; the app has none.</li>
+          <li>This website sets no cookies. It counts visits with a self-hosted analytics script.</li>
         </ul>
 
         <h2>What stays on your Mac</h2>
@@ -48,6 +49,28 @@ export default function PrivacyPage() {
           <li><strong>Engine components.</strong> Chromium keeps a few parts of itself current from Google’s servers, as Chrome does: the list of revoked certificates, the Widevine module for protected video and similar data files. Those requests carry the engine and macOS versions, not your browsing. The <Link href="/security#update-privacy">security page</Link> has the details.</li>
         </ul>
 
+        <h2 id="sharing" className="scroll-mt-[120px]">What you can choose to share</h2>
+        <p>
+          The last step of setting up Cra, and Settings → Privacy, offer to help improve Cra by sharing usage stats and crash reports. Both are off until you turn them on, and you can turn them off again at any time. Settings → Privacy → Show What’s Sent opens the next usage report exactly as it would go out.
+        </p>
+        <p>
+          <strong>Usage stats</strong> go out once a day, so the number of reports each day says roughly how many people use Cra and which versions they run. Each report has a new random ID, so two reports can’t be tied together or to you. A report holds:
+        </p>
+        <table>
+          <tbody>
+            <tr><td>Versions</td><td>The Cra version and build, and the macOS version (such as 26.7).</td></tr>
+            <tr><td>Your Mac</td><td>Apple silicon or Intel, and the amount of memory.</td></tr>
+            <tr><td>Rough counts</td><td>How many spaces, profiles, tabs and extensions, as ranges such as “21–50”.</td></tr>
+            <tr><td>Changed settings</td><td>The switches and choices in Settings you changed from the default, such as “Block cookie banners: on”. Never a site, a folder, a name or anything you typed.</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Crash reports.</strong> When Cra or part of it crashes, macOS writes a crash report on your Mac. At the next launch Cra shows it and asks before sending it, unless you chose to send them automatically or never. Before anything leaves, Cra removes everything that could identify you or the Mac: file paths, your user name and user ID, and the IDs macOS gives the Mac and its sessions. Addresses keep only the site’s name. What is left is what Cra was doing: the error, the code each thread was running, the libraries loaded, and the Cra and macOS versions and Mac model. “Show Report” in the dialog shows exactly that.
+        </p>
+        <p>
+          Both go to this website, crabrowser.app, which checks that a report holds only the fields above. Usage stats are kept in Phantom, the analytics service described below, apart from the website’s visits; crash reports in private storage at Vercel, where this site runs, in Frankfurt. Your IP address is not stored with either. Nothing is sold, shared or used for ads. Copies of Cra built from source, and test copies, never send anything.
+        </p>
+
         <h2 id="blocking" className="scroll-mt-[120px]">Ad and tracker blocking</h2>
         <p>
           Settings → Privacy → Block ads and trackers is on by default. Cra cancels requests to more than 22,000 known ad and tracker domains, and their subdomains, unless the request belongs to the site you are on, so logins and a site’s own content keep working. The check happens on your Mac against a list bundled with the app; nothing about the pages you visit is sent anywhere to decide.
@@ -64,7 +87,7 @@ export default function PrivacyPage() {
         <h2>This website</h2>
         <p>The site sets no cookies and loads no third-party scripts. Fonts are served from Google Fonts.</p>
         <p>
-          It counts visits with Phantom, a small analytics service hosted by Cra’s developer, served from this domain. The script keeps a random visitor id in your browser’s local storage and records the pages you view, links you follow off the site, the site or campaign that sent you, your browser, operating system, language and screen size, and the country, region and city your IP address points to. The IP address itself is not stored. None of it is sold, shared or used for ads. Blocking the script, or clearing site data, stops or resets it. The app sends nothing to Phantom. Links in the app to this site, such as What’s new, carry a tag naming the button (<code>utm_source=cra-app</code>), so visits from the app can be counted; the tag says nothing about you, and the site removes it from the address bar.
+          It counts visits with Phantom, a small analytics service hosted by Cra’s developer, served from this domain. The script keeps a random visitor id in your browser’s local storage and records the pages you view, links you follow off the site, the site or campaign that sent you, your browser, operating system, language and screen size, and the country, region and city your IP address points to. The IP address itself is not stored. None of it is sold, shared or used for ads. Blocking the script, or clearing site data, stops or resets it. The app sends nothing to Phantom unless you choose to share usage stats (above). Links in the app to this site, such as What’s new, carry a tag naming the button (<code>utm_source=cra-app</code>), so visits from the app can be counted; the tag says nothing about you, and the site removes it from the address bar.
         </p>
 
         <h2>Changes</h2>
