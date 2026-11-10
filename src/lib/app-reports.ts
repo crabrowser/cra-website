@@ -84,6 +84,26 @@ export function parseCrash(text: string): CrashReport | null {
   };
 }
 
+/**
+ * The report as Phantom's dashboard shows it: readable fields in the order its card lists them
+ * (Version, Chip, macOS, Memory, then the ranges), and the changed settings last, left out when
+ * none changed.
+ */
+export function readable(stats: UsageStats): Record<string, unknown> {
+  return {
+    Version: stats.version,
+    Chip: stats.arch === "arm64" ? "Apple silicon" : "Intel",
+    macOS: `macOS ${stats.macOS}`,
+    Memory: `${stats.memoryGB} GB`,
+    Tabs: stats.tabs,
+    Spaces: stats.spaces,
+    Profiles: stats.profiles,
+    Extensions: stats.extensions,
+    Build: stats.build,
+    ...(Object.keys(stats.settings).length ? { "Changed settings": stats.settings } : {}),
+  };
+}
+
 /** One event in Phantom's "Cra app" site, from this server: no IP, no browser, no visitor. */
 export async function phantomEvent(id: string, name: string, data: Record<string, unknown>): Promise<boolean> {
   const host = process.env.NEXT_PUBLIC_PHANTOM_HOST;

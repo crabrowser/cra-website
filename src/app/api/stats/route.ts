@@ -1,4 +1,4 @@
-import { parseStats, phantomEvent, readCapped } from "@/lib/app-reports";
+import { parseStats, phantomEvent, readCapped, readable } from "@/lib/app-reports";
 
 // The Cra app's daily usage report, for people who turned on Settings ▸ Privacy ▸ Share
 // anonymous usage stats. Checked against what the privacy page says it holds, then stored as one
@@ -16,7 +16,6 @@ export async function POST(request: Request) {
   }
   const stats = parseStats(json);
   if (!stats) return new Response(null, { status: 400 });
-  const { id, ...data } = stats;
-  const ok = await phantomEvent(id, `Cra ${stats.version}`, data).catch(() => false);
+  const ok = await phantomEvent(stats.id, `Cra ${stats.version}`, readable(stats)).catch(() => false);
   return new Response(null, { status: ok ? 204 : 503 });
 }
