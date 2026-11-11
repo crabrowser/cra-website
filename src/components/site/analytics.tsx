@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const websiteId = "6036fc85-f159-4ecb-8fb1-b2d1c527f351";
@@ -22,8 +23,16 @@ function removeCampaignTags() {
   History.prototype.replaceState.call(window.history, window.history.state, "", url.pathname + url.search + url.hash);
 }
 
+/**
+ * Pages Phantom never loads on. /folder holds a folder shared from Cra after its #, and Phantom
+ * reports the full URL (# included) and every outbound click, which there are the folder's links.
+ */
+const untracked = ["/folder"];
+
 /** Phantom, the site's self-hosted analytics (served from /phantom.js, see next.config.ts). */
-export function Analytics({ enabled }: { enabled: boolean }) {
+export function Analytics({ enabled: wanted }: { enabled: boolean }) {
+  const pathname = usePathname();
+  const enabled = wanted && !untracked.some((path) => pathname === path || pathname.startsWith(path + "/"));
   useEffect(() => {
     if (!enabled) removeCampaignTags();
   }, [enabled]);
