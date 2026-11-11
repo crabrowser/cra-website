@@ -13,14 +13,15 @@ type State = { status: "reading" } | { status: "none" } | { status: "ready"; fol
 /** The folder in the address's #, read and drawn in the browser; nothing is sent anywhere. */
 export function SharedFolderView() {
   const [state, setState] = useState<State>({ status: "reading" });
-  const [blocked, setBlocked] = useState(0);
+  // The first tab Open All hasn't opened yet, once a browser has held some back.
+  const [next, setNext] = useState<number | null>(null);
 
   useEffect(() => {
     let current = true;
     const read = () =>
       readFolderLink(window.location.hash).then((folder) => {
         if (!current) return;
-        setBlocked(0);
+        setNext(null);
         setState(folder ? { status: "ready", folder } : { status: "none" });
         document.title = `${folder ? folder.title : "Shared Folder"} - ${site.name}`;
       });
@@ -48,16 +49,17 @@ export function SharedFolderView() {
   const links = allLinks(folder.items);
   const count = linkCount(folder.items);
 
-  // A browser lets one click open one tab; the rest open only once pop-ups are allowed for the
-  // site, and window.open returns null for each one it holds back.
+  // A browser lets one click open one tab: the rest open only once pop-ups are allowed for the
+  // site, and window.open returns null for each one it holds back. Then every click opens the
+  // next tab (and the rest too, if pop-ups have been allowed since), until all are open.
   const openAll = () => {
-    let held = 0;
-    for (const link of links) {
-      const tab = window.open(link.url, "_blank");
-      if (tab) tab.opener = null;
-      else held += 1;
+    let i = next ?? 0;
+    for (; i < links.length; i++) {
+      const tab = window.open(links[i].url, "_blank");
+      if (!tab) break;
+      tab.opener = null;
     }
-    setBlocked(held);
+    setNext(i < links.length ? i : null);
   };
 
   return (
@@ -67,11 +69,11 @@ export function SharedFolderView() {
         {count > 1 ? (
           <div className="mb-[24px] flex flex-wrap items-center gap-x-[16px] gap-y-[8px]">
             <Button onClick={openAll} className="h-[44px] rounded-full bg-black px-[22px] text-[15px] text-white hover:bg-black/80">
-              Open All
+              {next !== null ? `Open Tab ${next + 1} of ${links.length}` : "Open All"}
             </Button>
-            {blocked > 0 ? (
+            {next !== null ? (
               <p className="p2-body text-black/60" role="status">
-                Your browser held back {blocked} {blocked === 1 ? "tab" : "tabs"}. Allow pop-ups for {new URL(site.url).host} and try again.
+                Your browser opens one tab per click. To open them all at once, allow pop-ups for {new URL(site.url).host}.
               </p>
             ) : null}
           </div>
