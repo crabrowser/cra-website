@@ -17,6 +17,7 @@ export const people: Record<string, string> = {
   "Benjamin Wood": "benjaminwood",
   "Benoit Condaminet": "benconda",
   "Boris Smiyan": "borissmiyan",
+  "Craig Harman": "craigharman",
   croax: "croax",
   Daddio: "DaddioTime",
   DaddioTime: "DaddioTime",

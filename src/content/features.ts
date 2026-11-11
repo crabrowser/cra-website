@@ -913,6 +913,33 @@ const entries: readonly Entry[] = [
     craOnly: true,
     src: "/releases/0.1.39/fingerprinting.png",
   },
+  {
+    id: "sidebar-past-edge",
+    title: "Throw the pointer past the edge",
+    line: "Overshoot the window’s left side and the hidden sidebar comes out.",
+    body: "With the sidebar hidden and the window clear of the screen’s edge, a pointer that overshoots the window’s left side brings the sidebar out, as in Arc, and it stays out while the pointer waits beside the window.",
+    category: "spaces",
+    gem: true,
+    src: "/releases/0.1.40/sidebar-past-edge.mp4",
+  },
+  {
+    id: "page-top-drag",
+    title: "Drag the window by the page",
+    line: "With the toolbar hidden, the top of the page moves the window.",
+    body: "With the toolbar hidden, a drag in the top of the page moves the window, as in Arc. The page still gets every press: a drag over text selects it, and links and the scrollbar keep their gestures. Turn it off in Settings ▸ Advanced.",
+    category: "windows",
+    gem: true,
+    src: "/releases/0.1.40/page-top-drag.mp4",
+  },
+  {
+    id: "little-devtools",
+    title: "DevTools in a Little Window",
+    line: "Inspect docks DevTools beside the page, even in a Little Window or Peek.",
+    body: "Inspect in the page’s right-click menu, or ⌥⌘I, docks Chrome DevTools beside the page in a Little Window or a Peek, as in a browser window. ⌥⌘I closes them again.",
+    category: "tools",
+    keys: [["⌥", "⌘", "I"]],
+    src: "/releases/0.1.40/little-devtools.mp4",
+  },
 ];
 
 const media = new Map(

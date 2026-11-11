@@ -49,6 +49,94 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.40",
+    date: "2026-11-11",
+    title: "A sidebar past the edge",
+    lede: "With the sidebar hidden, throw the pointer past the window’s left edge and the sidebar comes out, as in Arc. View Source works again, DevTools dock in Little Windows, and a crash at launch is gone.",
+    summary:
+      "With the sidebar hidden, a pointer thrown past the window’s left edge brings the sidebar out, as in Arc, and its slide-in now swings Arc’s 4 pt without showing the page behind it. Dragging the window by the top of the page leaves clicks, text and links to the page, View Source opens the page’s source in a new tab again, and DevTools dock beside the page in Little Windows and Peeks. Cra no longer crashes at launch on a chrome://settings tab, sync keeps going after the first exchange, extension icons are sharp and their install prompt hangs over Cra’s window, a custom app icon survives a download, and opening pages on a second display leaves another app’s full screen alone. Thank you, Grigoriy and Peter Nielsen, for pull requests; and Balajitechlabs, Jelena Jansson, Craig Harman, rabbit-roger and Boris Smiyan for the reports.",
+    highlights: [
+      {
+        title: "Throw the pointer past the edge",
+        body: "With the sidebar hidden and the window clear of the screen’s edge, a pointer that overshoots the window’s left side brings the sidebar out, as in Arc, and it stays out while the pointer waits beside the window. The slide-in swings Arc’s 4 pt and no longer shows the page behind it, and a zoomed window keeps its shadow. Thank you, Balajitechlabs, for #350, and Jelena Jansson for spotting it too.",
+        media: {
+          src: "/releases/0.1.40/sidebar-past-edge.mp4",
+          poster: "/releases/0.1.40/sidebar-past-edge.jpg",
+          alt: "With the sidebar hidden, the pointer is thrown past the window’s left edge and the sidebar slides out over the page; it stays while the pointer moves into it, then slides away when the pointer goes back over the page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Drag the window by the top of the page",
+        body: "With the toolbar hidden, the top of the page still moves the window, but the page gets every press at once, as in Arc: a drag over text selects it, links and the scrollbar keep their gestures, and a drag while another app is in front moves the window every time. Thank you, Grigoriy, for #335.",
+        media: {
+          src: "/releases/0.1.40/page-top-drag.mp4",
+          poster: "/releases/0.1.40/page-top-drag.jpg",
+          alt: "The pointer presses on the blue top of the crabrowser.app page and drags the whole Cra window up, left and back down",
+          width: 1520,
+          height: 950,
+        },
+      },
+      {
+        title: "View Source",
+        body: "View ▸ Developer ▸ View Source (⌥⌘U) opens the page’s source in a new tab again, as in Arc, and the tab keeps its view-source: address across a relaunch. Thank you, Craig Harman, for #348.",
+        media: {
+          src: "/releases/0.1.40/view-source.mp4",
+          poster: "/releases/0.1.40/view-source.jpg",
+          alt: "On crabrowser.app, View Source opens a new tab, view-source:https://crabrowser.app, showing the page’s HTML",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "DevTools in Little Windows and Peeks",
+        body: "Inspect and ⌥⌘I now dock DevTools beside the page in a Little Window or a Peek, as they do in a browser window, instead of leaving a speck in the corner of the screen. Thank you, rabbit-roger, for reporting it on #348.",
+        media: {
+          src: "/releases/0.1.40/little-devtools.mp4",
+          poster: "/releases/0.1.40/little-devtools.jpg",
+          alt: "In a Little Window on Wikipedia’s Typography page, a right-click and Inspect open DevTools docked beside the page inside the Little Window",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Cra no longer crashes at launch when the selected tab is a chrome://settings page with a back and forward list (#325, Peter Nielsen).",
+          "Sync keeps going by itself after the first exchange instead of asking which sidebar to keep each time a bundle arrives (#352, Peter Nielsen).",
+          "Extension icons are drawn from their 2x file on Retina screens, an extension’s install prompt hangs over Cra’s window instead of under the title bar, and no stuck popup is left after installing (#349, rabbit-roger).",
+          "A custom app icon stays in ⌘-Tab and the Dock after a download (#319, rabbit-roger).",
+          "With Cra on a second display, opening pages no longer swipes the main display off another app’s full-screen Space (#354, Boris Smiyan).",
+          "An extension window, like Bitwarden’s unlock prompt, that opens over a full-screen Cra joins its Space instead of switching to a desktop (#351, Grigoriy).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "The hidden sidebar comes out for a pointer thrown past the window’s left edge (#350, Balajitechlabs)",
+        "DevTools dock beside the page in Little Windows and Peeks (#348, rabbit-roger)",
+      ],
+      changed: [
+        "The floating sidebar rests 5 pt inside the window and swings Arc’s 4 pt (#350, Jelena Jansson)",
+        "Page-top dragging leaves presses with the page and moves the window only for arrow-cursor drags, as in Arc (#335, Grigoriy)",
+        "Engine build cef-156.0.27-codecs3: no post-install extension popup (#349, rabbit-roger)",
+        "Live folder plugins’ helper uses its own deny-all sandbox profile, ready for the macOS 27 SDK (#353, Grigoriy)",
+      ],
+      fixed: [
+        "Cra crashed at launch on a selected chrome://settings tab with a saved history (#325, Peter Nielsen)",
+        "Sync asked which sidebar to keep for every later bundle and stopped after the first exchange (#352, Peter Nielsen)",
+        "View Source did nothing (#348, Craig Harman)",
+        "Inspect in a Little Window or Peek left a speck of DevTools in the screen’s corner (#348, rabbit-roger)",
+        "Blurry extension icons, a clipped install prompt and a stuck post-install popup (#349, rabbit-roger)",
+        "A custom app icon went back to Segments in ⌘-Tab after a download (#319, rabbit-roger)",
+        "New pages swiped the main display off another app’s full-screen Space (#354, Boris Smiyan)",
+        "An extension window over a full-screen Cra switched to a desktop (#351, Grigoriy)",
+        "A zoomed window lost its shadow while the hidden sidebar was out (#350)",
+      ],
+    },
+  },
+  {
     version: "0.1.39",
     date: "2026-11-11",
     title: "5-Second Previews and the Little Window card",
