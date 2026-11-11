@@ -49,6 +49,198 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.39",
+    date: "2026-11-11",
+    title: "5-Second Previews and the Little Window card",
+    lede: "Hold Shift over a link and Arc Max’s 5-Second Previews tell you what’s behind it, made on your Mac. ⌥⌘N now opens Arc’s small Little Window card, and one click adds Cra to Claude Code, Codex or Cursor.",
+    summary:
+      "Hold Shift over a link, or rest on one on Google, X or Hacker News, and Arc Max’s 5-Second Previews show what’s behind it, written by Apple Intelligence on your Mac. ⌥⌘N opens Arc’s compact Little Window card, and Little Windows get Arc’s strip, address pill and “Open in” menu. Settings ▸ Advanced adds Cra to Claude Code, Claude Cowork, Codex, Cursor and more in one click, and Settings ▸ Privacy has a new fingerprinting protection switch. The dock’s right-click menu is the whole space menu, the Library pushes the page aside instead of squeezing it, a Picture in Picture window dropped past the edge springs into a corner, and the engine moves to Chromium 156.0.8078.96 with Chrome’s latest security fixes. Thank you, Kenzo G., for a pull request; and Kris Tartari, Sam Wyness, Prime-Apps-Dev, Sayor Debbarma, Alexandre Bonefons, Boris Smiyan, Haoyang Wu, Benoit Condaminet and rabbit-roger for the reports.",
+    highlights: [
+      {
+        title: "5-Second Previews",
+        body: "Hold Shift as the pointer reaches a link, or rest on a link on Google, X or Hacker News, and Arc Max’s card tells you what’s behind it: a picture, a line and a few points. Apple Intelligence writes it on your Mac; no AI service sees the page. Turn it on in Settings ▸ Max. Thank you, Kenzo G., for #324.",
+        media: {
+          src: "/releases/0.1.39/five-second-previews.mp4",
+          poster: "/releases/0.1.39/five-second-previews.jpg",
+          alt: "On a reading list page, Shift and the pointer on the typography link open a loading card, which fills in with a picture of old type, “Typography is the art of arranging type” and two points on its history and techniques",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The Little Window card",
+        body: "⌥⌘N opens Arc’s compact card at the top right of the screen, just the command bar. Pick a page and it grows into a Little Window from that corner; Esc, ⌘W or a click elsewhere fades it away. Thank you, Kris Tartari, for #336 and #337.",
+        media: {
+          src: "/releases/0.1.39/little-card.mp4",
+          poster: "/releases/0.1.39/little-card.jpg",
+          alt: "⌥⌘N opens a small dark card with the command bar at the top right; an address is typed, Return grows the card into a Little Window showing the Serif or sans page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Little Windows look like Little Arc",
+        body: "The strip is Arc’s lighter gradient, the traffic lights stay grey until the pointer is over them, and the address pill shows only the site, with Arc’s open padlock on a page that isn’t secure. Thank you, Kris Tartari, for #329 and #330.",
+        media: {
+          src: "/releases/0.1.39/little-strip.mp4",
+          poster: "/releases/0.1.39/little-strip.jpg",
+          alt: "A Little Window on notes.example: the pointer moves over the grey traffic lights, which take their colours, then along the gradient strip past the host-only address pill to Open in Studio",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The “Open in” menu, as in Arc",
+        body: "The ⌄ beside Open in lists your spaces with Arc 1.172’s rows, a search field and a list that scrolls when you have many. Thank you, Kris Tartari, for #331.",
+        media: {
+          src: "/releases/0.1.39/open-in-menu.mp4",
+          poster: "/releases/0.1.39/open-in-menu.jpg",
+          alt: "A click on the ⌄ next to Open in Studio in a Little Window opens a menu with Search Spaces… and the spaces Studio, Personal, Weekend and Reading; the pointer moves down the rows",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Add Cra to your agents in one click",
+        body: "Settings ▸ Advanced ▸ Agents now has a tile for Claude Code, Claude Cowork, Codex, Cursor, T3 Code and Conductor, plus VS Code, Windsurf, Gemini CLI and LM Studio under Other Agent. A click writes Cra into that agent’s MCP settings; the agent still asks before it uses Cra the first time.",
+        media: {
+          src: "/releases/0.1.39/agents.png",
+          alt: "Settings ▸ Advanced ▸ Agents with Allow local agents to control Cra on, and Add Cra to an agent: tiles for Claude Code, Claude Cowork, Codex, Cursor, T3 Code and Conductor, Other Agent and Copy MCP Configuration",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "Fingerprinting protection",
+        body: "A new switch in Settings ▸ Privacy. Sites that tell browsers apart by reading back drawings, 3D graphics or sound get faint noise in what they read, different for each site and each time Cra opens, and every site sees 8 processor cores. It’s off by default, since a few sites may draw slightly differently.",
+        media: {
+          src: "/releases/0.1.39/fingerprinting.png",
+          alt: "Settings ▸ Privacy ▸ Content blocking with Block ads and trackers, Block cookie banners and the new Fingerprinting protection switch",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "The whole space menu from the dock",
+        body: "Right-click a space’s icon in the bottom bar and you get the same menu as its name above the tabs, as in Arc: icon, name, theme, profile, search engine, folders and more. Thank you, Kris Tartari, for #339.",
+        media: {
+          src: "/releases/0.1.39/dock-menu.mp4",
+          poster: "/releases/0.1.39/dock-menu.jpg",
+          alt: "A right-click on the Personal icon in the space dock opens the full space menu; the pointer moves down to Search Engine, which opens its list of engines",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Edit the address in the sidebar",
+        body: "Settings ▸ Tabs ▸ “Edit the address in the sidebar” lets a click on the address at the top of the sidebar edit it right there instead of opening the command bar. ⌘L still opens the command bar. It’s off by default, as in Arc. Thank you, Prime-Apps-Dev, for #344.",
+        media: {
+          src: "/releases/0.1.39/address-edit.mp4",
+          poster: "/releases/0.1.39/address-edit.jpg",
+          alt: "A click on crabrowser.app at the top of the sidebar turns it into a text field; a new address is typed and Return loads the Reading notes page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The Library pushes the page aside",
+        body: "Opening the Library no longer squeezes the page into what’s left. It keeps its width and slides past the window’s edge, as in Arc 1.172. Thank you, Kris Tartari, for #340 and the fix in #343.",
+        media: {
+          src: "/releases/0.1.39/library-page.mp4",
+          poster: "/releases/0.1.39/library-page.jpg",
+          alt: "The Library button opens Downloads and the page slides right at its full width, cut off by the window’s edge; Spaces pushes it further, and the back arrow brings the page back",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Picture in Picture finds its corner",
+        body: "Drag a Picture in Picture window past the edge of the screen and let go: it springs back into the nearest corner, as in Arc, and the next one opens on screen too. Thank you, Sayor Debbarma, for #332.",
+        media: {
+          src: "/releases/0.1.39/pip-corner.mp4",
+          poster: "/releases/0.1.39/pip-corner.jpg",
+          alt: "A Picture in Picture window is dragged half past the right edge of the screen and let go; it flies back into the top right corner",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A floating sidebar inside the corners",
+        body: "With the sidebar hidden, the sidebar that slides in from the edge now stays inside the window’s rounded corners on the way in and out. Thank you, Sam Wyness, for #341.",
+        media: {
+          src: "/releases/0.1.39/floating-corners.mp4",
+          poster: "/releases/0.1.39/floating-corners.jpg",
+          alt: "With the sidebar hidden, the pointer goes to the left edge and the sidebar slides out over the page with rounded corners matching the window, then slides away",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Settings say what they do",
+        body: "Every setting now has a line saying what it changes, and the ones that change how Cra looks show it in a small picture.",
+        media: {
+          src: "/releases/0.1.39/settings-tabs.png",
+          alt: "Settings ▸ Tabs: Address bar with pictures of Sidebar and Toolbar, Edit the address in the sidebar with its explanation, and New tabs at the top with a picture",
+          width: 1520,
+          height: 994,
+        },
+      },
+      {
+        title: "Help improve Cra, from the sidebar",
+        body: "If you updated from an older Cra, a small card in the sidebar asks once whether to share anonymous usage stats; ✕ puts it away for good. Stats stay off unless you say yes, and never include the sites you visit. Stats turned on in 0.1.38 now really go out, 30 seconds after launch.",
+        media: {
+          src: "/releases/0.1.39/sharing-card.png",
+          alt: "The sidebar with a Help improve Cra card above the space dock: Anonymous, never the sites you visit, with Share usage stats and What’s sent",
+          width: 1520,
+          height: 967,
+        },
+      },
+      {
+        title: "Chrome’s latest security fixes",
+        body: "Cra now runs on CEF 156.0.27 with Chromium 156.0.8078.96, Chrome’s 9 Nov Extended Stable, which has 11 security fixes over the previous engine, including one already used in attacks. Thank you, Benoit Condaminet, for asking in #323.",
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Stay On Top, Share…, Save Page As, the captures and other menu commands act on the Little Window you’re in, not on the browser window’s tab (#333, Kris Tartari).",
+          "The Automatic Picture-in-Picture switch in a site’s controls changes it for that site only (#326, Alexandre Bonefons).",
+          "A double-click on a pinned tab’s icon goes back to its pinned page once and doesn’t start renaming it (#345, Boris Smiyan).",
+          "Screenshot apps that pick the window under the pointer capture Cra’s window, not a blank white one (#346, Haoyang Wu).",
+          "Cra sets your custom app icon again when it comes back to the Dock from the menu bar (#319, rabbit-roger).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "5-Second Previews: Arc Max’s link cards on Apple Intelligence (#324, Kenzo G.)",
+        "⌥⌘N opens Arc’s Little Window card (#337, Kris Tartari)",
+        "One-click setup of Cra’s MCP server in Claude Code, Claude Cowork, Codex, Cursor, T3 Code, Conductor and more",
+        "Settings ▸ Privacy: fingerprinting protection, off by default; CEF cef-156.0.27-codecs2",
+        "Settings ▸ Tabs: edit the address in the sidebar (#344, Prime-Apps-Dev)",
+        "A sidebar card asks updated Macs once about anonymous usage stats",
+      ],
+      changed: [
+        "Engine: CEF 156.0.27 on Chromium 156.0.8078.96, Chrome’s 9 Nov Extended Stable (#323, Benoit Condaminet)",
+        "Little Windows: Arc’s gradient strip, grey traffic lights and a host-only address pill with Arc’s padlock (#329, #330, Kris Tartari)",
+        "The Little Window “Open in” menu has Arc 1.172’s rows and scrolls (#331, Kris Tartari)",
+        "An empty Little Window closes when it loses focus, as Arc’s card does (#336, Kris Tartari)",
+        "Right-clicking a space in the dock opens the whole space menu (#339, Kris Tartari)",
+        "The Library keeps the page’s width and pushes it past the window’s edge (#340, Kris Tartari)",
+        "A Picture in Picture window dropped past the screen’s edge springs into the nearest corner (#332, Sayor Debbarma)",
+        "Automatic Picture-in-Picture in site controls is per site (#326, Alexandre Bonefons)",
+        "Every setting says what it does; settings that change the look show a picture",
+      ],
+      fixed: [
+        "The floating sidebar showed square corners past the window’s rounded ones while sliding (#341, Sam Wyness)",
+        "Menu commands in a Little Window acted on the browser window’s tab (#333, Kris Tartari)",
+        "A double-click on a pinned tab’s icon started a rename (#345, Boris Smiyan)",
+        "Screenshot apps captured a blank white window over pages (#346, Haoyang Wu)",
+        "The custom app icon could be lost when Cra came back from the menu bar (#319, rabbit-roger)",
+        "Usage stats turned on in 0.1.38 weren’t sent until Cra had run for six hours",
+      ],
+    },
+  },
+  {
     version: "0.1.38",
     date: "2026-11-10",
     sponsors: [{ login: "rabbit-roger", name: "rabbit-roger" }],

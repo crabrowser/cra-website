@@ -48,7 +48,7 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "later", title: "Homebrew", body: "brew install --cask cra." },
   { status: "shipped", title: "Intel builds", body: "A ready-made download for Intel Macs, with Cra’s own Chromium and automatic updates, next to the Apple silicon one." },
   { status: "next", title: "Passkeys in iCloud Keychain", body: "Use the passkeys you already keep in iCloud Keychain. Waiting on Apple, which grants that permission to each browser." },
-  { status: "next", title: "Fingerprinting protection", body: "Make it harder for sites to recognise you from your browser’s quirks when cookies are blocked." },
+  { status: "shipped", title: "Fingerprinting protection", body: "A switch in Settings ▸ Privacy: sites that tell browsers apart by reading back drawings, 3D graphics or sound get faint noise, different for each site and each launch." },
   { status: "shipped", title: "Sync between Macs", body: "Spaces, pinned tabs, favorites, settings and shortcuts kept in step across your Macs through iCloud or a folder you pick. Logins, cookies and history stay on each Mac." },
   { status: "not-planned", title: "Windows or Linux", body: "Cra is AppKit and SwiftUI around CEF. A port would be a different app." },
   { status: "not-planned", title: "Built-in AI assistant", body: "Cra stays a browser. Use the sites you already use." },
