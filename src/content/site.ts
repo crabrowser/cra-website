@@ -379,6 +379,7 @@ export const footer = {
       links: [
         { label: "Download", href: "/download" },
         { label: "Release notes", href: "/release-notes" },
+        { label: "Boosts", href: "/boosts" },
         { label: "Changelog", href: "/changelog" },
         { label: "Shortcuts", href: "/shortcuts" },
       ],

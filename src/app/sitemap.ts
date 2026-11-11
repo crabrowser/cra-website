@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { latest, releases, releaseSlug } from "@/content/releases";
+import { boostList } from "@/content/boosts";
 import { getArticles } from "./blog/_lib/spook";
 
 const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/download", priority: 0.9, changeFrequency: "weekly" },
   { path: "/features", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/boosts", priority: 0.7, changeFrequency: "weekly" },
   { path: "/release-notes/all", priority: 0.5, changeFrequency: "weekly" },
   { path: "/changelog", priority: 0.6, changeFrequency: "weekly" },
   { path: "/shortcuts", priority: 0.6, changeFrequency: "monthly" },
@@ -43,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...routes.map((r) => ({ url: `${site.url}${r.path}`, lastModified, changeFrequency: r.changeFrequency, priority: r.priority })),
     ...releasePages,
+    ...boostList.map((b) => ({ url: `${site.url}/boosts/${b.slug}`, lastModified: new Date(b.updated), changeFrequency: "monthly" as const, priority: 0.5 })),
     ...posts,
   ];
 }

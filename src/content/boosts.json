@@ -1,0 +1,253 @@
+[
+  {
+    "slug": "github-wide",
+    "v": 1,
+    "name": "Full Width",
+    "host": "github.com",
+    "about": "Repositories, issues and pull requests use the whole window.",
+    "by": "VictorKildahl",
+    "preview": "https://github.com/VictorKildahl/cra",
+    "css": ".container-xl, .container-lg, .container-md { max-width: none !important; }",
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "Vc6xbsMwDEXRX2HfrNjIqu5dunVoZ9kmIgKy6IpUnCLIvxee2ox3uMC5I03aHREfvKmJaxO2QGLW2SjVhbZeCjX-7mxu1I3JM9OetTDtUhfdBwRMP4j4lNm1vUtZUi4ImM0QMcxaPUnldrqVQP-yXJ5yXehOa7qddlk8R6pamV5k3bR5qv5KDwRktYN7Ec99GmZdEVDTyoh4O6Rfx4uArfFVeEdEdt8sjuPfMj5Bx7klBFwRz49f",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/github.com.ico"
+  },
+  {
+    "slug": "hn-hide-scores",
+    "v": 1,
+    "name": "Hide Points",
+    "host": "news.ycombinator.com",
+    "about": "Hides the points on stories, so you pick by title, not by votes.",
+    "by": "VictorKildahl",
+    "preview": "https://news.ycombinator.com/",
+    "zapped": [
+      ".score"
+    ],
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "bY2xCsJAEAV_ZXn1kWB7XyDYWNmIxeWykMXk9rhdI1H8d1EsLaeYmSfSoDdHxF5GNvKJqaoUN9JC5tqELZApbXqjKvlKw0YuPnOgov6hVZ2tQ8CwIeIk2bUdZB7TNCNgUvvkC9-t27Iug5Tk2rqsCwJKWvg3p-P3i4DaeBW-I2Jyrxb7_p_dI2BF3AU8Uq08Ip7RWdbGuLze",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/news.ycombinator.com.svg"
+  },
+  {
+    "slug": "hn-night",
+    "v": 1,
+    "name": "Night",
+    "host": "news.ycombinator.com",
+    "about": "Hacker News in dark colours, pictures left as they are.",
+    "by": "VictorKildahl",
+    "preview": "https://news.ycombinator.com/",
+    "contrast": 45,
+    "invert": true,
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "bcyxCsIwEAbgVzn-ObQIuuQJBMHR_RpPE2xz5XJtKeK7i7vbN31v8KCLI-LM6SVGV9kalUp3thclHXWxFmguyReTRqM8nLiRZ9mJTToEDDsibiW52qWMd84jApJWN26OeDwFZP0JVbbW7UmnoVR2tS7phIBSVzFHdFskoPIkiLiWZ3YEzCZrkQ0R2X1use__LT0CVsTD5ws",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/news.ycombinator.com.svg"
+  },
+  {
+    "slug": "hn-readable",
+    "v": 1,
+    "name": "Readable",
+    "host": "news.ycombinator.com",
+    "about": "A narrower column with bigger text and more space between stories and comments.",
+    "by": "VictorKildahl",
+    "preview": "https://news.ycombinator.com/",
+    "css": "#hnmain { width: min(100%, 880px) !important; }\n.titleline { font-size: 15px !important; }\n.subtext, .subline { font-size: 11px !important; }\ntr.athing td.title { padding-top: 6px; }\n.commtext { font-size: 14px !important; line-height: 1.5; }",
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "bZBBT8MwDIX_ijFCAinrVgnQlJ04c-PAiUvamsZS40SJt3ZU---o2wm2myX7fc_vzeiauFe0-Abico4jZWjjsA8CI6uHhvueMihNCk46CDETlORagoZ0JBIoGjNTOa_bGAKJlgoNNke0-MmtxvzOQ-f8gAbbUtDivZfgWGCGkTv1FgLLY73ZPBjYbjdpeoI7DilmdaI7OH1JpawDDSwEM3xH0VXhH7JQv6Tp6rbsm-VfA8t0Q1NfazRXTj1LD9pdvGCG5LqOpV9pTBZe03ShLxHPdfyFPv-DLr4rT9x7tVBXLzs4oUEfy1K20FiqYxtDw-I05gWKBsUFQosf5DrXDIQGU6YD04gWvWoqdr2-JV2jwQPa-vQL",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/news.ycombinator.com.svg"
+  },
+  {
+    "slug": "reddit-hide-promoted",
+    "v": 1,
+    "name": "Hide Promoted",
+    "host": "reddit.com",
+    "about": "Hides promoted posts in feeds and ads between comments.",
+    "by": "VictorKildahl",
+    "preview": "https://www.reddit.com/r/MacOS/",
+    "zapped": [
+      "shreddit-ad-post",
+      "shreddit-comments-page-ad",
+      "shreddit-sidebar-ad"
+    ],
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "TY7LSgQxEEV_pbjrdAe3-YIBEQXBzeCiuqu0A5MHqThBB_9dGkfG7X2dewEv5aMj4BBFjWorqXQVqsW6Ucz0pipGnIVYjBbtQzXTWlLS3G2Gw_KJgJe49tLu40l4O8FhK7avNhWJfV5LgkPmpFcSPV1BcKhNz1EHArbeqwXvxxjzrembf-D18dnD4Yxw5_DFtaogHGHbb25imfbLcDfp7-NU-V0nlv-eRdGF266-fv8A",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/reddit.com.png"
+  },
+  {
+    "slug": "reddit-hide-sidebar",
+    "v": 1,
+    "name": "No Sidebar",
+    "host": "reddit.com",
+    "about": "Hides the right-hand column of community info and suggestions.",
+    "by": "VictorKildahl",
+    "preview": "https://www.reddit.com/r/MacOS/",
+    "zapped": [
+      "#right-sidebar-container"
+    ],
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "RY6xagMxEAV_Rby08om0-gJDsFMY3IQUOml9WjhpD2nPh2P878a4SD3MMHeEUVaFx54TdaOZTOMp6y6HmkyUeS3VyMVEKWWtrDfD9SLmBfs6TdSVpfYBFuMNHmeOKu2L5xTyDIss_RVvlBLrEKXAooZC8DiKOXGiMTRYLI2uTBs8surSvXPbtg3_mmvuEOL3ycHiCv9p8ReWhRL8Dz7ew_0d20WpGrhSw-_jCQ",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/reddit.com.png"
+  },
+  {
+    "slug": "wikipedia-book",
+    "v": 1,
+    "name": "Book",
+    "host": "wikipedia.org",
+    "about": "Articles in Palatino, a little larger, like a printed page.",
+    "by": "VictorKildahl",
+    "preview": "https://en.wikipedia.org/wiki/Web_browser",
+    "font": "Palatino",
+    "textScale": 1.1,
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "VYyxasRADAV_Rbx6sXG7XdJeEzhIyiDbOlt4b7XIyjkh5N-DixQpZ2DmGzzaRyDjyUOnIjtppRcuHFotEVPRiCJU2BfxREU3IabmWkNmarxIh4TxCxmvOoX5RcvMa0HCzep5_rshYbX9NIdu2mRW7swXJFS-CzKezTYkNJeHyoGMNaLtue-ldv-S_qT-Tcb30e3YxZEQ8hnXiYsgD92Q8EAefn4B",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/wikipedia.org.png"
+  },
+  {
+    "slug": "wikipedia-wide",
+    "v": 1,
+    "name": "Full Width",
+    "host": "wikipedia.org",
+    "about": "Articles use the whole window instead of a fixed column.",
+    "by": "VictorKildahl",
+    "preview": "https://en.wikipedia.org/wiki/Web_browser",
+    "css": ".mw-page-container { max-width: none !important; }\n.vector-feature-limited-width-clientpref-1 .mw-content-container, .mw-body { max-width: none !important; }",
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "hY-xbsMwDER_heUs2ciqTl26dG-WAIVs0TFRmTQkOkoQ5N8Lt0PRqeMd8N7h7hgH3QwDvhTjMVOFrRLYTNBmzQSNJWkDlmoUE-gEESa-UoJR87ZIhw6HGwZ859G0vHFOcc7ocKwVA3ZL82s8kx9VLLJQgTss8eobJ5sDiArBEy-rFotiz_A4SXehXeUnirYV8pkXNko_iB8zk9haaPIH2PW7mcR-F9x3PWi6_beFDmet-_vGn7xS4thpOaNDiQthwNctZzjuODpcC12YGgaczdYa-p6k-wP2e-qPNHwMRVulgg4vGA6PLw",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/wikipedia.org.png"
+  },
+  {
+    "slug": "youtube-no-comments",
+    "v": 1,
+    "name": "No Comments",
+    "host": "youtube.com",
+    "about": "Hides the comments under every video.",
+    "by": "VictorKildahl",
+    "preview": "https://www.youtube.com/watch?v=UF8uR6Z6KLc&hl=en&gl=US",
+    "zapped": [
+      "ytd-comments#comments"
+    ],
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "TY4xa8MwFAb_ivgKnlSbLCYITIdCCSRkSHCHlA6y9KgEtmXsJwmn9L-XQA3dbrnjvqG7EBkKB29pEexImDAMNPIi4mhpFpRoXkXylkIJiW6Fwrs3HOaj7612PSRcWB6NNUSOHZUmDJAY9UBQOAfx-leExDRT8pSh4JinRVVVzrn8J1ZZs3EvqWnf9vFS3-rjyRSub2gsvvqmvUIiQe0k7nqayEJ9YGX7vE0_bYDPn18",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/youtube.com.png"
+  },
+  {
+    "slug": "youtube-no-related",
+    "v": 1,
+    "name": "No Up Next",
+    "host": "youtube.com",
+    "about": "Hides the column of suggested videos beside the one you're watching.",
+    "by": "VictorKildahl",
+    "preview": "https://www.youtube.com/watch?v=0_DjDdfqtUE&hl=en&gl=US",
+    "zapped": [
+      "ytd-watch-next-secondary-results-renderer"
+    ],
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "Tc3BSsQwFEbhVwn_Yty0U90GipsRBGE2UjcikjZ3mkiaW5Obdqr47mJX7s_H-YbpuQg0Hr2lrMSRGjiUKSq-qFzGkbKQVYu3xFn1lL2lveJIauNyk0itRgbn43hEhX6DxosfhNOTD9a4gAqO899i4yKlp-PAEypEMxE0zqy6WZ3pKqgwJ1o8rdBwInPWTbOu6_Gfa_bX_dLevp8-TvbyKd3DwYWW4mEMbfeMCgv0XYUvM89koV-xia13VUe6Sp1p4GhN2upEuQTJdaJoKVHC288v",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/youtube.com.png"
+  },
+  {
+    "slug": "youtube-no-shorts",
+    "v": 1,
+    "name": "Hide Shorts",
+    "host": "youtube.com",
+    "about": "Hides Shorts shelves in search and on Home, and Shorts in the side menu.",
+    "by": "VictorKildahl",
+    "preview": "https://www.youtube.com/results?search_query=mac+browser&hl=en&gl=US",
+    "zapped": [
+      "grid-shelf-view-model:has(ytm-shorts-lockup-view-model)",
+      "ytd-reel-shelf-renderer",
+      "ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model)",
+      "ytd-guide-entry-renderer:has(a[title=\"Shorts\"])",
+      "ytd-mini-guide-entry-renderer:has(a[title=\"Shorts\"])"
+    ],
+    "added": "2026-11-11",
+    "updated": "2026-11-11",
+    "commit": null,
+    "payload": "lZBPSwMxEMW_SphDUUy2eF1YvBY8Fr20RbLJ2ATzZ51Juqzid5e2W6k3PQ5vfu-9mU_Qfa4FWlh5iyzWLlNhwQ7DAVn4JBg1GSd0siInscoR5WmYN30SxaFgb1FETLUBCf0ELTx7UzI9-mC1CyDBZT7GTLmW2mNjcgQJSUecs2dDkDAQHjyO0IIrZeB2uRzHsbkCl4RcQ-GHc7eX94o0dVGbu57yyEgLFzpMi33ontYg4QDtvYQPPQxood3AnrxVxxNf1TFIxWwxtE7zzVSi4lMPFbJ5q8PVwi1ImIpVhBhmmjBZJKSL4o1TjKb4nH60P_vuq7eoMBWafsN6U3wJ2G3h_KIt7C5M9Mn_E9x9fQM",
+    "check": {
+      "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/youtube.com.png"
+  }
+]

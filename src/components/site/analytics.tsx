@@ -26,8 +26,9 @@ function removeCampaignTags() {
 /**
  * Pages Phantom never loads on. /folder holds a folder shared from Cra after its #, and Phantom
  * reports the full URL (# included) and every outbound click, which there are the folder's links.
+ * /boost holds a shared Boost the same way. The gallery (/boosts) is tracked as any page.
  */
-const untracked = ["/folder"];
+const untracked = ["/folder", "/boost"];
 
 /** Phantom, the site's self-hosted analytics (served from /phantom.js, see next.config.ts). */
 export function Analytics({ enabled: wanted }: { enabled: boolean }) {
