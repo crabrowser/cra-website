@@ -50,16 +50,23 @@ export function SharedFolderView() {
   const count = linkCount(folder.items);
 
   // A browser lets one click open one tab: the rest open only once pop-ups are allowed for the
-  // site, and window.open returns null for each one it holds back. Then every click opens the
-  // next tab (and the rest too, if pop-ups have been allowed since), until all are open.
+  // site, and window.open returns null for each one it holds back. The first click asks for every
+  // tab, so the browser lists all it held back (Chrome's and Cra's blocked pop-ups button open
+  // them from there); after that each click opens the next one, until all are open.
   const openAll = () => {
-    let i = next ?? 0;
-    for (; i < links.length; i++) {
-      const tab = window.open(links[i].url, "_blank");
-      if (!tab) break;
-      tab.opener = null;
+    if (next !== null) {
+      const tab = window.open(links[next].url, "_blank");
+      if (tab) tab.opener = null;
+      setNext(next + 1 < links.length ? next + 1 : null);
+      return;
     }
-    setNext(i < links.length ? i : null);
+    let held: number | null = null;
+    links.forEach((link, i) => {
+      const tab = window.open(link.url, "_blank");
+      if (tab) tab.opener = null;
+      else held ??= i;
+    });
+    setNext(held);
   };
 
   return (
