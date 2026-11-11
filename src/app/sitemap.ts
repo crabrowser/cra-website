@@ -9,6 +9,7 @@ const routes: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/download", priority: 0.9, changeFrequency: "weekly" },
   { path: "/features", priority: 0.8, changeFrequency: "weekly" },
   { path: "/boosts", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/agents", priority: 0.7, changeFrequency: "monthly" },
   { path: "/release-notes/all", priority: 0.5, changeFrequency: "weekly" },
   { path: "/changelog", priority: 0.6, changeFrequency: "weekly" },
   { path: "/shortcuts", priority: 0.6, changeFrequency: "monthly" },

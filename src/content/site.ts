@@ -382,6 +382,7 @@ export const footer = {
         { label: "Boosts", href: "/boosts" },
         { label: "Changelog", href: "/changelog" },
         { label: "Shortcuts", href: "/shortcuts" },
+        { label: "Agents", href: "/agents" },
       ],
     },
     {
