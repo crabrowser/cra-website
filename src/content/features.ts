@@ -180,11 +180,16 @@ const entries: readonly Entry[] = [
   {
     id: "library",
     title: "Swipe into the Library",
-    line: "Downloads, your spaces and archived tabs, one swipe past your first space.",
-    body: "Swipe two fingers right past your first space and the Library slides in like another space, with Downloads, Spaces and Archived Tabs, and the sidebar widens as it comes. The Library button and ⇧⌘L open it too.",
+    line: "Media, downloads, easels, boosts and archived tabs, one swipe past your first space.",
+    body: "Swipe two fingers right past your first space and the Library slides in like another space, with Media, Downloads, Easels, Spaces, Boosts and Archived Tabs, and the sidebar widens as it comes. The Library button and ⇧⌘L open it too.",
     category: "spaces",
     keys: [["⇧", "⌘", "L"]],
-    src: "/releases/0.1.25/library-swipe.mp4",
+    clip: {
+      name: "library",
+      alt: "A two-finger swipe right on the Studio space's sidebar slides the Library in from the left, its rail showing Media, Downloads, Easels, Spaces, Boosts and Archived Tabs beside the archived tabs list, then a swipe the other way brings the Studio space back",
+      width: 1520,
+      height: 968,
+    },
   },
   {
     id: "profiles",
@@ -266,10 +271,9 @@ const entries: readonly Entry[] = [
     keys: [["⌘", "Y"]],
     clip: {
       name: "archive",
-      alt: "⌘Y slides the Library into the sidebar on Archived Tabs: Kerning – Wikipedia under Today, The Linear Method and Figma Community under Yesterday, then older days, and the pointer moves down the list",
-      width: 1100,
-      height: 700,
-      density: 1,
+      alt: "⌘Y slides the Library into the sidebar on Archived Tabs, with Media, Downloads, Easels, Spaces and Boosts above it in the rail: Kerning – Wikipedia and Figma Community under Today, The Linear Method under Yesterday, then older days, and the pointer moves down the list, showing each tab's bin and restore buttons",
+      width: 1520,
+      height: 968,
     },
   },
   {

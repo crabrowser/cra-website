@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, CircleArrowDown, Command, Ellipsis, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleArrowDown, Command, Copy, Images, Paintbrush, Search, Signature } from "lucide-react";
 import type { JSX } from "react";
 import type { Illustration } from "@/content/site";
 import { Kbd } from "@/components/site/kbd";
@@ -18,6 +18,7 @@ import {
   TrafficLights,
   u,
   WindowFrame,
+  type Palette,
   type Row,
   type Site,
   type SpaceTheme,
@@ -212,30 +213,56 @@ const archive: { day: string; items: Archived[] }[] = [
       { title: "Hacker News", url: "news.ycombinator.com", site: "hackernews" },
     ],
   },
+  {
+    day: "9 Nov 2026",
+    items: [
+      { title: "Explore – Are.na", url: "are.na/explore", site: "arena" },
+      { title: "Notion Templates", url: "notion.com/templates", site: "notion" },
+    ],
+  },
 ];
 
-/** The demo sidebar is 268 pt; the Library widens it by 70 pt (LibraryMetrics.extraWidth). */
-const librarySidebar = 268 + 70;
-/** LibraryMetrics.rail: the rail, its last point a hairline. */
+/** The window this step shows: Arc's Library rail needs 580 pt for its six pages. */
+const libraryWindow = { width: 1120, height: 700 };
+/** LibraryWidth.standard: the Library is 417 pt whatever the tab sidebar's width. */
+const librarySidebar = 417;
+/** LibraryWidth.rail: the rail, its last point a hairline. */
 const libraryRail = 113;
-/** macOS's default accent, which fills the shown page's glyph. */
-const accent = "#0a7aff";
 
-/** SF Symbol archivebox.fill: lid and box in the accent colour, the handle cut out in white. */
-function ArchiveBoxGlyph() {
+/** SF Symbol archivebox.fill in the space's dark accent (folderTint), the handle cut out. */
+function ArchiveBoxGlyph({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 24 22" style={{ width: u(20), height: u(18) }} aria-hidden>
-      <rect x="1" y="1.5" width="22" height="5.5" rx="1.6" fill={accent} />
-      <path d="M2.6 8.6h18.8v9.4a3 3 0 0 1-3 3H5.6a3 3 0 0 1-3-3z" fill={accent} />
-      <rect x="8.6" y="11.2" width="6.8" height="2" rx="1" fill="#fff" />
+      <rect x="1" y="1.5" width="22" height="5.5" rx="1.6" fill={color} />
+      <path fillRule="evenodd" d="M2.6 8.6h18.8v9.4a3 3 0 0 1-3 3H5.6a3 3 0 0 1-3-3zM9.6 11.2a1 1 0 0 0 0 2h4.8a1 1 0 0 0 0-2z" fill={color} />
     </svg>
   );
 }
 
+/** SF Symbol line.3.horizontal.decrease.circle: Arc's Filter glyph. */
+function FilterGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" style={{ width: u(15), height: u(15) }} fill="none" stroke="rgb(0 0 0 / 0.7)" strokeWidth={1.3} strokeLinecap="round" aria-hidden>
+      <circle cx="8" cy="8" r="6.9" />
+      <path d="M4.6 5.9h6.8M5.8 8.2h4.4M7 10.5h2" />
+    </svg>
+  );
+}
+
+/** LibraryPage, in the rail's order. */
+const libraryPages: { label: string; icon?: typeof Search }[] = [
+  { label: "Media", icon: Images },
+  { label: "Downloads", icon: CircleArrowDown },
+  { label: "Easels", icon: Signature },
+  { label: "Spaces", icon: Copy },
+  { label: "Boosts", icon: Paintbrush },
+  { label: "Archived Tabs" },
+];
+
 function RailButton({ label, selected, children }: { label: string; selected?: boolean; children: JSX.Element }) {
   return (
     <div
-      className="flex flex-col items-center"
+      className="flex shrink-0 flex-col items-center"
       style={{ width: u(97), height: u(80), borderRadius: u(12), background: selected ? "rgb(0 0 0 / 0.07)" : undefined }}
     >
       <span className="flex items-center justify-center" style={{ height: u(20), marginTop: u(21) }}>
@@ -246,46 +273,44 @@ function RailButton({ label, selected, children }: { label: string; selected?: b
   );
 }
 
-function LibrarySidebar() {
+function LibrarySidebar({ p }: { p: Palette }) {
   return (
     <div className="absolute inset-y-0 left-0 flex" style={{ width: u(librarySidebar) }}>
       <div
         className="relative flex shrink-0 flex-col"
         style={{ width: u(libraryRail - 1), background: "linear-gradient(90deg, rgb(0 0 0 / 0.02), rgb(0 0 0 / 0.045))", boxShadow: `${u(1)} 0 0 rgb(0 0 0 / 0.09)` }}
       >
-        <div className="flex flex-1 flex-col items-center justify-center" style={{ gap: u(20), paddingTop: u(44) }}>
-          <RailButton label="Downloads">
-            <Sym icon={CircleArrowDown} size={16} weight={1.8} color="rgb(0 0 0 / 0.6)" />
-          </RailButton>
-          <RailButton label="Archived Tabs" selected>
-            <ArchiveBoxGlyph />
-          </RailButton>
+        {/* LibraryRailView.layout: the buttons 100 pt apart from max(title area, half the room left). */}
+        <div className="flex flex-col items-center" style={{ gap: u(20), paddingTop: u(Math.max(44, (libraryWindow.height - 6 * 80 - 5 * 20 - 40) / 2)) }}>
+          {libraryPages.map((page) => (
+            <RailButton key={page.label} label={page.label} selected={!page.icon}>
+              {page.icon ? <Sym icon={page.icon} size={17} weight={1.7} color="rgb(0 0 0 / 0.6)" /> : <ArchiveBoxGlyph color={p.folderTint} />}
+            </RailButton>
+          ))}
         </div>
-        <span className="flex items-center justify-center" style={{ width: u(32), height: u(32), margin: `0 0 ${u(8)} ${u(8)}` }}>
+        <span className="absolute flex items-center justify-center" style={{ width: u(32), height: u(32), left: u(8), bottom: u(8) }}>
           <Sym icon={ArrowLeft} size={15} weight={1.6} color="rgb(0 0 0 / 0.26)" />
         </span>
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center" style={{ padding: `${u(10)} ${u(8)} 0 ${u(7)}`, gap: u(4) }}>
+        <div className="flex items-center" style={{ padding: `${u(10)} ${u(8)} 0 ${u(7)}`, gap: u(7) }}>
           <span className="flex min-w-0 flex-1 items-center" style={{ height: u(36), padding: `0 ${u(12)}`, gap: u(10), borderRadius: u(12), background: "rgb(0 0 0 / 0.08)" }}>
             <Sym icon={Search} size={13} weight={2} color="rgb(0 0 0 / 0.5)" />
             <span className="truncate" style={{ fontSize: u(14), color: "rgb(0 0 0 / 0.3)" }}>
               Search Archive…
             </span>
           </span>
-          <span className="flex shrink-0 items-center justify-center" style={{ width: u(36), height: u(36), borderRadius: u(12), background: "rgb(0 0 0 / 0.05)" }}>
-            <Sym icon={Ellipsis} size={14} weight={2} color="rgb(0 0 0 / 0.7)" />
+          <span className="flex shrink-0 items-center" style={{ width: u(73), height: u(36), paddingLeft: u(10), gap: u(6), borderRadius: u(12), background: "rgb(0 0 0 / 0.05)" }}>
+            <FilterGlyph />
+            <span style={{ fontSize: u(14), fontWeight: 500, color: "rgb(0 0 0 / 0.7)" }}>Filter</span>
           </span>
         </div>
         {archive.map((group) => (
           <section key={group.day}>
             <h4 style={{ padding: `${u(18)} 0 ${u(6)} ${u(11)}`, fontSize: u(13), fontWeight: 600, color: "rgb(0 0 0 / 0.6)" }}>{group.day}</h4>
-            {group.items.map((a, i) => (
+            {group.items.map((a) => (
               <div key={a.title} style={{ padding: `${u(2)} ${u(4)}` }}>
-                <div
-                  className="flex items-center"
-                  style={{ height: u(52), padding: `0 ${u(8)} 0 ${u(9)}`, gap: u(10), borderRadius: u(10), background: group.day === "Yesterday" && i === 0 ? "rgb(0 0 0 / 0.045)" : undefined }}
-                >
+                <div className="flex items-center" style={{ height: u(52), padding: `0 ${u(8)} 0 ${u(9)}`, gap: u(10), borderRadius: u(10) }}>
                   <span className="flex shrink-0 items-center justify-center" style={{ width: u(24), height: u(24), borderRadius: u(6), background: "rgb(0 0 0 / 0.04)" }}>
                     <Favicon site={a.site} />
                   </span>
@@ -310,10 +335,10 @@ function LibrarySidebar() {
 function ArchiveIllustration() {
   const p = palette(themes.studio);
   return (
-    <Canvas width={960} height={600}>
+    <Canvas width={libraryWindow.width} height={libraryWindow.height}>
       <WindowFrame>
         <SpaceBackground p={p}>
-          <LibrarySidebar />
+          <LibrarySidebar p={p} />
           <ContentCard left={librarySidebar} toolbar={<Toolbar host="rijksmuseum.nl" path="/en" />}>
             <ArticlePage />
           </ContentCard>

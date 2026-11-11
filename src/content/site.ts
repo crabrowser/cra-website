@@ -162,7 +162,7 @@ export const arc = {
     { arc: "Command bar", cra: "Tabs, archive, history and actions, ranked by what you pick", keys: ["⌘", "T"] },
     { arc: "Site Search", cra: "Type YouTube, GitHub or another site and press Tab to search it", keys: ["Tab"] },
     { arc: "Auto-archive", cra: "Today tabs tidy themselves after 12 hours to 30 days", keys: ["⌘", "Y"] },
-    { arc: "Library", cra: "Downloads and archived tabs, opened in the sidebar", keys: ["⇧", "⌘", "L"] },
+    { arc: "Library", cra: "Media, downloads, easels, boosts and archived tabs, in the sidebar", keys: ["⇧", "⌘", "L"] },
     { arc: "Tab switcher", cra: "Your five most recent tabs in the space, with previews", keys: ["⌃", "Tab"] },
     { arc: "Little Arc", cra: "Little Windows, promoted into a space with ⌘O", keys: ["⌥", "⌘", "N"] },
     { arc: "Peek", cra: "Links to other sites open over the page; Shift-click any link", keys: [] },
