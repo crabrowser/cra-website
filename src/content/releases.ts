@@ -49,6 +49,174 @@ export type Release = {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.42",
+    date: "2026-11-12",
+    title: "Ask on Page and Arc’s own colours",
+    lede: "⌘F can answer a question about the page, on your Mac’s own Apple Intelligence. Themes keep the colour you picked, as Arc’s do, Previews show your recent Linear, Notion and Figma pages, and background tabs go easier on the battery.",
+    summary:
+      "⌘F can answer a question about the page with Arc Max’s Ask on Page, run on the Mac’s own Apple Intelligence, so nothing leaves the Mac. Themes keep the colour you picked, as Arc’s do: no more purple cast on dark themes, black stays black. Previews show your recent pages on Linear, Notion, Figma and Confluence, and Outlook Mail, Outlook Calendar and Notion Calendar complete Arc’s Previews sheet. Each shortcut can let Cra or the website go first, each profile picks the app for New Google Doc-style commands, a space can wear a picture as its icon, the toolbar can hide until you need it, and a favorite’s menu can mute it. Background tabs past the five you used last now pause, which saves battery, and a chat or mail tab holding a live connection is never paused. Also: Picture in Picture grows to the whole display, ⌘S works with a Peek open, window managers like Moves move all of Cra’s window, and window switchers list one window per page. Thank you, Sohail Ahmed (also for sponsoring Cra), Devi Prasad Tripathy, Peter Nielsen and ProTimmy, for pull requests; and Kris Tartari, Abhishek Kanani, adhiboud, David Bismut, Ben Samuels-Kalow, chenchangzhong, rabbit-roger and Fred Blaise for the reports.",
+    highlights: [
+      {
+        title: "Ask on Page",
+        body: "With Settings ▸ Max ▸ Ask on Page on, ⌘F opens Arc Max’s “Find or ask…” card. Typing still finds on the page; Ask, or Return when the text isn’t on the page, asks about the page instead. The answer streams in with quotes you can jump to, and follow-ups keep the conversation. It runs on the Mac’s own Apple Intelligence, so nothing leaves the Mac, and it’s hidden while Apple Intelligence is off. Thank you, Abhishek Kanani, for #393 and the capture of Arc’s card.",
+        media: {
+          src: "/releases/0.1.42/ask-on-page.mp4",
+          poster: "/releases/0.1.42/ask-on-page.jpg",
+          alt: "On Wikipedia’s Copenhagen page, ⌘F opens the find-or-ask card; typing When did Copenhagen become the capital? and pressing Return gives the answer from the Mac’s Apple Intelligence: in the early 15th century",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Themes keep your colour",
+        body: "As in Arc, a theme set to Light or Dark draws the colour you picked as it is: black stays black, navy stays navy, and white stays a light sidebar with dark text. Dark themes lose the purple cast they all had, and Auto still follows macOS. Thank you, Abhishek Kanani, for #392.",
+        media: {
+          src: "/releases/0.1.42/dark-themes.mp4",
+          poster: "/releases/0.1.42/dark-themes.jpg",
+          alt: "In the Personal space’s theme editor with Dark chosen, white keeps the sidebar a light grey and a light blue keeps it light blue: the picked colour drawn as it is, as in Arc",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Recent pages in Previews",
+        body: "Rest the pointer on a Linear, Notion, Figma or Confluence favorite or pinned tab, and a card lists the pages you visited there, newest first, with a ＋ for a new one. Pinned tabs get every Previews card now, as favorites do. Outlook Mail, Outlook Calendar and Notion Calendar complete Arc’s Previews sheet, read with the page’s own sign-in. Thank you, Kris Tartari, for #376.",
+        media: {
+          src: "/releases/0.1.42/previews.mp4",
+          poster: "/releases/0.1.42/previews.jpg",
+          alt: "Hovering the Linear favorite shows a card of the Linear pages visited earlier (About, Changelog, Customers, Method) with how long ago; moving to the Notion favorite shows Arc’s empty line, Recent Notion docs appear here",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Who gets the keys",
+        body: "Settings ▸ Shortcuts lets each shortcut Prefer Cra, Use Both or Prefer Websites, as Arc does. With Use Both the page gets the first press, and when it doesn’t use it Cra asks you to press again. Thank you, Kris Tartari, for #374.",
+        media: {
+          src: "/releases/0.1.42/shortcut-priority.mp4",
+          poster: "/releases/0.1.42/shortcut-priority.jpg",
+          alt: "Settings ▸ Shortcuts: Add Split View is selected and its pop-up switches from Prefer Cra to Prefer Websites, then to Use Both, with the line under it saying who gets the keys",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "New documents",
+        body: "Each profile in Settings ▸ Profiles picks its New documents app (Google Doc, Notion Page, Word Doc or Confluence Page), and the command bar offers that one’s New… command, as in Arc. Thank you, Kris Tartari, for #375.",
+        media: {
+          src: "/releases/0.1.42/new-documents.mp4",
+          poster: "/releases/0.1.42/new-documents.jpg",
+          alt: "Settings ▸ Profiles: the New documents pop-up is changed from —— to Google Doc; after Settings closes, ⌘T opens the command bar and typing new goo puts New Google Doc at the top",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A picture as a space’s icon",
+        body: "The space icon picker has an Image tab next to Emoji and Icon: choose or drop a PNG or SVG and it becomes the space’s icon, in the dock, the header and everywhere else, and it syncs with the space. Not in Arc. Thank you, Sohail Ahmed, for the pull request (#395).",
+        media: {
+          src: "/releases/0.1.42/space-image-icon.mp4",
+          poster: "/releases/0.1.42/space-image-icon.jpg",
+          alt: "Right-clicking the Weekend space in the dock, Change Space Icon… opens the picker on its new Image tab; after Choose Image…, a sunrise picture is the space’s icon, faded in the dock, and clicking it opens Weekend with the picture in full colour",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Hide the toolbar until you need it",
+        body: "Settings ▸ Tabs ▸ Hide the toolbar until you need it, also in the toolbar’s right-click menu, gives the page the toolbar’s room: the toolbar floats in over the page when the pointer rests at the top, and goes when it leaves. Off by default, not in Arc. Thank you, Devi Prasad Tripathy, for the pull request (#405).",
+        media: {
+          src: "/releases/0.1.42/hide-toolbar.mp4",
+          poster: "/releases/0.1.42/hide-toolbar.jpg",
+          alt: "With Hide the toolbar until you need it on, the page reaches the top of the window; the pointer rests at the top edge and the toolbar floats in over the page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Mute a favorite",
+        body: "A favorite’s right-click menu has Arc’s Mute and Unmute, after Rename…, and a muted tab now stays quiet on its next page and after a relaunch. Thank you, adhiboud, for #387.",
+        media: {
+          src: "/releases/0.1.42/mute-favorite.mp4",
+          poster: "/releases/0.1.42/mute-favorite.jpg",
+          alt: "Right-clicking the Notion favorite shows Mute after Rename…; after it is clicked, the next right-click shows Unmute",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Hide the sidebar with a Peek open",
+        body: "⌘S and View ▸ Hide Sidebar work while a Peek is open, and the Peek follows the sidebar as it slides. Thank you, rabbit-roger, for #402.",
+        media: {
+          src: "/releases/0.1.42/peek-sidebar.mp4",
+          poster: "/releases/0.1.42/peek-sidebar.jpg",
+          alt: "With a Peek of crabrowser.app/features open over the window, ⌘S hides the sidebar and the Peek widens with the window; ⌘S again brings the sidebar back and the Peek follows",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Easier on the battery",
+        lead: true,
+        items: [
+          "Background tabs past the five you used last pause, waking for 5 seconds a minute, unless they play sound, are in a call, may notify you or hold a live connection: background wakeups drop by about a fifth at 20 tabs.",
+          "A chat or mail tab holding a live connection is never paused. Before, Cra’s 30-minute pause cut its connection.",
+          "About 75 MB less graphics memory at 20 tabs: five hidden tabs keep their last frame, not ten. Closed tabs give their memory back sooner.",
+          "From the next update on, the downloaded update warms up before it installs, so its first launch takes about half a second instead of three and a half.",
+        ],
+      },
+      {
+        title: "More from your reports",
+        items: [
+          "Picture in Picture grows up to the whole display, and let go across two displays it slides onto the one it’s mostly on (#388, Peter Nielsen).",
+          "A tab opened in the background is next on ⌃Tab, as in Arc (#394, ProTimmy).",
+          "A mouse’s back and forward buttons over the sidebar turn its pages as a swipe does, bringing the Library in before the first space (#233, Fred Blaise; #398, ProTimmy).",
+          "Import offers Chrome and Firefox from their data on the Mac, even once the browser is deleted.",
+          "Cra’s agent tools can upload a file through a site’s upload button or drop zone, as on Reddit.",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Window managers like Moves move all of Cra’s window, not the page or the sidebar alone (#391, Ben Samuels-Kalow).",
+          "Window switchers like DockDoor and AltTab list one window per page, without blank extra windows (#401, chenchangzhong).",
+          "A space’s emoji keeps its bottom row on macOS 27 (#399, David Bismut).",
+          "A muted tab no longer plays sound on its next page or after a relaunch (#387, adhiboud).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Ask on Page: ⌘F answers questions about the page on the Mac’s Apple Intelligence (#393, Abhishek Kanani)",
+        "Previews: recent pages on Linear, Notion, Figma and Confluence; Outlook Mail, Outlook Calendar and Notion Calendar (#376, Kris Tartari)",
+        "Shortcuts: Prefer Cra, Use Both or Prefer Websites per shortcut (#374, Kris Tartari)",
+        "Profiles: a New documents app and the command bar’s New… command (#375, Kris Tartari)",
+        "A PNG or SVG as a space’s icon (#395, Sohail Ahmed)",
+        "Hide the toolbar until you need it (#405, Devi Prasad Tripathy)",
+        "Mute / Unmute in a favorite’s menu (#387, adhiboud)",
+      ],
+      changed: [
+        "Light and Dark themes keep the picked colour, without the purple cast (#392, Abhishek Kanani)",
+        "Background tabs past the five used last pause, except those with a live connection",
+        "Five hidden tabs keep their last frame instead of ten",
+        "Picture in Picture resizes up to the whole display (#388, Peter Nielsen)",
+        "Pinned tabs get every Previews card",
+        "A background-opened tab is next on ⌃Tab (#394, ProTimmy)",
+        "Mouse back and forward over the sidebar turn its pages (#398, ProTimmy)",
+        "Import lists Chrome and Firefox without the app installed",
+        "Updates warm up before they install (from the next update on)",
+      ],
+      fixed: [
+        "A paused background tab lost its WebSocket connection",
+        "Moves dragged the page or sidebar off Cra’s window (#391, Ben Samuels-Kalow)",
+        "Window switchers listed blank extra windows (#401, chenchangzhong)",
+        "⌘S did nothing while a Peek was open (#402, rabbit-roger)",
+        "A space’s emoji lost its bottom row on macOS 27 (#399, David Bismut)",
+        "A muted tab played sound on its next page or after a relaunch (#387, adhiboud)",
+      ],
+    },
+  },
+  {
     version: "0.1.41",
     date: "2026-11-12",
     title: "Arc’s Settings, Zap and Easels",
