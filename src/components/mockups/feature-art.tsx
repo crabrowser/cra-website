@@ -1,4 +1,4 @@
-import { Camera, ChevronDown, ChevronsUpDown, CircleMinus, CornerDownRight, Ellipsis, Hammer, Link, Lock, Moon, Pin, Play, Puzzle, RotateCcw, RotateCw, ScanText, Search, Settings, Share, Shield, SlidersHorizontal, SpellCheck, Undo2, X, KeyRound, NotebookPen, Plus, PictureInPicture2, Columns2, ArrowLeft, ArrowRight } from "lucide-react";
+import { Camera, ChevronDown, ChevronsUpDown, CircleMinus, CornerDownRight, Ellipsis, Hammer, Link, Lock, Moon, Pin, Play, Puzzle, RotateCcw, RotateCw, ScanText, Search, Settings, Share, Shield, SlidersHorizontal, SpellCheck, X, KeyRound, NotebookPen, Plus, PictureInPicture2, Columns2, ArrowLeft, ArrowRight } from "lucide-react";
 import type { CSSProperties, JSX, ReactNode } from "react";
 import type { FeatureArt as FeatureArtKind } from "@/content/site";
 import { favorites, studioPinned } from "./demo";
@@ -9,7 +9,6 @@ import {
   FavoritesGrid,
   PageLines,
   palette,
-  SidebarIconButton,
   SidebarRow,
   SpaceBackground,
   SpaceHeader,
@@ -20,7 +19,9 @@ import {
   TrafficLights,
   u,
   WindowFrame,
+  type Palette,
   type Row,
+  type Site,
   type SpaceTheme,
 } from "./primitives";
 
@@ -81,23 +82,55 @@ function SpacesArt() {
   );
 }
 
-/** A plain macOS help tag, as the system draws `.help()`. */
-function HelpTag({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+/** SidebarSlashView: the 4 x 15 pt slash between a pinned tab's icon and a page it wandered to. */
+function PinnedSlash({ p }: { p: Palette }) {
   return (
-    <span
-      className="absolute whitespace-nowrap"
+    <svg viewBox="0 0 4 15" className="shrink-0" style={{ width: u(4), height: u(15) }} aria-hidden>
+      <path d="M1 14 3 1" stroke={p.dark ? "rgb(255 255 255 / 0.3)" : "rgb(0 0 0 / 0.3)"} strokeWidth={2} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
+ * A pinned tab away from its page (TabRowView, navigatedAway): the icon, Arc's slash and the page
+ * it is on. `onIcon` is the pointer on the icon: the pinned page's favicon stands in, the slash and
+ * the close button go, the icon's 36 pt square takes the hover fill and "Back to Pinned URL" fades
+ * in under the title; a click there goes back.
+ */
+function WanderedRow({ p, site, home, title, selected, onIcon }: { p: Palette; site: Site; home: Site; title: string; selected?: boolean; onIcon?: boolean }) {
+  return (
+    <div
+      className="relative flex shrink-0 items-center"
       style={{
-        padding: `${u(3)} ${u(7)}`,
-        fontSize: u(11),
-        borderRadius: u(5),
-        background: "rgb(246 246 246 / 0.97)",
-        color: "rgb(0 0 0 / 0.85)",
-        boxShadow: `0 0 0 ${u(0.5)} rgb(0 0 0 / 0.18), 0 ${u(3)} ${u(10)} rgb(0 0 0 / 0.15)`,
-        ...style,
+        height: u(40),
+        borderRadius: u(10),
+        paddingLeft: u(8),
+        paddingRight: u(6),
+        background: selected ? p.selectedFill : undefined,
+        boxShadow: selected && !p.dark ? `0 ${u(1)} ${u(5)} rgb(0 0 0 / 0.06)` : undefined,
       }}
     >
-      {children}
-    </span>
+      {onIcon ? (
+        <span
+          className="absolute inset-y-0 left-0"
+          style={{ width: u(36), background: p.hoverFill, borderRadius: selected ? `${u(10)} 0 0 ${u(10)}` : u(10) }}
+        />
+      ) : null}
+      <span className="relative flex shrink-0 items-center">
+        <Favicon site={onIcon ? home : site} p={p} />
+      </span>
+      {onIcon ? <span className="shrink-0" style={{ width: u(11) }} /> : (
+        <span className="flex shrink-0 items-center" style={{ paddingLeft: u(4), paddingRight: u(5) }}>
+          <PinnedSlash p={p} />
+        </span>
+      )}
+      <span className="flex min-w-0 flex-col" style={{ gap: u(1) }}>
+        <span className="truncate" style={{ fontSize: u(14) }}>
+          {title}
+        </span>
+        {onIcon ? <span style={{ fontSize: u(11), color: p.textTertiary }}>Back to Pinned URL</span> : null}
+      </span>
+    </div>
   );
 }
 
@@ -112,27 +145,11 @@ function PinnedArt() {
           </div>
           <div className="flex flex-col" style={{ padding: `${u(3)} ${u(10)}`, gap: u(1) }}>
             <SidebarRow p={p} row={{ kind: "tab", title: "VictorKildahl/cra", site: "github" }} />
-            <SidebarRow
-              p={p}
-              row={{
-                kind: "tab",
-                title: "Release checklist",
-                subtitle: "linear.app",
-                site: "notion",
-                selected: true,
-                trailing: (
-                  <>
-                    <SidebarIconButton icon={Undo2} p={p} size={22} hover />
-                    <SidebarIconButton icon={X} p={p} size={22} />
-                  </>
-                ),
-              }}
-            />
-            <SidebarRow p={p} row={{ kind: "tab", title: "Hacker News", site: "hackernews" }} />
+            <WanderedRow p={p} site="linear" home="notion" title="CRA-112 Little Window sizing" selected onIcon />
+            <WanderedRow p={p} site="hackernews" home="hackernews" title="Ask HN: What browser do you use?" />
             <SidebarRow p={p} row={{ kind: "tab", title: "Are.na", site: "arena" }} />
             <SidebarRow p={p} row={{ kind: "tab", title: "Cra - Free, open-source Arc replacement for macOS", site: "cra" }} />
           </div>
-          <HelpTag style={{ left: u(214), top: u(124) }}>Back to pinned page</HelpTag>
         </SpaceBackground>
       </Crop>
     </Canvas>
