@@ -46,7 +46,7 @@ export function organizationLd() {
     name: site.name,
     url: site.url,
     logo: `${site.url}/icon-512.png`,
-    sameAs: [site.githubUrl],
+    sameAs: [site.githubUrl, site.redditUrl],
     contactPoint: [
       site.contactEmail
         ? { "@type": "ContactPoint", contactType: "customer support", email: site.contactEmail, availableLanguage: "en" }

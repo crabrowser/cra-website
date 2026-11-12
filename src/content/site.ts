@@ -22,6 +22,8 @@ export const site = {
   installScriptUrl: "https://github.com/VictorKildahl/cra/blob/main/scripts/install.sh",
   issuesUrl: "https://github.com/VictorKildahl/cra/issues",
   discussionsUrl: "https://github.com/VictorKildahl/cra/discussions",
+  /** The community subreddit, run by u/CraBrowser. */
+  redditUrl: "https://www.reddit.com/r/CraBrowser/",
   /** GitHub Sponsors takes monthly and one-time sponsorships, with no fee on a personal account. */
   sponsorUrl: "https://github.com/sponsors/VictorKildahl",
   /** Optional public address for the help page and structured data; GitHub is the contact point when unset. */
@@ -405,6 +407,7 @@ export const footer = {
         { label: "GitHub", href: site.githubUrl },
         { label: "Issues", href: site.issuesUrl },
         { label: "Discussions", href: site.discussionsUrl },
+        { label: "Reddit", href: site.redditUrl },
       ],
     },
   ],
