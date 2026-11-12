@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <PageShell eyebrow="Privacy" title="Yours alone, on your Mac" lede="Cra has no ads and no tracking, and it shares nothing about how you use it unless you turn that on. Here is exactly what it stores, what leaves your Mac and why.">
       <JsonLd data={breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Privacy", path: "/privacy" }])} />
       <div className="article">
-        <p className="caption !mt-0 text-black/50">Last updated 10 November 2026</p>
+        <p className="caption !mt-0 text-black/50">Last updated 12 November 2026</p>
 
         <h2>The short version</h2>
         <ul>
@@ -83,6 +83,20 @@ export default function PrivacyPage() {
         <p>
           Importing reads the other browser’s files on your Mac and writes into Cra’s. Nothing is uploaded. To bring passwords and sign-ins from a Chromium browser such as Chrome, Arc or Dia, Cra asks macOS for that browser’s key in your keychain, and macOS asks you first. The data is decrypted on your Mac and encrypted again for Cra’s own profile. Firefox and Safari passwords come from a file you export yourself; Cra reads it once and does not keep a copy.
         </p>
+
+        <h2 id="iphone" className="scroll-mt-[120px]">Cra on iPhone (beta)</h2>
+        <p>
+          The iPhone app, tested through TestFlight, has no account either and shares nothing about how you use it. It renders pages with Safari’s engine, WebKit.
+        </p>
+        <ul>
+          <li><strong>On the phone.</strong> Your tabs, archive, favorites and settings are files inside the app, with WebKit’s cookies and site data. Downloads go to Files ▸ On My iPhone ▸ Cra. Clear Browsing Data in App Settings empties the archive and the site data; deleting the app removes everything.</li>
+          <li><strong>Searches and suggestions.</strong> Searches go to the engine chosen in App Settings (Google by default, or Bing, DuckDuckGo, Ecosia, Perplexity or Kagi), and what you type goes to that engine for suggestions. Incognito sends nothing until you press Go.</li>
+          <li><strong>Browse for Me and summaries.</strong> Browse for Me sends your question to DuckDuckGo for results and then loads the pages it reads, as if you opened them. Writing the answer page, summaries and Reader all happen on the phone, with Apple Intelligence’s on-device model; nothing is sent to an AI service. Without Apple Intelligence these features are hidden.</li>
+          <li><strong>Voice search</strong> turns speech into text on the phone, through Apple’s on-device speech recognition.</li>
+          <li><strong>Spaces from your Mac</strong> are read from the copy your Mac keeps in your own iCloud Drive, and nowhere else.</li>
+          <li><strong>Blocking.</strong> The same ad and tracker list as on the Mac ships inside the app and is applied on the phone.</li>
+          <li><strong>TestFlight.</strong> Apple’s TestFlight app may send crash reports and the feedback you choose to send to Cra’s developer; Apple’s TestFlight terms cover what it collects.</li>
+        </ul>
 
         <h2>This website</h2>
         <p>The site sets no cookies and loads no third-party scripts. Fonts are served from Google Fonts.</p>
