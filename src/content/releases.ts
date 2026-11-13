@@ -90,7 +90,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Drag a tab onto the page for a split",
-        body: "Drag a sidebar tab over the page and Arc’s drop region opens where it will land, beside or below the page, while the page makes room. In a split, a pane’s sides add a pane and its middle replaces that pane. A page’s link dragged near a pane’s edge splits too.",
+        body: "Drag a sidebar tab over the page and Arc’s drop region opens where it will land, beside or below the page, while the page makes room. In a split, a pane’s sides add a pane and its middle replaces that pane. A page’s link dragged near a pane’s edge splits too. Thank you, Abhishek Kanani, for asking in #419.",
         media: {
           src: "/releases/0.1.43/split-drop.mp4",
           poster: "/releases/0.1.43/split-drop.jpg",
@@ -167,7 +167,7 @@ export const releases: readonly Release[] = [
       added: [
         "Instant Links: Shift-Return in ⌘T opens the top results, on the Mac’s Apple Intelligence (#407, #409, Kris Tartari)",
         "A link dragged into the sidebar opens as a tab where it is let go (#419, Hritish Mahajan)",
-        "A sidebar tab dragged onto the page makes a split",
+        "A sidebar tab dragged onto the page makes a split (#419, Abhishek Kanani)",
         "Right-click Back or Forward lists the tab’s history (#416, Hritish Mahajan)",
       ],
       changed: [
