@@ -59,6 +59,140 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.43",
+    date: "2026-11-13",
+    title: "Instant Links and Arc’s drag and drop",
+    lede: "Shift-Return in ⌘T opens the top results for a search, planned on your Mac’s own Apple Intelligence. Links and tabs drop where Arc lets them: a link into the sidebar, a tab onto the page for a split. And Cra got quicker: new tabs, tab switches and every page’s memory.",
+    summary:
+      "Shift-Return in ⌘T opens the top results for a search with Arc Max’s Instant Links, planned on the Mac’s own Apple Intelligence; only the searches go to the search engine. A link dragged from a page or another app into the sidebar opens as a tab where you let go, a sidebar tab dragged onto the page makes a split, and right-click on Back or Forward lists the tab’s history, all as in Arc. The find bar hangs under the auto-hiding toolbar, Ask on Page follow-ups answer the new question, and a URL typed in ⌘T follows your Air Traffic Control routes. New tabs open ~34 ms sooner, a sidebar tab switches on the press, and each page process is ~14 MB smaller. Thank you, Kris Tartari, Devi Prasad Tripathy, Grigoriy and Hritish Mahajan, for pull requests; and Abhishek Kanani, zombopanda, Eric Krawczyk, yrshkd, Vamshi Krishna Bhoganadham, Markkojak, David Bismut, chenchangzhong and Dom Bavetta for the reports.",
+    highlights: [
+      {
+        title: "Instant Links",
+        body: "Type a search in ⌘T and press Shift-Return instead of Return: Cra plans the search on the Mac’s Apple Intelligence, reads the results in a hidden page and opens the top ones as tabs at the top of Today, as a split, or as a folder in Pinned, as Arc Max does. Off by default in Settings ▸ Max, offered only while Apple Intelligence is on; only the searches leave the Mac, to the search engine. Thank you, Kris Tartari, for #407 and the pull request (#409).",
+        media: {
+          src: "/releases/0.1.43/instant-links.mp4",
+          poster: "/releases/0.1.43/instant-links.jpg",
+          alt: "“top 3 typography museums” is typed in the command bar and sent with Shift-Return: “Searching the web for you…” appears at the top of Today, then the top results open there as tabs, the first one shown",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Drop a link into the sidebar",
+        body: "Drag a link from a page or another app onto a space’s tabs and it opens there as a tab, behind the page you’re on: between tabs, in Pinned, at the top of an open folder, or into a closed folder’s middle, with Arc’s ring and line showing where it lands. On a tab’s middle nothing happens, as in Arc. Thank you, Hritish Mahajan, for #419 and the insertion line (#422).",
+        media: {
+          src: "/releases/0.1.43/drop-link.mp4",
+          poster: "/releases/0.1.43/drop-link.jpg",
+          alt: "The Features link is dragged from crabrowser.app onto the sidebar; Arc’s ring and line mark the spot between Hacker News and Are.na, and the link opens there as a new tab while the page stays in front",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Drag a tab onto the page for a split",
+        body: "Drag a sidebar tab over the page and Arc’s drop region opens where it will land, beside or below the page, while the page makes room. In a split, a pane’s sides add a pane and its middle replaces that pane. A page’s link dragged near a pane’s edge splits too.",
+        media: {
+          src: "/releases/0.1.43/split-drop.mp4",
+          poster: "/releases/0.1.43/split-drop.jpg",
+          alt: "The Are.na tab is dragged from the sidebar onto the page; a drop region opens and the page makes room, and on letting go Are.na lands in a split with the page above it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Back and Forward history",
+        body: "Right-click ← or →, or hold the press, and Arc’s menu lists the tab’s pages that way, nearest first; pick one to go straight to it. On the toolbar and in the sidebar, split panes included. Thank you, Hritish Mahajan, for #416.",
+        media: {
+          src: "/releases/0.1.43/back-forward-menu.mp4",
+          poster: "/releases/0.1.43/back-forward-menu.jpg",
+          alt: "Right-clicking Back on the Roadmap page lists the tab’s history, Features then Cra’s home page; picking Features goes straight there",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Find under the auto-hiding toolbar",
+        body: "With Hide the toolbar until you need it on, the find bar and Ask on Page’s card hang under the toolbar while it’s out and slide with it, and the pointer on the find bar keeps the toolbar out. Thank you, Devi Prasad Tripathy, for the pull request (#418).",
+        media: {
+          src: "/releases/0.1.43/find-bar-autohide.mp4",
+          poster: "/releases/0.1.43/find-bar-autohide.jpg",
+          alt: "With the toolbar hidden until needed, the find bar sits at the page’s top corner; the pointer reaches the top, the toolbar slides out and the find bar moves down under it, then back up when the toolbar hides",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Ask on Page, better follow-ups",
+        body: "A follow-up gets its own answer, not the last one again, and quotes the page; a quote the page doesn’t hold says so. Long answers stream smoothly, and the question reads on the dark card in a light space too. Thank you, Abhishek Kanani, for #408 and #417.",
+        media: {
+          src: "/releases/0.1.43/ask-dark-card.mp4",
+          poster: "/releases/0.1.43/ask-dark-card.jpg",
+          alt: "Ask on Page in a light space on a dark Mac: the question “what is kerning?” reads clearly on the dark card, and the answer quotes the Wikipedia article",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Quicker",
+        lead: true,
+        items: [
+          "New tabs, links opened in a tab and restored tabs open ~34 ms sooner: Cra makes a page ahead of time.",
+          "A sidebar tab switches on the press, as Arc’s does, not on the release: about 90 ms sooner.",
+          "Each page process is ~14 MB smaller: 20 tabs went from about 1.1 GB to about 830 MB.",
+          "Hidden tabs’ frames go 2 seconds after a switch, not once a minute, and fifty tabs opened at once no longer hold the window for two seconds.",
+          "Space switches are smoother, and Google services Cra never offers (optimization hints, AI history search, Gemini, Lens) are off, 11 MB less.",
+        ],
+      },
+      {
+        title: "More from your reports",
+        items: [
+          "A URL typed in ⌘T follows an Air Traffic Control route to its space, as in Arc (#421, zombopanda).",
+          "Password managers offer the logins of the page you’re on, not the one before (#414, Grigoriy).",
+          "Clear in Today keeps the tab on screen and tabs playing sound (#406, Eric Krawczyk).",
+          "A notification ding or a Web Audio sound alone no longer leaves a card in the sidebar player (#411, Vamshi Krishna Bhoganadham).",
+          "An incognito space’s menu leaves out Set Profile, Export and other rows that did nothing there (#413, yrshkd).",
+          "Arc spaces with a glyph from Arc’s Icon tab keep it on import, not 🗂️.",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "A ⌃, ⌥ or F-key App Shortcut works while a page has the keyboard (#253, Markkojak).",
+          "A space’s emoji draws itself, so macOS 27 can’t cut its bottom off (#399, David Bismut).",
+          "Docked pages and DevTools keep square corners on macOS 27, without white notches (#400, chenchangzhong and Dom Bavetta).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Instant Links: Shift-Return in ⌘T opens the top results, on the Mac’s Apple Intelligence (#407, #409, Kris Tartari)",
+        "A link dragged into the sidebar opens as a tab where it is let go (#419, Hritish Mahajan)",
+        "A sidebar tab dragged onto the page makes a split",
+        "Right-click Back or Forward lists the tab’s history (#416, Hritish Mahajan)",
+      ],
+      changed: [
+        "The find bar hangs under the auto-hiding toolbar (#418, Devi Prasad Tripathy)",
+        "A URL typed in ⌘T follows Air Traffic Control routes (#421, zombopanda)",
+        "Clear in Today keeps the selected tab and tabs playing sound (#406, Eric Krawczyk)",
+        "A sidebar tab switches on the press",
+        "New tabs open from a page made ahead",
+        "Page processes ~14 MB smaller; hidden tabs’ frames go 2 s after a switch",
+        "Google services Cra never offers are off",
+        "Incognito space menu without profile and export rows (#413, yrshkd)",
+      ],
+      fixed: [
+        "Ask on Page follow-ups repeated the previous answer (#417, Abhishek Kanani)",
+        "Ask on Page’s question was unreadable on the dark card (#408, Abhishek Kanani)",
+        "Password managers offered the previous page’s logins (#414, Grigoriy)",
+        "Notification sounds made sidebar player cards (#411, Vamshi Krishna Bhoganadham)",
+        "⌃, ⌥ and F-key App Shortcuts did nothing while a page had the keyboard (#253, Markkojak)",
+        "A space’s emoji lost its bottom row on macOS 27 (#399, David Bismut)",
+        "White notches at docked page and DevTools corners on macOS 27 (#400, chenchangzhong, Dom Bavetta)",
+        "Arc spaces with an Icon-tab glyph imported as 🗂️",
+      ],
+    },
+  },
+  {
     version: "0.1.42",
     date: "2026-11-12",
     sponsors: [{ login: "idStar", name: "Sohail Ahmed" }],

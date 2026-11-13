@@ -25,10 +25,13 @@ export const people: Record<string, string> = {
   DaddioTime: "DaddioTime",
   "David Bismut": "dbismut",
   "Devi Prasad Tripathy": "deviBuilds",
+  "Dom Bavetta": "dombavetta",
   drale2k: "drale2k",
   Drazen: "drale2k",
+  "Eric Krawczyk": "erickrawczyk",
   franvz9: "franvz9",
   "Fred Blaise": "madchap",
+  "Hritish Mahajan": "hritsh",
   ProTimmy: "ProTimmy",
   Grigoriy: "STRENCH0",
   gritsp: "gritsp",
@@ -66,10 +69,12 @@ export const people: Record<string, string> = {
   "Sayor Debbarma": "sayordebbarma",
   "Sohail Ahmed": "idStar",
   TearsOfCloud: "TearsOfCloud",
+  "Vamshi Krishna Bhoganadham": "vamshikrishna83",
   Vidhanth: "Vidhanth",
   Wladimir: "vrubzov1957",
   yrshkd: "yrshkd",
   "Yunus Johnson": "aiwaah",
+  zombopanda: "zombopanda",
 };
 
 export type Person = { name: string; login: string };
