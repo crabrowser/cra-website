@@ -40,21 +40,32 @@ export type Release = {
   highlights: readonly { title: string; body?: string; items?: readonly string[]; media?: ReleaseMedia; lead?: boolean }[];
   changes: { added: readonly string[]; changed: readonly string[]; fixed: readonly string[] };
   /**
-   * Public GitHub sponsors this release thanks, shown with their avatars under
-   * the summary. Keep the thank-you sentence with their @login in `summary` too:
-   * cra's scripts/sponsors.py reads it to know who has been thanked.
+   * Public GitHub sponsors this release thanks. They lead the page, under the
+   * title, with their avatars and `sponsorThanks`; cra's scripts/sponsors.py reads
+   * the logins here to know who has been thanked. The summary's thank-you is for
+   * work only (pull requests, reports), so a sponsor who also did work is thanked
+   * there a second time, for that work.
    */
   sponsors?: readonly { login: string; name: string }[];
 };
+
+/** "Thank you, A and B, for sponsoring Cra.", the line that opens a release's notes. */
+export function sponsorThanks(release: Release) {
+  const names = (release.sponsors ?? []).map((s) => s.name);
+  if (!names.length) return null;
+  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
+  return `Thank you, ${list}, for sponsoring Cra.`;
+}
 
 export const releases: readonly Release[] = [
   {
     version: "0.1.42",
     date: "2026-11-12",
+    sponsors: [{ login: "idStar", name: "Sohail Ahmed" }],
     title: "Ask on Page and Arc’s own colours",
     lede: "⌘F can answer a question about the page, on your Mac’s own Apple Intelligence. Themes keep the colour you picked, as Arc’s do, Previews show your recent Linear, Notion and Figma pages, and background tabs go easier on the battery.",
     summary:
-      "⌘F can answer a question about the page with Arc Max’s Ask on Page, run on the Mac’s own Apple Intelligence, so nothing leaves the Mac. Themes keep the colour you picked, as Arc’s do: no more purple cast on dark themes, black stays black. Previews show your recent pages on Linear, Notion, Figma and Confluence, and Outlook Mail, Outlook Calendar and Notion Calendar complete Arc’s Previews sheet. Each shortcut can let Cra or the website go first, each profile picks the app for New Google Doc-style commands, a space can wear a picture as its icon, the toolbar can hide until you need it, and a favorite’s menu can mute it. Background tabs past the five you used last now pause, which saves battery, and a chat or mail tab holding a live connection is never paused. Also: Picture in Picture grows to the whole display, ⌘S works with a Peek open, window managers like Moves move all of Cra’s window, and window switchers list one window per page. Thank you, Sohail Ahmed (also for sponsoring Cra), Devi Prasad Tripathy, Peter Nielsen and ProTimmy, for pull requests; and Kris Tartari, Abhishek Kanani, adhiboud, David Bismut, Ben Samuels-Kalow, chenchangzhong, rabbit-roger and Fred Blaise for the reports.",
+      "⌘F can answer a question about the page with Arc Max’s Ask on Page, run on the Mac’s own Apple Intelligence, so nothing leaves the Mac. Themes keep the colour you picked, as Arc’s do: no more purple cast on dark themes, black stays black. Previews show your recent pages on Linear, Notion, Figma and Confluence, and Outlook Mail, Outlook Calendar and Notion Calendar complete Arc’s Previews sheet. Each shortcut can let Cra or the website go first, each profile picks the app for New Google Doc-style commands, a space can wear a picture as its icon, the toolbar can hide until you need it, and a favorite’s menu can mute it. Background tabs past the five you used last now pause, which saves battery, and a chat or mail tab holding a live connection is never paused. Also: Picture in Picture grows to the whole display, ⌘S works with a Peek open, window managers like Moves move all of Cra’s window, and window switchers list one window per page. Thank you, Sohail Ahmed, Devi Prasad Tripathy, Peter Nielsen and ProTimmy, for pull requests; and Kris Tartari, Abhishek Kanani, adhiboud, David Bismut, Ben Samuels-Kalow, chenchangzhong, rabbit-roger and Fred Blaise for the reports.",
     highlights: [
       {
         title: "Ask on Page",
@@ -697,7 +708,7 @@ export const releases: readonly Release[] = [
     title: "iCloud sync and agents in Cra",
     lede: "Your spaces, settings and shortcuts now sync between your Macs through iCloud, and the AI agents you already run can use Cra through its own MCP server. Pages also translate with Arc’s popover, and full screen goes edge to edge.",
     summary:
-      "Your spaces, pinned tabs, settings and shortcuts now sync between your Macs through iCloud, or a folder you pick, and the AI agents you already run, like Claude Code or Cursor, can use Cra itself through a built-in MCP server you turn on. Pages in another language get Arc’s translate button and popover, and full screen with the sidebar hidden fills the screen edge to edge, with the sidebar a push of the pointer away, even over a full-screen video. Live folders take plugins with Jira as the first, a playing music favorite floats Arc’s notes, Option-click opens a link in Split View, each space can pick its own search engine, ⌘T can keep to the space you’re in, and you can now help with opt-in usage stats and crash reports. Thank you, rabbit-roger (@rabbit-roger), for sponsoring Cra; Peter Nielsen, Daddio, Grigoriy, Nuwan Perera, Ben Breslow, Sagar Dagdu and Quinn Battersby for pull requests; and Artik, Boris Smiyan, Abhishek Kanani, johnklayton2001-arch, franvz9, Németh Gábor and adhiboud for the reports.",
+      "Your spaces, pinned tabs, settings and shortcuts now sync between your Macs through iCloud, or a folder you pick, and the AI agents you already run, like Claude Code or Cursor, can use Cra itself through a built-in MCP server you turn on. Pages in another language get Arc’s translate button and popover, and full screen with the sidebar hidden fills the screen edge to edge, with the sidebar a push of the pointer away, even over a full-screen video. Live folders take plugins with Jira as the first, a playing music favorite floats Arc’s notes, Option-click opens a link in Split View, each space can pick its own search engine, ⌘T can keep to the space you’re in, and you can now help with opt-in usage stats and crash reports. Thank you, Peter Nielsen, Daddio, Grigoriy, Nuwan Perera, Ben Breslow, Sagar Dagdu and Quinn Battersby for pull requests; and Artik, Boris Smiyan, Abhishek Kanani, johnklayton2001-arch, franvz9, Németh Gábor and adhiboud for the reports.",
     highlights: [
       {
         // no clip: the clip copy is unsigned, so its Sync card says it can’t use iCloud
@@ -954,7 +965,7 @@ export const releases: readonly Release[] = [
     ],
     title: "Back to where the link came from",
     summary:
-      "Back on a tab a link opened now closes it and takes you to the tab it came from, and every tab keeps its back and forward list across a relaunch, as in Arc. The sidebar was measured against Arc again: it goes as narrow as Arc’s with Arc’s narrow header, snaps and drags shut like Arc’s, comes out of hiding on Arc’s timing and spring, and its + opens Arc’s creation menu. Downloads pause, resume and cancel from their row, the page menu has Arc’s one “Open Link in New Tab”, File has Share…, the command bar has Arc’s sizes, and there’s a Violet app icon. Thank you, Jelena Jansson and Jake Allen (@jelenajansson, @jake-dev-99), for sponsoring Cra; Grigoriy, Peter Rojs and Fred Blaise for pull requests; and Wladimir, Fred Blaise, Bas van Zanten, franvz9, Mike Gray, Yunus Johnson, Markús Kötterheinrich, Markkojak, Michal Černý, croax and Jelena Jansson for the reports.",
+      "Back on a tab a link opened now closes it and takes you to the tab it came from, and every tab keeps its back and forward list across a relaunch, as in Arc. The sidebar was measured against Arc again: it goes as narrow as Arc’s with Arc’s narrow header, snaps and drags shut like Arc’s, comes out of hiding on Arc’s timing and spring, and its + opens Arc’s creation menu. Downloads pause, resume and cancel from their row, the page menu has Arc’s one “Open Link in New Tab”, File has Share…, the command bar has Arc’s sizes, and there’s a Violet app icon. Thank you, Grigoriy, Peter Rojs and Fred Blaise for pull requests; and Wladimir, Fred Blaise, Bas van Zanten, franvz9, Mike Gray, Yunus Johnson, Markús Kötterheinrich, Markkojak, Michal Černý, croax and Jelena Jansson for the reports.",
     highlights: [
       {
         title: "Back closes a link’s tab",

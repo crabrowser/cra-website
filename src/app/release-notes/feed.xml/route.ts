@@ -1,4 +1,4 @@
-import { releases, releaseSlug } from "@/content/releases";
+import { releases, releaseSlug, sponsorThanks } from "@/content/releases";
 import { site } from "@/content/site";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -9,7 +9,7 @@ export function GET() {
     .map((r) => {
       const highlight = (h: (typeof r.highlights)[number]) =>
         [`${h.title}:${h.body ? ` ${h.body}` : ""}`, ...(h.items ?? []).map((item) => `- ${item}`)].join("\n");
-      const body = [r.summary, ...r.highlights.map(highlight)].join("\n\n");
+      const body = [sponsorThanks(r), r.summary, ...r.highlights.map(highlight)].filter(Boolean).join("\n\n");
       return `    <item>
       <title>${escape(`${site.name} ${r.version}: ${r.title}`)}</title>
       <link>${site.url}/release-notes/${releaseSlug(r)}</link>

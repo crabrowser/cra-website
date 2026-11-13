@@ -10,7 +10,7 @@ import { Avatars } from "@/components/site/avatars";
 import { avatarUrl, peopleIn } from "@/content/people";
 import { breadcrumbLd, releaseLd } from "@/lib/seo";
 import { site } from "@/content/site";
-import { releases, releaseSlug, type Release } from "@/content/releases";
+import { releases, releaseSlug, sponsorThanks, type Release } from "@/content/releases";
 
 export const releaseDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -204,11 +204,16 @@ function WhatElse({ highlights }: { highlights: readonly Highlight[] }) {
   );
 }
 
-/** The sponsors a release thanks, as avatars, the way /support shows them. */
-function ReleaseSponsors({ sponsors }: { sponsors: NonNullable<Release["sponsors"]> }) {
+/**
+ * The release's sponsors, first thing under the title: the thank-you and their
+ * avatars, the way /support shows them. Credits for work stay at the end.
+ */
+function ReleaseSponsors({ release, sponsors }: { release: Release; sponsors: NonNullable<Release["sponsors"]> }) {
   return (
     <aside aria-label="Sponsors" className="mt-[48px] text-center md:mt-[64px]">
-      <p className="caption !text-[11px] text-black/60 md:!text-[12px]">Sponsored by</p>
+      <p className="mx-auto max-w-[540px] text-[17px] leading-[1.45] text-pretty text-black/75 md:text-[19px]">
+        {sponsorThanks(release)}
+      </p>
       <SponsorList
         sponsors={sponsors.map((s) => ({
           login: s.login,
@@ -269,7 +274,7 @@ export function ReleaseArticle({ release }: { release: Release }) {
             </p>
           </header>
 
-          {release.sponsors?.length ? <ReleaseSponsors sponsors={release.sponsors} /> : null}
+          {release.sponsors?.length ? <ReleaseSponsors release={release} sponsors={release.sponsors} /> : null}
 
           {features.map((h) => (
             <Feature key={h.title} highlight={h} untitled={h.title === release.title} />
