@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/site/json-ld";
@@ -50,6 +51,9 @@ export default function DownloadPage() {
           <a href={site.dmgIntelUrl} className="mt-[12px] text-[16px] leading-[20px] text-black/50 underline underline-offset-4 hover:text-black/80">
             {download.intel}
           </a>
+          <Link href="/iphone" className="mt-[12px] text-[16px] leading-[20px] text-black/50 underline underline-offset-4 hover:text-black/80">
+            {download.iphone}
+          </Link>
         </section>
       </main>
       <SiteFooter />

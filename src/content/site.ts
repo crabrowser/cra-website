@@ -54,6 +54,32 @@ export const install = {
   },
 } as const;
 
+/**
+ * /iphone: the iPhone app's public TestFlight beta. The link takes testers once Apple's beta
+ * review has passed the first build. Claims here are checked against the ios-app source:
+ * iOS 17 and later; Browse for Me and Summarize only on Apple Intelligence's on-device model
+ * (iOS 26), shown on phones that can run it and asking to switch it on when it is off.
+ */
+export const iphone = {
+  testflightUrl: "https://testflight.apple.com/join/e7SdnNEr",
+  titleLineOne: "Cra for iPhone,",
+  titleLineTwo: "now in public beta",
+  intro:
+    "The open-source take on Arc Search: a search sheet that’s ready to type, Browse for Me and Summarize on your iPhone’s own Apple Intelligence, and ads and trackers blocked from the first page.",
+  cta: "Join the beta on TestFlight",
+  qrCaption: "On a computer? Scan with your iPhone’s camera.",
+  requirements:
+    "Needs iOS 17 or later and Apple’s free TestFlight app. Browse for Me and Summarize need an iPhone with Apple Intelligence on iOS 26.",
+  feedbackLead: "It’s a beta: send feedback from TestFlight, or",
+  feedbackLink: "open an issue on GitHub",
+  /** Screens from the app itself (the simulator, light mode). */
+  shots: [
+    { src: "/iphone/search.png", alt: "The search sheet with Arc Search’s starter questions and Browse for Me" },
+    { src: "/iphone/menu.png", alt: "The page menu: Find on Page, Summarize, Pin, Share and Display Options" },
+    { src: "/iphone/welcome.png", alt: "The welcome screen on Cra’s vivid gradient" },
+  ],
+} as const;
+
 /** /download, modelled on diabrowser.com/download: one headline and one button. */
 export const download = {
   titleLineOne: "Meet Cra,",
@@ -61,6 +87,7 @@ export const download = {
   cta: "Download Cra",
   note: "Available on macOS 14 and later, for Apple silicon and Intel Macs. Free and open source.",
   intel: "On an Intel Mac? Download Cra for Intel",
+  iphone: "On iPhone? Join the public beta",
 } as const;
 
 /** One run of an install step: plain text, or a word set in black like Dia's guide. */
@@ -380,6 +407,7 @@ export const footer = {
       title: "Product",
       links: [
         { label: "Download", href: "/download" },
+        { label: "iPhone beta", href: "/iphone" },
         { label: "Release notes", href: "/release-notes" },
         { label: "Changelog", href: "/changelog" },
         { label: "Shortcuts", href: "/shortcuts" },
