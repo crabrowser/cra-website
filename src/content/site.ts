@@ -62,8 +62,16 @@ export const install = {
  */
 export const iphone = {
   testflightUrl: "https://testflight.apple.com/join/e7SdnNEr",
+  /**
+   * False until Apple's beta review passes the first build: TestFlight then says the beta
+   * isn't accepting testers, so the page shows "Opening soon" instead of the link and QR code.
+   */
+  isOpen: false as boolean,
+  soonLabel: "Opening soon",
+  soonNote: "Apple is reviewing the first build. The beta opens here as soon as it passes, usually within a day.",
   titleLineOne: "Cra for iPhone,",
   titleLineTwo: "now in public beta",
+  titleLineTwoSoon: "public beta opening soon",
   intro:
     "The open-source take on Arc Search: a search sheet that’s ready to type, Browse for Me and Summarize on your iPhone’s own Apple Intelligence, and ads and trackers blocked from the first page.",
   cta: "Join the beta on TestFlight",

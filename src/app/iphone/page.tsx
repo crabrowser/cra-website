@@ -35,10 +35,18 @@ export default async function IPhonePage() {
           <h1 className="mx-auto text-center font-serif text-balance text-[48px] leading-[54px] tracking-[-0.02em] text-black/85 md:text-[72px] md:leading-[84px]">
             {iphone.titleLineOne}
             <br />
-            {iphone.titleLineTwo}
+            {iphone.isOpen ? iphone.titleLineTwo : iphone.titleLineTwoSoon}
           </h1>
           <p className="mt-[24px] max-w-[52ch] text-center text-[18px] leading-[26px] text-balance text-black/60">{iphone.intro}</p>
-          <div className="mt-[40px] flex flex-col items-center gap-[32px] md:flex-row md:gap-[48px]">
+          {!iphone.isOpen && (
+            <div className="mt-[40px] flex flex-col items-center gap-[16px]">
+              <span className="inline-flex h-[56px] w-max items-center rounded-[14px] bg-black/10 px-[28px] text-[18px] font-medium text-black/60 md:text-[20px]">
+                {iphone.soonLabel}
+              </span>
+              <p className="max-w-[44ch] text-center text-[16px] leading-[20px] text-balance text-black/50">{iphone.soonNote}</p>
+            </div>
+          )}
+          <div className={iphone.isOpen ? "mt-[40px] flex flex-col items-center gap-[32px] md:flex-row md:gap-[48px]" : "hidden"}>
             <a
               href={iphone.testflightUrl}
               className="inline-flex h-[56px] w-max items-center rounded-[14px] bg-black px-[28px] text-[18px] font-medium text-white transition-colors hover:bg-black/80 md:text-[20px]"
