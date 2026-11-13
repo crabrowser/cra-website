@@ -66,7 +66,7 @@ export const iphone = {
    * False until Apple's beta review passes the first build: TestFlight then says the beta
    * isn't accepting testers, so the page shows "Opening soon" instead of the link and QR code.
    */
-  isOpen: false as boolean,
+  isOpen: true as boolean,
   soonLabel: "Opening soon",
   soonNote: "Apple is reviewing the first build. The beta opens here as soon as it passes, usually within a day.",
   titleLineOne: "Cra for iPhone,",
