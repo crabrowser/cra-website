@@ -36,15 +36,17 @@ export type Release = {
    * `items`, one fix per item with its credit, never as a paragraph of
    * sentences; `body` can then introduce the list or be left out.
    */
-  /** `lead` shows a highlight with no clip as one of the page's features, as a headline story. `benchmarks` shows the
-   * site's benchmark cards (the /benchmarks grid, from the bench's data) under its title, in place of a clip. */
+  /** `lead` shows a highlight with no clip as one of the page's features, as a headline story. `benchmarks` shows cards
+   * under its title, in place of a clip: "rivals" the site's benchmark grid (Cra against other browsers, as on
+   * /benchmarks), "since" Cra against its own earlier release (src/content/release-bench/<version>.json, for the notes
+   * only). Both from the bench's data. */
   highlights: readonly {
     title: string;
     body?: string;
     items?: readonly string[];
     media?: ReleaseMedia;
     lead?: boolean;
-    benchmarks?: boolean;
+    benchmarks?: "rivals" | "since";
   }[];
   changes: { added: readonly string[]; changed: readonly string[]; fixed: readonly string[] };
   /**
@@ -79,7 +81,7 @@ export const releases: readonly Release[] = [
       {
         title: "Lighter than Helium, Arc and Dia",
         lead: true,
-        benchmarks: true,
+        benchmarks: "rivals",
         body: "Cra against Helium, Arc and Dia on the same MacBook Pro, each measured from outside the browser in the same way, the median of five runs:",
         items: [
           "Cold launch in 834 ms: 32% faster than Helium, 3× faster than Arc, 11× faster than Dia.",
@@ -94,6 +96,7 @@ export const releases: readonly Release[] = [
       {
         title: "A third lighter than a week ago",
         lead: true,
+        benchmarks: "since",
         body: "The same bench on the same Mac, against Cra 0.1.41, the last release before the work on speed:",
         items: [
           "36% less memory with one tab, 42% less with ten, 33% less with twenty, and 39% less after closing nineteen of twenty.",

@@ -5,6 +5,7 @@ import { Container } from "@/components/site/container";
 import { JsonLd } from "@/components/site/json-ld";
 import { ReleaseMedia } from "@/components/site/release-media";
 import { BenchmarkGrid } from "@/components/sections/benchmarks";
+import { ReleaseSinceGrid } from "@/components/sections/release-since-cards";
 import { ReleaseSlider, type ReleaseSlide } from "@/components/site/release-slider";
 import { SponsorList } from "@/components/site/sponsor-wall";
 import { Avatars } from "@/components/site/avatars";
@@ -149,7 +150,7 @@ function Credit({ credit, className }: { credit: string; className?: string }) {
  * A highlight as one of Dia's features: big title, its clip on paint, text and
  * credit under it. A headline story named like the release skips its title.
  */
-function Feature({ highlight, untitled }: { highlight: Highlight; untitled?: boolean }) {
+function Feature({ highlight, untitled, version }: { highlight: Highlight; untitled?: boolean; version: string }) {
   const { text, credit } = splitCredit(highlight.body);
   return (
     <section className={untitled ? "mt-[64px] md:mt-[96px]" : "mt-[110px] md:mt-[180px]"}>
@@ -164,7 +165,7 @@ function Feature({ highlight, untitled }: { highlight: Highlight; untitled?: boo
       ) : null}
       {highlight.benchmarks ? (
         <div className="mt-[32px] md:mt-[56px]">
-          <BenchmarkGrid />
+          {highlight.benchmarks === "since" ? <ReleaseSinceGrid version={version} /> : <BenchmarkGrid />}
         </div>
       ) : null}
       <div className={`${untitled && !highlight.media ? "" : "mt-[28px] md:mt-[44px]"} grid gap-y-[28px] md:grid-cols-11 md:gap-x-[24px]`}>
@@ -283,7 +284,7 @@ export function ReleaseArticle({ release }: { release: Release }) {
           {release.sponsors?.length ? <ReleaseSponsors release={release} sponsors={release.sponsors} /> : null}
 
           {features.map((h) => (
-            <Feature key={h.title} highlight={h} untitled={h.title === release.title} />
+            <Feature key={h.title} highlight={h} untitled={h.title === release.title} version={release.version} />
           ))}
 
           {others.length ? <WhatElse highlights={others} /> : null}

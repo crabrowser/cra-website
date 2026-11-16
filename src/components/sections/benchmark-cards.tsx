@@ -48,7 +48,7 @@ const logos: Record<BrowserId, string> = {
 };
 
 /** A browser's icon and name, as one label. */
-function Name({ id, name, className, size = 16 }: { id: BrowserId; name: string; className: string; size?: number }) {
+export function Name({ id, name, className, size = 16 }: { id: BrowserId; name: string; className: string; size?: number }) {
   return (
     <span className={cn("inline-flex items-center gap-[6px]", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,7 +58,7 @@ function Name({ id, name, className, size = 16 }: { id: BrowserId; name: string;
   );
 }
 
-function Bar({ look, isCra, width }: { look: Look; isCra: boolean; width: number }) {
+export function Bar({ look, isCra, width }: { look: Look; isCra: boolean; width: number }) {
   const { className, ...style } = isCra ? look.barCra : look.barRival;
   return (
     <span className={cn("relative block overflow-hidden rounded-full", look.barTrack)} style={{ height: look.barHeight }}>
