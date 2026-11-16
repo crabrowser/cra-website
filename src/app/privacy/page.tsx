@@ -41,11 +41,12 @@ export default function PrivacyPage() {
 
         <h2>What leaves your Mac</h2>
         <ul>
-          <li><strong>Web pages.</strong> Cra renders pages with Chromium Embedded Framework. Sites see what they would see from Chrome, and their own privacy policies apply.</li>
+          <li><strong>Web pages.</strong> Cra renders pages with Chromium, Chrome’s own engine. Sites see what they would see from Chrome, and their own privacy policies apply.</li>
           <li><strong>Searches.</strong> When you search from the command bar, the query goes to the engine chosen in Settings: Google by default, or DuckDuckGo, Bing or Kagi.</li>
           <li><strong>Suggestions.</strong> As you type in the command bar, Cra sends what you’ve typed to your search engine to get suggestions, as Chrome and Arc do. You can turn this off in Settings → Advanced.</li>
           <li><strong>Extensions.</strong> Installing from the Chrome Web Store talks to Google, as it does in Chrome. Each extension can see what its permissions allow, so install the ones you trust.</li>
           <li><strong>Updates.</strong> Every 8 hours Cra downloads its list of releases from GitHub, and new versions from there too. GitHub sees your IP address and the Cra version; Cra sends no install id and turns off the updater’s Mac profile. What changed is on the <Link href="/release-notes">release notes</Link> page.</li>
+          <li><strong>Safe Browsing.</strong> Cra downloads Google’s lists of phishing and malware sites a few minutes after it starts and then once a day, and checks addresses against them on your Mac. Only when an address matches does it ask Google, sending the first bytes of the address’s hash, never the address itself, as Chrome does.</li>
           <li><strong>Engine components.</strong> Chromium keeps a few parts of itself current from Google’s servers, as Chrome does: the list of revoked certificates, the Widevine module for protected video and similar data files. Those requests carry the engine and macOS versions, not your browsing. The <Link href="/security#update-privacy">security page</Link> has the details.</li>
         </ul>
 

@@ -38,7 +38,7 @@ export default function DesignNotesPage() {
 
         <h2>What was learned from Arc</h2>
         <p>
-          Cra started by reading what Arc writes to disk: the shape of its sidebar store, the archive, the command bar’s ranking signals and its key bindings. The data model follows that shape where it was good, which also makes importing from Arc exact. The notes are in <code>docs/arc-reverse-engineering.md</code> in the repository. The engine is a deliberate difference: Chromium Embedded Framework, so sites behave as they do in Chrome and the DevTools are Chrome’s.
+          Cra started by reading what Arc writes to disk: the shape of its sidebar store, the archive, the command bar’s ranking signals and its key bindings. The data model follows that shape where it was good, which also makes importing from Arc exact. The notes are in <code>docs/arc-reverse-engineering.md</code> in the repository. The engine is a deliberate difference: Chrome’s own, so sites behave as they do in Chrome and the DevTools are Chrome’s.
         </p>
 
         <h2>The mark</h2>

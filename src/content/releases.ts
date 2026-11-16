@@ -59,6 +59,73 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.44",
+    // no clip: the UI changes since 0.1.43 carry the same interface onto Chrome's engine (info bars, side panels,
+    // Little Windows, window accessibility) and the theme grain's memory and sharpness; nothing looks different.
+    date: "2026-11-16",
+    title: "Faster and lighter",
+    lede: "A week of work on speed and memory, and Cra now runs on Chrome’s own engine. Measured on the same Mac, Cra launches faster and uses less memory at one tab than Helium, Arc or Dia, and a third less memory than Cra a week ago.",
+    summary:
+      "A week of work on speed and memory, and Cra now runs on Chromium 158, Chrome’s own engine at the version Chrome ships, in place of CEF. On the same Mac, Cra launches in 834 ms, 32% faster than Helium, 3× faster than Arc and 11× faster than Dia, and holds one tab in 199 MB, 47% less than Helium, 25% less than Arc and 43% less than Dia. Against Cra 0.1.41 it uses 36% less memory at one tab and 42% less at ten, wakes the processor 84% less often while idle, and paints a new tab 38% sooner. Spaces, tabs, cookies, saved passwords, passkeys and extensions carry over, and the update relaunches Cra on the new engine. Thank you, Abhishek Kanani and Vamshi Krishna Bhoganadham, for the reports.",
+    highlights: [
+      {
+        title: "Lighter than Helium, Arc and Dia",
+        lead: true,
+        body: "Cra against Helium, Arc and Dia on the same MacBook Pro, each measured from outside the browser in the same way, the median of five runs:",
+        items: [
+          "Cold launch in 834 ms: 32% faster than Helium, 3× faster than Arc, 11× faster than Dia.",
+          "One tab in 199 MB: 47% less memory than Helium, 25% less than Arc, 43% less than Dia.",
+          "Ten tabs in 582 MB: 21% less than Helium and 23% less than Dia, level with Arc.",
+          "Back to one tab after twenty in 239 MB: 42% less than Helium, 25% less than Arc, 43% less than Dia.",
+          "Idle with one tab, Cra wakes the processor 5.6 times a second, the fewest of the four: Helium 8.8, Arc 8.6, Dia 11.",
+          "A new tab paints in 96 ms: 35% faster than Arc, 22% faster than Dia.",
+          "Helium is still ahead at switching tabs (18 ms to Cra’s 32) and on Speedometer, and Arc at twenty tabs’ memory. Every number, and how to run the bench on your own Mac, is on crabrowser.app/benchmarks.",
+        ],
+      },
+      {
+        title: "A third lighter than a week ago",
+        lead: true,
+        body: "The same bench on the same Mac, against Cra 0.1.41, the last release before the work on speed:",
+        items: [
+          "36% less memory with one tab, 42% less with ten, 33% less with twenty, and 39% less after closing nineteen of twenty.",
+          "While idle, Cra wakes the processor 84% less often with one tab and 71% less often with twenty, and uses about half the CPU.",
+          "A new tab paints 38% sooner and a tab switch shows 24% sooner.",
+          "The theme’s grain no longer keeps a window-sized image in memory: about 40 MB less on a Retina display.",
+        ],
+      },
+      {
+        title: "Chrome’s own engine",
+        lead: true,
+        body: "Cra leaves CEF for Chrome’s own framework, at the version Chrome stable ships: Chromium 158. Chrome’s security fixes reach Cra the way they reach Chrome, without waiting for CEF, and a daily check opens a public issue when Chrome is ahead. Google Safe Browsing now warns about phishing and malware pages, as in Chrome. Everything you had stays: spaces, tabs, cookies, saved passwords, passkeys and extensions.",
+      },
+      {
+        title: "Fixes",
+        items: [
+          "A tab dragged onto the page’s far edge splits on that side, not where the drop region first opened (#419, Abhishek Kanani).",
+          "The sidebar player follows the page’s own media session, so a chat’s notification sounds don’t make a card (#411, Vamshi Krishna Bhoganadham).",
+          "Instant Links open a Google result’s own page, not Google’s “verifying your request” page first.",
+          "Ask on Page never shows an answer that only repeats the page; Cra asks again.",
+          "The theme’s grain stays sharp on a Retina screen when Cra was started with another monitor as the main screen.",
+        ],
+      },
+    ],
+    changes: {
+      added: ["Google Safe Browsing warns about phishing and malware pages"],
+      changed: [
+        "Cra runs on Chromium 158, Chrome’s own framework, in place of CEF",
+        "36% less memory at one tab and 84% fewer idle wakeups than 0.1.41",
+        "Cold launch in 834 ms, one tab in 199 MB",
+      ],
+      fixed: [
+        "A tab dropped on the page’s far edge splits on that side (#419, Abhishek Kanani)",
+        "The sidebar player follows the page’s media session (#411, Vamshi Krishna Bhoganadham)",
+        "Instant Links skip Google’s check page",
+        "Ask on Page asks again when an answer repeats the page",
+        "The theme’s grain stays sharp on Retina when Cra started on a 1x monitor",
+      ],
+    },
+  },
+  {
     version: "0.1.43",
     date: "2026-11-13",
     title: "Instant Links and Arc’s drag and drop",

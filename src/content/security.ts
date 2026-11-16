@@ -11,7 +11,7 @@ export const securityStatuses: Record<SecurityStatus, { label: string; dot: stri
   off: { label: "Not yet", dot: "bg-black/25" },
 };
 
-export const checkedOn = { version: "0.1.14", chromium: "156.0.8078.48", date: "27 October 2026" };
+export const checkedOn = { version: "0.1.44", chromium: "158.0.8127.37", date: "16 November 2026" };
 
 export const glance: readonly { label: string; status: SecurityStatus; note: string; href: string }[] = [
   { label: "Chromium security updates", status: "on", note: "Watched daily, shipped as a new engine build", href: "#updates" },
@@ -20,7 +20,7 @@ export const glance: readonly { label: string; status: SecurityStatus; note: str
   { label: "Site isolation", status: "on", note: "Each site in its own process, as in Chrome", href: "#isolation" },
   { label: "Sandbox for web pages", status: "on", note: "Chromium’s macOS sandbox, since 0.1.14", href: "#sandbox" },
   { label: "Downloads marked for Gatekeeper", status: "on", note: "macOS checks downloaded apps before they open", href: "#downloads" },
-  { label: "Phishing and malware warnings", status: "off", note: "No Google Safe Browsing", href: "#downloads" },
+  { label: "Phishing and malware warnings", status: "on", note: "Google Safe Browsing, since 0.1.44", href: "#downloads" },
   { label: "Passwords and cookies encrypted", status: "on", note: "Key in your macOS Keychain", href: "#passwords" },
   { label: "Separate profiles and incognito", status: "on", note: "Per space, and in incognito windows", href: "#profiles" },
 ];
@@ -32,9 +32,9 @@ export const sections: readonly SecuritySection[] = [
     id: "updates",
     title: "How Chromium security fixes reach you",
     body: [
-      "Cra renders pages with Chromium Embedded Framework (CEF), a packaged version of Chromium, the engine inside Chrome. Cra builds its own copy of it to include H.264 and AAC video, so a Chromium fix reaches you when Cra ships a new engine, not when Chrome updates.",
-      "Every morning an automated check compares the engine in Cra with the newest stable CEF. When Cra is behind, it opens a public issue on GitHub saying so. A fix on the same Chromium version takes one to two hours to build; a new Chromium version takes three to four. The build is then signed, notarized and released.",
-      "CEF publishes its builds after Chrome’s, so Cra can never be ahead of Chrome and is usually some days behind it. Cra is made by one person, so there is no guaranteed turnaround. When the check first flagged Chromium 156, Cra shipped it the same day, in 0.1.10.",
+      "Cra renders pages with Chromium, the engine inside Chrome: it runs on Chrome’s own framework, built from the same source and version Chrome ships, with a thin layer of Cra’s code and H.264 and AAC video. A Chromium fix reaches you when Cra ships a new engine, not when Chrome updates.",
+      "Every morning an automated check compares the engine in Cra with Chrome’s newest stable version for the Mac. When Cra is behind, it opens a public issue on GitHub saying so. The engine is then built from Chrome’s new version, for Apple silicon and Intel, and the app is signed, notarized and released.",
+      "Chrome’s source for a version is public the day Chrome ships it, so Cra follows Chrome without waiting for anyone else to package it first. Cra is made by one person, so there is no guaranteed turnaround.",
       "Cra checks for a new version every 8 hours and downloads it in the background. It installs when you quit Cra, or restarts into it while you’re away from your Mac. Choose Cra ▸ Check for Updates… to check now. Every update is signed with Cra’s own key, and Cra refuses one whose signature does not match.",
     ],
   },
@@ -59,7 +59,7 @@ export const sections: readonly SecuritySection[] = [
     id: "signing",
     title: "Signed and notarized",
     body: [
-      "Cra is signed with an Apple Developer ID and notarized by Apple, so macOS checks it for known malware before it first opens, and the hardened runtime is on. It keeps the same few exceptions as CEF’s reference app, because Chromium’s JavaScript engine compiles code as it runs.",
+      "Cra is signed with an Apple Developer ID and notarized by Apple, so macOS checks it for known malware before it first opens, and the hardened runtime is on. It keeps a few exceptions to the hardened runtime, because Chromium’s JavaScript engine compiles code as it runs.",
       "Cra is open source under the MIT licence. Anyone can read the code and build the same app.",
     ],
     link: { label: "Build from source", href: "/build" },
@@ -83,7 +83,7 @@ export const sections: readonly SecuritySection[] = [
     title: "Downloads",
     body: [
       "Files you download are marked as downloaded from the internet, with the site they came from. When you open a downloaded app, macOS Gatekeeper checks its signature first and asks before running it, as it does for Safari and Chrome downloads.",
-      "Cra does not have Google Safe Browsing, the list Chrome uses to warn about phishing pages, malware sites and dangerous downloads. It needs access to Google’s Safe Browsing service, which builds of CEF like Cra’s do not have, so Cra shows no warning on a known phishing page. Cra’s ad and tracker blocking stops many malicious ad networks, but it is not a replacement.",
+      "Cra has Google Safe Browsing, the list Chrome uses to warn about phishing pages, malware sites and dangerous downloads: a matching page shows Chrome’s warning instead of loading. Cra downloads Google’s lists a few minutes after it starts and then once a day, and checks addresses against them on your Mac. Only when an address matches does Cra ask Google about it, and then it sends the first bytes of the address’s hash, never the address. Cra’s ad and tracker blocking stops many malicious ad networks before that.",
     ],
   },
   {

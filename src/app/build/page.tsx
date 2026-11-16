@@ -6,27 +6,26 @@ import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
   title: "Build from source",
-  description: "Build Cra on your own Mac: one script fetches Chromium Embedded Framework, compiles the Swift app and assembles the bundle.",
+  description: "Build Cra on your own Mac: one script fetches Cra’s engine, Chrome’s own framework, compiles the Swift app and assembles the bundle.",
   path: "/build",
 });
 
 export default function BuildPage() {
   return (
-    <PageShell eyebrow="For developers" title="Build from source" lede="Cra is a Swift package around Chromium Embedded Framework. One script does the whole build.">
+    <PageShell eyebrow="For developers" title="Build from source" lede="Cra is a Swift app around Chrome’s own framework. One script does the whole build.">
       <JsonLd data={breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Build from source", path: "/build" }])} />
       <div className="article">
         <h2 className="!mt-0">Requirements</h2>
         <ul>
-          <li>macOS 14 or later, on Apple silicon or Intel. The fetch script pins Cra’s CEF build for your Mac’s CPU.</li>
+          <li>macOS 14 or later, on Apple silicon or Intel. The fetch script pins Cra’s engine build for your Mac’s CPU.</li>
           <li>Xcode 16 or later, for the Swift 5.10 toolchain and the macOS 14 SDK.</li>
-          <li>CMake, for the CEF C++ wrapper: <code>brew install cmake</code>.</li>
-          <li>About 1 GB of disk for the CEF distribution and build products.</li>
+          <li>About 1 GB of disk for the engine and build products.</li>
         </ul>
 
         <h2>Build and run</h2>
         <pre><code>{`git clone ${site.githubUrl}.git
 cd cra
-scripts/build.sh      # first run fetches CEF (about 130 MB) and builds its wrapper
+scripts/build.sh      # first run fetches the engine (about 110 MB)
 scripts/run.sh        # builds if needed, then opens build/Cra.app
 scripts/dev.sh        # dev loop: rebuilds and relaunches on save`}</code></pre>
         <p>
@@ -35,9 +34,9 @@ scripts/dev.sh        # dev loop: rebuilds and relaunches on save`}</code></pre>
 
         <h2>What the build script does</h2>
         <ol>
-          <li>Runs <code>scripts/fetch-cef.sh</code>, which downloads the pinned CEF binary distribution into <code>vendor/cef</code> and builds <code>libcef_dll_wrapper</code> with CMake. Both steps are skipped when already done.</li>
-          <li>Runs <code>swift build</code> for the three targets: <code>Cra</code> (the app), <code>CraCEF</code> (the Objective-C++ bridge) and <code>CraHelper</code> (the Chromium subprocess).</li>
-          <li>Stages <code>Cra.app</code> with the framework and five helper apps, one per Chromium process type: default, Alerts, GPU, Plugin and Renderer.</li>
+          <li>Runs <code>scripts/fetch-engine.sh</code>, which downloads the pinned engine into <code>vendor/engine</code>: Chrome’s own framework, built from a Chrome stable release with Cra’s layer and patches, its helper apps inside. Skipped when already done.</li>
+          <li>Runs <code>swift build</code> for the app, which reaches the engine through the bridge header in <code>Sources/CraCEF/include</code>.</li>
+          <li>Stages <code>Cra.app</code> with the engine’s framework and Sparkle for updates.</li>
           <li>Ad-hoc signs everything, innermost first, then syncs the bundle into <code>build/Cra.app</code> so LaunchServices keeps treating it as the same app.</li>
         </ol>
 
@@ -47,8 +46,8 @@ scripts/dev.sh        # dev loop: rebuilds and relaunches on save`}</code></pre>
           <tbody>
             <tr><td><code>CRA_VERSION</code></td><td><code>0.1.0</code></td><td>Marketing version written into Info.plist</td></tr>
             <tr><td><code>CRA_BUILD</code></td><td>timestamp</td><td>Build number written into Info.plist</td></tr>
-            <tr><td><code>CEF_VERSION</code></td><td>pinned in the script</td><td>Which CEF distribution to fetch</td></tr>
-            <tr><td><code>CEF_ARCH</code></td><td><code>macosarm64</code></td><td>CEF architecture to fetch</td></tr>
+            <tr><td><code>CRA_ARCH</code></td><td>this Mac’s CPU</td><td><code>x86_64</code> or <code>arm64</code>: build for the other CPU, into <code>build/&lt;arch&gt;/Cra.app</code></td></tr>
+            <tr><td><code>CRA_ENGINE_OUT</code></td><td>unset</td><td>Use an engine you built yourself with <code>scripts/build-chromium.sh</code></td></tr>
           </tbody>
         </table>
 
@@ -56,12 +55,12 @@ scripts/dev.sh        # dev loop: rebuilds and relaunches on save`}</code></pre>
         <table>
           <tbody>
             <tr><td><code>Sources/Cra</code></td><td>The app: model, store, sidebar, command bar, windows, split view, import, settings</td></tr>
-            <tr><td><code>Sources/CraCEF</code></td><td>Objective-C++ bridge between Swift and CEF</td></tr>
-            <tr><td><code>Sources/CraHelper</code></td><td>Chromium subprocess executable</td></tr>
+            <tr><td><code>Sources/CraCEF/include</code></td><td>The bridge’s header, the engine API the Swift app sees</td></tr>
+            <tr><td><code>engine/chromium</code></td><td>The engine: Cra’s layer inside Chrome, its patches and branding</td></tr>
             <tr><td><code>docs/arc-reverse-engineering.md</code></td><td>What was learned from Arc’s data files and how</td></tr>
             <tr><td><code>brand/</code></td><td>Logo assets</td></tr>
             <tr><td><code>resources/blocklist</code></td><td>The ad and tracker domain list, with its licence notices</td></tr>
-            <tr><td><code>vendor/cef</code></td><td>CEF distribution, fetched, not committed</td></tr>
+            <tr><td><code>vendor/engine</code></td><td>The engine, fetched, not committed</td></tr>
           </tbody>
         </table>
 
