@@ -36,8 +36,16 @@ export type Release = {
    * `items`, one fix per item with its credit, never as a paragraph of
    * sentences; `body` can then introduce the list or be left out.
    */
-  /** `lead` shows a highlight with no clip as one of the page's features, as a headline story. */
-  highlights: readonly { title: string; body?: string; items?: readonly string[]; media?: ReleaseMedia; lead?: boolean }[];
+  /** `lead` shows a highlight with no clip as one of the page's features, as a headline story. `benchmarks` shows the
+   * site's benchmark cards (the /benchmarks grid, from the bench's data) under its title, in place of a clip. */
+  highlights: readonly {
+    title: string;
+    body?: string;
+    items?: readonly string[];
+    media?: ReleaseMedia;
+    lead?: boolean;
+    benchmarks?: boolean;
+  }[];
   changes: { added: readonly string[]; changed: readonly string[]; fixed: readonly string[] };
   /**
    * Public GitHub sponsors this release thanks. They lead the page, under the
@@ -71,6 +79,7 @@ export const releases: readonly Release[] = [
       {
         title: "Lighter than Helium, Arc and Dia",
         lead: true,
+        benchmarks: true,
         body: "Cra against Helium, Arc and Dia on the same MacBook Pro, each measured from outside the browser in the same way, the median of five runs:",
         items: [
           "Cold launch in 834 ms: 32% faster than Helium, 3× faster than Arc, 11× faster than Dia.",

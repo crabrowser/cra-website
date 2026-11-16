@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { Container } from "@/components/site/container";
 import { JsonLd } from "@/components/site/json-ld";
 import { ReleaseMedia } from "@/components/site/release-media";
+import { BenchmarkGrid } from "@/components/sections/benchmarks";
 import { ReleaseSlider, type ReleaseSlide } from "@/components/site/release-slider";
 import { SponsorList } from "@/components/site/sponsor-wall";
 import { Avatars } from "@/components/site/avatars";
@@ -159,6 +160,11 @@ function Feature({ highlight, untitled }: { highlight: Highlight; untitled?: boo
           <div className="absolute inset-0 flex items-center justify-center">
             <ReleaseMedia media={highlight.media} fit="stage" />
           </div>
+        </div>
+      ) : null}
+      {highlight.benchmarks ? (
+        <div className="mt-[32px] md:mt-[56px]">
+          <BenchmarkGrid />
         </div>
       ) : null}
       <div className={`${untitled && !highlight.media ? "" : "mt-[28px] md:mt-[44px]"} grid gap-y-[28px] md:grid-cols-11 md:gap-x-[24px]`}>
