@@ -69,6 +69,102 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.45",
+    date: "2026-11-16",
+    title: "Steadier on Chrome’s engine",
+    lede: "Fixes for the first release on Chrome’s own engine: tabs opened in the background draw again, and the two crashes most of you sent are gone. Plus Arc’s Minimize for Picture in Picture, a find bar that stays with its tab, and Peek asking before it hangs up a call.",
+    summary:
+      "0.1.45 fixes what 0.1.44, the first release on Chrome’s engine, broke: a tab whose page loaded in the background (a ⌘-click, a restored tab) stayed black when you switched to it, and Cra could quit while an Outlook or Calendar preview landed on a sign-in page, or when an extension’s Web Store install finished after its tab closed. Ad frames are blocked again, and a tab you aren’t looking at that grows past 8 GB is put to sleep, with Cra’s log naming what ran away. Picture in Picture gets Arc’s Minimize, the find bar goes with its tab, a Peek on a call asks before it closes, and Ask on Page, 5-Second Previews, Tidy Tabs, Tidy Tab Titles and Tidy Downloads now use Arc’s own instructions. Thank you, Varun, ProTimmy and Devi Prasad Tripathy, for pull requests; and Abhishek Kanani, Ali Sardarian, Kkkrxs, Steph, Boris Smiyan and Anvith Reddy Nagulapally for the reports, and everyone who sent crash reports and diagnostics.",
+    highlights: [
+      {
+        title: "Background tabs draw again",
+        body: "On 0.1.44 a tab whose page loaded while you were elsewhere (a link opened in a background tab, a tab restored at launch) stayed black, or looked frozen, when you switched to it: Chrome makes such a page with its view hidden and waits for its own window to show it, which Cra’s pages never use. Cra shows it now. Thanks to everyone who wrote in about Instagram, Reddit, X and LinkedIn going black, and for the diagnostics that pointed straight at it.",
+        // no clip: a fix, the tab simply shows its page
+      },
+      {
+        title: "Picture in Picture: Arc’s Minimize",
+        body: "The floating player has Arc’s Minimize beside Close: the video goes back to the page and keeps playing, and the sidebar player’s card returns; Close still pauses. The sidebar player’s Picture in Picture button draws Arc’s own glyph. Thank you, Anvith Reddy Nagulapally, for #434.",
+        media: {
+          src: "/releases/0.1.45/pip-minimize.mp4",
+          poster: "/releases/0.1.45/pip-minimize.jpg",
+          alt: "A looping video plays in Picture in Picture over the window; the pointer brings up its controls and clicks Minimize beside Close, and the video goes back into its page, still playing",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The find bar goes with its tab",
+        body: "Switch tabs with ⌘F open and the find bar goes; come back and it’s there again with what you typed, as in Arc. Thank you, ProTimmy, for the pull request (#454).",
+        media: {
+          src: "/releases/0.1.45/find-bar-tab.mp4",
+          poster: "/releases/0.1.45/find-bar-tab.jpg",
+          alt: "On crabrowser.app, ⌘F finds “arc” and highlights it; clicking the Roadmap tab hides the find bar, and clicking back shows it again with “arc” still in it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Peek asks before it hangs up",
+        body: "While a Peek’s page uses the camera or microphone, the first close (Close, ⌘W or a click outside) turns Close into Arc’s red Confirm pill, and the next one closes. Thank you, Abhishek Kanani, for #425.",
+        // no clip: Victor 16 Nov — the pill grows right as in Arc and the 1100 pt clip window cuts it
+      },
+      {
+        title: "Arc’s own instructions for Max",
+        body: "Ask on Page answers in typed parts and quotes only text that is on the page, selecting the whole quote; Return asks once Find has found nothing, as Arc’s Find-to-Ask does. 5-Second Previews can focus on a one-word question and add a summary, Tidy Tabs groups by Arc’s rules, Tidy Tab Titles picks the name that fits the row, and Tidy Downloads keeps the file’s extension and numbers clashes like Arc. All on your Mac’s Apple Intelligence. Thank you, Varun, for #440–#444.",
+        media: {
+          src: "/releases/0.1.45/ask-on-page.mp4",
+          poster: "/releases/0.1.45/ask-on-page.jpg",
+          alt: "On Wikipedia’s Helvetica article, “who designed it?” typed in ⌘F finds nothing, so Return asks: the answer quotes the article on Max Miedinger and Eduard Hoffmann, with Find on Page under the quote",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Cra no longer quits when an Outlook or Calendar preview lands on a sign-in page.",
+          "Cra no longer quits when an imported extension’s Web Store install ends after its tab closed.",
+          "Block Ads & Trackers stops ad frames again; 0.1.44 let them through.",
+          "If a tab you aren’t looking at grows past 8 GB, Cra puts it to sleep and says so in Settings ▸ Performance; Cra’s log now names any process that runs away and the pages it hosts.",
+          "Tab sleep no longer counts a slept tab as a page crash (“Aw, Snap!”) in the performance report.",
+          "Manage Extensions and Chrome’s Settings pages, opened from an incognito window, open in a normal window instead of quitting Cra (#412, yrshkd).",
+          "One ⌘Q asks “Quit Cra?” once, and windows quit in full screen open in full screen again (#426, Ali Sardarian).",
+          "With ⌘L open in one window, typing in another window stays there (#429, Steph).",
+          "A Little Window closes back to the app it was opened over, and Settings opens over a full-screen window on its Space (#430, #431, Boris Smiyan).",
+          "AppleScript: make new window opens a window, incognito with {incognito:true}, and tabs of window lists every space’s tabs, as Raycast’s Arc extension expects (#427, #428, Kkkrxs).",
+          "Notifications show Cra’s icon, not Chromium’s.",
+          "Import offers a browser macOS keeps from Cra, and asks for Full Disk Access to read it.",
+          "A + in a search reaches the search engine (“C++”), and Copy as Image keeps big pictures in bounds (#447, Varun).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Picture in Picture Minimize, as in Arc (#434, Anvith Reddy Nagulapally)",
+        "Peek’s Confirm pill while a call is on (#425, Abhishek Kanani)",
+        "Import asks for Full Disk Access for a browser macOS keeps from Cra",
+      ],
+      changed: [
+        "The find bar goes with its tab (#454, ProTimmy)",
+        "Ask on Page, 5-Second Previews, Tidy Tabs, Tidy Tab Titles and Tidy Downloads use Arc’s instructions (#440–#444, Varun)",
+        "A hidden tab past 8 GB sleeps; Cra’s log names runaway processes",
+        "Engine 158.0.8127.37-14",
+      ],
+      fixed: [
+        "Tabs loaded in the background stayed black",
+        "Quit when a preview landed on a sign-in page",
+        "Quit when a Web Store install ended after its tab closed",
+        "Ad frames not blocked on 0.1.44",
+        "⌘Q asked twice; full screen not restored after relaunch (#426, Ali Sardarian)",
+        "Keys stayed with the window whose ⌘L bar was open (#429, Steph)",
+        "Little Window and Settings took you to another window or Space (#430, #431, Boris Smiyan)",
+        "AppleScript make new window and tabs of window (#427, #428, Kkkrxs)",
+        "Notifications showed Chromium’s icon",
+        "+ dropped from searches (#447, Varun)",
+      ],
+    },
+  },
+  {
     version: "0.1.44",
     // no clip: the UI changes since 0.1.43 carry the same interface onto Chrome's engine (info bars, side panels,
     // Little Windows, window accessibility) and the theme grain's memory and sharpness; nothing looks different.
