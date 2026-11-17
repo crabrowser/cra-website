@@ -54,7 +54,7 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "shipped", title: "Sidebar on the right", body: "Settings ▸ General ▸ Sidebar on the right puts the sidebar on the window’s right side. Not in Arc." },
   { status: "next", title: "Passkeys in iCloud Keychain", body: "Use the passkeys you already keep in iCloud Keychain. Waiting on Apple, which grants that permission to each browser." },
   { status: "shipped", title: "Fingerprinting protection", body: "A switch in Settings ▸ Privacy: sites that tell browsers apart by reading back drawings, 3D graphics or sound get faint noise, different for each site and each launch." },
-  { status: "shipped", title: "Sync between Macs", body: "Spaces, pinned tabs, favorites, settings and shortcuts kept in step across your Macs through iCloud or a folder you pick. Logins, cookies and history stay on each Mac." },
+  { status: "shipped", title: "Sync between Macs", body: "Spaces, pinned tabs, favorites, settings and shortcuts kept in step across your Macs through iCloud or a folder you pick, with both Macs’ changes merged. Logins, cookies and history stay on each Mac." },
   { status: "not-planned", title: "Windows or Linux", body: "Cra is AppKit and SwiftUI around Chrome’s Mac framework. A port would be a different app." },
   { status: "not-planned", title: "Built-in AI assistant", body: "Cra stays a browser. Use the sites you already use." },
   { status: "not-planned", title: "Notes", body: "Arc stopped making new notes; Easels hold text, pictures and drawings instead." },

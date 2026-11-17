@@ -69,6 +69,150 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.47",
+    date: "2026-11-17",
+    title: "Arc’s Boosts and Zap",
+    lede: "Boosts work the way Arc’s do, down to the colour wheel and Zap’s slider. A Peek can hide its toolbar, Back closes a Little Window on its first page, and space colours keep their own tone.",
+    summary:
+      "0.1.47 makes Boosts work the way Arc’s do: Code takes typing, the colour wheel is Arc’s, the Site Control Center starts a new Boost, and Zap all related elements is a slider that steps from one element to every one like it. A Peek can hide its toolbar until you need it, Back closes a Little Window on its first page, the Spaces menu lists your Spaces, space colours keep their own tone, and Developer Tools dock in the card again. Sync merges what both Macs changed, extensions can be removed again, and a stuck download no longer covers the sidebar’s buttons. Thank you, Jelena Jansson, Peter Nielsen, Davide Conte, Luiz Gustavo Nogara and Leon, for pull requests; and sugarbun, ItsGreenFire, Vamshi Krishna Bhoganadham, Ben Samuels-Kalow, RaygekFox, Monsieur-patate, franvz9, Boris Smiyan and barish for the reports, and everyone who sent crash reports.",
+    highlights: [
+      {
+        title: "Boosts like Arc’s",
+        body: "The Site Control Center has Arc’s New Boost button and a Boosts section, the colour wheel is Arc’s (hue around it, strength out from the middle, the small handle following), typing in Code reaches your CSS and JavaScript, and the font card’s “Aa”s sit centred. Thank you, sugarbun, for #478.",
+        media: {
+          src: "/releases/0.1.47/boosts.mp4",
+          poster: "/releases/0.1.47/boosts.jpg",
+          alt: "From the sidebar’s Site Control Center the pointer clicks New Boost; the Boost editor opens beside crabrowser.app, and dragging the colour wheel’s handle re-tints the page green, purple, olive and teal",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Zap all related elements, as a slider",
+        body: "Click a part of a page in Zap and move across Zap all related elements: as in Arc, it steps from that one element to more and more like it, each match lit and counted, and a click zaps that group. Thank you, sugarbun (#478).",
+        media: {
+          src: "/releases/0.1.47/zap-slider.mp4",
+          poster: "/releases/0.1.47/zap-slider.jpg",
+          alt: "On Wikipedia’s Typography article a paragraph is clicked in Zap; the pointer slides across the orange Zap all related elements bar, lighting more paragraphs, and a click zaps them",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A Peek without its toolbar",
+        body: "Settings ▸ Links ▸ Hide the Peek toolbar until you need it: the Peek’s page fills the card, and resting the pointer at its top brings the toolbar in over the page. Not in Arc. Thank you, Vamshi Krishna Bhoganadham, for #493.",
+        media: {
+          src: "/releases/0.1.47/peek-toolbar.mp4",
+          poster: "/releases/0.1.47/peek-toolbar.jpg",
+          alt: "A Peek of crabrowser.app’s feature wall fills its card with no toolbar; the pointer rests at the card’s top edge and the toolbar slides in over the page, then goes when the pointer moves down",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Back closes a Little Window",
+        body: "On a Little Window’s first page, Back or a two-finger swipe back closes the window, as in Arc; pages you went on to come first. Thank you, Ben Samuels-Kalow, for #495. A Little Window opened from another app now stays in front of the browser window (#500, thank you, Davide Conte, for the fix in #501), and Raycast, Rectangle and Magnet can move and resize it.",
+        media: {
+          src: "/releases/0.1.47/little-window-back.mp4",
+          poster: "/releases/0.1.47/little-window-back.jpg",
+          alt: "A Little Window on crabrowser.app’s roadmap; the pointer clicks Features, Back returns to the roadmap, and Back again closes the Little Window",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The Spaces menu lists your Spaces",
+        body: "The Spaces menu shows exactly your Spaces, in sidebar order, each with its icon and name, ✓ on the one you’re in and ⌃1–⌃9 on the first nine, as Arc’s does. Thank you, Jelena Jansson, for #471 and the pull request (#481).",
+        media: {
+          src: "/releases/0.1.47/spaces-menu.png",
+          alt: "The menu bar’s Spaces menu open over Cra: New Space, Edit Space, Change Profile and Delete Space, Next and Previous Space, then Studio (checked), Personal, Weekend and Reading with their emoji and ⌃1 to ⌃4, and Manage Spaces",
+          width: 1440,
+          height: 916,
+        },
+      },
+      {
+        title: "Space colours keep their tone",
+        body: "A space’s colour now gives tones the way Arc’s does, by changing only how light it is: a muted sage stays sage in ⌘T, menus, tooltips and folder icons instead of turning a loud green, and Ask on Page’s ⌘F card asks in the space’s own colour. Thank you, ItsGreenFire, for #490.",
+        media: {
+          src: "/releases/0.1.47/space-palette.png",
+          alt: "The command bar open with “typo” in a space coloured muted sage; the selected row is a soft grey-green, the same tone as the sidebar",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Developer Tools dock in the card",
+        body: "On Chrome’s engine, Developer Tools dock in the page’s card again, as they did before it, with their close button, their dock menu (right, bottom, left or a window of their own) and ⌥⌘I from inside them.",
+        media: {
+          src: "/releases/0.1.47/devtools-docked.mp4",
+          poster: "/releases/0.1.47/devtools-docked.jpg",
+          alt: "Developer Tools open docked on the right of crabrowser.app inside the card, move to the bottom, then close",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Import shows every browser",
+        body: "The import step lists every browser Cra reads, with its logo: the ones with something to bring over first, the rest dimmed with “Not on this Mac” or “Nothing to import”.",
+        media: {
+          src: "/releases/0.1.47/import-browsers.png",
+          alt: "Cra’s import window: Arc and Safari to pick, then Dia and Chrome dimmed with Nothing to import, and Brave and Edge dimmed with Not on this Mac",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "Sync merges what both Macs changed: a tab you closed on one stays closed, and a folder’s tabs come together (#474, Peter Nielsen).",
+          "A synced sidebar no longer puts the other Mac’s address over the page you have open (#479, Peter Nielsen).",
+          "⌘W with the command bar open closes the bar, not the tab behind it, as in Arc (#497, RaygekFox).",
+          "⌘1–9 count a split as one sidebar item, as in Arc.",
+          "Quit, Hide and Minimize work on a page that swallows every key (#485, Leon).",
+          "Minimize in Picture in Picture gives a muted video a card in the sidebar player (#475, Peter Nielsen).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Renaming a tab: typed keys reach the name field again, also in the sidebar that slides out (#424, Monsieur-patate).",
+          "Extensions: Remove works again and removes the extension’s data too, and extensions follow the macOS language (#484, franvz9).",
+          "Remove in chrome://extensions removes an extension imported from another browser for good.",
+          "A download stuck before its file name no longer keeps the download bin over the sidebar’s buttons (#491, Boris Smiyan and barish).",
+          "Web Store installs of imported extensions and Chrome’s own background fetches no longer show up as stuck downloads (#491; #496, Luiz Gustavo Nogara).",
+          "A window stays under the pointer when you drag it to another display (#477, Peter Nielsen).",
+          "Crashes: a page’s location or camera button after macOS refused that access, Google sign-in dialogs (FedCM), and the performance recorder.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Peek toolbar that hides until you need it (#493, Vamshi Krishna Bhoganadham)",
+        "New Boost and a Boosts section in the Site Control Center (#478, sugarbun)",
+        "Import lists every browser Cra reads",
+      ],
+      changed: [
+        "Boosts: Arc’s colour wheel, Code takes typing (#478, sugarbun)",
+        "Zap all related elements is Arc’s slider (#478, sugarbun)",
+        "Spaces menu lists your Spaces with icons (#471, #481, Jelena Jansson)",
+        "Space colours follow Arc’s palette rule (#490, ItsGreenFire)",
+        "Back closes a Little Window on its first page (#495, Ben Samuels-Kalow)",
+        "⌘W closes the command bar (#497, RaygekFox); ⌘1–9 count a split once",
+        "Sync merges both Macs’ changes (#474, #479, Peter Nielsen)",
+        "Quit, Hide and Minimize before the page (#485, Leon)",
+      ],
+      fixed: [
+        "Tab rename keys (#424, Monsieur-patate)",
+        "Extension Remove and language (#484, franvz9)",
+        "Stuck downloads over the sidebar (#491, Boris Smiyan, barish; #496, Luiz Gustavo Nogara)",
+        "Little Window behind the browser window (#500, #501, Davide Conte) and with window managers",
+        "Developer Tools docking on Chrome’s engine",
+        "Window drag to another display (#477, Peter Nielsen)",
+        "Crashes with location and camera buttons, FedCM and the performance recorder",
+      ],
+    },
+  },
+  {
     version: "0.1.46",
     date: "2026-11-17",
     title: "Stable or New",
