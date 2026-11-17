@@ -69,6 +69,136 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.46",
+    date: "2026-11-17",
+    title: "Stable or New",
+    lede: "The crash most of you hit on 0.1.45 is gone, and so are Chrome’s own bars in full screen. Pick Stable or New for updates, put the sidebar on the right, and ⌃⌥Tab through every space’s tabs.",
+    summary:
+      "0.1.46 fixes the crash most of you sent from 0.1.45, when you switched to a space on another profile, and keeps Chrome’s own tab strip and address bar out of sight in full screen. Right-click menus, Developer Tools and links opened in a new tab work again on Chrome’s engine. Updates now come in two channels: New gets each version the day it comes out, Stable gets one once it has held up, and Stable is 0.1.43 for now. The sidebar can sit on the right, ⌃⌥Tab switches between the recent tabs of every space, a Little Window can hide its toolbar until you need it, and the command bar can take the site’s colour when you Tab into a site search. Thank you, Artik, Igor Uvarov, Boris Smiyan, Abhishek Kanani, Vamshi Krishna Bhoganadham, Balajitechlabs, PKRH, Márk Bartalos, Markkojak, snecserc, Jackson, moe-halabia, kolchanov, stevearends, Dom Bavetta and Xavi, for the reports, and everyone who sent crash reports.",
+    sponsors: [
+      { login: "saivan", name: "theChosenOne" },
+      { login: "komatsushima", name: "Ko Matsushima" },
+    ],
+    highlights: [
+      {
+        title: "Chrome’s engine, fixed up",
+        lead: true,
+        body: "What 0.1.44 and 0.1.45 broke, found through your reports and the crash reports you sent:",
+        items: [
+          "Cra no longer quits a minute after you switch to a space on another profile, the crash most of you sent from 0.1.45 (#476, Artik and Abhishek Kanani).",
+          "In full screen, Chrome’s own tab strip and address bar no longer show over the page when you switch spaces (#472, Igor Uvarov; #486, Boris Smiyan).",
+          "Right-click menus on pages are back (#466, kolchanov).",
+          "Developer Tools draw in their panel again instead of a blank one (#468, Dom Bavetta).",
+          "A link that opens in a new tab (Google Sheets’ links, ⇧⌘-click) shows its page instead of a blank tab (#469, Xavi).",
+          "Two more crashes from your reports: at launch after a session that had a tab group, and when a page opened while Chrome closed one of its hidden windows.",
+          "A site’s own Picture in Picture window (Google Meet’s) keeps only the site’s controls, not Cra’s on top (#460, Boris Smiyan).",
+          "About Chromium no longer says checking for updates failed; Cra updates itself (#450, Balajitechlabs).",
+        ],
+      },
+      {
+        title: "Stable or New",
+        body: "Settings ▸ Advanced ▸ Update channel. New gets each version of Cra the day it comes out; Stable gets a version once it has held up on New. Stable is 0.1.43 for now, the last version before Chrome’s engine, and a Mac on 0.1.43 or older stays there. Cra never installs an older version by itself, so if you switch to Stable it shows a download of Stable to go back now. Thank you, Artik, for asking (#476).",
+        // no clip: a menu in Settings, and a dev build can't show its download line
+      },
+      {
+        title: "The sidebar on the right",
+        body: "Settings ▸ General ▸ Sidebar on the right puts the sidebar, its traffic lights and its resize edge on the window’s right, the whole layout in a mirror. Not in Arc. Thank you, moe-halabia, for #464.",
+        media: {
+          src: "/releases/0.1.46/sidebar-right.mp4",
+          poster: "/releases/0.1.46/sidebar-right.jpg",
+          alt: "With the sidebar on the window’s right, the pointer clicks Roadmap and then Are.na in it, and the space dock at its foot switches to the Personal space",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "⌃⌥Tab: every space’s tabs",
+        body: "⌃Tab switches between the recent tabs of the space you’re in, as in Arc. ⌃⌥Tab does the same across every space, each card marked with its space, and picking one takes you there. Not in Arc. Thank you, stevearends, for #467.",
+        media: {
+          src: "/releases/0.1.46/ctrl-alt-tab.mp4",
+          poster: "/releases/0.1.46/ctrl-alt-tab.jpg",
+          alt: "⌃⌥Tab opens the tab switcher with cards from the Studio, Weekend and Personal spaces, each with its space’s name; letting go on Features goes to the Personal space",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A Little Window without its toolbar",
+        body: "Settings ▸ Links ▸ Hide the Little Window toolbar until you need it: the page takes the whole window, and resting the pointer at its top brings the toolbar back. Thank you, Vamshi Krishna Bhoganadham, for #435.",
+        media: {
+          src: "/releases/0.1.46/little-toolbar.mp4",
+          poster: "/releases/0.1.46/little-toolbar.jpg",
+          alt: "A Little Window shows crabrowser.app’s roadmap with no toolbar; the pointer rests at its top edge and the toolbar slides in, then goes again when the pointer moves down",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The command bar in the site’s colour",
+        body: "Settings ▸ Advanced ▸ Fill the command bar with the site’s color: Tab into a site search, YouTube or GitHub, and the bar takes that site’s colour until you leave it. Off by default; Arc’s look stays. Thank you, Abhishek Kanani, for #457.",
+        media: {
+          src: "/releases/0.1.46/site-color.mp4",
+          poster: "/releases/0.1.46/site-color.jpg",
+          alt: "In the command bar, “youtube” then Tab turns the bar YouTube’s dark red with a YouTube pill, and “lofi jazz” is typed into the red search",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "Pause All Media, in the command bar and AppleScript, pauses what plays in every window, space and profile (#438, Vamshi Krishna Bhoganadham).",
+          "Settings ▸ General ▸ Always keep these sites active, as in Arc and Chrome: tab sleeping leaves those sites alone (#458, Vamshi Krishna Bhoganadham).",
+          "Hold ⌥ in Capture to take the element right under the pointer, not the whole card around it (#451, Balajitechlabs).",
+          "Click the version in Settings ▸ Advanced to copy it for a bug report (#461, Boris Smiyan).",
+          "Picture in Picture shows Minimize at every window size (#462, Boris Smiyan).",
+          "A double click on the sidebar’s empty space opens the New Tab bar, as in Arc (#446, Abhishek Kanani).",
+          "Cra shows up in System Settings’ Default web browser menu (#452, Markkojak).",
+          "Up to 32 agents can use Cra at once, and Stop on an agent’s pill ends only that agent (#459, Jackson).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Picture in Picture’s hover controls stay inside its rounded corners (#463, PKRH).",
+          "The traffic lights keep macOS’s spacing; on Sequoia they sat too far apart (#445, PKRH).",
+          "Back works with the sidebar hidden on macOS 27.2.1 (#449, Márk Bartalos).",
+          "The theme pad keeps a dark colour dark, and one-colour spaces on Light use Arc’s light sidebar (#455, snecserc).",
+          "Ask on Page answers a summary or a list in short points, without quotes (#417, Abhishek Kanani).",
+          "Cra no longer quits at launch after you deleted a profile, when an extension is installed twice, or while importing big favicons from Zen.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Update channels: Stable and New (#476, Artik)",
+        "Sidebar on the right (#464, moe-halabia)",
+        "⌃⌥Tab across every space (#467, stevearends)",
+        "Little Window toolbar that hides until you need it (#435, Vamshi Krishna Bhoganadham)",
+        "Command bar in the site’s colour on Tab (#457, Abhishek Kanani)",
+        "Pause All Media (#438) and Always keep these sites active (#458, Vamshi Krishna Bhoganadham)",
+        "⌥ in Capture takes the element under the pointer (#451, Balajitechlabs)",
+        "Click the version to copy it (#461, Boris Smiyan)",
+      ],
+      changed: [
+        "Picture in Picture Minimize at every size (#462, Boris Smiyan)",
+        "Double click on the sidebar opens the New Tab bar (#446, Abhishek Kanani)",
+        "Up to 32 agent connections; Stop ends one agent (#459, Jackson)",
+        "One-colour spaces on Light use Arc’s light sidebar (#455, snecserc)",
+      ],
+      fixed: [
+        "Crash after switching to a space on another profile (#476, Artik)",
+        "Chrome’s tab strip and address bar in full screen (#472, Igor Uvarov; #486, Boris Smiyan)",
+        "Page right-click menus (#466, kolchanov), Developer Tools (#468, Dom Bavetta), new tabs from links (#469, Xavi)",
+        "Document Picture in Picture controls (#460, Boris Smiyan) and About Chromium’s update line (#450, Balajitechlabs)",
+        "Picture in Picture corners and traffic-light spacing (#463, #445, PKRH)",
+        "Back with the sidebar hidden on macOS 27.2.1 (#449, Márk Bartalos)",
+        "Theme pad dark colours (#455, snecserc)",
+        "Crashes at launch after deleting a profile, with an extension installed twice, and importing from Zen",
+      ],
+    },
+  },
+  {
     version: "0.1.45",
     date: "2026-11-16",
     title: "Steadier on Chrome’s engine",

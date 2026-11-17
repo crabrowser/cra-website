@@ -1155,6 +1155,43 @@ const entries: readonly Entry[] = [
     craOnly: true,
     src: "/releases/0.1.43/find-bar-autohide.mp4",
   },
+  {
+    id: "sidebar-right",
+    title: "Sidebar on the right",
+    line: "Put the sidebar on the window’s right side, the whole layout in a mirror.",
+    body: "Settings ▸ General ▸ Sidebar on the right moves the sidebar, its traffic lights and its resize edge to the right; drag the edge left to widen it.",
+    category: "spaces",
+    craOnly: true,
+    src: "/releases/0.1.46/sidebar-right.mp4",
+  },
+  {
+    id: "all-spaces-switcher",
+    title: "⌃⌥Tab across every space",
+    line: "Flip through the recent tabs of every space, not just this one.",
+    body: "⌃Tab switches between the recent tabs of the space you’re in. ⌃⌥Tab does it across all of them, each card marked with its space, and picking one takes you there. ⌃⌥⇧Tab goes back.",
+    category: "tabs",
+    keys: [["⌃", "⌥", "Tab"]],
+    craOnly: true,
+    src: "/releases/0.1.46/ctrl-alt-tab.mp4",
+  },
+  {
+    id: "little-window-toolbar",
+    title: "Little Window without a toolbar",
+    line: "The page takes the whole Little Window; rest at the top for the toolbar.",
+    body: "Settings ▸ Links ▸ Hide the Little Window toolbar until you need it. Resting the pointer at the window’s top brings the toolbar out over the page, and it goes again when you move away.",
+    category: "windows",
+    craOnly: true,
+    src: "/releases/0.1.46/little-toolbar.mp4",
+  },
+  {
+    id: "command-bar-site-color",
+    title: "The command bar in the site’s colour",
+    line: "Tab into YouTube or GitHub search and the bar takes the site’s colour.",
+    body: "Settings ▸ Advanced ▸ Fill the command bar with the site’s color. While a site search is on, the bar takes that site’s colour; off, it keeps Arc’s look.",
+    category: "command",
+    craOnly: true,
+    src: "/releases/0.1.46/site-color.mp4",
+  },
 ];
 
 const media = new Map(
