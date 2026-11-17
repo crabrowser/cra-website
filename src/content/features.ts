@@ -1228,6 +1228,34 @@ const entries: readonly Entry[] = [
     keys: [["⌃", "1"]],
     src: "/releases/0.1.47/spaces-menu.png",
   },
+  {
+    id: "agent-at-work",
+    title: "Watch an agent work",
+    line: "An agent’s cursor on the page, and Take Over when you want it back.",
+    body: "When an agent like Claude Code uses Cra over MCP, the tab’s row shows its face, its cursor glides to what it clicks on the tab you’re looking at, and a pill at the bottom of the page says what it’s doing. Take Over, or ⌘., ends its session.",
+    category: "tools",
+    keys: [["⌘", "."]],
+    craOnly: true,
+    src: "/releases/0.1.48/agent-at-work.mp4",
+  },
+  {
+    id: "sidebar-edge-drag",
+    title: "Change space mid-drag",
+    line: "Hold a dragged tab at the sidebar’s edge to page to the next space.",
+    body: "Drag a tab to the sidebar’s right edge and hold it there: the next space slides in, as in Arc, and the left edge goes back. Let go in that space’s list and the tab moves there.",
+    category: "spaces",
+    gem: true,
+    src: "/releases/0.1.48/sidebar-edge-drag.mp4",
+  },
+  {
+    id: "reload-menu",
+    title: "The reload menu",
+    line: "Right-click ↻ to force a refresh or clear cookies or cache.",
+    body: "A right-click or ⌃-click on the toolbar’s ↻ opens Refresh, Force Refresh, Clear Cookies and Refresh, Clear Cache and Refresh, View Source and Developer Tools.",
+    category: "tools",
+    craOnly: true,
+    src: "/releases/0.1.48/reload-menu.png",
+  },
 ];
 
 const media = new Map(

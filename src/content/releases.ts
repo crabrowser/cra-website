@@ -69,6 +69,87 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.48",
+    date: "2026-11-17",
+    title: "Agents you can see",
+    lede: "When an agent works in Cra you can watch it: its face on the tab, its cursor on the page and a pill that says what it’s doing, with Take Over. A tab held at the sidebar’s edge changes space, as in Arc.",
+    summary:
+      "0.1.48 lets you see an agent at work: an agent using Cra over MCP shows its face on the tab’s row, its cursor glides to what it clicks on the tab you’re looking at, and a pill at the bottom of the page says what it’s doing, with Take Over (⌘.). A tab held at the sidebar’s edge while you drag it changes space, as in Arc, a right-click on ↻ shows the reload menu, and a swipe over a Little Window’s address bar goes back or forward. Cra lets go of Secure Input when another app is in front, extensions can’t bring Cra forward, and old downloads no longer come back as new at every launch. Thank you, Davide Conte, for pull requests; and Lee Crawfurd, Ben Samuels-Kalow, Quinn Battersby, Fred Blaise, Kaiyo, kcussiefil and TFConsult90 for the reports.",
+    highlights: [
+      {
+        title: "Agents you can see",
+        body: "When an agent like Claude Code works in Cra over MCP, the tab’s row in the sidebar shows its face. On the tab you’re looking at, its cursor glides to what it’s about to click, so a page never changes without you seeing why, and a pill at the bottom of the page says what it’s doing. Take Over, or ⌘., ends its session. Not in Arc.",
+        media: {
+          src: "/releases/0.1.48/agent-at-work.mp4",
+          poster: "/releases/0.1.48/agent-at-work.jpg",
+          alt: "On crabrowser.app an agent’s cursor glides to Features and clicks it while a dark pill at the bottom reads “Claude Code is clicking Features” with Take Over; it scrolls the feature wall, then clicks What’s New",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Change space mid-drag",
+        body: "Hold a dragged tab at the sidebar’s right edge and the next space slides in, as in Arc; the left edge goes back. Let go in that space’s list and the tab moves there. Thank you, Lee Crawfurd, for #499.",
+        media: {
+          src: "/releases/0.1.48/sidebar-edge-drag.mp4",
+          poster: "/releases/0.1.48/sidebar-edge-drag.jpg",
+          alt: "Are.na is dragged from the Studio space to the sidebar’s right edge; the Personal space slides in and the tab is dropped at the end of its list",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The reload menu on a right-click",
+        body: "Right-click ↻ (or ⌃-click it) for Refresh, Force Refresh, Clear Cookies or Cache and Refresh, View Source and Developer Tools, the menu Developer Mode’s ⌄ opens. Not in Arc. Thank you, Davide Conte, for the pull request (#517).",
+        media: {
+          src: "/releases/0.1.48/reload-menu.png",
+          alt: "The menu under the toolbar’s ↻ on crabrowser.app: Refresh the Page (checked), Force Refresh the Page, Clear Cookies and Refresh, Clear Cache and Refresh, View Source and Developer Tools with their shortcuts",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "A two-finger swipe over a Little Window’s address bar goes back or forward, as over its page; on the window’s first page it closes it (#495, Ben Samuels-Kalow).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Cra lets go of Secure Input whenever another app is in front, so other apps’ global shortcuts (Hammerspoon, Raycast, a terminal’s hotkey) keep working after you type a password in Cra (#511, Quinn Battersby).",
+          "An extension can no longer bring Cra in front of the app you’re using (#503, Fred Blaise).",
+          "Old downloads whose file was moved or deleted no longer come back as “Download finished” at every launch (#519, Kaiyo).",
+          "A Picture in Picture window swiped past the screen’s edge stops there, and the pointer always shows again (#516, kcussiefil).",
+          "A tab dropped on a split that already has four panes no longer adds a fifth (#498, TFConsult90).",
+          "Text typed past a site’s row in the command bar, like “example.com,”, is searched unless it’s an address (#512 and the fix in #513, Davide Conte).",
+          "“Downloads in progress” over the updater window takes clicks again, and hangs from a window wide enough for it.",
+          "A tooltip shown while a Save panel was open could quit Cra; a window with a sheet open shows no tips.",
+          "Back reaches a Little Window while Cra isn’t the active app.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "An agent’s face, cursor and Take Over pill while it works in Cra",
+        "Hold a dragged tab at the sidebar’s edge to change space (#499, Lee Crawfurd)",
+        "Right-click ↻ for the reload menu (#517, Davide Conte)",
+        "Swipe over a Little Window’s address bar (#495, Ben Samuels-Kalow)",
+      ],
+      changed: [
+        "Extensions can’t bring Cra in front of other apps (#503, Fred Blaise)",
+        "Command bar searches text typed past a go-to row (#512, #513, Davide Conte)",
+      ],
+      fixed: [
+        "Secure Input held while another app is in front (#511, Quinn Battersby)",
+        "Old downloads shown as new at launch (#519, Kaiyo)",
+        "PiP lost past the screen’s edge, pointer hidden (#516, kcussiefil)",
+        "A fifth pane in a full split (#498, TFConsult90)",
+        "Updater’s Downloads in progress question, a tooltip crash with a sheet open, Back in an inactive Little Window",
+      ],
+    },
+  },
+  {
     version: "0.1.47",
     date: "2026-11-17",
     title: "Arc’s Boosts and Zap",
