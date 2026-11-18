@@ -1256,6 +1256,32 @@ const entries: readonly Entry[] = [
     craOnly: true,
     src: "/releases/0.1.48/reload-menu.png",
   },
+  {
+    id: "block-lists",
+    title: "Your own block lists",
+    line: "Add any block list on top of Cra’s, from an address or a file.",
+    body: "Settings ▸ Privacy ▸ Block lists ▸ Add List… takes hosts files, domain lists and Adblock Plus domain rules. Cra keeps a copy, fetches it again at most once a day, and shows how many domains each list blocks.",
+    category: "tools",
+    craOnly: true,
+    src: "/releases/0.1.49/block-lists.png",
+  },
+  {
+    id: "background-tabs-below",
+    title: "Background tabs below",
+    line: "⌘-clicked links open right below the tab they came from.",
+    body: "Turn on Settings ▸ Links ▸ New tabs ▸ Open background tabs below the current tab, and links you ⌘-click or middle-click line up under their tab in click order, inside its folder.",
+    category: "tabs",
+    craOnly: true,
+    src: "/releases/0.1.49/background-tabs-below.mp4",
+  },
+  {
+    id: "empty-window-sidebar",
+    title: "An empty window keeps its sidebar",
+    line: "With no tab open, the hidden sidebar stays out until you pick one.",
+    body: "Close the last tab with the sidebar hidden, or switch to an empty space, and the sidebar floats out and stays, as in Arc, until you open a tab.",
+    category: "spaces",
+    src: "/releases/0.1.49/empty-window-sidebar.mp4",
+  },
 ];
 
 const media = new Map(

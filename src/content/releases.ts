@@ -69,6 +69,108 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.49",
+    date: "2026-11-18",
+    title: "Your own block lists",
+    lede: "Add your own block lists on top of Cra’s. Background tabs can open right below the tab they came from, an empty window keeps its sidebar out, as in Arc, and Yab and Ardia come over in the import.",
+    summary:
+      "0.1.49 lets you add your own block lists on top of Cra’s, from an address or a file, in Settings ▸ Privacy. Links you open in the background can land right below the tab they came from, a middle click in a split can add a pane, and a split can hold up to eight, all as Links settings, off by default. A window with no tab selected keeps its sidebar out, as in Arc, a Picture in Picture window resizes with a pinch, ⌘N in full screen opens the new window in full screen, and Yab and Ardia now show in the import. Screenshot apps like iShot capture Cra again, Chrome’s own controls no longer show under Picture in Picture’s, a Peek closes with Escape on Gmail, and GitHub and Jira live folders read right. Thank you, Jelena Jansson and Devi Prasad Tripathy, for pull requests; and Alvin, kcussiefil, TFConsult90, Rafael Polanco, Haoyang Wu, Falchion, Boris Smiyan, Jaindu Charindith, Lexatarg, Optrex-ActiMist, Dhiren Sacher and Joyce for the reports.",
+    sponsors: [
+      { login: "saivan", name: "theChosenOne" },
+      { login: "nobig-deals", name: "nobig.deals" },
+      { login: "guilebarbosa", name: "Guilherme Barbosa" },
+      { login: "kevh-c", name: "Kevin Healy-Clarke" },
+    ],
+    highlights: [
+      {
+        title: "Your own block lists",
+        body: "Settings ▸ Privacy ▸ Block lists ▸ Add List… takes a list’s address or a file: hosts files, domain lists and Adblock Plus domain rules. Cra keeps a copy, fetches it again at most once a day, and shows how many domains it blocks and what it can’t use. It works with Cra’s own list, under Block ads and trackers, and on the iPhone too. Not in Arc. Thank you, Alvin, for #507.",
+        media: {
+          src: "/releases/0.1.49/block-lists.png",
+          alt: "Settings ▸ Privacy over a Cra window: under Block ads and trackers, Block lists has an Add List… button and two added lists, StevenBlack/hosts with 76,104 domains and oisd big with 229,542 domains, each updated seconds ago",
+          width: 1520,
+          height: 967,
+        },
+      },
+      {
+        title: "Background tabs below the current one",
+        body: "Turn on Settings ▸ Links ▸ New tabs ▸ Open background tabs below the current tab, and a link you ⌘-click or middle-click opens right below the tab it came from, in click order, inside its folder. Off by default. With the sidebar hidden, every tab opened behind the page now says “New Tab Created”, as in Arc. Thank you, kcussiefil, for #532 and #543.",
+        media: {
+          src: "/releases/0.1.49/background-tabs-below.mp4",
+          poster: "/releases/0.1.49/background-tabs-below.jpg",
+          alt: "In the Personal space, Denmark, Zealand and Øresund Bridge are ⌘-clicked in the Copenhagen article on Wikipedia, and each opens in the sidebar right below Copenhagen, in click order, above Yr",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "An empty window keeps its sidebar",
+        body: "With the sidebar hidden and no tab selected, the sidebar comes out floating and stays until you open a tab, as in Arc. Thank you, Jelena Jansson, for the pull request (#529), and Optrex-ActiMist and Dhiren Sacher for #483 and #525.",
+        media: {
+          src: "/releases/0.1.49/empty-window-sidebar.mp4",
+          poster: "/releases/0.1.49/empty-window-sidebar.jpg",
+          alt: "In the Weekend space with the sidebar hidden, the Faroe Islands tab is closed; the sidebar slides out over the empty window and stays while the pointer moves around the window, then the pointer comes to rest on the pinned Hiking tab",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "Settings ▸ Links ▸ Split View: middle-click a link in a split to add a pane, and let a split hold up to eight panes. Both off by default, so Arc’s four stays (#498, TFConsult90).",
+          "Pinch a Picture in Picture window to resize it, as in Arc (#534, kcussiefil).",
+          "⌘N, ⇧⌘N or Open Link in New Window from a window in full screen opens the new one in full screen, on a Space of its own (#528, Jaindu Charindith).",
+          "Yab and Ardia in the import, with their spaces, pinned tabs, folders, favorites and sign-ins.",
+          "Easels: Arc 1.173.1’s capture menu with a Send To… field, tool keys in the easel toolbar, and captures that always arrive (#530, Devi Prasad Tripathy).",
+          "With Full Keyboard Access, Tab reaches the toolbar’s buttons, and a hidden toolbar comes out for the one with the focus.",
+          "An agent’s cursor scrolls a page smoothly to what it’s about to click.",
+          "A GitHub folder that wants single sign-on shows Arc’s key (#521, Rafael Polanco).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Screenshot apps that pick a window, like iShot on macOS 27, capture Cra instead of a blank window (#346, #539, Haoyang Wu).",
+          "Chrome’s own Picture in Picture controls no longer show under Cra’s (#535, Falchion and kcussiefil; #460, Boris Smiyan).",
+          "A window on a second display keeps its video when you click another app (#533, Boris Smiyan).",
+          "A Peek closes with Escape on pages that keep every Escape, like Gmail, with Arc’s Esc pill (#520, Rafael Polanco).",
+          "The GitHub folder leaves out merged and closed pull requests (#523, Rafael Polanco).",
+          "Jira folders work on Jira Cloud (#524, Rafael Polanco).",
+          "The floating sidebar stays out while its Site Control Center or an extension’s popup is open, and the popup hangs from it (#531, kcussiefil).",
+          "Another space’s tab no longer shows its name by the pointer over the page (#527, Lexatarg).",
+          "A video in full screen in a Little Window or a Peek has no toolbar over it (#540, Joyce).",
+          "A crash when macOS opened Cra’s notification helper on its own.",
+          "Settings ▸ Max no longer says an Apple silicon Mac needs Apple silicon where Apple doesn’t offer its model to apps (#538, Haoyang Wu).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Your own block lists (#507, Alvin)",
+        "Open background tabs below the current tab (#532, kcussiefil)",
+        "“New Tab Created” for every background tab while the sidebar is hidden (#543, kcussiefil)",
+        "Split View: middle-click adds a pane, up to eight panes (#498, TFConsult90)",
+        "Pinch to resize Picture in Picture (#534, kcussiefil)",
+        "Yab and Ardia import",
+        "Easels capture menu and tool keys (#530, Devi Prasad Tripathy)",
+        "Tab into the toolbar’s buttons with Full Keyboard Access",
+      ],
+      changed: [
+        "An empty window keeps its sidebar out (#529, Jelena Jansson; #483, #525)",
+        "New windows from full screen open in full screen (#528, Jaindu Charindith)",
+        "SSO key on GitHub folders (#521, Rafael Polanco)",
+      ],
+      fixed: [
+        "Blank screenshots in iShot (#346, #539, Haoyang Wu)",
+        "Chrome’s PiP controls under Cra’s (#535, #460)",
+        "Auto Picture in Picture on a second display (#533, Boris Smiyan)",
+        "Peek and Escape on Gmail (#520), merged PRs in GitHub folders (#523), Jira Cloud folders (#524)",
+        "Floating sidebar popups (#531), tab names over the page (#527), toolbar over full-screen video (#540)",
+        "Notification helper crash",
+      ],
+    },
+  },
+  {
     version: "0.1.48",
     date: "2026-11-17",
     title: "Agents you can see",
