@@ -50,7 +50,7 @@ export const sections: readonly SecuritySection[] = [
     id: "update-privacy",
     title: "What checking for updates sends",
     body: [
-      "Cra downloads a short list of releases (`appcast.xml`) from Cra’s GitHub releases, and the update itself from there too. GitHub sees your IP address and the Cra version in the request. Sparkle, the updater Cra uses, can also send a profile of your Mac; Cra turns that off. There is no install id and no account.",
+      "Cra downloads a short list of releases (`appcast.xml`) from Cra’s GitHub releases, and the update itself from there too. GitHub sees your IP address and the Cra version in the request. Sparkle, the updater Cra uses, can also send a profile of your Mac; Cra turns that off. There is no account. Apart from updates, Cra sends crabrowser.app a random install ID once a day with its version and chip, to count its users; the privacy page says exactly what it holds.",
       "Separately, Chromium keeps a few parts of itself up to date from Google’s servers, as Chrome does: the list of revoked certificates, the Widevine module for protected video, and similar data files. Those requests name the engine version and your macOS version, not the pages you visit.",
     ],
     link: { label: "Everything that leaves your Mac", href: "/privacy" },

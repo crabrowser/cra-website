@@ -6,6 +6,7 @@ const UUID = /^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/i;
 const BUCKETS = new Set(["0", "1", "2–3", "4–5", "6–10", "11–20", "21–50", "51–100", "101+"]);
 const SETTING_KEY = /^[A-Za-z]{1,40}$/;
 const SETTING_VALUE = /^[A-Za-z0-9_+-]{1,40}$/;
+const VERSION = /^[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9.]+)?$/;
 
 export type UsageStats = {
   id: string;
@@ -31,7 +32,7 @@ export function parseStats(json: unknown): UsageStats | null {
   if (keys.length !== STATS_KEYS.length || !STATS_KEYS.every((k) => keys.includes(k))) return null;
   const s = json as Record<string, unknown>;
   if (typeof s.id !== "string" || !UUID.test(s.id)) return null;
-  if (typeof s.version !== "string" || !/^[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9.]+)?$/.test(s.version)) return null;
+  if (typeof s.version !== "string" || !VERSION.test(s.version)) return null;
   if (typeof s.build !== "string" || !/^[0-9]{1,14}$/.test(s.build)) return null;
   if (typeof s.macOS !== "string" || !/^[0-9]{2}\.[0-9]{1,2}$/.test(s.macOS)) return null;
   if (s.arch !== "arm64" && s.arch !== "x86_64") return null;
@@ -56,6 +57,28 @@ export type CrashReport = {
   signal: string;
   text: string;
 };
+
+/**
+ * The daily check-in every released Cra sends (CraCore's InstallCheckIn): the install id, made once
+ * on that Mac, the version and the chip. Exactly those three, so it can't carry more than the
+ * privacy page says.
+ */
+export type CheckIn = { id: string; version: string; arch: "arm64" | "x86_64" };
+
+export function parseCheckIn(json: unknown): CheckIn | null {
+  if (!isObject(json)) return null;
+  if (Object.keys(json).sort().join(",") !== "arch,id,version") return null;
+  const c = json as Record<string, unknown>;
+  if (typeof c.id !== "string" || !UUID.test(c.id)) return null;
+  if (typeof c.version !== "string" || !VERSION.test(c.version)) return null;
+  if (c.arch !== "arm64" && c.arch !== "x86_64") return null;
+  return { id: c.id.toUpperCase(), version: c.version, arch: c.arch };
+}
+
+/** A check-in as Phantom's dashboard shows it. */
+export function readableCheckIn(checkIn: CheckIn): Record<string, unknown> {
+  return { Version: checkIn.version, Chip: checkIn.arch === "arm64" ? "Apple silicon" : "Intel" };
+}
 
 /** A crash report as CraCore's CrashReports.reduce writes it: id, header and body, and no paths. */
 export function parseCrash(text: string): CrashReport | null {
@@ -104,16 +127,25 @@ export function readable(stats: UsageStats): Record<string, unknown> {
   };
 }
 
-/** One event in Phantom's "Cra app" site, from this server: no IP, no browser, no visitor. */
-export async function phantomEvent(id: string, name: string, data: Record<string, unknown>): Promise<boolean> {
+/**
+ * One event in a Phantom site, from this server: no IP and no browser. `id` is the visitor: a new
+ * one per usage report (the "Cra app" site, PHANTOM_APP_WEBSITE_ID), the Mac's install id per
+ * check-in (the "Cra installs" site, PHANTOM_INSTALLS_WEBSITE_ID), so that site's visitors are users.
+ */
+export async function phantomEvent(
+  id: string,
+  name: string,
+  data: Record<string, unknown>,
+  site: { website: string | undefined; path: string } = { website: process.env.PHANTOM_APP_WEBSITE_ID, path: "stats" },
+): Promise<boolean> {
   const host = process.env.NEXT_PUBLIC_PHANTOM_HOST;
   const key = process.env.PHANTOM_INGEST_KEY;
-  const website = process.env.PHANTOM_APP_WEBSITE_ID;
+  const website = site.website;
   if (!host || !key || !website) return false;
   const res = await fetch(`${host}/api/collect`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({ type: "server-event", payload: { website, id, name: name.slice(0, 50), url: "https://app.crabrowser.app/stats", data } }),
+    body: JSON.stringify({ type: "server-event", payload: { website, id, name: name.slice(0, 50), url: `https://app.crabrowser.app/${site.path}`, data } }),
   });
   return res.ok;
 }

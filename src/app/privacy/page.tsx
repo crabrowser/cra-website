@@ -5,7 +5,7 @@ import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Privacy",
-  description: "What Cra stores on your Mac, what leaves it, what you can choose to share, and how ad and tracker blocking works. No account, and nothing shared unless you turn it on.",
+  description: "What Cra stores on your Mac, what leaves it, what you can choose to share, and how ad and tracker blocking works. No account, and nothing about how you use Cra shared unless you turn it on.",
   path: "/privacy",
 });
 
@@ -19,6 +19,7 @@ export default function PrivacyPage() {
         <h2>The short version</h2>
         <ul>
           <li>Cra has no account. What you browse is never sent to Cra.</li>
+          <li>To count its users, Cra sends a random ID once a day with its version and chip, and nothing else. <a href="#user-count">How it works</a>.</li>
           <li>You can choose to share anonymous usage stats and crash reports to help improve Cra. They are off until you turn them on, and never include the sites you visit or anything that identifies you. <a href="#sharing">What they hold</a>.</li>
           <li>Your sidebar, archive and settings are plain files on your Mac.</li>
           <li>Pages you visit talk to the sites you visit, as in any browser. Searches and search suggestions go to the engine you chose.</li>
@@ -45,7 +46,8 @@ export default function PrivacyPage() {
           <li><strong>Searches.</strong> When you search from the command bar, the query goes to the engine chosen in Settings: Google by default, or DuckDuckGo, Bing or Kagi.</li>
           <li><strong>Suggestions.</strong> As you type in the command bar, Cra sends what you’ve typed to your search engine to get suggestions, as Chrome and Arc do. You can turn this off in Settings → Advanced.</li>
           <li><strong>Extensions.</strong> Installing from the Chrome Web Store talks to Google, as it does in Chrome. Each extension can see what its permissions allow, so install the ones you trust.</li>
-          <li><strong>Updates.</strong> Every 8 hours Cra downloads its list of releases from GitHub, and new versions from there too. GitHub sees your IP address and the Cra version; Cra sends no install id and turns off the updater’s Mac profile. What changed is on the <Link href="/release-notes">release notes</Link> page.</li>
+          <li><strong>Updates.</strong> Every 8 hours Cra downloads its list of releases from GitHub, and new versions from there too. GitHub sees your IP address and the Cra version; Cra turns off the updater’s Mac profile. What changed is on the <Link href="/release-notes">release notes</Link> page.</li>
+          <li id="user-count" className="scroll-mt-[120px]"><strong>User count.</strong> Once a day Cra sends this website, crabrowser.app, a random ID it made on your Mac the first time it ran, with the Cra version and whether the Mac has Apple silicon or Intel. That is how Cra counts how many people use it each day, week and month. It holds nothing about you, your Mac or what you do in Cra, and it is kept in Phantom, the analytics service described below, without your IP address. Deleting Cra’s data folder makes a new ID. Copies of Cra built from source, and test copies, never send it.</li>
           <li><strong>Safe Browsing.</strong> Cra downloads Google’s lists of phishing and malware sites a few minutes after it starts and then once a day, and checks addresses against them on your Mac. Only when an address matches does it ask Google, sending the first bytes of the address’s hash, never the address itself, as Chrome does.</li>
           <li><strong>Engine components.</strong> Chromium keeps a few parts of itself current from Google’s servers, as Chrome does: the list of revoked certificates, the Widevine module for protected video and similar data files. Those requests carry the engine and macOS versions, not your browsing. The <Link href="/security#update-privacy">security page</Link> has the details.</li>
         </ul>
