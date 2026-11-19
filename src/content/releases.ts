@@ -69,6 +69,100 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.51",
+    date: "2026-11-19",
+    title: "Arc’s Create a Space",
+    lede: "New Space opens Arc’s Create a Space page right in the sidebar, Duplicate is in every menu Arc has it, and a Little Window finds on its page with ⌘F. Eight pull requests from six contributors are in this one.",
+    summary:
+      "0.1.51 brings Arc’s Create a Space page into the sidebar, with a swipe past the last space that brings out Arc’s “+”. A favorite and a split can be duplicated, and the tab, favorite and split menus match Arc row for row. A Little Window finds on its page with ⌘F and keeps its links, ⌘Y opens your History, Azure DevOps joins the live folders, and ⇧⌘T brings back a closed pinned tab where it was. Slack’s sign-in opens Slack again, a pinch resizes Picture in Picture on a real trackpad, and imported extensions the Web Store refuses stop downloading at every launch. Thank you, Devi Prasad Tripathy, Moritz Frölich, Nate Vick, Sam, Dhiren Sacher and Quinn Battersby, for pull requests; and ckalantz, Andy Chong, Anoninz, Rafael Polanco, Leon, kcussiefil, Steven Yang, Boris Smiyan and Olegario for the reports.",
+    highlights: [
+      {
+        title: "Arc’s Create a Space",
+        body: "New Space opens Arc’s Create a Space page in place of the space’s tabs: name, icon, profile, theme and search engine, with Arc’s creation animation. A swipe past the last space brings out Arc’s “+”, and a full ring opens it. Thank you, Devi Prasad Tripathy, for the pull requests (#576, #564).",
+        media: {
+          src: "/releases/0.1.51/create-a-space.mp4",
+          poster: "/releases/0.1.51/create-a-space.jpg",
+          alt: "In the Studio space, the pointer clicks the + at the bottom of the sidebar and picks New Space; Arc’s Create a Space page replaces the space’s tabs, “Garden” is typed as the name, and Create Space flies the new space’s card into the dock and opens the empty Garden space",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Duplicate, and Arc’s menus row for row",
+        body: "A favorite’s and a split’s right-click menus have Duplicate where Arc has it: a favorite’s copy is a Today tab, and every copy stays in the background. The tab, favorite and split menus now match Arc 1.173 row for row, and a split gets Share Split View… and Change Icon…. Thank you, ckalantz, for #600.",
+        media: {
+          src: "/releases/0.1.51/duplicate.mp4",
+          poster: "/releases/0.1.51/duplicate.jpg",
+          alt: "The Wikipedia favorite is right-clicked; its menu reads Copy Link, Share, Change Icon…, Tile Color, Rename…, Mute, Edit Pinned Page, Open in Split View, Duplicate and Remove Favorite, and Duplicate adds a Wikipedia tab to Today under New Tab while the page stays in front",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Find in a Little Window",
+        body: "⌘F in a Little Window or a Peek opens a find bar of its own and searches that page; ⌘G steps through the matches. Links that open a new tab now stay in the Little Window, too. Thank you, Rafael Polanco and Leon, for #577 and #599.",
+        media: {
+          src: "/releases/0.1.51/little-window-find.mp4",
+          poster: "/releases/0.1.51/little-window-find.jpg",
+          alt: "A Little Window with Wikipedia’s Copenhagen article sits over a Cra window; ⌘F opens a find bar at its top right, “harbour” is typed and highlighted in the article with 1/23 in the bar, and ⌘G steps to the next match in the Early history section",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "⌘Y (Archive ▸ View History) opens the History page of the space’s profile, as in Arc (#590, Andy Chong).",
+          "Settings ▸ General ▸ Tabs and Favorites ▸ Reopen tabs from this Space only keeps ⇧⌘T in the space you’re in (#601, Anoninz).",
+          "Azure DevOps live folders: your pull requests and the ones waiting for your review (#542, Moritz Frölich).",
+          "⇧⌘T brings back a pinned tab you closed, at the page it was on, as in Arc (#566, Dhiren Sacher).",
+          "A swipe brings the Library in from a hidden sidebar (#565, Devi Prasad Tripathy).",
+          "A video in a tab opened behind the page waits until you show the tab (#552, Quinn Battersby).",
+          "A site search you just saved takes Tab in a command bar that’s already open, and keeps its site’s colour under any keyword (#562, Sam).",
+          "An extension’s popup opened from its own code works, so 1Password’s inline menu opens.",
+          "A page’s full screen and pointer lock say how to leave, as in Arc, and under a page’s keyboard lock a second Esc leaves full screen.",
+          "Pages can ask for a payment, and a hung page offers to wait or leave.",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Slack’s sign-in opens the Slack app again: a page’s own redirect to an app asks once per page load (#560, Nate Vick).",
+          "A pinch on a real trackpad resizes Picture in Picture (#573, kcussiefil).",
+          "An imported extension the Web Store refuses is no longer downloaded at every launch, and a Web Store install no longer shows on the Dock icon (#491, Boris Smiyan, Olegario).",
+          "GitHub live folders show the SSO key while other pull requests still load (#521, Rafael Polanco).",
+          "An extension’s blank window stays usable (#578, Steven Yang).",
+          "Picture in Picture no longer counts the Dock as covering Cra’s window (#533, Boris Smiyan).",
+          "Dropping a tab on a pane of a full split replaces it again, instead of losing a pane.",
+          "Cancel in Clear Browsing Data no longer quits Cra.",
+          "Still on Chrome 158: Chrome 159 needs its own engine round, which comes after this release.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Arc’s Create a Space page and the “+” swipe (#576, #564, Devi Prasad Tripathy)",
+        "Duplicate on favorites and splits; Share Split View… and Change Icon… (#600, ckalantz)",
+        "Find in a Little Window or Peek (#577, Rafael Polanco)",
+        "Azure DevOps live folders (#542, Moritz Frölich)",
+        "Reopen tabs from this Space only (#601, Anoninz)",
+      ],
+      changed: [
+        "⌘Y opens History (#590, Andy Chong)",
+        "⇧⌘T restores closed pinned tabs (#566, Dhiren Sacher)",
+        "Little Window keeps its links (#599, Leon)",
+        "Background tabs’ videos wait (#552, Quinn Battersby)",
+        "Library swipe from a hidden sidebar (#565, Devi Prasad Tripathy)",
+        "Site search colours and Tab (#562, Sam)",
+      ],
+      fixed: [
+        "Slack sign-in (#560, Nate Vick), PiP pinch (#573, kcussiefil), Web Store downloads at launch (#491, Boris Smiyan, Olegario)",
+        "GitHub SSO key (#521), extension blank windows (#578, Steven Yang), PiP and the Dock (#533)",
+        "Split drop on a full split, Clear Browsing Data crash",
+      ],
+    },
+  },
+  {
     version: "0.1.50",
     date: "2026-11-19",
     title: "Uploads work again",

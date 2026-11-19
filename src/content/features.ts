@@ -1282,6 +1282,30 @@ const entries: readonly Entry[] = [
     category: "spaces",
     src: "/releases/0.1.49/empty-window-sidebar.mp4",
   },
+  {
+    id: "create-a-space",
+    title: "Create a Space",
+    line: "Arc’s Create a Space page, right in the sidebar.",
+    body: "New Space opens Arc’s Create a Space page in place of the space’s tabs: name, icon, profile, theme and search engine. A swipe past the last space brings out Arc’s “+”, and a full ring opens it.",
+    category: "spaces",
+    src: "/releases/0.1.51/create-a-space.mp4",
+  },
+  {
+    id: "duplicate",
+    title: "Duplicate",
+    line: "Copy a tab, a favorite or a whole split from its menu.",
+    body: "Duplicate sits where Arc has it: a tab’s copy goes right below it, a favorite’s copy is a Today tab, and a split is copied pane for pane. Every copy stays in the background.",
+    category: "tabs",
+    src: "/releases/0.1.51/duplicate.mp4",
+  },
+  {
+    id: "little-window-find",
+    title: "Find in a Little Window",
+    line: "⌘F finds on a Little Window’s page, in a bar of its own.",
+    body: "⌘F in a Little Window or a Peek opens a find bar at its top right and searches that page; ⌘G and ⇧⌘G step through the matches and Escape clears them.",
+    category: "windows",
+    src: "/releases/0.1.51/little-window-find.mp4",
+  },
 ];
 
 const media = new Map(
