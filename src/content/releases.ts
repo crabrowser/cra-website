@@ -69,6 +69,67 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.50",
+    date: "2026-11-19",
+    title: "Uploads work again",
+    lede: "0.1.49 broke every file picker, so upload buttons did nothing, and a page’s Print button seemed dead. 0.1.50 brings them back, and a split shows as one card in the tab switcher, as in Arc.",
+    summary:
+      "0.1.50 fixes what 0.1.49 broke: file pickers open again (X’s media button, attach buttons, every upload), and a page’s Print button opens its preview again. Cra now also counts its users with a random ID, and nothing else. A split is one card in the tab switcher, the command bar keeps what you typed when you switch apps, and a drag on the sidebar’s empty space moves the window, all as in Arc. Thank you, Davide Conte, for a pull request; and Alvin, kcussiefil, Shubo Li, Rafael Polanco and Abhishek Kanani for the reports.",
+    // no clip: an urgent fix release (uploads, Print); the tab switcher’s split card (#554) can get its clip later
+    highlights: [
+      {
+        title: "Uploads work again",
+        lead: true,
+        body: "Since 0.1.49 no page could open a file picker: Chrome sizes it from a window Cra keeps out of sight, and 0.1.49 made that window one point tall so screenshot apps would stop capturing it. Cra now gives Chrome the page you see instead, so upload buttons work again, X’s media button included (#571). The same window made a page’s own Print button open a preview three points tall; it opens over the page again (#574).",
+      },
+      {
+        title: "Counting users",
+        body: "Once a day Cra sends crabrowser.app a random ID made on your Mac, with its version and whether it’s Apple silicon or Intel, so we know how many people use Cra. Nothing else, and it’s never tied to the usage stats. The privacy page says exactly what it holds.",
+      },
+      {
+        title: "Also new",
+        items: [
+          "A split is one card in the tab switcher, its panes side by side, as in Arc (#554, Abhishek Kanani).",
+          "A drag on the sidebar’s empty space moves the window, as in Arc (#547, Shubo Li).",
+          "The command bar stays open with what you typed when you switch to another app and back (#551, Rafael Polanco).",
+          "In a split, a page’s dialogs, like an alert or a sign-in prompt, sit over the pane that asked instead of the middle of the window (#574).",
+          "Text ending in an all-digit label, like “iphone 17”, is a search, not an address (#546, Davide Conte).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "A tab kept in sight under a closed folder stays when you pick another tab, as in Arc (#557, Alvin).",
+          "The sidebar’s scroller no longer blinks at each flick, and a folder preview lights only the row under the pointer (#544, kcussiefil).",
+          "The loading bar stays at the top of the page in full screen with the sidebar hidden and edge to edge (#548, kcussiefil).",
+          "The floating sidebar’s shadow sits right under it, with no halo of page colour in full screen (#550, kcussiefil).",
+          "The page menu no longer offers “Open in reading mode”, which Arc doesn’t have and Cra couldn’t open (#563, Alvin).",
+          "Two crashes: an extension’s copy reloading during its Web Store install, and the Alerts helper when macOS launched it on its own.",
+          "Still on Chrome 158: Chrome 159 came out as this fix was ready, and Cra moves to it in the next release.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "A daily count of Cra installs, with a random ID",
+        "A split is one card in the tab switcher (#554, Abhishek Kanani)",
+        "Drag the sidebar’s empty space to move the window (#547, Shubo Li)",
+      ],
+      changed: [
+        "The command bar stays open across app switches (#551, Rafael Polanco)",
+        "Text ending in an all-digit label is a search (#546, Davide Conte)",
+        "A page’s dialogs sit over its pane in a split (#574)",
+        "No “Open in reading mode” in the page menu (#563, Alvin)",
+      ],
+      fixed: [
+        "File pickers and upload buttons (#571)",
+        "A page’s Print button (#574)",
+        "Folder tab kept in sight (#557, Alvin), sidebar scroller blink (#544), loading bar in full screen (#548), floating sidebar halo (#550, kcussiefil)",
+        "Two engine crashes (Web Store install, Alerts helper)",
+      ],
+    },
+  },
+  {
     version: "0.1.49",
     date: "2026-11-18",
     title: "Your own block lists",

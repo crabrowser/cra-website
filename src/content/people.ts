@@ -82,6 +82,7 @@ export const people: Record<string, string> = {
   "Quinn Battersby": "qbattersby",
   "rabbit-roger": "rabbit-roger",
   "Rafael Polanco": "rrpolanco",
+  "Shubo Li": "Shubo176",
   RaygekFox: "RaygekFox",
   "Rory": "Avangelista",
   "Sagar Dagdu": "SagarSDagdu",
