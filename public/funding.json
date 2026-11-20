@@ -1,0 +1,68 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Victor Kildahl",
+    "email": "hello@crabrowser.app",
+    "description": "Independent developer in Denmark who builds and maintains Cra, an open-source web browser for macOS and iPhone, single-handedly. Cra has no company behind it, no investors and no user accounts. It is paid for by GitHub Sponsors.",
+    "webpageUrl": {
+      "url": "https://crabrowser.app"
+    }
+  },
+  "projects": [
+    {
+      "guid": "cra",
+      "name": "Cra",
+      "description": "Cra is the open-source replacement for Arc, the browser The Browser Company is shutting down on 22 December 2026. It brings Arc's way of working to a free, MIT-licensed browser on Chromium: Spaces, pinned tabs and folders, split view, Little Windows, Peek, Boosts, Easels and Arc's keyboard shortcuts, with the whole Arc sidebar, passwords and cookies imported in one go. Cra builds its own Chromium engine and keeps it on the current Chrome release for security fixes, for Apple silicon and Intel Macs. It updates itself, runs Chrome extensions and has no accounts. An iPhone app in the spirit of Arc Search is in public TestFlight beta. Since launching on 25 October 2026 Cra has shipped 52 releases, fixed over 300 user-reported issues, merged 175 pull requests with 29 contributors, and has been downloaded by thousands of Arc users looking for a home before Arc stops.",
+      "webpageUrl": {
+        "url": "https://crabrowser.app"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/VictorKildahl/cra",
+        "wellKnown": "https://github.com/VictorKildahl/cra/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["privacy", "productivity", "security", "user-experience", "ios", "mobile", "web-development", "browser-extensions"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Bank transfer to the maintainer. Details on request."
+      },
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/VictorKildahl",
+        "description": "GitHub Sponsors, monthly or one-time."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintainer",
+        "status": "active",
+        "name": "Maintaining Cra",
+        "description": "Pays for a year of keeping Cra current and safe: rebuilding the Chromium engine for every Chrome security release on Apple silicon and Intel, fixing reported bugs, keeping Arc users' imports working, and continuing the iPhone app. Covers the maintainer's time plus build hardware and Apple developer costs.",
+        "amount": 60000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": ["bank", "github-sponsors"]
+      },
+      {
+        "guid": "sponsor",
+        "status": "active",
+        "name": "Sponsor Cra",
+        "description": "Any amount, monthly or once, through GitHub Sponsors.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["github-sponsors"]
+      }
+    ],
+    "history": []
+  }
+}
