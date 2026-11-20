@@ -69,6 +69,128 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.52",
+    date: "2026-11-20",
+    title: "Chrome 159, in the page’s colour",
+    lede: "Cra moves to Chrome 159. The toolbar takes the colour of the page you’re on, a Peek uses the sidebar’s address field as in Arc, and an Easel picks several things at once. Four pull requests from three contributors are in this one.",
+    summary:
+      "0.1.52 moves Cra’s engine to Chrome 159. The toolbar takes the colour of the page’s top right corner when a page loads, as in Arc, a Peek uses the sidebar’s address field when the address lives there, and an Easel picks several items with a drag box or ⌘-click and moves them together. Big sidebars got much faster: at 5,000 tabs, ⌘T, the sidebar, sync and tab sleeping do a fraction of the work, and the archive keeps 10,000 closed tabs. The Tabs menu matches Arc’s, Netflix opens in Picture in Picture, and a tab a call shares is ringed in yellow. Extension popups no longer quit Cra when they open their settings, and they hang under their button again. Thank you, Jelena Jansson, Elia Orsini and Devi Prasad Tripathy, for pull requests; and Wladimir, Angga G. Pratama, Vamshi Krishna Bhoganadham, Abhishek Kanani, 98719pear, Rafael Polanco, John Lago, saivan, kcussiefil, Shubo Li, Andy Chong, Daniel McDonald, Aakef Khan, Brady Sewall, Anvith Reddy Nagulapally, VnctMgnr and Joyce for the reports.",
+    highlights: [
+      {
+        title: "Chrome 159",
+        lead: true,
+        body: "Cra’s engine is now Chrome 159.0.8154.13, with Chrome’s latest fixes. Eight of Cra’s 67 changes to Chromium moved with it; nothing you use changes (#606).",
+      },
+      {
+        title: "The toolbar takes the page’s colour",
+        body: "With the toolbar shown, it takes the colour of the page’s top right corner when the page finishes loading, as Arc does. Before, it took the page’s theme-color, which GitHub and others set to a dark colour over a light page. Thank you, Angga G. Pratama, for #629.",
+        media: {
+          src: "/releases/0.1.52/adaptive-toolbar.mp4",
+          poster: "/releases/0.1.52/adaptive-toolbar.jpg",
+          alt: "On crabrowser.app the toolbar is the page’s blue; a click on the VictorKildahl/cra tab loads GitHub and the toolbar turns its black when the load ends, then a click on Instrument Serif – Google Fonts turns it the light blue of the cookie banner across the page’s top",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Peek with the address in the sidebar",
+        body: "With the address in the sidebar, a Peek’s card has no bar of its own. The sidebar’s field shows the Peek’s address, and ← → ↻ go back, forward and reload inside the Peek, as in Arc. Thank you, Vamshi Krishna Bhoganadham, for #648.",
+        media: {
+          src: "/releases/0.1.52/peek-sidebar-address.mp4",
+          poster: "/releases/0.1.52/peek-sidebar-address.jpg",
+          alt: "With the address in the sidebar, the crabrowser.app link on GitHub’s cra page opens a Peek whose card has no bar while the sidebar’s field changes from github.com to crabrowser.app; a click on that field opens the command bar, crabrowser.app/roadmap loads in the Peek, and the sidebar’s ← takes the Peek back to the home page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Pick several things on an Easel",
+        body: "Drag a box on the empty canvas, or ⌘- or ⇧-click, to pick several items, then move, copy, duplicate, colour, layer or delete them together. A long text now wraps and grows instead of being cut off, and Return starts a new line. Thank you, Abhishek Kanani, for #580.",
+        media: {
+          src: "/releases/0.1.52/easel-select.mp4",
+          poster: "/releases/0.1.52/easel-select.jpg",
+          alt: "On the “Weekend in the Faroes” easel a drag box from the empty canvas picks a blue rectangle, a yellow circle, an orange rectangle and an arrow, and dragging the blue rectangle moves all four to the right together, still picked",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The Library button moves like Arc’s",
+        body: "With the pointer on it, the Library button’s star rises out of its box and turns, the dot moves up and the triangle spins the other way, as in Arc. Thank you, 98719pear, for #608.",
+        media: {
+          src: "/releases/0.1.52/library-button-hover.mp4",
+          poster: "/releases/0.1.52/library-button-hover.jpg",
+          alt: "The pointer comes up onto the Library button at the bottom left of the sidebar: its star rises out of the box and turns while the dot and triangle move, it settles back when the pointer leaves, and a second visit plays it again",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Faster with thousands of tabs",
+        body: "Wladimir measured where a 5,000-tab profile spends its time and wrote up each fix. All of it is in:",
+        items: [
+          "⌘T builds its index as the bar opens, on every core, and each keystroke builds rows only for the five it shows (#617, Wladimir).",
+          "A page’s new title or favicon rebuilds only the sidebar rows near the screen, about 30 instead of 5,000 (#618, Wladimir).",
+          "Sync’s 30-second look does nothing when nothing changed (#615, Wladimir), and a change made here is written 3 s later instead of at the next look (#598, Anvith Reddy Nagulapally).",
+          "The archive keeps 10,000 closed tabs instead of 2,000, archives a batch in one pass, and ⌘T searches all of it (#614, Wladimir).",
+          "A window keeps its 32 most recent slept pages; older ones close and reload when you show them, and tab sleeping asks at most 16 pages a minute (#616, Wladimir).",
+        ],
+      },
+      {
+        title: "Also new",
+        items: [
+          "The Tabs menu has Arc’s eight rows in its three groups; Cra’s other tab actions keep their shortcuts (#622, Jelena Jansson).",
+          "The Space Icon tab has 64 more SF Symbols after Arc’s 56, in a grid that scrolls (Elia Orsini).",
+          "Netflix opens in Picture in Picture, View ▸ Picture in Picture works on Paramount+ and the other WebKit tabs, and the picture’s back-to-tab button works (#585, Brady Sewall, Devi Prasad Tripathy).",
+          "Fandango at Home plays films in Safari’s engine, signed in, and a protected video on YouTube asks before its page moves there (#588, Brady Sewall, Devi Prasad Tripathy).",
+          "A tab a call is sharing is ringed in yellow with a pulsing dot at the front of its row, and other tabs offer “Share this tab instead”, as in Arc (Joyce).",
+          "A click on “New Tab Created” opens the tab it announced, as in Arc (#543, Angga G. Pratama).",
+          "A typed app address such as todoist:// opens its app (#604, VnctMgnr).",
+          "New windows open with the sidebar as you last left it, and ⌘W closes a window with no tab (#644, Angga G. Pratama).",
+          "Tidy Tabs leaves tabs loose when the model would give nearly every one a group of its own (#594, Anvith Reddy Nagulapally).",
+          "A right-click on a split pane’s ↻ shows the reload menu for that pane, and the Dock menu lists each window once.",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "An extension popup that opens its settings or dashboard as a tab no longer quits Cra: Obsidian Web Clipper, LeechBlock NG, Tampermonkey and others (#626, Rafael Polanco, John Lago; #631, saivan; #634, kcussiefil; #653, Shubo Li).",
+          "Extension popups hang under their button again, and only dragging a popup moves where it opens. Places you dragged popups to before are forgotten once (#634, kcussiefil).",
+          "Chromium’s Light or Dark Mode in chrome://settings stays after a restart and follows Cra’s Appearance (#630, Angga G. Pratama).",
+          "⌘W on a video in full screen takes the window out of full screen, as in Arc and Chrome (#636, Andy Chong).",
+          "A link from another app opens in a Little Window without bringing the browser window forward, on every display (#607, Rafael Polanco).",
+          "The downloads list stays open on the way up from the Library button across the player or What’s New (#575, Daniel McDonald).",
+          "Ask on Page answers in plain text when the model won’t quote the page, instead of “Sorry, I encountered an error” (#584, Aakef Khan).",
+          "Closing a tab under its sign-in prompt no longer quits Cra, nor does an agent’s Cra --mcp started without stderr.",
+          "A Chromium dialog that moves off its window goes back over it, and Site Controls opened with no button under the pointer hang from its sliders button.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Chrome 159 (#606)",
+        "Pick several Easel items (#580, Abhishek Kanani)",
+        "Peek uses the sidebar’s address field (#648, Vamshi Krishna Bhoganadham)",
+        "Shared-tab ring and “Share this tab instead” (Joyce)",
+        "64 more Icon tab symbols (Elia Orsini)",
+        "Netflix in Picture in Picture (#585, Brady Sewall, Devi Prasad Tripathy)",
+      ],
+      changed: [
+        "The toolbar takes the page’s colour (#629, Angga G. Pratama)",
+        "The Tabs menu is Arc’s (#622, Jelena Jansson)",
+        "5,000-tab speed: ⌘T, sidebar, sync, archive, tab sleeping (#614–#618, Wladimir)",
+        "Sync writes 3 s after a change (#598, Anvith Reddy Nagulapally)",
+        "Library button motion (#608, 98719pear)",
+        "New windows keep the sidebar choice (#644, Angga G. Pratama)",
+      ],
+      fixed: [
+        "Extension popup crashes (#626, #631, #634, #653) and popup placement (#634, kcussiefil)",
+        "Chromium’s Mode after a restart (#630), full-screen ⌘W (#636, Andy Chong), Little Window raise (#607, Rafael Polanco)",
+        "Downloads list reach (#575, Daniel McDonald), Ask on Page refusals (#584, Aakef Khan), Fandango at Home (#588)",
+      ],
+    },
+  },
+  {
     version: "0.1.51",
     date: "2026-11-19",
     title: "Arc’s Create a Space",

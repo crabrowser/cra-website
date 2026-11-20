@@ -1306,6 +1306,30 @@ const entries: readonly Entry[] = [
     category: "windows",
     src: "/releases/0.1.51/little-window-find.mp4",
   },
+  {
+    id: "adaptive-toolbar",
+    title: "Toolbar in the page’s colour",
+    line: "The toolbar takes the colour of the page you’re on.",
+    body: "With the toolbar shown, it takes the colour of the page’s top right corner when the page finishes loading, as Arc does, so it always meets the page without a seam.",
+    category: "look",
+    src: "/releases/0.1.52/adaptive-toolbar.mp4",
+  },
+  {
+    id: "peek-sidebar-address",
+    title: "Peek in the sidebar’s address",
+    line: "With the address in the sidebar, a Peek uses it.",
+    body: "A Peek’s card has no bar of its own: the sidebar’s field shows the Peek’s address, and ← → ↻ go back, forward and reload inside the Peek, as in Arc.",
+    category: "windows",
+    src: "/releases/0.1.52/peek-sidebar-address.mp4",
+  },
+  {
+    id: "easel-select",
+    title: "Pick several on an Easel",
+    line: "A drag box or ⌘-click picks several items at once.",
+    body: "Pick several items on an Easel with a drag box, ⌘-click or ⇧-click, then move, copy, duplicate, colour, layer or delete them together.",
+    category: "tools",
+    src: "/releases/0.1.52/easel-select.mp4",
+  },
 ];
 
 const media = new Map(
