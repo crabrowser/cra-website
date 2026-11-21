@@ -69,6 +69,185 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.53",
+    date: "2026-11-21",
+    title: "Arc’s address panel",
+    lede: "A click on the sidebar’s address opens Arc’s panel, a favorite can wear an emoji, and themes with two or three colours turn see-through. One pull request and reports from sixteen people are in this one.",
+    summary:
+      "0.1.53 opens Arc’s address panel from the sidebar’s address, hanging from the field instead of the centred bar. Change Icon… on a favorite opens the Emoji | Icon picker, two- and three-colour themes turn see-through with the slider, and the theme editor’s wheels place colours as Arc’s do. Easels go on in every direction and zoom, and text on them takes a colour. In Dark mode the command bar shows the page behind it, a Boost’s colour is Arc’s own and leaves pictures alone, and typing a site’s name completes to the address you type most there. A folder moves to another space from its menu, an open tab joins a split, and ⌥⌘V pastes and goes. Little Windows come out from Mission Control and from behind other apps, ⌘W hands the keys to the next one, and the secure-connections switch no longer blocks your own network. Thank you, 0xJeu, for the pull request; and EzraNz, Gabriel Zanzotti, 98719pear, John Lago, Abhishek Kanani, Jelena Jansson, tenephor, Angga G. Pratama, kattza, Brady Sewall, Falchion, neolytic, Rafael Polanco, Ammiel Yawson, Andy Chong and kcussiefil for the reports.",
+    highlights: [
+      {
+        title: "Arc’s address panel",
+        body: "With the address in the sidebar, a click on it opens Arc’s panel hanging from the field, its top left corner on the field’s and as wide as the address, instead of the bar in the middle of the window. Thank you, EzraNz, for #663.",
+        media: {
+          src: "/releases/0.1.53/sidebar-address-panel.mp4",
+          poster: "/releases/0.1.53/sidebar-address-panel.jpg",
+          alt: "With the address in the sidebar, a click on crabrowser.app opens Arc’s address panel hanging from the field with the address picked; crabrowser.app/roadmap is typed and Return loads the roadmap",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "An emoji on a favorite",
+        body: "Change Icon… on a favorite, or on a tab in the sidebar, opens the same Emoji | Icon picker spaces use, under the tile, as in Arc. The picture choice is still there as the picker’s Image tab, and Use Site Icon goes back to the site’s. Thank you, Gabriel Zanzotti, for #640.",
+        media: {
+          src: "/releases/0.1.53/favorite-emoji-icon.mp4",
+          poster: "/releases/0.1.53/favorite-emoji-icon.jpg",
+          alt: "A right-click on the Notion favorite and Change Icon… open the Emoji | Icon | Image picker under the tile, and picking the heart-eyes emoji turns the tile into it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "See-through themes in every colour count",
+        body: "A theme with two or three colours now turns see-through as the slider moves, as one colour already did and as in Arc. Before, a gradient was saved as an opaque fill that the slider could only wash out. Thank you, 98719pear, for #596 and #643.",
+        media: {
+          src: "/releases/0.1.53/theme-see-through.mp4",
+          poster: "/releases/0.1.53/theme-see-through.jpg",
+          alt: "In the theme editor, the slider of Studio’s two-colour lavender and pink theme is dragged all the way left and back right, and the sidebar goes from almost clear to fully tinted",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s colour wheels",
+        body: "Each preset page of the theme editor places the second and third colour as Arc does: Brand, Pastel, Drab and Greyscale put the second straight across the wheel and split a third to either side of it, the other pages keep them 40° either side of the first. Thank you, John Lago, for #632.",
+        media: {
+          src: "/releases/0.1.53/theme-wheels.mp4",
+          poster: "/releases/0.1.53/theme-wheels.jpg",
+          alt: "On the Pastel page a swatch gives one peach colour, + adds a pale blue straight across the wheel and + again splits it into two colours either side; the next page’s olive swatch starts again from one colour",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Easels without edges",
+        body: "An Easel’s canvas goes on in every direction and zooms, so a board never runs out of room. Thank you, Abhishek Kanani, for #580.",
+        media: {
+          src: "/releases/0.1.53/easel-endless-canvas.mp4",
+          poster: "/releases/0.1.53/easel-endless-canvas.jpg",
+          alt: "On the “Weekend in the Faroes” easel the canvas zooms out, scrolls down and right past where the board used to end, then up and left beyond its start, and zooms back in",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Colour for text on an Easel",
+        body: "Pick a text, or several, and the colour picker shapes use colours it too. Text with no colour picked stays white. Thank you, Abhishek Kanani, for #658.",
+        media: {
+          src: "/releases/0.1.53/easel-text-colour.mp4",
+          poster: "/releases/0.1.53/easel-text-colour.jpg",
+          alt: "A click picks the “Pack a rain shell…” text and the colour picker shows over it; orange, then light blue recolour the text, and it stays blue after a click on the empty canvas",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A see-through command bar in Dark mode",
+        body: "In Dark mode the command bar shows the page behind it, as Arc’s does: darker over dark pages and lighter over white ones. Thank you, Jelena Jansson and Abhishek Kanani, for #502.",
+        media: {
+          src: "/releases/0.1.53/command-bar-dark-see-through.mp4",
+          poster: "/releases/0.1.53/command-bar-dark-see-through.jpg",
+          alt: "In Dark mode the ⌘T bar opens over Wikipedia’s white Typography page as a dark grey panel with the page faintly behind it, and reads darker over vercel.com’s black page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Boost colours like Arc’s",
+        body: "A Boost’s colour tints the page’s text, backgrounds and borders and leaves its pictures alone. It is Arc’s own colour too: each colour keeps its lightness and is mapped between the wheel’s two handles, light colours to the big one and dark colours to the small one. Thank you, tenephor, for #602.",
+        media: {
+          src: "/releases/0.1.53/boost-colour.mp4",
+          poster: "/releases/0.1.53/boost-colour.jpg",
+          alt: "On Wikipedia’s Faroe Islands page, dragging the Boost’s colour handle round the wheel tints the text, links and backgrounds orange, blue, pink and green while the Faroese flag keeps its own red, white and blue",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Library shortcuts that toggle",
+        body: "Open Library (⇧⌘L) and View Downloads (⇧⌘J) close the Library when pressed on their own page, and a download shows Arc’s ••• when the pointer is on it. Thank you, Angga G. Pratama, for #649.",
+        media: {
+          src: "/releases/0.1.53/library-downloads-toggle.mp4",
+          poster: "/releases/0.1.53/library-downloads-toggle.jpg",
+          alt: "⇧⌘J opens Library ▸ Downloads, each download shows ••• as the pointer moves down the list, and ⇧⌘J again closes the Library back to the page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "An open tab joins a split",
+        body: "Picking a tab that is already open for Add Split View’s new pane brings it into the split, instead of switching to it and leaving the pane empty. Thank you, kattza, for #645.",
+        media: {
+          src: "/releases/0.1.53/split-add-open-tab.mp4",
+          poster: "/releases/0.1.53/split-add-open-tab.jpg",
+          alt: "Add Split View opens an empty pane with the command bar; typing “roadmap” and picking the open Roadmap tab brings crabrowser.app/roadmap into the new pane, and the sidebar’s split row reads “Cra – Free… | Roadmap”",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Move a folder to another space",
+        body: "A folder’s right-click menu has Move to ▸ with every space and New Space…, where Arc 1.174 has it. The folder goes to the end of that space’s Pinned with everything in it. Thank you, 0xJeu, for the pull request (#662, #665).",
+        media: {
+          src: "/releases/0.1.53/folder-move-to.mp4",
+          poster: "/releases/0.1.53/folder-move-to.jpg",
+          alt: "A right-click on the Launch folder and Move to ▸ Personal take it out of Studio’s pinned tabs, and ⌃2 shows it with its tabs at the end of Personal’s pinned tabs",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Typing a site’s name finds the site",
+        body: "Cra now counts how often you type an address, as Chrome does. Typing a site’s name in ⌘T completes to the address you typed most on it, as in Arc, not to one of its open tabs. Thank you, EzraNz, for #667.",
+      },
+      {
+        title: "Also new",
+        items: [
+          "Edit ▸ Paste and Go (⌥⌘V) opens a copied link as a new tab beside the page, and searches copied text. In a text field it just pastes (#610, EzraNz).",
+          "⌘T in a space suggests archived tabs and visited pages from that space’s profile only (#609, EzraNz).",
+          "The Default profile can be renamed like the others, and Chromium’s own pages call every profile what Cra does (#666, Angga G. Pratama).",
+          "An incognito window is the incognito of the space it was opened from, with that profile’s extensions and their Allow in Incognito, as in Arc (#620, Brady Sewall, Falchion).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "“Always use secure connections” no longer blocks addresses on your own network or Tailscale; it uses Chrome’s balanced mode (#625, neolytic).",
+          "VertiTab gets its toolbars back: a Web Store extension Cra copied from another browser now says it’s a normal install (#660, Rafael Polanco).",
+          "Extension popups move again when dragged with a real mouse or trackpad, a regression in 0.1.52 (#664, Falchion).",
+          "A Little Window picked in Mission Control or App Exposé stays in front, also with the browser window on another desktop (#581, Rafael Polanco).",
+          "A click brings a Little Window out from behind another app (#641, Ammiel Yawson), and ⌘W gives the keys to the next Little Window instead of the app it came from (#646, Andy Chong).",
+          "Leaving the Library by a swipe or ⇧⌘L no longer flashes the floating sidebar under a resting pointer (#635, kcussiefil).",
+          "A site’s permission card sits 12 pt from the page’s top again on a window right under a notched menu bar, not 2 pt lower.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Arc’s address panel from the sidebar (#663, EzraNz)",
+        "Emoji on favorites (#640, Gabriel Zanzotti)",
+        "Folder Move to ▸ (#662, PR #665, 0xJeu)",
+        "Paste and Go ⌥⌘V (#610, EzraNz)",
+        "Endless, zooming Easels and text colour (#580, #658, Abhishek Kanani)",
+      ],
+      changed: [
+        "See-through two- and three-colour themes (#596, #643, 98719pear) and Arc’s colour wheels (#632, John Lago)",
+        "See-through Dark command bar (#502, Jelena Jansson, Abhishek Kanani)",
+        "Boost colours like Arc’s, pictures untouched (#602, tenephor)",
+        "Typed completion, profile-scoped ⌘T (#667, #609, EzraNz)",
+        "Library shortcuts toggle (#649, Angga G. Pratama), open tabs join a split (#645, kattza)",
+        "Default profile renameable (#666, Angga G. Pratama), incognito follows the space’s profile (#620, Brady Sewall)",
+      ],
+      fixed: [
+        "Local network with secure connections on (#625, neolytic), VertiTab toolbars (#660, Rafael Polanco)",
+        "Extension popup drag (#664, Falchion)",
+        "Little Windows in Mission Control (#581), from behind other apps (#641) and on ⌘W (#646)",
+        "Library swipe flash (#635, kcussiefil)",
+      ],
+    },
+  },
+  {
     version: "0.1.52",
     date: "2026-11-20",
     title: "Chrome 159, in the page’s colour",
