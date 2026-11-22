@@ -19,11 +19,12 @@ import { arcVariantScript, assignArcVariant, type ArcVariant } from "@/lib/arc-v
  *   - "download_dmg" { from, arcVariant } on every download click (button and guide), with arcVariant
  *     for any visitor the home page assigned one (lib/arc-variant.ts withArcVariant).
  *
- * Reading the result: in Phantom, open the site's Events. "arc_test_view" broken down by `variant`
- * gives the visitors on each side, "download_dmg" by `arcVariant` the downloads. Conversion per side =
- * downloaders(variant) / visitors(variant). Downloads only happen on Macs (other devices go to
- * /download), the same for both sides, so the ratio still compares. At about 180 Mac visitors a day,
- * a 25 % difference shows in roughly 9 days; wait for a few hundred downloads per side before calling it.
+ * Reading the result: only with scripts/ab-result.mjs, which applies rules fixed before the start
+ * (lib/ab-stats.ts): at least 14 days, enough visitors per side to see a 25 % difference, a two-sided
+ * test at 5 %, and a 50/50 split check that flags a broken setup. Its four numbers come from Phantom
+ * with the range from the test's start and OS = macOS (only Macs download): in the event properties
+ * card, `variant` a/b = visitors per side, `arcVariant` a/b = those who then downloaded (distinct
+ * visitors both). Before the rules are met the answer is "keep running", whatever the numbers look like.
  *
  * Ending the test: keep the winner in src/app/page.tsx (<ArcParity /> given back id="arc", or nothing),
  * delete this file, lib/arc-variant.ts and its test, take withArcVariant out of lib/download.ts and
