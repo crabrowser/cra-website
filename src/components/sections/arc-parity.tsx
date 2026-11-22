@@ -4,10 +4,13 @@ import { Reveal } from "@/components/site/reveal";
 import { Kbd } from "@/components/site/kbd";
 import { arc } from "@/content/site";
 
-/** Arc's feature names beside Cra's, in one hairline card, with the honest small print under it. */
+/**
+ * Variant A of the home page's Arc section (see arc-section.tsx): Arc's feature names beside
+ * Cra's, in one hairline card, with the honest small print under it. The wrapper carries id="arc".
+ */
 export function ArcParity() {
   return (
-    <Section id="arc">
+    <Section>
       <div className="flex flex-col items-center text-center">
         <p className="caption text-black/50">{arc.eyebrow}</p>
         <h2 className="h2-display mt-[16px] max-w-[18ch]">{arc.heading}</h2>
