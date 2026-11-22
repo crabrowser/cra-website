@@ -282,7 +282,7 @@ export const trust = {
     },
     {
       title: "What leaves your Mac",
-      body: "No account, no ads, nothing sold. Usage stats and crash reports are off until you turn them on, and never include the sites you visit.",
+      body: "No account, no ads, nothing sold. To count its users, Cra sends a random ID once a day with its version and chip. Usage stats and crash reports are off until you turn them on, and nothing ever includes the sites you visit.",
       link: { label: "Read the privacy page", href: "/privacy" },
     },
     {
