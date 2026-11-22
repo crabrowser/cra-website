@@ -61,7 +61,7 @@ export const abTests = {
     viewEvent: "headline_test_view",
     viewProp: "headline",
     downloadProp: "headlineVariant",
-    start: "2026-11-22T21:00+01:00",
+    start: "2026-11-22T20:03+01:00",
     a: "More than tabs. A calmer way to browse.",
     b: "The Arc replacement. Free and open source.",
   },
