@@ -121,7 +121,7 @@ export const arcAlternative = {
 } as const;
 
 export const moveFromArc = {
-  metaTitle: "How to move from Arc to Cra",
+  metaTitle: "How to switch from Arc",
   description:
     "Step by step: download Cra, import your Arc spaces, pinned tabs, folders, favorites, passwords and extensions, make it your default browser and pick an update channel.",
   eyebrow: "Move from Arc",

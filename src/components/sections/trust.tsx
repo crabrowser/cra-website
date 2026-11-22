@@ -32,14 +32,17 @@ export async function Trust({ id = "trust" }: { id?: string }) {
 
       <Reveal className="mx-auto mt-[32px] max-w-[960px] md:mt-[64px]">
         {stats.length ? (
-          <dl className="grid grid-cols-2 gap-[0.5px] overflow-hidden rounded-[12px] border-[0.5px] border-black/30 bg-black/15 md:auto-cols-fr md:grid-flow-col md:grid-cols-none">
+          <dl className="grid grid-cols-2 overflow-hidden rounded-[12px] border-[0.5px] border-black/30 bg-white/40 md:flex md:divide-x md:divide-black/10">
             {stats.map((s, i) => (
               <div
                 key={s.label}
                 className={cn(
-                  "flex flex-col gap-[8px] bg-background px-[20px] py-[20px] md:px-[28px] md:py-[26px]",
+                  "flex flex-col gap-[8px] px-[20px] py-[20px] md:flex-1 md:px-[28px] md:py-[26px]",
+                  // Phones: two columns, a rule right of the first and under the first row.
+                  i % 2 === 0 && i < stats.length - 1 && "border-r border-black/10",
+                  i < stats.length - (stats.length % 2 === 0 ? 2 : 1) && "border-b border-black/10 md:border-b-0",
                   // An odd count on phones: the last number takes the whole row.
-                  stats.length % 2 === 1 && i === stats.length - 1 && "col-span-2 md:col-span-1",
+                  stats.length % 2 === 1 && i === stats.length - 1 && "col-span-2",
                 )}
               >
                 <dt className="order-2 text-[14px] leading-[1.35] text-black/55 md:text-[15px]">{s.label}</dt>
