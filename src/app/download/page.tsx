@@ -1,10 +1,11 @@
-import Link from "next/link";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, howToLd, pageMetadata, softwareLd } from "@/lib/seo";
 import { AppIcon } from "@/components/site/logo";
 import { DownloadButton } from "@/components/site/download-button";
+import { DownloadExtras } from "@/components/site/download-extras";
+import { Trust } from "@/components/sections/trust";
 import { download, install, site } from "@/content/site";
 import { latest } from "@/content/releases";
 
@@ -47,14 +48,9 @@ export default function DownloadPage() {
               className="h-[56px] w-max max-w-none rounded-[14px] px-[28px] text-[18px] font-medium md:text-[20px]"
             />
           </div>
-          <p className="mt-[24px] max-w-[55ch] text-center text-[16px] leading-[20px] text-balance text-black/50 md:mt-[40px]">{download.note}</p>
-          <a href={site.dmgIntelUrl} className="mt-[12px] text-[16px] leading-[20px] text-black/50 underline underline-offset-4 hover:text-black/80">
-            {download.intel}
-          </a>
-          <Link href="/iphone" className="mt-[12px] text-[16px] leading-[20px] text-black/50 underline underline-offset-4 hover:text-black/80">
-            {download.iphone}
-          </Link>
+          <DownloadExtras />
         </section>
+        <Trust />
       </main>
       <SiteFooter />
     </>

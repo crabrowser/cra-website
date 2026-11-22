@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Hero } from "@/components/sections/hero";
 import { ArcParity } from "@/components/sections/arc-parity";
+import { Trust } from "@/components/sections/trust";
 import { Steps } from "@/components/sections/steps";
 import { Features } from "@/components/sections/features";
 import { Privacy } from "@/components/sections/privacy";
@@ -27,6 +28,7 @@ export default function Home() {
           <Hero />
           <DownloadDock />
           <ArcParity />
+          <Trust />
           <Steps />
           <Features />
           <Benchmarks />

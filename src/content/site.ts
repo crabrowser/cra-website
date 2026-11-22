@@ -88,6 +88,36 @@ export const iphone = {
   ],
 } as const;
 
+/**
+ * What the download buttons say on a device that can't install Cra (src/lib/platform.ts). A Mac,
+ * and anything the site can't tell apart, keeps the Download button. The server always renders
+ * the Mac button; these swap in once the page runs in the visitor's browser.
+ */
+export const otherDevices = {
+  /** What "Send to my Mac" shares: always the public download page, even from a preview build. */
+  shareUrl: "https://crabrowser.app/download",
+  shareTitle: "Cra for Mac",
+  shareText: "Cra, the free, open-source Arc replacement for macOS. Download it on your Mac:",
+  sendToMac: "Send Cra to my Mac",
+  orSendToMac: "Or send Cra to your Mac",
+  copyLink: "Copy the link for your Mac",
+  copied: "Link copied",
+  /** Shown in place of the label when the browser won't copy, so the address can be typed. */
+  copyFallback: "crabrowser.app/download",
+  iphoneCta: "Join the iPhone beta",
+  /** The iOS app runs on iPad too (the Xcode target's device family is iPhone and iPad). */
+  ipadCta: "Join the beta on TestFlight",
+  phoneNote: "Cra is a Mac app, for macOS 14 and later.",
+  desktopNote: "Cra is Mac-only for now: macOS 14 and later, on Apple silicon or Intel.",
+  /** The longer lines on /download. */
+  page: {
+    iphone: "Cra for iPhone is in public beta on TestFlight. Cra for Mac needs macOS 14 or later: send yourself the link and install it there.",
+    android: "Cra is a Mac app, for macOS 14 and later on Apple silicon and Intel. Send yourself the link and download it on your Mac.",
+    desktop: "Cra is Mac-only for now. It runs on macOS 14 and later, on Apple silicon and Intel Macs. Copy the link and open it on a Mac.",
+    iphoneLink: "What’s in the iPhone beta",
+  },
+} as const;
+
 /** /download, modelled on diabrowser.com/download: one headline and one button. */
 export const download = {
   titleLineOne: "Meet Cra,",
@@ -215,8 +245,53 @@ export const arc = {
   ],
   notYet: "Not in Cra: Notes, which Arc stopped making; Easels hold text, pictures and drawings instead. Of Arc Max, Tidy Tabs, Tidy Tab Titles and Tidy Downloads run on your Mac’s own Apple Intelligence; nothing goes to an AI server.",
   disclaimer: "Arc is a trademark of The Browser Company. Cra is an independent project and is not affiliated with it.",
-  linkLabel: "How importing from Arc works",
-  linkHref: "/help#import",
+  linkLabel: "How to move from Arc",
+  linkHref: "/move-from-arc",
+} as const;
+
+/**
+ * The trust section on the landing page and /download: who makes Cra and how to check it. The
+ * numbers are live (src/lib/project-stats.ts, refreshed daily) or counted from releases.ts, and
+ * each one is left out when it can't be read. `sinceLabel` takes the first release's date.
+ */
+export const trust = {
+  eyebrow: "Out in the open",
+  heading: "A browser you can check for yourself",
+  lede: "Cra’s code, issues, plans and releases are public on GitHub, so you can see what you’re installing and who’s working on it.",
+  stats: {
+    stars: "Stars on GitHub",
+    contributors: "People with code in Cra",
+    closedIssues: "Issues closed",
+    releases: (since: string) => `Releases since ${since}`,
+  },
+  facts: [
+    {
+      title: "Open source, MIT licence",
+      body: "The Mac and iPhone apps are on GitHub under the MIT licence, with every patch Cra makes to Chromium. Read the code, build it yourself, or fork it.",
+      link: { label: "Build from source", href: "/build" },
+    },
+    {
+      title: "Signed and notarized by Apple",
+      body: "Each build is signed with a Developer ID and notarized by Apple, so macOS checks it before it opens, like any other app.",
+      link: { label: "How Cra handles security", href: "/security" },
+    },
+    {
+      title: "Two update channels",
+      body: "Updates install on their own when you quit. Settings ▸ Advanced ▸ Update channel picks New, each version the day it ships, or Stable, which gets a version once it has held up on New.",
+      link: { label: "Release notes", href: "/release-notes" },
+    },
+    {
+      title: "What leaves your Mac",
+      body: "No account, no ads, nothing sold. Usage stats and crash reports are off until you turn them on, and never include the sites you visit.",
+      link: { label: "Read the privacy page", href: "/privacy" },
+    },
+    {
+      title: "Who builds it",
+      body: "Victor Kildahl, in Denmark, with fixes and features from the people who use it. Sponsors pay for it; there are no investors.",
+      link: { label: "Roadmap", href: "/roadmap" },
+    },
+  ],
+  githubLabel: "See Cra on GitHub",
 } as const;
 
 export const steps = {
@@ -428,6 +503,8 @@ export const footer = {
       links: [
         { label: "Help", href: "/help" },
         { label: "Blog", href: "/blog" },
+        { label: "Arc alternative", href: "/arc-alternative" },
+        { label: "Move from Arc", href: "/move-from-arc" },
         { label: "Build from source", href: "/build" },
         { label: "Privacy", href: "/privacy" },
         { label: "Security", href: "/security" },

@@ -230,7 +230,7 @@ export const guides: readonly Guide[] = [
 export const faq: readonly { q: string; a: string; link?: { label: string; href: string } }[] = [
   { q: "Is Cra free?", a: "Yes. Cra is free and open source under the MIT licence. It is kept going by sponsors, and sponsoring unlocks nothing: every feature is free for everyone.", link: { label: "Support Cra", href: "/support" } },
   { q: "Which Macs does it run on?", a: "macOS 14 Sonoma or later, on Apple silicon or Intel. The Download button gets the Apple silicon build; on an Intel Mac, use “Download Cra for Intel” on the download page, or the install command, which picks the right one. Updates follow the same build." },
-  { q: "Is this Arc?", a: "No, it is a one-to-one replacement for it: Arc’s sidebar, spaces, Little Arc, split view and default shortcuts, rebuilt natively, with your Arc sidebar imported in one go. Easels, Boosts and Notes are not in yet. Cra is an independent project, not affiliated with The Browser Company." },
+  { q: "Is this Arc?", a: "No, it is a one-to-one replacement for it: Arc’s sidebar, spaces, Little Arc, split view, Boosts, Easels and default shortcuts, rebuilt natively, with your Arc sidebar imported in one go. Notes, which Arc no longer makes, are not in. Cra is an independent project, not affiliated with The Browser Company." },
   { q: "What renders the pages?", a: "Chromium, Chrome’s own engine at the version Chrome ships, with Chrome’s DevTools." },
   { q: "Do Chrome extensions work?", a: "Yes. Install them from the Chrome Web Store, load an unpacked folder, or import them from another Chromium browser." },
   { q: "Do I need an account?", a: "No. Cra has no account. Everything lives on your Mac." },

@@ -5,6 +5,7 @@ import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { startDownload, thanksPath } from "@/lib/download";
+import { OtherDeviceButton, usePlatform } from "@/components/site/platform-cta";
 import { cn } from "cn";
 import type { CSSProperties } from "react";
 
@@ -23,7 +24,8 @@ type DownloadButtonProps = {
  * The black pill call to action: 50px tall, full width up to 443px, arrow on
  * the right. Used in the hero dock and the closing band. A click starts the
  * DMG download and opens the install guide; without JavaScript the link still
- * reaches the guide, which has a manual download link.
+ * reaches the guide, which has a manual download link. On a device that can't run Cra it
+ * becomes OtherDeviceButton after hydration; the server always renders the Mac pill.
  */
 export function DownloadButton({
   label = "Download Cra for free",
@@ -34,6 +36,19 @@ export function DownloadButton({
   noteStyle,
 }: DownloadButtonProps) {
   const router = useRouter();
+  const platform = usePlatform();
+  if (platform !== "mac") {
+    return (
+      <OtherDeviceButton
+        platform={platform}
+        className={className}
+        withNote={withNote}
+        noteClassName={noteClassName}
+        noteStyle={noteStyle}
+      />
+    );
+  }
+
   const button = (
     <Button
       render={

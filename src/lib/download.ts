@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { detectPlatform } from "@/lib/platform";
 
 declare global {
   interface Window {
@@ -15,10 +16,11 @@ const flag = "cra:fromDownload";
  * Starts the DMG download the way Dia does: click a temporary link to the file
  * (GitHub serves it as an attachment, so the page stays put), remember that a
  * download started, then move to the install guide. Visitors on anything but a
- * Mac go to the download page instead, which says what Cra runs on.
+ * Mac (an iPad asking for the desktop site included) go to the download page instead, which
+ * says what Cra runs on.
  */
 export function startDownload(navigate: (path: string) => void, from: string) {
-  if (!/Macintosh/.test(navigator.userAgent)) {
+  if (detectPlatform(navigator.userAgent, navigator.maxTouchPoints) !== "mac") {
     navigate("/download");
     return;
   }
