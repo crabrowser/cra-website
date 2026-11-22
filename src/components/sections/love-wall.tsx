@@ -60,7 +60,7 @@ export function LoveCard({ item }: { item: Love }) {
       href={item.url}
       target="_blank"
       rel="noopener"
-      className="group mb-[14px] flex break-inside-avoid flex-col gap-[16px] rounded-[14px] border-[0.5px] border-black/20 bg-white/60 px-[20px] py-[20px] transition-[border-color,box-shadow] duration-300 hover:border-black/40 hover:shadow-asset focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="group mb-[14px] flex flex-col gap-[16px] rounded-[14px] border-[0.5px] border-black/20 bg-white/60 px-[20px] py-[20px] transition-[border-color,box-shadow] duration-300 hover:border-black/40 hover:shadow-asset focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
       <blockquote className="text-[15px] leading-[1.55] whitespace-pre-line text-pretty break-words text-black/80 md:text-[16px]">{item.text}</blockquote>
       <div className="flex items-center gap-[12px]">
@@ -81,12 +81,46 @@ export function LoveCard({ item }: { item: Love }) {
   );
 }
 
-/** A masonry wall: one column on phones, two on tablets, three from 1024px. */
-export function LoveGrid({ items, className }: { items: readonly Love[]; className?: string }) {
+/** A card's rough height in a 350px column: about 38 characters a line, plus its byline. */
+function estimate(item: Love) {
+  const lines = item.text.split("\n").reduce((n, para) => n + Math.max(1, Math.ceil(para.length / 38)), 0);
+  return lines * 25 + 110;
+}
+
+/** Deals the cards into the shortest column, so the wall reads across and the columns end level. */
+function deal(items: readonly Love[], count: number) {
+  const cols = Array.from({ length: count }, () => ({ height: 0, items: [] as Love[] }));
+  for (const item of items) {
+    const col = cols.reduce((a, b) => (b.height < a.height ? b : a));
+    col.items.push(item);
+    col.height += estimate(item) + 14;
+  }
+  return cols.map((c) => c.items);
+}
+
+/**
+ * A masonry wall: one column on phones, two on tablets, three from 1024px. Each layout is
+ * dealt on the server and the others hidden with CSS, so it needs no script to settle.
+ * `phoneLimit` keeps a long wall short on phones, where the cards stack.
+ */
+export function LoveGrid({ items, phoneLimit, className }: { items: readonly Love[]; phoneLimit?: number; className?: string }) {
+  const layouts = [
+    { count: 1, className: "flex sm:hidden", items: items.slice(0, phoneLimit) },
+    { count: 2, className: "hidden sm:flex lg:hidden", items },
+    { count: 3, className: "hidden lg:flex", items },
+  ];
   return (
-    <div className={cn("columns-1 gap-[14px] sm:columns-2 lg:columns-3", className)}>
-      {items.map((item) => (
-        <LoveCard key={item.id} item={item} />
+    <div className={className}>
+      {layouts.map((layout) => (
+        <div key={layout.count} className={cn("items-start gap-[14px]", layout.className)}>
+          {deal(layout.items, layout.count).map((col, i) => (
+            <div key={i} className="flex min-w-0 flex-1 flex-col">
+              {col.map((item) => (
+                <LoveCard key={item.id} item={item} />
+              ))}
+            </div>
+          ))}
+        </div>
       ))}
     </div>
   );
@@ -102,7 +136,7 @@ export function LoveWall({ id = "love" }: { id?: string }) {
         <h2 className="h2-display mt-[16px] max-w-[20ch]">{section.heading}</h2>
       </div>
       <Reveal className="mx-auto mt-[32px] max-w-[1100px] md:mt-[64px]">
-        <LoveGrid items={homeLove} />
+        <LoveGrid items={homeLove} phoneLimit={6} />
         <div className="mt-[18px] flex justify-center">
           <Link
             href={lovePage.path}
