@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { evaluate, neededPerSide, normalCdf } from "./ab-stats.ts";
+import { EARLY_P, evaluate, neededPerSide, normalCdf } from "./ab-stats.ts";
 
 test("the normal CDF matches known values", () => {
   assert.ok(Math.abs(normalCdf(0) - 0.5) < 1e-6);
@@ -19,7 +19,19 @@ test("the sample size matches the textbook figure", () => {
 test("too early is never a verdict, however big the gap", () => {
   const r = evaluate({ visitors: 200, converted: 40 }, { visitors: 200, converted: 80 }, 5);
   assert.equal(r.verdict.kind, "keep-running");
-  assert.match(r.verdict.why, /5 of 14 days/);
+  assert.match(r.verdict.why, /5 of 7 days/);
+});
+
+test("the early look at day 7 calls only a clear gap", () => {
+  // 630 a side, short of the ~770 needed: 26 % against 35 % is clear (p well under 0.005)…
+  const clear = evaluate({ visitors: 630, converted: 164 }, { visitors: 630, converted: 221 }, 7);
+  assert.equal(clear.verdict.kind, "winner");
+  assert.ok(clear.p < EARLY_P);
+  // …26 % against 31 % (p about 0.04) would pass a single test at 5 %, but not the early look.
+  const close = evaluate({ visitors: 630, converted: 164 }, { visitors: 630, converted: 196 }, 7);
+  assert.ok(close.p < 0.05 && close.p > EARLY_P, `p=${close.p}`);
+  assert.equal(close.verdict.kind, "keep-running");
+  assert.match(close.verdict.why, /final look at \d+ visitors per side \(630 now\), about \d+ more days/);
 });
 
 test("a clear winner once the test has run its course", () => {

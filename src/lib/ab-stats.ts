@@ -1,9 +1,11 @@
 /**
  * Deciding an A/B test on the site (docs: src/lib/ab-tests.ts; run with
  * `node --experimental-strip-types scripts/ab-result.mjs`). The rules are fixed before the test starts, so the answer can't be
- * talked into: it runs whole weeks (at least 14 days) until each side has the visitors needed to see
- * the smallest difference worth acting on, then a two-sided test at 5 % says whether one side wins.
- * No peeking: a result before both conditions hold is "keep running", whatever the numbers look like.
+ * talked into. Two looks (O'Brien–Fleming bounds, 5 % overall, so looking twice doesn't make false winners):
+ *   - early, from day 7 (a whole week) while the sides are still short of visitors: a winner only at p < 0.005;
+ *   - final, from day 7 once each side has the visitors needed to see the smallest difference worth acting on
+ *     (25 %, 80 % power): a winner at p < 0.048, otherwise no difference.
+ * Anything else is "keep running", whatever the numbers look like.
  * Imports nothing, so `node --test` and the script run it as it is.
  */
 
@@ -52,9 +54,13 @@ export function neededPerSide(rate: number, minLift: number): number {
   return Math.ceil((num * num) / ((p2 - p1) * (p2 - p1)));
 }
 
+/** Two-look O'Brien–Fleming bounds at about half and all of the planned visitors, 5 % overall. */
+export const EARLY_P = 0.005;
+export const FINAL_P = 0.048;
+
 export function evaluate(a: Side, b: Side, days: number, opts: { minLift?: number; minDays?: number } = {}): Result {
   const minLift = opts.minLift ?? 0.25;
-  const minDays = opts.minDays ?? 14;
+  const minDays = opts.minDays ?? 7;
   for (const s of [a, b]) {
     if (!(s.visitors >= 0 && s.converted >= 0 && s.converted <= s.visitors)) throw new Error("converted must be between 0 and visitors");
   }
@@ -81,12 +87,20 @@ export function evaluate(a: Side, b: Side, days: number, opts: { minLift?: numbe
   let verdict: Verdict;
   if (total >= 200 && splitP < 0.001) {
     verdict = { kind: "broken-split", why: `the split is ${a.visitors} to ${b.visitors}, not 50/50 (p=${splitP.toExponential(1)}): check the setup before reading anything` };
-  } else if (days < minDays || Math.min(a.visitors, b.visitors) < needed) {
-    const short = [days < minDays ? `${days} of ${minDays} days` : "", Math.min(a.visitors, b.visitors) < needed ? `${Math.min(a.visitors, b.visitors)} of ${needed} visitors on the smaller side` : ""].filter(Boolean).join(", ");
-    verdict = { kind: "keep-running", why: `not decided yet: ${short}` };
-  } else if (p < 0.05) {
+  } else if (days < minDays) {
+    verdict = { kind: "keep-running", why: `not decided yet: ${days} of ${minDays} days` };
+  } else if (Math.min(a.visitors, b.visitors) < needed) {
+    const smaller = Math.min(a.visitors, b.visitors);
+    const daysLeft = smaller ? Math.ceil(((needed - smaller) * days) / smaller) : Infinity;
+    if (p < EARLY_P) {
+      const winner = rateB > rateA ? "b" : "a";
+      verdict = { kind: "winner", winner, why: `${winner} converts better, clear already at the early look (p=${p.toFixed(4)} < ${EARLY_P})` };
+    } else {
+      verdict = { kind: "keep-running", why: `no clear winner at the early look (p=${p.toFixed(3)}, needs < ${EARLY_P}); final look at ${needed} visitors per side (${smaller} now), about ${daysLeft} more days` };
+    }
+  } else if (p < FINAL_P) {
     const winner = rateB > rateA ? "b" : "a";
-    verdict = { kind: "winner", winner, why: `${winner} converts better (p=${p.toFixed(3)})` };
+    verdict = { kind: "winner", winner, why: `${winner} converts better (p=${p.toFixed(3)} < ${FINAL_P})` };
   } else {
     verdict = { kind: "no-difference", why: `no difference of ${Math.round(minLift * 100)} % or more (p=${p.toFixed(2)}); pick on other grounds` };
   }

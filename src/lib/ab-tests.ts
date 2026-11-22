@@ -14,8 +14,9 @@
  * (field, value) across all events, so two tests sharing a field would merge.
  *
  * Reading a result: only with `node --experimental-strip-types scripts/ab-result.mjs <test> …`, whose
- * rules are fixed in advance (lib/ab-stats.ts): at least 14 days, enough visitors per side to see a
- * 25 % difference, p < 0.05, and a 50/50 split check. Its four numbers come from Phantom's "Cra" site
+ * rules are fixed in advance (lib/ab-stats.ts): a look from day 7 that calls only a clear winner
+ * (p < 0.005), a final look once each side has the visitors to see a 25 % difference (p < 0.048), and a
+ * 50/50 split check. Its four numbers come from Phantom's "Cra" site
  * with the range from the test's `start` and OS = macOS (only Macs download): in the event properties
  * card, `viewProp` a/b = visitors per side, `downloadProp` a/b = those who then downloaded.
  *
@@ -36,7 +37,7 @@ export type AbTestSpec = {
   viewEvent: string;
   viewProp: string;
   downloadProp: string;
-  /** When the test went live, for ab-result.mjs: its 14 days count from here. */
+  /** When the test went live, for ab-result.mjs: its days count from here. */
   start: string;
   a: string;
   b: string;
