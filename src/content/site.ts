@@ -249,51 +249,6 @@ export const arc = {
   linkHref: "/move-from-arc",
 } as const;
 
-/**
- * The trust section on the landing page and /download: who makes Cra and how to check it. The
- * numbers are live (src/lib/project-stats.ts, refreshed daily) or counted from releases.ts, and
- * each one is left out when it can't be read. `sinceLabel` takes the first release's date.
- */
-export const trust = {
-  eyebrow: "Out in the open",
-  heading: "A browser you can check for yourself",
-  lede: "Cra’s code, issues, plans and releases are public on GitHub, so you can see what you’re installing and who’s working on it.",
-  stats: {
-    stars: "Stars on GitHub",
-    contributors: "People with code in Cra",
-    closedIssues: "Issues closed",
-    releases: (since: string) => `Releases since ${since}`,
-  },
-  facts: [
-    {
-      title: "Open source, MIT licence",
-      body: "The Mac and iPhone apps are on GitHub under the MIT licence, with every patch Cra makes to Chromium. Read the code, build it yourself, or fork it.",
-      link: { label: "Build from source", href: "/build" },
-    },
-    {
-      title: "Signed and notarized by Apple",
-      body: "Each build is signed with a Developer ID and notarized by Apple, so macOS checks it before it opens, like any other app.",
-      link: { label: "How Cra handles security", href: "/security" },
-    },
-    {
-      title: "Two update channels",
-      body: "Updates install on their own when you quit. Settings ▸ Advanced ▸ Update channel picks New, each version the day it ships, or Stable, which gets a version once it has held up on New.",
-      link: { label: "Release notes", href: "/release-notes" },
-    },
-    {
-      title: "What leaves your Mac",
-      body: "No account, no ads, nothing sold. To count its users, Cra sends a random ID once a day with its version and chip. Usage stats and crash reports are off until you turn them on, and nothing ever includes the sites you visit.",
-      link: { label: "Read the privacy page", href: "/privacy" },
-    },
-    {
-      title: "Who builds it",
-      body: "Victor Kildahl, in Denmark, with fixes and features from the people who use it. Sponsors pay for it; there are no investors.",
-      link: { label: "Roadmap", href: "/roadmap" },
-    },
-  ],
-  githubLabel: "See Cra on GitHub",
-} as const;
-
 export const steps = {
   heading: "Cra keeps your tabs in their place",
   items: [

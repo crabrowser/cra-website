@@ -5,7 +5,6 @@ import { breadcrumbLd, howToLd, pageMetadata, softwareLd } from "@/lib/seo";
 import { AppIcon } from "@/components/site/logo";
 import { DownloadButton } from "@/components/site/download-button";
 import { DownloadExtras } from "@/components/site/download-extras";
-import { Trust } from "@/components/sections/trust";
 import { download, install, site } from "@/content/site";
 import { latest } from "@/content/releases";
 
@@ -50,7 +49,6 @@ export default function DownloadPage() {
           </div>
           <DownloadExtras />
         </section>
-        <Trust />
       </main>
       <SiteFooter />
     </>
