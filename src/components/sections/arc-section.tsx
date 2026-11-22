@@ -1,38 +1,34 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
-import { arcVariantScript, assignArcVariant, markArcSectionSeen, type ArcVariant } from "@/lib/arc-variant";
+import { arcVariantScript, assignArcVariant, type ArcVariant } from "@/lib/arc-variant";
 
 /*
- * The Arc section A/B test (home page, id="arc").
+ * The Arc section A/B test (home page, id="arc"): does "Coming from Arc" help, or would the page do
+ * better without it? (Victor, 22 Nov 2026.)
  *
- *   a: "Coming from Arc", the Arc → Cra table with key caps (arc-parity.tsx, copy `arc` in site.ts)
- *   b: "Everything Arc does", the checklist (arc-checklist.tsx, copy in content/arc-checklist.ts)
+ *   a: the section is there (arc-parity.tsx, copy `arc` in site.ts)
+ *   b: the section is left out
  *
  * Who sees which: on a visitor's first load an inline script flips a coin and keeps the result in
- * localStorage under "cra-arc-section" (no cookie), before the page paints. Both variants are in
- * the HTML and CSS shows the one on the wrapper's data-arc-variant, so nothing jumps; without
- * JavaScript A shows. `?arc=a` or `?arc=b` forces one (and keeps it) for review.
+ * localStorage under "cra-arc-section" (no cookie), before the page paints, so nothing jumps; without
+ * JavaScript the section shows. `?arc=a` or `?arc=b` forces one (and keeps it) for review.
  *
  * What Phantom gets:
- *   - "arc_section_seen" { variant } once per page view, when the section scrolls into view;
- *   - "download_dmg" { from, arcVariant } on every download click (button and guide), with
- *     arcVariant only once the visitor has had the section in view (kept as "cra-arc-section-seen"
- *     in localStorage; lib/arc-variant.ts withArcVariant). A download from the hero before
- *     scrolling carries none, since the section can't have swayed it.
+ *   - "arc_test_view" { variant } once per home page view, for everyone assigned (a and b alike);
+ *   - "download_dmg" { from, arcVariant } on every download click (button and guide), with arcVariant
+ *     for any visitor the home page assigned one (lib/arc-variant.ts withArcVariant).
  *
- * Reading the result: in Phantom, open the site's Events. "arc_section_seen" broken down by
- * `variant` gives the exposures, "download_dmg" broken down by `arcVariant` the downloads.
- * Conversion per variant = downloads(variant) / seen(variant). Downloads are only counted on Macs
- * (other devices go to /download), which is the same for both sides, so the ratio still compares.
- * Wait for a few hundred downloads per side before calling it; a gap of a point or two on less is noise.
+ * Reading the result: in Phantom, open the site's Events. "arc_test_view" broken down by `variant`
+ * gives the visitors on each side, "download_dmg" by `arcVariant` the downloads. Conversion per side =
+ * downloaders(variant) / visitors(variant). Downloads only happen on Macs (other devices go to
+ * /download), the same for both sides, so the ratio still compares. At about 180 Mac visitors a day,
+ * a 25 % difference shows in roughly 9 days; wait for a few hundred downloads per side before calling it.
  *
- * Ending the test: keep the winner as the plain section in src/app/page.tsx (<ArcParity /> or
- * <ArcChecklist />, given back id="arc"), delete the loser's component and copy, this file,
- * lib/arc-variant.ts and its test, take withArcVariant out of lib/download.ts and
+ * Ending the test: keep the winner in src/app/page.tsx (<ArcParity /> given back id="arc", or nothing),
+ * delete this file, lib/arc-variant.ts and its test, take withArcVariant out of lib/download.ts and
  * components/site/download-notice.tsx, and drop the A/B sentence from the privacy page. The
- * "cra-arc-section" and "cra-arc-section-seen" keys left in visitors' browsers are harmless and
- * no longer read.
+ * "cra-arc-section" key left in visitors' browsers is harmless and no longer read.
  */
 
 const wrapperId = "arc";
@@ -58,7 +54,7 @@ function track(name: string, data: Record<string, string>) {
   send();
 }
 
-export function ArcSection({ a, b }: { a: ReactNode; b: ReactNode }) {
+export function ArcSection({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
   // After a client-side navigation the inline script hasn't run: pick before the paint instead.
@@ -67,30 +63,16 @@ export function ArcSection({ a, b }: { a: ReactNode; b: ReactNode }) {
     if (el && !el.dataset.arcVariant) el.dataset.arcVariant = assignArcVariant();
   }, []);
 
-  // One "seen" per page view, once the section's top is well inside the window.
+  // One view per home page load, on either side.
   useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        observer.disconnect();
-        const variant = el.dataset.arcVariant as ArcVariant | undefined;
-        if (!variant) return;
-        markArcSectionSeen();
-        track("arc_section_seen", { variant });
-      },
-      { rootMargin: "0px 0px -30% 0px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const variant = ref.current?.dataset.arcVariant as ArcVariant | undefined;
+    if (variant) track("arc_test_view", { variant });
   }, []);
 
   return (
     <div id={wrapperId} ref={ref} className="group/arc" suppressHydrationWarning>
       <InlineScript html={arcVariantScript(wrapperId)} />
-      <div className="group-data-[arc-variant=b]/arc:hidden">{a}</div>
-      <div className="hidden group-data-[arc-variant=b]/arc:block">{b}</div>
+      <div className="group-data-[arc-variant=b]/arc:hidden">{children}</div>
     </div>
   );
 }

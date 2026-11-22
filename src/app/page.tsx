@@ -2,7 +2,6 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Hero } from "@/components/sections/hero";
 import { ArcParity } from "@/components/sections/arc-parity";
-import { ArcChecklist } from "@/components/sections/arc-checklist";
 import { ArcSection } from "@/components/sections/arc-section";
 import { LoveWall } from "@/components/sections/love-wall";
 import { Steps } from "@/components/sections/steps";
@@ -30,7 +29,9 @@ export default function Home() {
           <Hero />
           <DownloadDock />
           {/* An A/B test of the Arc section: see arc-section.tsx. */}
-          <ArcSection a={<ArcParity />} b={<ArcChecklist />} />
+          <ArcSection>
+            <ArcParity />
+          </ArcSection>
           <LoveWall />
           <Steps />
           <Features />

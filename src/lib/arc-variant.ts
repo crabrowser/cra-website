@@ -1,7 +1,7 @@
 /**
- * The home page's Arc section A/B test: "a" is the Arc → Cra table with key caps, "b" the
- * "Everything Arc does" checklist. See src/components/sections/arc-section.tsx for how the
- * result is read in Phantom and how the test ends.
+ * The home page's Arc section A/B test (Victor, 22 Nov 2026: whether the section should be there at all):
+ * "a" shows "Coming from Arc", the Arc → Cra table; "b" leaves it out. See
+ * src/components/sections/arc-section.tsx for how the result is read in Phantom and how the test ends.
  *
  * This file imports nothing, so `node --test` runs it as it is and `pickArcVariant` can be
  * written into the page's inline script by its source text.
@@ -11,12 +11,6 @@ export type ArcVariant = "a" | "b";
 
 /** Where a visitor's variant is kept, in localStorage. No cookie: the site sets none. */
 export const arcVariantKey = "cra-arc-section";
-
-/** Set once the visitor has had the section in view, so only their downloads carry a variant. */
-export const arcSeenKey = "cra-arc-section-seen";
-
-/** The section was seen in this page load; stands in for arcSeenKey when storage is blocked. */
-let seenHere = false;
 
 /**
  * The variant to show: `?arc=a` or `?arc=b` wins (for review), then a stored "a" or "b", then a
@@ -58,31 +52,17 @@ export function assignArcVariant(): ArcVariant {
   return variant;
 }
 
-/** Remembers that the visitor has seen the section (called with the "seen" event). */
-export function markArcSectionSeen() {
-  seenHere = true;
-  try {
-    localStorage.setItem(arcSeenKey, "1");
-  } catch {
-    // Storage blocked: seenHere covers this page load.
-  }
-}
-
 /**
- * The variant of a visitor who has seen the section: the stored one, or the one on the page when
- * storage is blocked. Undefined for anyone who never had it in view, such as a download from the
- * hero before scrolling, so downloads(variant) / seen(variant) is a real conversion rate.
+ * The visitor's variant: the stored one, or the one on the page when storage is blocked. Undefined
+ * before the home page has assigned one (a visitor who came straight to /download).
  */
 export function currentArcVariant(): ArcVariant | undefined {
   let stored: string | null = null;
-  let seen = seenHere;
   try {
     stored = localStorage.getItem(arcVariantKey);
-    seen ||= localStorage.getItem(arcSeenKey) === "1";
   } catch {
     // Storage blocked: fall back to the page.
   }
-  if (!seen) return undefined;
   if (stored === "a" || stored === "b") return stored;
   const shown = typeof document === "undefined" ? null : document.querySelector("[data-arc-variant]")?.getAttribute("data-arc-variant");
   return shown === "a" || shown === "b" ? shown : undefined;

@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import vm from "node:vm";
 import { arcVariantKey, arcVariantScript, pickArcVariant } from "./arc-variant.ts";
-import { arcChecklist } from "../content/arc-checklist.ts";
 
 test("?arc= forces the variant over a stored one and the coin", () => {
   assert.equal(pickArcVariant("?arc=b", "a", 0.1), "b");
@@ -81,18 +80,4 @@ test("the inline script marks the wrapper and keeps the choice", () => {
   // Storage blocked: still a variant.
   const blocked = runScript("", null);
   assert.ok(blocked === "a" || blocked === "b");
-});
-
-test("the checklist has no empty items and no repeats", () => {
-  assert.ok(arcChecklist.heading.trim() && arcChecklist.lede.trim());
-  assert.ok(arcChecklist.items.length >= 8);
-  for (const item of [...arcChecklist.items, ...arcChecklist.missing]) {
-    assert.ok(item.title.trim().length > 0, "an item without a title");
-    assert.ok(item.line.trim().length > 0, `${item.title}: no line`);
-    // No numbers-as-trust and no key caps: plain words only.
-    assert.doesNotMatch(item.line, /[⌘⌥⇧⌃]/, `${item.title}: a shortcut in the line`);
-  }
-  const titles = arcChecklist.items.map((i) => i.title);
-  assert.equal(new Set(titles).size, titles.length, "duplicate item");
-  assert.match(arcChecklist.importLink.href, /^\/move-from-arc$/);
 });

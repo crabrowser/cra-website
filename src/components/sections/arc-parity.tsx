@@ -5,8 +5,8 @@ import { Kbd } from "@/components/site/kbd";
 import { arc } from "@/content/site";
 
 /**
- * Variant A of the home page's Arc section (see arc-section.tsx): Arc's feature names beside
- * Cra's, in one hairline card, with the honest small print under it. The wrapper carries id="arc".
+ * Arc's feature names beside Cra's, in one hairline card, with the honest small print under it. On the home
+ * page it sits in ArcSection's A/B test (shown or left out; arc-section.tsx), whose wrapper carries id="arc".
  */
 export function ArcParity() {
   return (
