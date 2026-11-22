@@ -53,8 +53,10 @@ function Avatar({ item }: { item: Love }) {
 
 /** One quote: the words first, then who said it, where and when. The card opens the original. */
 export function LoveCard({ item }: { item: Love }) {
-  // X and GitHub people go by their handle; everyone else by where they said it.
-  const byline = item.handle && (item.source === "x" || item.source === "github") ? `@${item.handle}` : (item.where ?? loveSources[item.source]);
+  // X people go by their handle, GitHub people too unless it is already their name;
+  // everyone else by where they said it.
+  const showHandle = item.handle && (item.source === "x" || (item.source === "github" && item.handle !== item.name));
+  const byline = showHandle ? `@${item.handle}` : (item.where ?? loveSources[item.source]);
   return (
     <a
       href={item.url}
