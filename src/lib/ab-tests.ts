@@ -1,0 +1,136 @@
+/**
+ * The site's A/B tests. Each one splits home page visitors 50/50 on its own coin, so several can run
+ * at once without disturbing each other (they must change different parts of the page).
+ *
+ * Who sees which: on a visitor's first home page load an inline script (<AbTest>, components/site/ab-test.tsx)
+ * flips the test's coin before the page paints, so nothing jumps, and keeps the result in localStorage
+ * under the test's `key` (no cookie). Without JavaScript, side a shows. `?<param>=a` or `?<param>=b`
+ * forces a side (and keeps it) for review.
+ *
+ * What Phantom gets, per test:
+ *   - `viewEvent` { [viewProp]: "a" | "b" } once per home page load;
+ *   - "download_dmg" { from, [downloadProp]: "a" | "b", …one per test } on every download click.
+ * Field names must differ between tests: Phantom's event properties card counts distinct visitors per
+ * (field, value) across all events, so two tests sharing a field would merge.
+ *
+ * Reading a result: only with `node --experimental-strip-types scripts/ab-result.mjs <test> …`, whose
+ * rules are fixed in advance (lib/ab-stats.ts): at least 14 days, enough visitors per side to see a
+ * 25 % difference, p < 0.05, and a 50/50 split check. Its four numbers come from Phantom's "Cra" site
+ * with the range from the test's `start` and OS = macOS (only Macs download): in the event properties
+ * card, `viewProp` a/b = visitors per side, `downloadProp` a/b = those who then downloaded.
+ *
+ * Ending a test: keep the winner in the page (drop the <AbTest> around it), delete its entry here and
+ * its sentence on the privacy page. The key left in visitors' browsers is harmless and no longer read.
+ *
+ * Imports nothing, so `node --test` and the script run it as it is, and `pickVariant` can be written
+ * into the inline script by its source text.
+ */
+
+export type Variant = "a" | "b";
+
+export type AbTestSpec = {
+  /** Query parameter that forces a side. */
+  param: string;
+  /** localStorage key holding the visitor's side. */
+  key: string;
+  viewEvent: string;
+  viewProp: string;
+  downloadProp: string;
+  /** When the test went live, for ab-result.mjs: its 14 days count from here. */
+  start: string;
+  a: string;
+  b: string;
+};
+
+export const abTests = {
+  /** Victor, 22 Nov 2026: does "Coming from Arc" help, or would the page do better without it? */
+  arc: {
+    param: "arc",
+    key: "cra-arc-section",
+    viewEvent: "arc_test_view",
+    viewProp: "variant",
+    downloadProp: "arcVariant",
+    start: "2026-11-22T19:45+01:00",
+    a: "Arc section shown",
+    b: "Arc section left out",
+  },
+  /** Victor, 22 Nov 2026: today's headline against one that says what Cra is. */
+  headline: {
+    param: "headline",
+    key: "cra-ab-headline",
+    viewEvent: "headline_test_view",
+    viewProp: "headline",
+    downloadProp: "headlineVariant",
+    start: "2026-11-22T21:00+01:00",
+    a: "More than tabs. A calmer way to browse.",
+    b: "The Arc replacement. Free and open source.",
+  },
+} as const satisfies Record<string, AbTestSpec>;
+
+export type AbTestName = keyof typeof abTests;
+
+/**
+ * The side to show: `?<param>=a|b` wins (for review), then a stored "a" or "b", then a coin flip on
+ * `random` (0 ≤ random < 1). Self-contained on purpose: its source runs in the inline script.
+ */
+export function pickVariant(param: string, search: string, stored: string | null, random: number): Variant {
+  const forced = new RegExp("[?&]" + param + "=([ab])(?:&|#|$)").exec(search);
+  if (forced) return forced[1] === "b" ? "b" : "a";
+  if (stored === "a" || stored === "b") return stored;
+  return random < 0.5 ? "a" : "b";
+}
+
+/**
+ * The inline script that picks the side before the first paint and puts it on the wrapper as `data-ab`,
+ * which the CSS uses to show one side. A blocked storage still gets a side, just a fresh one each visit.
+ */
+export function variantScript(name: AbTestName, wrapperId: string) {
+  const { param, key } = abTests[name];
+  return `(function(){try{var el=document.getElementById(${JSON.stringify(wrapperId)});if(!el)return;var k=${JSON.stringify(key)},s=null;try{s=localStorage.getItem(k)}catch(e){}var v=(${pickVariant.toString()})(${JSON.stringify(param)},location.search,s,Math.random());el.setAttribute("data-ab",v);if(v!==s)try{localStorage.setItem(k,v)}catch(e){}}catch(e){}})()`;
+}
+
+/** The same choice from the browser, for a client-side navigation, where the inline script doesn't run. */
+export function assignVariant(name: AbTestName): Variant {
+  const { param, key } = abTests[name];
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(key);
+  } catch {
+    // Storage blocked: a fresh draw, not kept.
+  }
+  const variant = pickVariant(param, window.location.search, stored, Math.random());
+  if (variant !== stored) {
+    try {
+      localStorage.setItem(key, variant);
+    } catch {
+      // Storage blocked.
+    }
+  }
+  return variant;
+}
+
+/**
+ * The visitor's side: the stored one, or the one on the page when storage is blocked. Undefined before
+ * the home page has assigned one (a visitor who came straight to /download).
+ */
+export function currentVariant(name: AbTestName): Variant | undefined {
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(abTests[name].key);
+  } catch {
+    // Storage blocked: fall back to the page.
+  }
+  if (stored === "a" || stored === "b") return stored;
+  const shown = typeof document === "undefined" ? null : document.querySelector(`[data-ab-test="${name}"]`)?.getAttribute("data-ab");
+  return shown === "a" || shown === "b" ? shown : undefined;
+}
+
+/** An event's data with each test's side added where the visitor has one, for the download events. */
+export function withVariants(data: Record<string, string>): Record<string, string> {
+  const out = { ...data };
+  for (const name of Object.keys(abTests) as AbTestName[]) {
+    const v = currentVariant(name);
+    if (v) out[abTests[name].downloadProp] = v;
+  }
+  return out;
+}

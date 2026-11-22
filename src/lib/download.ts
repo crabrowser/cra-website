@@ -1,6 +1,6 @@
 import { site } from "@/content/site";
 import { detectPlatform } from "@/lib/platform";
-import { withArcVariant } from "@/lib/arc-variant";
+import { withVariants } from "@/lib/ab-tests";
 
 declare global {
   interface Window {
@@ -25,7 +25,7 @@ export function startDownload(navigate: (path: string) => void, from: string) {
     navigate("/download");
     return;
   }
-  window.phantomAnalytics?.track("download_dmg", withArcVariant({ from }));
+  window.phantomAnalytics?.track("download_dmg", withVariants({ from }));
   const link = document.createElement("a");
   link.href = site.dmgUrl;
   link.download = "Cra.dmg";

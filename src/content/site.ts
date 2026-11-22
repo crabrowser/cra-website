@@ -202,6 +202,8 @@ export const thanks = {
 
 export const hero = {
   headline: "More than tabs. A calmer way to browse.",
+  /** Side b of the headline A/B test (lib/ab-tests.ts). */
+  headlineB: "The Arc replacement. Free and open source.",
   cta: "Download Cra for free",
   /** The page open in the hero window: the post Cra started from, quoted with its source, and Cra's answer. */
   story: {

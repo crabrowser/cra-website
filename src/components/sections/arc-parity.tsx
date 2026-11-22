@@ -6,7 +6,7 @@ import { arc } from "@/content/site";
 
 /**
  * Arc's feature names beside Cra's, in one hairline card, with the honest small print under it. On the home
- * page it sits in ArcSection's A/B test (shown or left out; arc-section.tsx), whose wrapper carries id="arc".
+ * page it sits in the "arc" A/B test (shown or left out; lib/ab-tests.ts), whose wrapper carries id="arc".
  */
 export function ArcParity() {
   return (

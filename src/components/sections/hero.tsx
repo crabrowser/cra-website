@@ -1,6 +1,7 @@
 import { HeroWindow } from "@/components/mockups/hero-window";
 import { HeroCanvas } from "./hero-canvas";
 import { hero } from "@/content/site";
+import { AbTest } from "@/components/site/ab-test";
 
 /**
  * Full-bleed hero in the brand colour. Layered like the reference: a live
@@ -20,7 +21,8 @@ export function Hero() {
       <HeroCanvas className="pointer-events-none absolute inset-0 h-full w-full" />
 
       <h1 className="relative max-w-[22ch] text-center font-sans text-[28px] leading-[1.1] font-medium tracking-[-0.035em] text-balance lg:absolute lg:inset-x-0 lg:top-[max(96px,7.8vw)] lg:max-w-none md:text-[max(28px,2.7vw)]">
-        {hero.headline}
+        {/* A/B test of the headline (lib/ab-tests.ts). */}
+        <AbTest test="headline" as="span" a={hero.headline} b={hero.headlineB} />
       </h1>
 
       <div className="relative mt-[36px] w-full max-w-[568px] md:mt-[48px] md:max-w-[680px] lg:absolute lg:left-1/2 lg:mt-0 lg:top-[max(150px,14vw)] lg:w-[77.4vw] lg:max-w-none lg:-translate-x-1/2">

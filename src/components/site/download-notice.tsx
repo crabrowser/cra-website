@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { site, thanks } from "@/content/site";
 import { downloadState } from "@/lib/download";
-import { withArcVariant } from "@/lib/arc-variant";
+import { withVariants } from "@/lib/ab-tests";
 
 const subscribe = () => () => {};
 
@@ -16,7 +16,7 @@ export function DownloadNotice() {
   const state = useSyncExternalStore(subscribe, downloadState, () => null);
 
   const link = (label: string) => (
-    <a href={site.dmgUrl} onClick={() => window.phantomAnalytics?.track("download_dmg", withArcVariant({ from: "guide" }))} className="text-black transition-opacity hover:opacity-60">
+    <a href={site.dmgUrl} onClick={() => window.phantomAnalytics?.track("download_dmg", withVariants({ from: "guide" }))} className="text-black transition-opacity hover:opacity-60">
       {label}
     </a>
   );

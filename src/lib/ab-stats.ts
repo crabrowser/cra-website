@@ -1,5 +1,5 @@
 /**
- * Deciding an A/B test on the site (docs: src/components/sections/arc-section.tsx; run with
+ * Deciding an A/B test on the site (docs: src/lib/ab-tests.ts; run with
  * `node --experimental-strip-types scripts/ab-result.mjs`). The rules are fixed before the test starts, so the answer can't be
  * talked into: it runs whole weeks (at least 14 days) until each side has the visitors needed to see
  * the smallest difference worth acting on, then a two-sided test at 5 % says whether one side wins.
