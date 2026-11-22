@@ -1378,6 +1378,30 @@ const entries: readonly Entry[] = [
     category: "tabs",
     src: "/releases/0.1.53/split-add-open-tab.mp4",
   },
+  {
+    id: "glass-sidebar",
+    title: "A glass sidebar",
+    line: "Any theme can turn to glass over the desktop.",
+    body: "Translucent sidebar turns every theme, presets included, to glass over the desktop and the page, darker on a dark theme and paler on a light one.",
+    category: "look",
+    src: "/releases/0.1.54/glass-sidebar.mp4",
+  },
+  {
+    id: "library-rail",
+    title: "Arc’s Library rail",
+    line: "Tiles with two-colour icons that play when picked.",
+    body: "The Library rail’s tiles take Arc’s washes, labels and press, and each icon plays once in the space’s colours when its page opens.",
+    category: "tools",
+    src: "/releases/0.1.54/library-rail.mp4",
+  },
+  {
+    id: "easel-resize-undo",
+    title: "Undo and resize on Easels",
+    line: "⌘Z undoes canvas edits; shapes and text boxes resize.",
+    body: "On an Easel ⌘Z undoes the last edit, shapes resize from any edge and text boxes from their corners, as in Arc.",
+    category: "tools",
+    src: "/releases/0.1.54/easel-resize-undo.mp4",
+  },
 ];
 
 const media = new Map(

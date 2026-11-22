@@ -69,6 +69,122 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.54",
+    date: "2026-11-22",
+    title: "A glass sidebar",
+    lede: "Any theme can turn to glass over the desktop, space gradients run the way Arc’s do, and Easels undo and resize. Four pull requests from three people and reports from fourteen are in this one.",
+    summary:
+      "0.1.54 adds Translucent sidebar, which turns any theme, presets included, to glass over the desktop and the page, and edge-to-edge pages can keep their rounded corners. A space’s gradient runs from the window’s top left at 45° and blends as Arc’s does, an Auto space keeps its colour while macOS is dark, and the Library rail’s tiles look and play as Arc’s. Space swipes land as quickly as Arc’s and settle from where your fingers left. On an Easel ⌘Z undoes canvas edits, and shapes and text boxes resize. A web tab’s menu has Cast…, a page that asks to cast opens Arc’s Cast dialog, and the icon you pick goes on Cra.app in Finder too. Tabs no longer come back twice after a relaunch, Little Windows opened from Slack close back to Slack, and two crashes from your reports are gone. Thank you, Devi Prasad Tripathy, Dhiren Sacher and Peter Nielsen, for the pull requests; and whyady, Phil Bayer, 98719pear, John Lago, Falchion, neolytic, EzraNz, Sayor Debbarma, Rafael Polanco, franvz9, Elia Orsini, Brady Sewall, Smartfridge457 and Dhiren Sacher for the reports.",
+    highlights: [
+      {
+        title: "A glass sidebar",
+        body: "Settings ▸ General ▸ Sidebar ▸ Translucent sidebar turns any theme, presets included, to glass: the desktop shows through the sidebar and the window around the page, darker on a dark theme and paler on a light one, and the floating sidebar lets the page show through. It stays glass while the window is in the background, and Reduce transparency turns it flat. It isn’t in Arc and is off until you turn it on. Thank you, whyady, for the idea (#366).",
+        media: {
+          src: "/releases/0.1.54/glass-sidebar.mp4",
+          poster: "/releases/0.1.54/glass-sidebar.jpg",
+          alt: "Settings ▸ General ▸ Translucent sidebar is switched on and the sidebar turns to glass over the desert wallpaper; Settings closes, and switching to the dark Personal space shows the darker glass",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Rounded corners edge to edge",
+        body: "With pages edge to edge, Settings ▸ General ▸ Pages ▸ Rounded corners keeps the page’s round corners, at the window’s own radius, with no margin or shadow. Thank you, Phil Bayer, for the idea (#582).",
+      },
+      {
+        title: "Gradients like Arc’s",
+        body: "A space’s gradient runs from the window’s top left at 45° and blends its colours the way Arc does, where Cra’s ran top to bottom. It follows the window as it resizes and while you page between spaces. A window with no tab follows Arc’s appearance too, faint on Dark over a light theme instead of white. Thank you, 98719pear, for #669.",
+      },
+      {
+        title: "Auto keeps its colour in the dark",
+        body: "An Auto space keeps its colour while macOS is dark, as Arc on Automatic does: a pastel stays a muted pastel with dark text instead of turning near-black. Spaces saved before change without being edited. Thank you, John Lago, for #677.",
+      },
+      {
+        title: "Arc’s Library rail",
+        body: "The Library rail’s tiles take Arc’s washes, labels and press, and their icons have two colours from the space’s theme and play once when their page is picked. Thank you, Devi Prasad Tripathy, for the pull request (#668).",
+        media: {
+          src: "/releases/0.1.54/library-rail.mp4",
+          poster: "/releases/0.1.54/library-rail.jpg",
+          alt: "In the Library, the pointer picks Media, Easels, Spaces, Boosts and Archived Tabs in the rail; each tile’s two-colour icon plays once as its page opens",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Space swipes like Arc’s",
+        body: "A swipe between spaces settles with Arc’s quicker spring, from wherever your fingers left the sidebar, without a jolt, and the window’s tint moves with it. Thank you, Falchion, for #613.",
+      },
+      {
+        title: "Undo and resize on Easels",
+        body: "On an Easel ⌘Z undoes canvas edits and ⇧⌘Z redoes them, where it used to reopen a closed tab. Shapes resize from any edge and text boxes from their corners, as in Arc 1.174, and a text box keeps the width you drag it to. Thank you, Dhiren Sacher, for #680 and the pull request (#681).",
+        media: {
+          src: "/releases/0.1.54/easel-resize-undo.mp4",
+          poster: "/releases/0.1.54/easel-resize-undo.jpg",
+          alt: "On an Easel a rectangle is drawn, dragged larger by its corner, then ⌘Z puts it back to its first size and a second ⌘Z removes it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Cast from a tab",
+        body: "A web tab’s right-click menu has Cast…, which shows the tab and opens the Cast dialog for it. Arc’s tab menu has no Cast row; this one was asked for on X. A page that asks to cast now opens Arc’s Cast dialog at the page’s top edge, not Chrome’s media controls.",
+        media: {
+          src: "/releases/0.1.54/tab-cast.mp4",
+          poster: "/releases/0.1.54/tab-cast.jpg",
+          alt: "Right-clicking a tab in the sidebar and choosing Cast… opens the Cast tab dialog on the page’s top edge, looking for devices",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Your app icon in Finder",
+        body: "The app icon you pick in Settings now goes on Cra.app too, so Finder, /Applications and Spotlight show it, as Arc does, and it comes back after an update. Picking Segments takes it off. Asked for on X.",
+      },
+      {
+        title: "Also new",
+        items: [
+          "A double click on the toolbar’s empty part zooms the window, or does what macOS is set to do on a title bar, as in Arc (#685, neolytic).",
+          "⌘L on a local page that shows the developer bar edits it in place, its suggestions dropping across the page, as in Arc (#663, EzraNz).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Tabs a space had open come back once after a relaunch, not twice in the background (#683, Sayor Debbarma).",
+          "A Little Window opened from Slack closes back to Slack, from its close button too and after a second link, not to the browser window (#659, Rafael Polanco).",
+          "A Peek closes back into its link when the page has redrawn the link while the Peek was open (#682, franvz9).",
+          "A mail link from a window a page opened goes to Mail, and the empty window closes, as in Chrome (#684, Elia Orsini).",
+          "An incognito window lists, pins and runs only the extensions its profile allows in incognito (#620, Brady Sewall, Falchion).",
+          "Each tab imported from Arc keeps its own icon, not the one its site’s other tabs share (#673, Smartfridge457; pull request #678, Devi Prasad Tripathy).",
+          "Pop-up menus on a page open on their control after the window is dragged to another display (pull request #672, Peter Nielsen).",
+          "Cra no longer leaves a “part of Cra stopped unexpectedly” message after an update, and no longer quits when a text field in a popover loses focus: the two most reported crashes since 0.1.52.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Translucent sidebar (#366, whyady) and rounded corners edge to edge (#582, Phil Bayer)",
+        "Easel undo and resize (#680, PR #681, Dhiren Sacher)",
+        "Tab menu ▸ Cast…, app icon on Cra.app",
+        "Toolbar double click zooms (#685, neolytic)",
+      ],
+      changed: [
+        "Arc’s 45° gradients and empty card (#669, 98719pear), Auto in the dark (#677, John Lago)",
+        "Arc’s Library rail (PR #668, Devi Prasad Tripathy)",
+        "Space swipes with Arc’s spring (#613, Falchion)",
+        "Page cast requests open Arc’s Cast dialog",
+        "⌘L on a local page edits the developer bar (#663, EzraNz)",
+      ],
+      fixed: [
+        "Tabs restored twice (#683, Sayor Debbarma)",
+        "Little Windows from Slack (#659, Rafael Polanco), Peek into a redrawn link (#682, franvz9)",
+        "Mail links from pop-ups (#684, Elia Orsini), incognito extensions (#620, Brady Sewall, Falchion)",
+        "Arc import tab icons (#673, PR #678), menus after a display drag (PR #672, Peter Nielsen)",
+        "Two crash groups: helper after an update, popover focus",
+      ],
+    },
+  },
+  {
     version: "0.1.53",
     date: "2026-11-21",
     title: "Arc’s address panel",
