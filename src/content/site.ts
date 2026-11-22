@@ -516,6 +516,7 @@ export const footer = {
       title: "Project",
       links: [
         { label: "Roadmap", href: "/roadmap" },
+        { label: "What people say", href: "/love" },
         { label: "Support Cra", href: "/support" },
         { label: "GitHub", href: site.githubUrl },
         { label: "Issues", href: site.issuesUrl },
