@@ -150,8 +150,10 @@ export function fetchIssue(css: string): string | null {
   return null;
 }
 
-/** The stylesheet Cra puts on the page (Boost.stylesheet), for the gallery's pictures and the share page. */
-export function stylesheet(b: SharedBoost): string {
+/** The stylesheet Cra puts on the page (Boost.stylesheet(engineTints:)). `engineTints`: what Cra itself puts on
+ * the page, its engine drawing the tint around images (#602), for "Show the CSS" (#704: the old filter, pasted into
+ * a boost, tinted images again). Without it, the tint as a CSS filter, for the gallery's pictures. */
+export function stylesheet(b: SharedBoost, { engineTints = false }: { engineTints?: boolean } = {}): string {
   const rules: string[] = [];
   const filters: string[] = [];
   const strength = b.strength ?? 0;
@@ -159,7 +161,7 @@ export function stylesheet(b: SharedBoost): string {
   const brightness = b.brightness ?? 50;
   const saturation = b.saturation ?? 50;
   if (b.invert) filters.push("invert(1) hue-rotate(180deg)");
-  if (strength > 0) {
+  if (strength > 0 && !engineTints) {
     filters.push(`sepia(${fmt(strength)})`);
     filters.push(`hue-rotate(${fmt((b.hue ?? 0) * 360 - 38)}deg)`);
     filters.push(`saturate(${fmt(1 + strength * 2)})`);
@@ -179,6 +181,14 @@ export function stylesheet(b: SharedBoost): string {
   if (b.zapped?.length) rules.push(b.zapped.join(", ") + " { display: none !important; }");
   if (b.css) rules.push(b.css);
   return rules.join("\n");
+}
+
+/** "Show the CSS": what Cra puts on the page, with a comment where its engine draws the tint instead (#704). */
+export function shownStylesheet(b: SharedBoost): string {
+  const css = stylesheet(b, { engineTints: true });
+  if ((b.strength ?? 0) <= 0) return css;
+  const note = "/* Tinted colours: Cra draws these itself, around the page's images, not with CSS. */";
+  return css ? `${note}\n${css}` : note;
 }
 
 /** Swift's String(format: "%.3g") for the values a boost holds. */

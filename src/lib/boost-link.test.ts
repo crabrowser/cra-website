@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { deflateRawSync } from "node:zlib";
 import { test } from "node:test";
-import { boostPayload, gallerySlug, gallerySubmitURL, parseBoost, problems, readBoostLink, shareURL, stylesheet } from "./boost-link.ts";
+import { boostPayload, gallerySlug, gallerySubmitURL, parseBoost, problems, readBoostLink, shareURL, shownStylesheet, stylesheet, summary } from "./boost-link.ts";
 
 /**
  * The version-1 link from the app's SharedBoostTests.versionOneLink (cra repo). Both sides read
@@ -100,4 +100,33 @@ test("a shared boost becomes a gallery pull request", () => {
   const file = JSON.parse(url.searchParams.get("value")!);
   assert.equal(file.host, "youtube.com");
   assert.deepEqual(file.zapped, hideShorts.zapped);
+});
+
+/** SharedBoostTests.theCSSTheSiteShowsLeavesTheTintToTheEngine (#704): "Show the CSS" is what Cra puts on the
+ * page, and Cra's engine draws the tint, so no sepia/hue-rotate for it. Pasted into a boost, the old filter tinted
+ * the page's images again (#602). The gallery's pictures, drawn without Cra's engine, keep the filter. */
+test("shows the CSS Cra puts on the page, without the tint the engine draws", () => {
+  const boost = parseBoost(
+    JSON.parse(
+      '{"v":1,"name":"All","host":"example.com","hue":0.6,"strength":0.4,"invert":true,"contrast":60,"brightness":45,"saturation":55,"font":"Georgia","textScale":1.15,"textCase":"upper","zapped":[".ad","#promo"],"css":"a { color: red }"}',
+    ),
+  )!;
+  assert.equal(
+    stylesheet(boost, { engineTints: true }),
+    [
+      "html { filter: invert(1) hue-rotate(180deg) contrast(1.2) brightness(0.9) saturate(1.1) !important; }",
+      "img, video, picture, canvas, iframe, svg image { filter: invert(1) hue-rotate(180deg) !important; }",
+      'body, body * { font-family: "Georgia", sans-serif !important; }',
+      "html { zoom: 1.15 !important; }",
+      "body, body * { text-transform: uppercase !important; }",
+      ".ad, #promo { display: none !important; }",
+      "a { color: red }",
+    ].join("\n"),
+  );
+  const tintOnly = parseBoost(JSON.parse('{"v":1,"name":"Blue","host":"example.com","hue":0.6,"strength":0.4}'))!;
+  assert.equal(stylesheet(tintOnly, { engineTints: true }), "");
+  assert.match(stylesheet(tintOnly), /sepia\(0\.4\) hue-rotate\(178deg\)/, "the pictures still show the tint");
+  assert.deepEqual(summary(tintOnly), ["Tinted colours"], "the page still says it tints");
+  assert.equal(shownStylesheet(tintOnly), "/* Tinted colours: Cra draws these itself, around the page's images, not with CSS. */");
+  assert.ok(!shownStylesheet(boost).includes("sepia("), "Show the CSS never has the tint's filter");
 });

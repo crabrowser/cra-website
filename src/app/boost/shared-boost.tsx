@@ -7,7 +7,7 @@ import { Container } from "@/components/site/container";
 import { OpenInCra } from "@/components/boosts/open-in-cra";
 import { site } from "@/content/site";
 import { boostLinks, siteName } from "@/content/boosts";
-import { boostPayload, gallerySubmitURL, problems, readBoostLink, stylesheet, summary, type SharedBoost } from "@/lib/boost-link";
+import { boostPayload, gallerySubmitURL, problems, readBoostLink, shownStylesheet, summary, type SharedBoost } from "@/lib/boost-link";
 
 type State = { status: "reading" } | { status: "none" } | { status: "ready"; boost: SharedBoost; payload: string };
 
@@ -85,7 +85,7 @@ export function SharedBoostView() {
               <span className="hidden group-open:inline">Hide the CSS</span>
             </summary>
             <pre className="overflow-x-auto border-t-[0.5px] border-black/15 px-[18px] py-[16px] font-mono text-[12px] leading-[1.6] whitespace-pre text-black/75">
-              {stylesheet(boost)}
+              {shownStylesheet(boost)}
             </pre>
           </details>
         </div>

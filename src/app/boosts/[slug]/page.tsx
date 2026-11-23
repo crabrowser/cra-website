@@ -8,7 +8,7 @@ import { BeforeAfter } from "@/components/boosts/before-after";
 import { CheckBadge, SiteIcon } from "@/components/boosts/boost-gallery";
 import { OpenInCra } from "@/components/boosts/open-in-cra";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { stylesheet, summary } from "@/lib/boost-link";
+import { shownStylesheet, summary } from "@/lib/boost-link";
 import { boostLinks, boostList, siteName } from "@/content/boosts";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -138,7 +138,7 @@ export default async function BoostPage({ params }: Params) {
               <span className="hidden group-open:inline">Hide the CSS</span>
             </summary>
             <pre className="overflow-x-auto border-t-[0.5px] border-black/15 px-[18px] py-[16px] font-mono text-[12px] leading-[1.6] whitespace-pre text-black/75">
-              {stylesheet(b)}
+              {shownStylesheet(b)}
             </pre>
           </details>
         </section>
