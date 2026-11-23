@@ -69,6 +69,125 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.55",
+    date: "2026-11-23",
+    title: "Arc’s link preview",
+    lede: "Hovering a link shows Arc’s capsule and holding a key says what a click will do, ⌘E picks an extension, and ⌘S reflows the page as the sidebar slides. Reports from twenty people are in this one.",
+    summary:
+      "0.1.55 shows Arc’s link preview: a black capsule under a hovered link, and holding ⇧, ⌥ or ⌘ says whether a click opens it in Peek, Split View or a new tab. ⌘E is Arc’s extension picker, ⌘S resizes the page as the sidebar slides, a Margin slider sets the room round the pages, and Arc’s icon set comes with Cra’s C. A right-click on a pinned extension shows Arc’s menu, ⌃` steps back in the tab switcher, each profile keeps its own “Archive tabs after”, and spell check can be turned off. On Intel Macs Cra opens without “Apple could not verify”, ⌥← and ⌥→ reach the page again, a sleeping tab no longer flashes white, and Google Meet’s Picture in Picture comes back on screen. Thank you, Provok, for the icons; and Falchion, Chandraprakash Darji, whyady, John Lago, saivan, Jp10080, MotasR, neolytic, rabbit-roger, Anoninz, tommy71101, Evert van Brussel, kcussiefil, Judah, Md Rubel Amin, shylock-wu, EzraNz, Abhishek Kanani, Aksel and achjqz for the reports.",
+    highlights: [
+      {
+        title: "Arc’s link preview",
+        body: "Hovering a link shows Arc’s black capsule at the window’s bottom, with the address cut to what matters. Hold a key and it says what a click will do: ⇧ “Open … in Peek”, ⌥ “in Split View”, ⌘ “in a new tab”, following what Cra will actually do with that click. Thank you, Falchion, for #689.",
+        media: {
+          src: "/releases/0.1.55/link-preview.mp4",
+          poster: "/releases/0.1.55/link-preview.jpg",
+          alt: "Hovering the Features link on crabrowser.app shows a black capsule with its address at the window’s bottom left; holding ⇧, then ⌥, then ⌘ changes it to “Open … in Peek”, “in Split View” and “in a new tab”",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "⌘E picks an extension",
+        body: "⌘E is Arc’s extension picker: hold ⌘ and tap E to ring the next extension in the Site Control Center, then let go to open its popup. Esc while ⌘ is held lets it go without opening anything. Thank you, Chandraprakash Darji, for #709.",
+        media: {
+          src: "/releases/0.1.55/extension-picker.mp4",
+          poster: "/releases/0.1.55/extension-picker.jpg",
+          alt: "With ⌘ held, E opens the Site Control Center beside the sidebar with Color Picker ringed; two more taps ring Sticky Notes and Word Count, and letting go of ⌘ opens Word Count’s popup",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "⌘S reflows the page",
+        body: "Hiding or showing the sidebar with ⌘S resizes the page on every frame as the sidebar slides, as Arc does, so the page reflows with it instead of jumping by the sidebar’s width at the end. Thank you, Falchion, for #613.",
+        media: {
+          src: "/releases/0.1.55/sidebar-reflow.mp4",
+          poster: "/releases/0.1.55/sidebar-reflow.jpg",
+          alt: "On a Wikipedia article ⌘S slides the sidebar away and the article’s text reflows to the wider page as it goes; ⌘S again slides it back and the text narrows with it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A margin you set",
+        body: "Settings ▸ General ▸ Pages ▸ Margin sets the room round the pages from 1 pt to Arc’s 10 pt, and at a narrow margin the page’s corners follow the window’s so they stay inside it. It isn’t in Arc. Thank you, whyady, for the idea (#366).",
+        media: {
+          src: "/releases/0.1.55/margin-slider.mp4",
+          poster: "/releases/0.1.55/margin-slider.jpg",
+          alt: "In Settings ▸ General ▸ Pages the Margin slider is dragged from 10 pt down to 1 pt, and the page behind grows out to the window’s edges, then back to 10 pt",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s icons, with Cra’s C",
+        body: "Settings ▸ Icon lists Arc’s own icons after Segments, in Arc’s order (Original, Candy, Hologram, Neon, Fluted Glass, Schoolbook, Colorful, Canary and Early Birds), each redrawn around Cra’s C by Provok. Picking Segments after another icon puts Segments back in the Dock. Thank you, Provok, for the icons.",
+        media: {
+          src: "/releases/0.1.55/arc-icons.mp4",
+          poster: "/releases/0.1.55/arc-icons.jpg",
+          alt: "Settings ▸ Icon lists Arc’s icon set with Cra’s C; Candy and then Neon are picked, and the list scrolls on through Fluted Glass, Schoolbook, Colorful, Canary, Early Birds and Midnight",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "A right-click on a pinned extension shows Arc’s menu: its name, Options, Unpin, Manage Extension, View Web Permissions, and Cra’s icon choices under Icon (#695, John Lago).",
+          "⌃` steps back through the tab switcher’s cards, and ⌃⇧` forward again, as in Arc (#696, saivan).",
+          "Each profile has its own “Archive tabs after” in Settings ▸ Profiles, as in Arc (#693, Jp10080).",
+          "Settings ▸ Profiles ▸ Check spelling while typing turns spell check off (#715, MotasR).",
+          "⌥⌘← on the first space brings the Library in, as a swipe does (#707, neolytic).",
+          "Edge to edge, a double click on the page’s top zooms the window, as the strip above the page does with a margin (#685, neolytic).",
+          "An extension’s popup sits inside its window’s border with rounded corners, Inspect keeps it open, and a shortcut that opens it works without Global scope, as in Chrome (#701, rabbit-roger).",
+          "Edit Pinned URL… and Replace Pinned URL with Current are back beside Rename…, without a submenu (#600, Anoninz).",
+          "A Cra.app replaced while Cra runs, as brew upgrade --greedy does, offers “An update is ready! Click to restart”.",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "On Intel Macs Cra opens without “Apple could not verify Cra”, and the app inside the disk image carries its own notarization ticket, so it opens offline the first time (#720, tommy71101).",
+          "⌥← and ⌥→ typed on the keyboard reach the page again, for YouTube’s chapters and moving by word; a mouse’s side buttons still go back and forward (#714, Evert van Brussel).",
+          "A tab woken from sleep no longer shows white before a dark site draws, and a Peek or new tab of a dark site shows black until it draws (#712, Chandraprakash Darji).",
+          "Out of the Library, the next space’s tabs no longer flash past the sidebar’s edge (#679, kcussiefil; #717, Judah).",
+          "The slid-out sidebar stays under its address panel, and a click on its empty space closes the panel or ends the edit, as in Arc (#691, #692, Md Rubel Amin).",
+          "The toolbar buttons’ hover shows on a light bar (#694, John Lago).",
+          "A merged pull request leaves a GitHub live folder even when its tab is on one of its own pages (#697, shylock-wu).",
+          "Mission Control and App Exposé leave a full-screen video in full screen (#698, EzraNz).",
+          "View ▸ Appearance’s Light or Dark reaches every space’s sidebar, as in Arc (#700, Abhishek Kanani).",
+          "Google Meet’s Picture in Picture let go past the screen’s edge slides back on screen, and switching spaces leaves a playing video in its tab (#702, #703, Aksel).",
+          "After a Peek’s Expand, Add to Split or the page closing it, the sidebar’s address is the tab’s again (#706, achjqz).",
+          "The command bar shows a long address from its start, as in Arc.",
+          "Two crashes from your reports are gone: a page that closes itself while loading, and an extension on a reused page process.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Arc’s link preview with ⇧/⌥/⌘ hints (#689, Falchion)",
+        "⌘E extension picker (#709, Chandraprakash Darji)",
+        "Margin slider (#366, whyady), Arc’s icon set with Cra’s C (Provok)",
+        "Pinned extension menu (#695, John Lago), ⌃` in the tab switcher (#696, saivan)",
+        "Archive timer per profile (#693, Jp10080), spell check switch (#715, MotasR)",
+      ],
+      changed: [
+        "⌘S reflows the page as the sidebar slides (#613, Falchion)",
+        "⌥⌘← on the first space opens the Library (#707, neolytic), edge-to-edge double click zooms (#685, neolytic)",
+        "Extension popups: border, Inspect, shortcuts (#701, rabbit-roger)",
+        "Pinned URL rows beside Rename… (#600, Anoninz)",
+      ],
+      fixed: [
+        "Intel Gatekeeper warning, offline first launch (#720, tommy71101)",
+        "Keyboard ⌥←/⌥→ (#714, Evert van Brussel), white flash on slept tabs (#712, Chandraprakash Darji)",
+        "Library swipe flash (#679, kcussiefil; #717, Judah), sidebar address panel (#691, #692, Md Rubel Amin)",
+        "Toolbar hover on light bars (#694), live folder PRs (#697), Mission Control full screen (#698), Appearance (#700)",
+        "Meet PiP and space switches (#702, #703, Aksel), Peek address (#706, achjqz), two crashes",
+      ],
+    },
+  },
+  {
     version: "0.1.54",
     date: "2026-11-22",
     title: "A glass sidebar",

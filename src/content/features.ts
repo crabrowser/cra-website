@@ -1402,6 +1402,30 @@ const entries: readonly Entry[] = [
     category: "tools",
     src: "/releases/0.1.54/easel-resize-undo.mp4",
   },
+  {
+    id: "link-preview",
+    title: "Arc’s link preview",
+    line: "Hold ⇧, ⌥ or ⌘ over a link to see what a click will do.",
+    body: "Hovering a link shows Arc’s black capsule with its address, and holding ⇧, ⌥ or ⌘ says whether a click opens it in Peek, Split View or a new tab.",
+    category: "tabs",
+    src: "/releases/0.1.55/link-preview.mp4",
+  },
+  {
+    id: "extension-picker",
+    title: "⌘E picks an extension",
+    line: "Hold ⌘, tap E to step, let go to open.",
+    body: "⌘E rings your extensions one by one in the Site Control Center, as Arc’s picker does, and letting go of ⌘ opens the ringed one’s popup.",
+    category: "tools",
+    src: "/releases/0.1.55/extension-picker.mp4",
+  },
+  {
+    id: "margin-slider",
+    title: "A margin you set",
+    line: "From 1 pt to Arc’s 10 pt round your pages.",
+    body: "Settings ▸ General ▸ Pages ▸ Margin sets how much room is left around your pages, and at a narrow margin the page’s corners follow the window’s.",
+    category: "look",
+    src: "/releases/0.1.55/margin-slider.mp4",
+  },
 ];
 
 const media = new Map(

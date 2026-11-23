@@ -30,7 +30,7 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "shipped", title: "Import from any browser", body: "Arc, Dia, Chrome, Brave, Edge, Opera, Vivaldi, Helium, Firefox, Zen and Safari, including passwords and sign-ins." },
   { status: "shipped", title: "Notarized builds", body: "Signed with a Developer ID and notarized by Apple, so the download opens like any other app." },
   { status: "shipped", title: "Automatic updates", body: "Cra checks for a new version in the background and installs it when you quit." },
-  { status: "shipped", title: "Choose Cra’s icon", body: "Settings ▸ General ▸ App Icon: Segments, Midnight, Mono, Violet, or an image of your own. The Dock and Finder both show it." },
+  { status: "shipped", title: "Choose Cra’s icon", body: "Settings ▸ Icon: Segments, Arc’s nine icons redrawn around Cra’s C by Provok, Midnight, Mono, Violet, or an image of your own. The Dock and Finder both show it." },
   { status: "shipped", title: "A glass sidebar", body: "Settings ▸ General ▸ Sidebar ▸ Translucent sidebar turns any theme to glass over the desktop and the page. Edge-to-edge pages can keep their rounded corners." },
   { status: "shipped", title: "Settings and a shortcut recorder", body: "Every shortcut is rebindable in Settings, with conflicts flagged, and each can let Cra or the website go first. Default browser, Dock and open-at-login in one place." },
   { status: "shipped", title: "Profiles for isolated spaces", body: "Give a space its own profile and its cookies, sign-ins and site data stay apart from your other spaces, like Firefox containers. Work and personal accounts side by side." },
