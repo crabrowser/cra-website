@@ -9,7 +9,7 @@ const textLink = "mt-[12px] text-[16px] leading-[20px] text-black/50 underline u
 
 /**
  * The lines under the button on /download. On a Mac (and on the server) they are the
- * requirements, the Intel build and the iPhone beta, as before; on a phone or a PC they say
+ * requirements, the Intel build and the iPhone app, as before; on a phone or a PC they say
  * what that device can do instead, matching the swapped button above them.
  */
 export function DownloadExtras() {

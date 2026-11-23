@@ -87,9 +87,9 @@ export default function PrivacyPage() {
           Importing reads the other browser’s files on your Mac and writes into Cra’s. Nothing is uploaded. To bring passwords and sign-ins from a Chromium browser such as Chrome, Arc or Dia, Cra asks macOS for that browser’s key in your keychain, and macOS asks you first. The data is decrypted on your Mac and encrypted again for Cra’s own profile. Firefox and Safari passwords come from a file you export yourself; Cra reads it once and does not keep a copy.
         </p>
 
-        <h2 id="iphone" className="scroll-mt-[120px]">Cra on iPhone (beta)</h2>
+        <h2 id="iphone" className="scroll-mt-[120px]">Cra on iPhone</h2>
         <p>
-          The iPhone app, tested through TestFlight, has no account either and shares nothing about how you use it. It renders pages with Safari’s engine, WebKit.
+          The iPhone app has no account either and shares nothing about how you use it. It renders pages with Safari’s engine, WebKit.
         </p>
         <ul>
           <li><strong>On the phone.</strong> Your tabs, archive, favorites and settings are files inside the app, with WebKit’s cookies and site data. Downloads go to Files ▸ On My iPhone ▸ Cra. Clear Browsing Data in App Settings empties the archive and the site data; deleting the app removes everything.</li>
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
           <li><strong>Voice search</strong> turns speech into text on the phone, through Apple’s on-device speech recognition.</li>
           <li><strong>Spaces from your Mac</strong> are read from the copy your Mac keeps in your own iCloud Drive, and nowhere else.</li>
           <li><strong>Blocking.</strong> The same ad and tracker list as on the Mac ships inside the app and is applied on the phone.</li>
-          <li><strong>TestFlight.</strong> Apple’s TestFlight app may send crash reports and the feedback you choose to send to Cra’s developer; Apple’s TestFlight terms cover what it collects.</li>
+          <li><strong>Crash reports.</strong> If you turn on Share With App Developers in iOS’s Analytics settings, Apple may send Cra’s developer crash reports. If you test beta builds in Apple’s TestFlight app, it may also send the feedback you choose to send. Apple’s terms cover what it collects.</li>
         </ul>
 
         <h2>This website</h2>

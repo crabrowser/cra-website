@@ -55,31 +55,26 @@ export const install = {
 } as const;
 
 /**
- * /iphone: the iPhone app's public TestFlight beta. The link takes testers once Apple's beta
- * review has passed the first build. Claims here are checked against the ios-app source:
- * iOS 17 and later; Browse for Me and Summarize only on Apple Intelligence's on-device model
- * (iOS 26), shown on phones that can run it and asking to switch it on when it is off.
+ * /iphone: the iPhone app on the App Store (0.1.0 released 23 Nov 2026), with the public
+ * TestFlight beta kept for people who want builds first. Claims here are checked against the
+ * iOS source: iOS 17 and later; Browse for Me and Summarize only on Apple Intelligence's
+ * on-device model (iOS 26), shown on phones that can run it and asking to switch it on when it is off.
  */
 export const iphone = {
+  appStoreUrl: "https://apps.apple.com/app/id6834101298",
   testflightUrl: "https://testflight.apple.com/join/e7SdnNEr",
-  /**
-   * False until Apple's beta review passes the first build: TestFlight then says the beta
-   * isn't accepting testers, so the page shows "Opening soon" instead of the link and QR code.
-   */
-  isOpen: true as boolean,
-  soonLabel: "Opening soon",
-  soonNote: "Apple is reviewing the first build. The beta opens here as soon as it passes, usually within a day.",
   titleLineOne: "Cra for iPhone,",
-  titleLineTwo: "now in public beta",
-  titleLineTwoSoon: "public beta opening soon",
+  titleLineTwo: "now on the App Store",
   intro:
     "The open-source take on Arc Search: a search sheet that’s ready to type, Browse for Me and Summarize on your iPhone’s own Apple Intelligence, and ads and trackers blocked from the first page.",
-  cta: "Join the beta on TestFlight",
+  cta: "Download on the App Store",
   qrCaption: "On a computer? Scan with your iPhone’s camera.",
   requirements:
-    "Needs iOS 17 or later and Apple’s free TestFlight app. Browse for Me and Summarize need an iPhone with Apple Intelligence on iOS 26.",
-  feedbackLead: "It’s a beta: send feedback from TestFlight, or",
-  feedbackLink: "open an issue on GitHub",
+    "Free. Needs iOS 17 or later, on iPhone and iPad. Browse for Me and Summarize need an iPhone with Apple Intelligence on iOS 26.",
+  betaLead: "Want fixes first?",
+  betaLink: "Join the beta on TestFlight",
+  feedbackLead: "Found a bug or missing something?",
+  feedbackLink: "Open an issue on GitHub",
   /** Screens from the app itself (the simulator, light mode). */
   shots: [
     { src: "/iphone/search.png", alt: "The search sheet with Arc Search’s starter questions and Browse for Me" },
@@ -104,17 +99,17 @@ export const otherDevices = {
   copied: "Link copied",
   /** Shown in place of the label when the browser won't copy, so the address can be typed. */
   copyFallback: "crabrowser.app/download",
-  iphoneCta: "Join the iPhone beta",
+  iphoneCta: "Get Cra for iPhone",
   /** The iOS app runs on iPad too (the Xcode target's device family is iPhone and iPad). */
-  ipadCta: "Join the beta on TestFlight",
+  ipadCta: "Get Cra for iPad",
   phoneNote: "Cra is a Mac app, for macOS 14 and later.",
   desktopNote: "Cra is Mac-only for now: macOS 14 and later, on Apple silicon or Intel.",
   /** The longer lines on /download. */
   page: {
-    iphone: "Cra for iPhone is in public beta on TestFlight. Cra for Mac needs macOS 14 or later: send yourself the link and install it there.",
+    iphone: "Cra for iPhone is on the App Store. Cra for Mac needs macOS 14 or later: send yourself the link and install it there.",
     android: "Cra is a Mac app, for macOS 14 and later on Apple silicon and Intel. Send yourself the link and download it on your Mac.",
     desktop: "Cra is Mac-only for now. It runs on macOS 14 and later, on Apple silicon and Intel Macs. Copy the link and open it on a Mac.",
-    iphoneLink: "What’s in the iPhone beta",
+    iphoneLink: "What’s in Cra for iPhone",
   },
 } as const;
 
@@ -125,7 +120,7 @@ export const download = {
   cta: "Download Cra",
   note: "Available on macOS 14 and later, for Apple silicon and Intel Macs. Free and open source.",
   intel: "On an Intel Mac? Download Cra for Intel",
-  iphone: "On iPhone? Join the public beta",
+  iphone: "On iPhone? Get Cra on the App Store",
 } as const;
 
 /** One run of an install step: plain text, or a word set in black like Dia's guide. */
@@ -447,7 +442,7 @@ export const footer = {
       title: "Product",
       links: [
         { label: "Download", href: "/download" },
-        { label: "iPhone beta", href: "/iphone" },
+        { label: "iPhone", href: "/iphone" },
         { label: "Release notes", href: "/release-notes" },
         { label: "Changelog", href: "/changelog" },
         { label: "Shortcuts", href: "/shortcuts" },

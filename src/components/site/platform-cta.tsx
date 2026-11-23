@@ -59,8 +59,8 @@ function sendLabel(state: SendState, idle: string) {
   return state === "copied" ? otherDevices.copied : state === "failed" ? otherDevices.copyFallback : idle;
 }
 
-/** The iPhone app's beta: TestFlight while it takes testers, else the /iphone page that says when. */
-export const iphoneHref = iphone.isOpen ? iphone.testflightUrl : "/iphone";
+/** The iPhone app on the App Store (it runs on iPad too). */
+export const iphoneHref = iphone.appStoreUrl;
 
 type OtherDeviceButtonProps = {
   platform: Exclude<Platform, "mac">;
@@ -71,7 +71,7 @@ type OtherDeviceButtonProps = {
 };
 
 /**
- * What the black download pill becomes where Cra can't be installed: the iPhone beta on an
+ * What the black download pill becomes where Cra can't be installed: the App Store on an
  * iPhone or iPad, "Send Cra to my Mac" on any other phone, and a copy link with a plain
  * "Mac-only for now" on Windows and Linux. Same pill, same size, so nothing around it moves.
  */
