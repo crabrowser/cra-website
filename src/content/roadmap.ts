@@ -12,6 +12,7 @@ export const roadmapStatuses: Record<RoadmapStatus, { label: string; blurb: stri
 };
 
 export const roadmap: readonly RoadmapItem[] = [
+  { status: "shipped", title: "Cra for iPhone", body: "Free on the App Store since 23 November 2026, for iPhone and iPad: the search sheet, Browse for Me and Summarize on the phone’s own Apple Intelligence, ads and trackers blocked, and your Mac’s spaces from iCloud. New builds reach the TestFlight beta first." },
   { status: "shipped", title: "Spaces, pinned tabs, favorites, folders", body: "The sidebar model, with per-space Today lists and colour themes. Drag spaces into order, or hide the space header if you only use one." },
   { status: "shipped", title: "Command bar with learned ranking", body: "Open tabs, archive, history, popular domains, search suggestions and actions in one box." },
   { status: "shipped", title: "Auto-archive and the Library", body: "Closed tabs are kept, searchable, and restorable. ⌘Z brings back the one you just closed." },

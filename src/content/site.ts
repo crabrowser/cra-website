@@ -37,6 +37,7 @@ export const site = {
 export const nav = [
   { label: "What's New", href: "/release-notes" },
   { label: "Features", href: "/features" },
+  { label: "iPhone", href: "/iphone" },
   { label: "Privacy", href: "/privacy" },
 ] as const;
 
@@ -75,6 +76,13 @@ export const iphone = {
   betaLink: "Join the beta on TestFlight",
   feedbackLead: "Found a bug or missing something?",
   feedbackLink: "Open an issue on GitHub",
+  /** The band on the home page, after the feature cards. */
+  home: {
+    eyebrow: "Cra for iPhone",
+    heading: "Your browser, in your pocket too",
+    lede: "Cra for iPhone is free on the App Store: a search sheet that’s ready to type, Browse for Me and Summarize on your iPhone’s own Apple Intelligence, ads and trackers blocked, and your Mac’s spaces from iCloud.",
+    more: "More about Cra for iPhone",
+  },
   /** Screens from the app itself (the simulator, light mode). */
   shots: [
     { src: "/iphone/search.png", alt: "The search sheet with Arc Search’s starter questions and Browse for Me" },
@@ -102,13 +110,13 @@ export const otherDevices = {
   iphoneCta: "Get Cra for iPhone",
   /** The iOS app runs on iPad too (the Xcode target's device family is iPhone and iPad). */
   ipadCta: "Get Cra for iPad",
-  phoneNote: "Cra is a Mac app, for macOS 14 and later.",
-  desktopNote: "Cra is Mac-only for now: macOS 14 and later, on Apple silicon or Intel.",
+  phoneNote: "Cra is for Mac and iPhone: macOS 14 and later, or iOS 17 and later.",
+  desktopNote: "Cra is for Mac and iPhone for now: macOS 14 and later, on Apple silicon or Intel.",
   /** The longer lines on /download. */
   page: {
     iphone: "Cra for iPhone is on the App Store. Cra for Mac needs macOS 14 or later: send yourself the link and install it there.",
-    android: "Cra is a Mac app, for macOS 14 and later on Apple silicon and Intel. Send yourself the link and download it on your Mac.",
-    desktop: "Cra is Mac-only for now. It runs on macOS 14 and later, on Apple silicon and Intel Macs. Copy the link and open it on a Mac.",
+    android: "Cra is for Mac and iPhone, not Android yet. The Mac app needs macOS 14 or later: send yourself the link and download it on your Mac.",
+    desktop: "Cra is for Mac and iPhone for now. The Mac app runs on macOS 14 and later, on Apple silicon and Intel Macs. Copy the link and open it on a Mac.",
     iphoneLink: "What’s in Cra for iPhone",
   },
 } as const;
@@ -158,6 +166,11 @@ export const thanks = {
     {
       q: "What is Cra?",
       a: "Cra is a native macOS browser with a sidebar instead of a tab strip: spaces, pinned tabs, split view, Little Windows and Arc’s shortcuts, on the same engine family as Chrome. It is free, open source and built to replace Arc one to one.",
+    },
+    {
+      q: "Is there an iPhone app?",
+      a: "Yes. Cra for iPhone is free on the App Store, for iOS 17 and later on iPhone and iPad. It takes the place of Arc Search, with Browse for Me and Summarize on your iPhone’s own Apple Intelligence, and shows your Mac’s spaces when they sync through iCloud.",
+      link: { label: "Cra for iPhone", href: "/iphone" },
     },
     {
       q: "Can I bring my tabs over from Arc?",
@@ -442,7 +455,7 @@ export const footer = {
       title: "Product",
       links: [
         { label: "Download", href: "/download" },
-        { label: "iPhone", href: "/iphone" },
+        { label: "Cra for iPhone", href: "/iphone" },
         { label: "Release notes", href: "/release-notes" },
         { label: "Changelog", href: "/changelog" },
         { label: "Shortcuts", href: "/shortcuts" },

@@ -42,10 +42,12 @@ export const arcAlternative = {
         "A profile per space, so work and personal sign-ins stay apart, and Developer Mode with Chrome’s DevTools.",
         "Arc Max’s Tidy Tabs, Tidy Tab Titles, Tidy Downloads, Ask on Page, Instant Links and 5-Second Previews, run on your Mac’s own Apple Intelligence. They stay hidden when Apple Intelligence is off.",
         "Arc’s AppleScript dictionary, so scripts and Shortcuts written for Arc keep working.",
+        "Arc Search on your iPhone: Cra for iPhone, free on the App Store, has the search sheet, Browse for Me and Summarize on the phone’s own Apple Intelligence, and shows your Mac’s spaces when they sync through iCloud.",
       ],
       links: [
         { label: "Arc and Cra side by side", href: "/#arc" },
         { label: "Everything Cra can do", href: "/features" },
+        { label: "Cra for iPhone", href: "/iphone" },
       ],
     },
     {
@@ -70,7 +72,7 @@ export const arcAlternative = {
         "Anything that ran on Arc’s servers: sharing a space or an easel, and Arc’s own sync. Cra’s sync is its own and goes through iCloud or a folder.",
         "ChatGPT in the command bar. Cra has no AI of its own beyond what runs on your Mac’s Apple Intelligence.",
         "Passkeys saved in iCloud Keychain. That needs a permission Apple grants to each browser, and Cra is still waiting for it. Passkeys on your Mac with Touch ID, on your phone or on a security key work today.",
-        "Windows. Cra is Mac-only for now, on macOS 14 and later.",
+        "Windows and Android. Cra runs on Macs with macOS 14 and later, and on iPhone and iPad with iOS 17 and later.",
       ],
       links: [{ label: "The roadmap", href: "/roadmap" }],
     },

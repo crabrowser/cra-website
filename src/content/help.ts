@@ -16,6 +16,19 @@ export const guides: readonly Guide[] = [
     ],
   },
   {
+    slug: "iphone",
+    title: "Cra for iPhone",
+    summary: "Install the iPhone app and bring your Mac’s spaces along.",
+    steps: [
+      "Get Cra for iPhone free on the App Store. It needs iOS 17 or later and runs on iPad too.",
+      "Tap the bar at the bottom and type where you want to go. Ads and trackers are blocked from the first page.",
+      "Browse for Me and Summarize run on your iPhone’s own Apple Intelligence (iOS 26). On a phone without it, they stay hidden.",
+      "App Settings ▸ Sync with Cra for Mac shows the spaces your Mac syncs through iCloud. Turn on Sync with iCloud in Cra’s Settings on the Mac first.",
+      "Downloads go to Files ▸ On My iPhone ▸ Cra. Clear Browsing Data in App Settings empties the archive and the site data.",
+      "Want fixes before they reach the App Store? Join the beta on TestFlight from crabrowser.app/iphone.",
+    ],
+  },
+  {
     slug: "spaces",
     title: "Spaces",
     summary: "One sidebar per project, each with its own colour.",

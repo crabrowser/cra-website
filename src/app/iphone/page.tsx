@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/site/json-ld";
-import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, iosSoftwareLd, pageMetadata } from "@/lib/seo";
 import { AppIcon } from "@/components/site/logo";
 import { iphone, site } from "@/content/site";
 
@@ -29,7 +29,7 @@ export default async function IPhonePage() {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <JsonLd data={[breadcrumbLd([{ name: "Cra", path: "/" }, { name: "iPhone", path: "/iphone" }])]} />
+        <JsonLd data={[iosSoftwareLd(), breadcrumbLd([{ name: "Cra", path: "/" }, { name: "iPhone", path: "/iphone" }])]} />
         <section className="flex flex-col items-center px-[20px] pt-[140px] pb-[60px] md:pt-[160px]">
           <AppIcon className="mb-[32px] size-[100px] md:mb-[40px]" />
           <h1 className="mx-auto text-center font-serif text-balance text-[48px] leading-[54px] tracking-[-0.02em] text-black/85 md:text-[72px] md:leading-[84px]">

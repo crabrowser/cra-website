@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { iphone, site } from "@/content/site";
 
 type PageMeta = {
   title: string;
@@ -99,6 +99,27 @@ export function softwareLd(releaseDate: string) {
       "Import from Arc, Dia, Chrome, Brave, Edge, Firefox, Safari and more",
       "Chromium engine with Chrome DevTools",
     ],
+  };
+}
+
+/** Cra for iPhone (and iPad), free on the App Store. */
+export function iosSoftwareLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: `${site.name} for iPhone`,
+    applicationCategory: "BrowserApplication",
+    operatingSystem: "iOS 17 or later",
+    description: iphone.intro,
+    url: `${site.url}/iphone`,
+    installUrl: iphone.appStoreUrl,
+    downloadUrl: iphone.appStoreUrl,
+    image: `${site.url}/icon-512.png`,
+    screenshot: iphone.shots.map((shot) => `${site.url}${shot.src}`),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    isAccessibleForFree: true,
+    license: site.githubUrl,
+    author: { "@type": "Organization", name: site.name, url: site.url },
   };
 }
 
