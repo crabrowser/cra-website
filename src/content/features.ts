@@ -1435,6 +1435,32 @@ const entries: readonly Entry[] = [
     craOnly: true,
     src: "/releases/0.1.56/player-colour.mp4",
   },
+  {
+    id: "delete-suggestion",
+    title: "Delete Suggestion",
+    line: "Take a page out of ⌘T’s suggestions for good.",
+    body: "Hover a visited page’s row in the command bar for Arc’s ✕, or press ⌥⌘⌫, and the page leaves the profile’s history, so it isn’t suggested again, even after a restart.",
+    category: "command",
+    keys: [["⌥", "⌘", "⌫"]],
+    src: "/releases/0.1.57/delete-suggestion.mp4",
+  },
+  {
+    id: "auto-archive-toast",
+    title: "Auto archived, and said so",
+    line: "Arc’s toast tells you what was archived while you were away.",
+    body: "When tabs are archived while you’re away, overnight or across an update, Arc’s “Auto archived N tabs” toast comes up once you’re back at Cra, and a click on it opens Archived Tabs.",
+    category: "tabs",
+    src: "/releases/0.1.57/auto-archive-toast.mp4",
+  },
+  {
+    id: "cmd-click-back",
+    title: "⌘-click Back for a new tab",
+    line: "The page before opens in a tab of its own.",
+    body: "A ⌘-click on Back or Forward opens that page in a new tab in front, as in Arc, and the tab you clicked keeps its page. Back in the new tab closes it again.",
+    category: "tabs",
+    gem: true,
+    src: "/releases/0.1.57/cmd-click-back.mp4",
+  },
 ];
 
 const media = new Map(

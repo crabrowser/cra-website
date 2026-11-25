@@ -69,6 +69,125 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.57",
+    date: "2026-11-25",
+    title: "Hand it to your iPhone",
+    lede: "The page in front of you is offered to your iPhone, as Safari’s is. ⌘T forgets a page you don’t want suggested, Arc’s toast says when tabs were archived, and a ⌘-click on Back opens the page in a new tab.",
+    summary:
+      "0.1.57 offers the page in front to your iPhone through Handoff, as Safari and Chrome do, and lets ⌘T delete a visited page from the profile’s history with Arc’s Delete Suggestion. Arc’s “Auto archived N tabs” toast says when tabs were archived while you were away, and sync keeps a setting or a tab you looked at on one Mac. A ⌘-click on Back or Forward opens that page in a new tab, the theme editor’s pad is Arc’s, ⌘T finds sidebar folders by name, and Obsidian Web Clipper stops asking to open Obsidian. Thank you, Aleksey Shelementev, Andrei Yakuta, Elia Orsini, sfwn and Hritish Mahajan, for the pull requests; and MotasR, davidpoteet, Abhi Kanani, Parth K, Daniel McDonald, Louis Cuvelier and Chris Coyier for the reports.",
+    highlights: [
+      {
+        title: "Handoff to your iPhone",
+        // no clip: Handoff shows on the iPhone, not in Cra’s window
+        lead: true,
+        body: "The page in front is offered to your iPhone, as Safari’s and Chrome’s are: open the app switcher on the iPhone and the page is there. An incognito window’s page never is. macOS’s own Handoff switch, in General ▸ AirDrop & Handoff, turns it off. Thank you, MotasR, for #745.",
+      },
+      {
+        title: "Delete Suggestion in ⌘T",
+        body: "Hover a visited page’s row in the command bar for Arc’s ✕, or press ⌥⌘⌫, and the page leaves the profile’s history, Chromium’s too, so it isn’t suggested again, even after a restart. Tabs, archived tabs, searches and commands stay. Thank you, MotasR, for #779.",
+        media: {
+          src: "/releases/0.1.57/delete-suggestion.mp4",
+          poster: "/releases/0.1.57/delete-suggestion.jpg",
+          alt: "Over Wikipedia’s Helvetica article, ⌘T opens and “bauhaus” is typed: the bar lists three visited Wikipedia pages. The pointer rests on Bauhaus Dessau Foundation, an ✕ shows at the end of its row, and a click on it takes the row out, leaving Bauhaus and Bauhaus Archive",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s auto-archive toast",
+        body: "Tabs archived while nobody was looking, overnight or across an update, used to leave an emptier sidebar and nothing said. Now Arc’s “Auto archived N tabs” toast comes up once you’re back at Cra, and a click on it opens Archived Tabs. With sync on, a setting changed on one Mac stays when the other wrote its own, and a tab you looked at on one Mac isn’t archived by the other. Thank you, Chris Coyier, for the report.",
+        media: {
+          src: "/releases/0.1.57/auto-archive-toast.mp4",
+          poster: "/releases/0.1.57/auto-archive-toast.jpg",
+          alt: "Cra sits behind another app after archiving two old Today tabs. A click in its sidebar brings it forward and “Auto archived 2 tabs” comes up at the page’s top right; a click on the toast opens the Library’s Archived Tabs, where OKLCH Color Picker and Instrument Serif are listed under Today",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "⌘-click Back for a new tab",
+        body: "A ⌘-click on Back or Forward opens that page in a new tab in front, as in Arc, and the tab you clicked keeps its page. Back in the new tab closes it again. ⌘[ and the Go menu still go back in the tab. Thank you, Daniel McDonald, for #797.",
+        media: {
+          src: "/releases/0.1.57/cmd-click-back.mp4",
+          poster: "/releases/0.1.57/cmd-click-back.jpg",
+          alt: "A Today tab on Wikipedia’s Helvetica article, reached from Bauhaus and Swiss Style. The pointer ⌘-clicks the back arrow: Swiss Style (design) opens in a new tab above it, at the top of Today and in front, and the Helvetica tab below keeps its page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s theme pad",
+        body: "The theme editor’s pad is Arc’s: full colour at the centre and paler toward the rim, so dragging a colour outward softens it, and a knob reaches as far as Arc’s. A knob just placed can be grabbed straight away. Thank you, Abhi Kanani, for #754.",
+        media: {
+          src: "/releases/0.1.57/theme-pad.mp4",
+          poster: "/releases/0.1.57/theme-pad.jpg",
+          alt: "In the Studio space’s theme editor, a click on the orange swatch puts a full orange knob near the pad’s centre and turns the sidebar orange. The knob is grabbed at once and dragged toward the rim, where the colour pales to cream with the sidebar, then back to the centre, where it is full orange again",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "⌘T finds your folders",
+        body: "Type the name of a folder in the space you’re in and ⌘T lists it; Return opens it in the sidebar, with the folders around it. A folder named as typed comes first, and a letter or two never pushes your tabs out of the list. Thank you, sfwn, for #777.",
+        media: {
+          src: "/releases/0.1.57/folder-in-command-bar.mp4",
+          poster: "/releases/0.1.57/folder-in-command-bar.jpg",
+          alt: "In the Studio space, ⌘T opens and “reading list” is typed: the closed Reading list folder comes first with “Show in Sidebar”. Return closes the bar and the folder opens in the sidebar, showing Typography and Color theory",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "An app link asks with Chrome’s “Always allow <site> to open links of this type”, so Obsidian Web Clipper stops asking every time (#785, MotasR).",
+          "An extension’s ⌘ shortcut works while a page has the keyboard, as in Chrome and Arc: Obsidian Web Clipper’s ⌘⇧O, or any ⌘ key set for an extension (#744, MotasR).",
+          "A row with no icon, one that never loaded, asks its site for the icon in the background, never into your local network from a public site (#760, Andrei Yakuta).",
+          "Little Windows: a link from another app opens in the window you’re using (#764), a link opens in the profile you picked for its site there last, as in Arc (#768), and another profile opens the link the window opened, not where its redirects ended (#763), Aleksey Shelementev.",
+          "DevTools: Network opens on the Network panel, the first Inspect arms the element picker, and DevTools take the keyboard (#776, Aleksey Shelementev).",
+          "“Edit the address in place” works with the toolbar shown: a click on the toolbar’s address edits it there.",
+          "The T3 Code tile in Settings ▸ Advanced turns on for T3 Code (Beta) and (Nightly) too (#787, Elia Orsini), and the MCP server can search your tabs (#796, Elia Orsini).",
+          "Cra builds with Xcode 27 (#780, Aleksey Shelementev).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "⌘W on a Favorite playing sound closes it, as in Arc 1.174, so the video stops (#803).",
+          "Close Tab in a Favorite’s menu closes it, as in Arc (#766, Hritish Mahajan).",
+          "Importing from Arc brings your spaces when its sidebar file holds an older, empty spaces list first, not one empty “Space” (#749, davidpoteet).",
+          "An extension’s popup stays with its window while you drag it, and takes clicks after (#786, MotasR).",
+          "Hovering the sidebar’s New Tab row darkens it like any row, instead of turning it white like the selected tab (#788, Parth K).",
+          "With no tab selected, a drag on the empty page no longer moves the window, as in Arc (#800, Louis Cuvelier).",
+          "A space’s icon in a Little Window’s Open in menu reads on its tile (#798, Aleksey Shelementev).",
+          "Closing a Safari-engine tab while its video goes full screen no longer crashes Cra.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Handoff to your iPhone (#745, MotasR)",
+        "Delete Suggestion in ⌘T (#779, MotasR)",
+        "Arc’s auto-archive toast (Chris Coyier)",
+        "⌘-click Back or Forward opens a new tab (#797, Daniel McDonald)",
+        "⌘T finds folders (#777, sfwn), app links’ Always allow (#785, MotasR), MCP tab search (#796, Elia Orsini)",
+      ],
+      changed: [
+        "Arc’s theme pad (#754, Abhi Kanani)",
+        "Site icons for rows that never loaded (#760, Andrei Yakuta)",
+        "Little Windows and DevTools (#763, #764, #768, #776, Aleksey Shelementev)",
+        "Edit the address in place with the toolbar; T3 Code (Beta) and (Nightly) (#787, Elia Orsini)",
+      ],
+      fixed: [
+        "Sync: a setting or a looked-at tab lost to the other Mac",
+        "Extension ⌘ shortcuts over a page (#744), popups on drag (#786), MotasR",
+        "Favorites: ⌘W with sound (#803), Close Tab (#766, Hritish Mahajan)",
+        "Arc import’s empty space (#749, davidpoteet), New Tab hover (#788, Parth K), empty card drag (#800, Louis Cuvelier)",
+        "Open in menu icon (#798), a WebKit full-screen crash, Xcode 27 (#780)",
+      ],
+    },
+  },
+  {
     version: "0.1.56",
     date: "2026-11-25",
     sponsors: [
