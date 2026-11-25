@@ -12,6 +12,7 @@ import {
 import { Logo, LogoMark } from "./logo";
 import { DownloadButton } from "./download-button";
 import { CommunityLinks, SponsorLink } from "./community-links";
+import { HomeLink } from "./home-link";
 import { nav, site } from "@/content/site";
 
 /**
@@ -27,9 +28,9 @@ export function SiteHeader() {
         aria-label="Primary"
         className="shadow-nav hidden h-[52px] w-max items-center gap-[20px] rounded-[30px] border border-black/8 bg-white/95 px-[16px] backdrop-blur-xl md:flex"
       >
-        <Link href="/" aria-label={`${site.name} home`} className="flex items-center text-black">
+        <HomeLink aria-label={`${site.name} home`} className="flex items-center text-black">
           <LogoMark className="size-8" />
-        </Link>
+        </HomeLink>
         <ul className="flex items-center gap-[20px]">
           {nav.map((item) => (
             <li key={item.href}>
@@ -49,9 +50,9 @@ export function SiteHeader() {
 
       {/* Phone pill */}
       <div className="shadow-nav flex h-[52px] w-full items-center justify-between rounded-[30px] border border-black/8 bg-white/95 px-[24px] backdrop-blur-xl md:hidden">
-        <Link href="/" aria-label={`${site.name} home`} className="flex items-center text-black">
+        <HomeLink aria-label={`${site.name} home`} className="flex items-center text-black">
           <Logo />
-        </Link>
+        </HomeLink>
         <Sheet>
           <SheetTrigger
             render={<Button variant="ghost" size="icon" className="-mr-2 rounded-full" />}
