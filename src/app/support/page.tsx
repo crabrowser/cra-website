@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { SponsorButton } from "@/components/site/sponsor-button";
-import { SponsorGoal } from "@/components/site/sponsor-goal";
+import { Support } from "@/components/sections/support";
 import { SponsorWall } from "@/components/site/sponsor-wall";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
@@ -20,9 +19,11 @@ export default function SupportPage() {
   return (
     <PageShell eyebrow={support.eyebrow} title={page.title} lede={page.lede}>
       <JsonLd data={breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Support Cra", path: "/support" }])} />
-      <SponsorGoal className="mb-[24px]" />
-      <SponsorButton />
-      <div className="mt-[72px] empty:hidden">
+      {/* The band breaks out of the 760px reading column to the full frame. */}
+      <div className="relative left-1/2 w-screen -translate-x-1/2">
+        <Support moreLink={false} className="!my-0" />
+      </div>
+      <div className="mt-[96px] empty:hidden">
         <SponsorWall />
       </div>
       {/* More air between sections than the shared article style gives (2em). */}

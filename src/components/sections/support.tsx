@@ -1,34 +1,25 @@
-import Link from "next/link";
-import { Section } from "@/components/site/section";
-import { SponsorButton } from "@/components/site/sponsor-button";
 import { SponsorGoal } from "@/components/site/sponsor-goal";
-import { support } from "@/content/site";
+import { SupportBand } from "@/components/site/support-band";
+import { getSponsors } from "@/lib/sponsors";
+import { releases } from "@/content/releases";
+import { cn } from "cn";
 
-/** Serif line on the left, why and how on the right: the black sponsor pill and a text link under it. */
-export function Support() {
+/** The version after the newest release, for the release-notes card: 0.1.56 → 0.1.57. */
+function nextVersion() {
+  const parts = releases[0].version.split(".").map(Number);
+  parts[parts.length - 1] += 1;
+  return parts.join(".");
+}
+
+/**
+ * The sponsor band, full width in the 1440px frame with the 10px gutters: on the
+ * landing page as its own section, on /support under the title.
+ */
+export async function Support({ moreLink = true, className }: { moreLink?: boolean; className?: string }) {
+  const sponsors = await getSponsors();
   return (
-    <Section id="support">
-      <div className="grid gap-[28px] border-t border-black/10 pt-[40px] md:grid-cols-2 md:gap-[60px] md:pt-[60px]">
-        <div className="flex flex-col gap-[16px]">
-          <p className="caption text-black/50">{support.eyebrow}</p>
-          <h2 className="h2-display text-balance">{support.heading}</h2>
-        </div>
-        <div className="flex flex-col">
-          <div className="p2-body lg:p1-body flex flex-col gap-[1em] text-pretty text-black/60 lg:leading-[30px]">
-            {support.body.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <div className="mt-[28px] flex flex-col items-start gap-[18px] md:mt-[40px]">
-            <SponsorGoal className="mb-[6px]" />
-            <SponsorButton />
-            <Link href={support.linkHref} className="group flex items-center gap-[10px] text-[16px] text-black/60 transition-colors duration-200 hover:text-black">
-              {support.linkLabel}
-              <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-    </Section>
+    <section id="support" className={cn("mx-auto my-[56px] w-full max-w-[1440px] px-[10px] md:my-[120px]", className)}>
+      <SupportBand sponsors={sponsors} nextVersion={nextVersion()} goal={<SponsorGoal onDark />} moreLink={moreLink} />
+    </section>
   );
 }

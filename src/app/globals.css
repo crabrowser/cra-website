@@ -58,6 +58,8 @@
   --animate-dapple: dapple 18s ease-in-out infinite alternate;
   --animate-caret: caret 1.1s steps(1) infinite;
   --animate-chroma: chroma 6s linear infinite;
+  --animate-stamp: stamp 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  --animate-float: float 7s ease-in-out infinite alternate;
 
   @keyframes marquee {
     from {
@@ -78,6 +80,24 @@
   @keyframes chroma {
     to {
       background-position: 200% 50%;
+    }
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.35) rotate(var(--stamp-rotate, 10deg));
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(var(--stamp-rotate, 10deg));
+    }
+  }
+  @keyframes float {
+    from {
+      transform: translate3d(0, -6px, 0) rotate(var(--float-rotate, 0deg));
+    }
+    to {
+      transform: translate3d(0, 6px, 0) rotate(calc(var(--float-rotate, 0deg) + 3deg));
     }
   }
   @keyframes caret {

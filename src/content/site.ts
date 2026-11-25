@@ -397,7 +397,42 @@ export const support = {
     "Cra has no investors, no ads and no data to sell, so the only thing keeping it going is the people who use it. Arc ended because the company behind it moved on. Cra is open source so that can’t happen to your browser again.",
     "Sponsoring pays for the Chromium updates, the Apple signing that lets Cra open like any other app, and the time it takes to keep up with a browser engine. Every feature stays free, whether you sponsor or not.",
   ],
-  cta: "Sponsor Cra on GitHub",
+  /**
+   * The amount picker (after ardia.dev's donate block): each amount links straight to its
+   * GitHub Sponsors tier, the custom field to GitHub's own amount form. `tierId` is the
+   * tier's number in GitHub's checkout links (the `tier_id` on github.com/sponsors/VictorKildahl);
+   * perks are the tiers' own text, shortened, so change both together.
+   */
+  picker: {
+    kicker: "Support Cra",
+    heading: "Chip in for the next release.",
+    body: "No investors, no ads, no data to sell. Cra is paid for by the people who use it, and every feature stays free whether you sponsor or not.",
+    frequencies: { monthly: "Monthly", once: "One-time" },
+    // `pace` is the stamp on the release-notes card; `place` says where the thank-you shows.
+    monthly: [
+      { amount: 3, tierId: 674523, name: "Thank you", pace: "when you join", place: "notes", perk: "Your name in the release notes when you join." },
+      { amount: 5, tierId: 674524, name: "Supporter", pace: "once a year", place: "notes", perk: "Your name in the release notes once a year, and a Sponsor badge on GitHub." },
+      { amount: 15, tierId: 674525, name: "Backer", pace: "twice a year", place: "notes", perk: "Your name in the release notes twice a year, and a Sponsor badge on GitHub." },
+      { amount: 30, tierId: 683975, name: "Insider", pace: "every quarter", place: "notes", perk: "Your name in the release notes every quarter, and a Sponsor badge on GitHub." },
+      { amount: 60, tierId: 683976, name: "Patron", pace: "every release", place: "notes", perk: "Your name in the notes of every release while you sponsor." },
+      { amount: 100, tierId: 674526, name: "Company", pace: "while you sponsor", place: "wall", perk: "Your logo on the support page, and bugs that block your team go first." },
+    ],
+    once: [
+      { amount: 10, tierId: 674527, name: "Coffee", pace: "next release", place: "notes", perk: "Your name in the next release notes, and your avatar on the support page for a year." },
+      { amount: 25, tierId: 674528, name: "Lunch", pace: "next release", place: "notes", perk: "Your name in the next release notes, and your avatar on the support page for a year." },
+      { amount: 50, tierId: 683980, name: "Dinner", pace: "next release", place: "notes", perk: "Everything in Lunch, and a real push toward making Cra full-time work." },
+    ],
+    /** The amount shown filled in: what most sponsors pick. */
+    suggested: { monthly: 15, once: 25 },
+    custom: "Custom",
+    customPerk: "Any amount. GitHub gives it the perks of the closest tier below it.",
+    fine: {
+      monthly: "Checkout on GitHub Sponsors. Cancel any time from your GitHub settings.",
+      once: "Checkout on GitHub Sponsors, charged once.",
+    },
+    /** The release-notes card beside the picker: what a sponsor's thank-you looks like. */
+    card: { notes: "Release notes", wall: "Sponsored by", you: "you", logo: "Your logo" },
+  },
   linkLabel: "Where the money goes",
   linkHref: "/support",
   /** The progress bar from GitHub Sponsors; it stays hidden below `minPercent`. */
