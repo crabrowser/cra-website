@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/sheet";
 import { Logo, LogoMark } from "./logo";
 import { DownloadButton } from "./download-button";
+import { CommunityLinks, SponsorLink } from "./community-links";
 import { nav, site } from "@/content/site";
 
 /**
- * The floating white pill: logo mark plus three text links, 52px tall,
+ * The floating white pill: logo mark, the text links, then GitHub with its
+ * star count and Discord, 52px tall,
  * 30px radius. Full width with a menu button on phones, content-width on desktop.
  */
 export function SiteHeader() {
@@ -28,7 +30,7 @@ export function SiteHeader() {
         <Link href="/" aria-label={`${site.name} home`} className="flex items-center text-black">
           <LogoMark className="size-8" />
         </Link>
-        <ul className="flex items-center gap-[20px] pr-[8px]">
+        <ul className="flex items-center gap-[20px]">
           {nav.map((item) => (
             <li key={item.href}>
               <Link
@@ -40,6 +42,9 @@ export function SiteHeader() {
             </li>
           ))}
         </ul>
+        <span aria-hidden className="h-[20px] w-px bg-black/10" />
+        <CommunityLinks />
+        <SponsorLink className="-mr-[9px]" />
       </nav>
 
       {/* Phone pill */}
@@ -72,6 +77,10 @@ export function SiteHeader() {
                 </Link>
               ))}
             </nav>
+            <div className="mt-4 flex items-center justify-between px-6">
+              <CommunityLinks />
+              <SponsorLink />
+            </div>
             <div className="mt-6 px-4">
               <DownloadButton className="max-w-none" />
             </div>

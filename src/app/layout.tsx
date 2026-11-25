@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@/components/site/analytics";
 import { site } from "@/content/site";
 import "./globals.css";
+import { getStarCount } from "@/lib/github";
+import { StarsProvider } from "@/components/site/community-links";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -53,7 +55,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Read once an hour (see getStarCount); the header shows it on every page, error pages included.
+  const stars = await getStarCount();
   return (
     <html
       lang="en"
@@ -68,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        {children}
+        <StarsProvider stars={stars}>{children}</StarsProvider>
         <Analytics enabled={process.env.NODE_ENV !== "development" && !!process.env.NEXT_PUBLIC_PHANTOM_HOST} />
       </body>
     </html>

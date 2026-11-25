@@ -1,9 +1,17 @@
-import Link from "next/link";
+import type { ReactNode } from "react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
+import { ArtCard, BandHeading, PillLinks } from "@/components/site/visual-page";
+import { GuideCard, GuideRow, Question, TextLink } from "@/components/site/help-kit";
+import { HashOpener, HelpFinder } from "@/components/site/help-finder";
+import { FeatureArt } from "@/components/mockups/feature-art";
+import { StepIllustration } from "@/components/mockups/illustrations";
+import { InstallArt } from "@/components/mockups/install-art";
+import { DefaultBrowserArt } from "@/components/mockups/guide-art";
+import { BlockerArt, DataFolderArt, ProfilesArt } from "@/components/mockups/trust-art";
+import { CroppedArt, EnginesArt, FramedArt, IPhoneArt, TerminalArt } from "@/components/mockups/help-art";
 import { breadcrumbLd, faqLd, howToLd, pageMetadata } from "@/lib/seo";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { faq, guides } from "@/content/help";
+import { faq, faqId, guides, helpGroups, plain, stepText, type HelpArt } from "@/content/help";
 import { site } from "@/content/site";
 
 export const metadata = pageMetadata({
@@ -12,70 +20,184 @@ export const metadata = pageMetadata({
   path: "/help",
 });
 
+/** The scripting guide's commands, as its terminal runs them. */
+const commands = (guides.find((g) => g.slug === "scripting")?.steps ?? []).flatMap((s) => stepText(s).match(/^`([^`]+)`/)?.[1] ?? []);
+
+const arts: Record<HelpArt, ReactNode> = {
+  dmg: (
+    <ArtCard>
+      <InstallArt art="dmg" />
+    </ArtCard>
+  ),
+  iphone: <IPhoneArt />,
+  import: (
+    <CroppedArt>
+      <FeatureArt kind="import" />
+    </CroppedArt>
+  ),
+  defaultBrowser: (
+    <ArtCard>
+      <DefaultBrowserArt />
+    </ArtCard>
+  ),
+  spaces: (
+    <CroppedArt>
+      <FeatureArt kind="spaces" />
+    </CroppedArt>
+  ),
+  pinned: (
+    <CroppedArt>
+      <FeatureArt kind="folders" />
+    </CroppedArt>
+  ),
+  commandBar: (
+    <ArtCard>
+      <InstallArt art="commandBar" />
+    </ArtCard>
+  ),
+  archive: (
+    <FramedArt>
+      <StepIllustration kind="archive" />
+    </FramedArt>
+  ),
+  profiles: (
+    <ArtCard>
+      <ProfilesArt />
+    </ArtCard>
+  ),
+  split: (
+    <CroppedArt>
+      <FeatureArt kind="split" />
+    </CroppedArt>
+  ),
+  little: (
+    <CroppedArt>
+      <FeatureArt kind="little" />
+    </CroppedArt>
+  ),
+  pip: (
+    <CroppedArt>
+      <FeatureArt kind="pip" />
+    </CroppedArt>
+  ),
+  extensions: (
+    <CroppedArt>
+      <FeatureArt kind="extensions" />
+    </CroppedArt>
+  ),
+  engines: <EnginesArt />,
+  blocker: (
+    <ArtCard>
+      <BlockerArt />
+    </ArtCard>
+  ),
+  terminal: <TerminalArt commands={commands} />,
+  dataFolder: (
+    <ArtCard>
+      <DataFolderArt />
+    </ArtCard>
+  ),
+};
+
+/**
+ * The help centre: a search box over an index of every guide, then the guides in four
+ * bands, each beside a picture of the part of Cra it explains, then the questions. Every
+ * guide's id (the app links /help/<slug>, redirected to /help#<slug>) is on the page, open.
+ */
 export default function HelpPage() {
   return (
-    <PageShell width="wide" eyebrow="Help" title="How Cra works" lede="Short guides to every part of the app, then the questions people ask most.">
+    <PageShell width="wide" centered eyebrow="Help" title="How Cra works" lede="Short guides to every part of the app, then the questions people ask most.">
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Cra", path: "/" }, { name: "Help", path: "/help" }]),
           faqLd(faq),
-          ...guides.map((g) => howToLd(g.title, g.summary, g.steps)),
+          ...guides.map((g) => howToLd(g.title, g.summary, g.steps.map((s) => plain(stepText(s))))),
         ]}
       />
-      <nav aria-label="Guides" className="mb-[48px] flex flex-wrap gap-[8px]">
-        {guides.map((g) => (
-          <a key={g.slug} href={`#${g.slug}`} className="rounded-full border border-black/10 bg-white px-[14px] py-[7px] text-[14px] text-black/70 hover:text-black">
-            {g.title}
-          </a>
-        ))}
-        <a href="#faq" className="rounded-full border border-black/10 bg-white px-[14px] py-[7px] text-[14px] text-black/70 hover:text-black">
-          Questions
-        </a>
-      </nav>
+      <HashOpener />
 
-      <div className="grid gap-[14px] md:grid-cols-2">
-        {guides.map((g) => (
-          <section key={g.slug} id={g.slug} className="min-w-0 scroll-mt-[120px] rounded-[20px] border border-black/10 bg-white p-[24px] [overflow-wrap:anywhere] md:p-[28px]">
-            <h2 className="font-serif text-[28px] leading-[1.1]">{g.title}</h2>
-            <p className="mt-[6px] text-[15px] text-black/55">{g.summary}</p>
-            <ol className="mt-[18px] flex list-decimal flex-col gap-[10px] pl-[22px] text-[15.5px] leading-[1.55] text-black/75 marker:text-black/35">
-              {g.steps.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ol>
-          </section>
-        ))}
-      </div>
-
-      <section id="faq" className="mt-[72px] scroll-mt-[120px] grid gap-[32px] lg:grid-cols-[1fr_1.6fr]">
-        <div>
-          <h2 className="h2-display">Questions, answered</h2>
-          <p className="p2-body mt-[14px] text-black/60">
-            Something missing? Open an issue on <a href={site.issuesUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">GitHub</a>, ask in the <a href={site.discussionsUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">discussions</a>
-            {site.contactEmail ? <>, or write to <span className="select-all">{site.contactEmail}</span></> : null}.
-          </p>
+      <div className="flex flex-col gap-[88px] md:gap-[140px]">
+        <div className="flex flex-col items-center gap-[24px]">
+          <HelpFinder />
+          <PillLinks
+            className="justify-center"
+            links={[
+              { label: "Questions, answered", href: "#faq" },
+              { label: "Keyboard shortcuts", href: "/shortcuts" },
+            ]}
+          />
         </div>
-        <Accordion defaultValue={[faq[0].q]}>
-          {faq.map((item) => (
-            <AccordionItem key={item.q} value={item.q} className="border-black/10">
-              <AccordionTrigger className="py-[18px] text-[19px] font-normal hover:no-underline">{item.q}</AccordionTrigger>
-              <AccordionContent className="pb-[20px] text-[16px] leading-relaxed text-black/65">
-                {item.a}
-                {item.link ? (
-                  <>
-                    {" "}
-                    <Link href={item.link.href} className="underline underline-offset-4">{item.link.label}</Link>
-                  </>
-                ) : null}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
 
-      <p className="mt-[48px] text-[15px] text-black/55">
-        See also the <Link href="/shortcuts" className="underline underline-offset-4">shortcuts</Link>, the <Link href="/privacy" className="underline underline-offset-4">privacy</Link> and <Link href="/security" className="underline underline-offset-4">security</Link> pages, and <Link href="/build" className="underline underline-offset-4">building from source</Link>.
-      </p>
+        {helpGroups.map((group) => {
+          const inGroup = guides.filter((g) => g.group === group.id);
+          const rows = inGroup.filter((g) => g.art);
+          const cards = inGroup.filter((g) => !g.art);
+          return (
+            <section key={group.id} id={group.id} aria-label={group.title} className="flex scroll-mt-[120px] flex-col gap-[56px] md:gap-[96px]">
+              <BandHeading title={group.title} />
+              {rows.map((g, i) => (
+                <GuideRow key={g.slug} guide={g} art={arts[g.art as HelpArt]} flip={i % 2 === 1} />
+              ))}
+              {cards.length > 0 ? (
+                <div className="grid items-start gap-[10px] md:grid-cols-2 md:gap-[14px]">
+                  {cards.map((g, i) => (
+                    <GuideCard
+                      key={g.slug}
+                      guide={g}
+                      wide={cards.length % 2 === 1 && i === cards.length - 1}
+                      leadIns={g.slug === "troubleshooting"}
+                    />
+                  ))}
+                </div>
+              ) : null}
+            </section>
+          );
+        })}
+
+        <section id="faq" className="mx-auto flex w-full max-w-[760px] scroll-mt-[120px] flex-col gap-[28px] md:gap-[40px]">
+          <div className="flex flex-col items-center gap-[16px] text-center">
+            <BandHeading title="Questions, answered" />
+            <p className="p2-body max-w-[52ch] text-pretty text-black/60">
+              Something missing? Open an issue on <TextLink href={site.issuesUrl}>GitHub</TextLink>, ask in the{" "}
+              <TextLink href={site.discussionsUrl}>discussions</TextLink>
+              {site.contactEmail ? (
+                <>
+                  , or write to <span className="select-all">{site.contactEmail}</span>
+                </>
+              ) : null}
+              .
+            </p>
+          </div>
+          <div className="border-t border-black/10">
+            {faq.map((item, i) => (
+              <Question key={item.q} id={faqId(item.q)} q={item.q} open={i === 0}>
+                <p>
+                  {item.a}
+                  {item.link ? (
+                    <>
+                      {" "}
+                      <TextLink href={item.link.href}>{item.link.label}</TextLink>
+                    </>
+                  ) : null}
+                </p>
+              </Question>
+            ))}
+          </div>
+        </section>
+
+        <div className="flex flex-col items-center gap-[16px]">
+          <p className="caption text-black/45">See also</p>
+          <PillLinks
+            className="justify-center"
+            links={[
+              { label: "Keyboard shortcuts", href: "/shortcuts" },
+              { label: "Privacy", href: "/privacy" },
+              { label: "Security", href: "/security" },
+              { label: "Building from source", href: "/build" },
+            ]}
+          />
+        </div>
+      </div>
     </PageShell>
   );
 }

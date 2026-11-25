@@ -20,6 +20,12 @@ export type GuideSection = {
   links?: readonly GuideLink[];
 };
 
+/**
+ * /arc-alternative, built as a visual page: headline facts, pictured cards for what carries
+ * over, icon cards for what's different, an Arc-and-Cra table for what's missing or new, and
+ * why open source matters. `icon` and `art` name things the page maps to lucide icons and
+ * mockups. In the table, `true` is a tick, `false` a dash and a string a short word in its place.
+ */
 export const arcAlternative = {
   metaTitle: "Open-source Arc alternative for Mac",
   description:
@@ -27,76 +33,132 @@ export const arcAlternative = {
   eyebrow: "Arc alternative",
   title: "An open-source Arc replacement",
   lede: "Arc is ending on 22 December 2026. Cra keeps the sidebar, spaces and shortcuts you already know, brings your Arc sidebar over in one go, and is open source, so it doesn’t depend on one company deciding to keep it going.",
-  sections: [
-    {
-      id: "carries-over",
-      title: "What carries over from Arc",
-      paragraphs: [
-        "Cra is built to replace Arc one to one: where Arc has a feature, Cra’s version works the same way and uses the same shortcut. The things people use every day:",
-      ],
-      items: [
-        "The sidebar: spaces with their own colours and icons, favorites, pinned tabs and a Today list that archives itself after 12 hours to 30 days.",
-        "Arc’s keyboard shortcuts as the defaults, from ⌘T for the command bar to ⌃1–⌃9 for spaces, each rebindable in Settings.",
-        "Little Arc as Little Windows, Peek, Split View with up to four panes, Picture in Picture and Air Traffic Control.",
-        "Boosts with Zap, Easels, the Library and Live Folders for your GitHub, GitLab or Azure DevOps pull requests.",
-        "A profile per space, so work and personal sign-ins stay apart, and Developer Mode with Chrome’s DevTools.",
-        "Arc Max’s Tidy Tabs, Tidy Tab Titles, Tidy Downloads, Ask on Page, Instant Links and 5-Second Previews, run on your Mac’s own Apple Intelligence. They stay hidden when Apple Intelligence is off.",
-        "Arc’s AppleScript dictionary, so scripts and Shortcuts written for Arc keep working.",
-        "Arc Search on your iPhone: Cra for iPhone, free on the App Store, has the search sheet, Browse for Me and Summarize on the phone’s own Apple Intelligence, and shows your Mac’s spaces when they sync through iCloud.",
-      ],
-      links: [
-        { label: "Arc and Cra side by side", href: "/#arc" },
-        { label: "Everything Cra can do", href: "/features" },
-        { label: "Cra for iPhone", href: "/iphone" },
-      ],
-    },
-    {
-      id: "different",
-      title: "What’s different",
-      items: [
-        "The engine. Cra runs on Chrome’s own framework at the version Chrome ships. A check every morning opens a public issue on GitHub when Chrome is ahead.",
-        "Ad and tracker blocking is built in and on by default, from a list of more than 22,000 domains. uBlock Origin and other Manifest V2 extensions still run.",
-        "There is no account. Sync between your Macs goes through iCloud or a folder you pick, and logins, cookies and history stay on each Mac.",
-        "Two update channels: New gets each version the day it ships, Stable once it has held up on New.",
-        "Streaming services that use DRM, like Netflix, Spotify and Disney+, play in Safari’s engine inside Cra, because they refuse Chromium browsers without Google’s paid certificate. Extensions don’t run on those pages.",
-        "A few things Arc never had: the sidebar on the right, your own block lists, and a local server that lets the AI agents you already use drive your tabs, off until you turn it on.",
-      ],
-      links: [{ label: "How Cra handles security", href: "/security" }],
-    },
-    {
-      id: "missing",
-      title: "What’s missing",
-      paragraphs: ["Cra isn’t Arc, and some of Arc won’t come back. Plainly:"],
-      items: [
-        "Notes. Arc itself no longer makes new notes; Easels hold text, pictures and drawings instead.",
-        "Anything that ran on Arc’s servers: sharing a space or an easel, and Arc’s own sync. Cra’s sync is its own and goes through iCloud or a folder.",
-        "ChatGPT in the command bar. Cra has no AI of its own beyond what runs on your Mac’s Apple Intelligence.",
-        "Passkeys saved in iCloud Keychain. That needs a permission Apple grants to each browser, and Cra is still waiting for it. Passkeys on your Mac with Touch ID, on your phone or on a security key work today.",
-        "Windows and Android. Cra runs on Macs with macOS 14 and later, and on iPhone and iPad with iOS 17 and later.",
-      ],
-      links: [{ label: "The roadmap", href: "/roadmap" }],
-    },
-    {
-      id: "open-source",
-      title: "Why open source matters now",
-      paragraphs: [
-        "Arc is ending because the company behind it moved on. However good a browser is, if only one company can keep it going, it ends when that company stops.",
-        "Cra’s code is on GitHub under the MIT licence. If Cra stopped tomorrow, anyone could build it, fix it and keep shipping it, and your spaces, tabs and archive are plain files on your Mac, not rows on someone’s server.",
-        "It also means you don’t have to take anyone’s word for it. What Cra sends, how it updates and every change in every release are public, and anyone can report a bug or send a fix.",
-        "Cra is an independent project, not affiliated with The Browser Company. It is free, has no investors and is paid for by the people who sponsor it.",
-      ],
-      links: [
-        { label: "What leaves your Mac", href: "/privacy" },
-        { label: "Build Cra from source", href: "/build" },
-        { label: "Support Cra", href: "/support" },
-      ],
-    },
-  ] satisfies readonly GuideSection[],
+  stats: [
+    { value: "1:1", label: "Arc’s features, working the same way" },
+    { value: "Free", label: "Open source under the MIT licence" },
+    { value: "14+", label: "macOS Sonoma or later, Apple silicon and Intel" },
+    { value: "17+", label: "iOS, for Cra on iPhone and iPad" },
+  ],
+  carries: {
+    title: "What carries over from Arc",
+    lede: "Cra is built to replace Arc one to one: where Arc has a feature, Cra’s version works the same way and uses the same shortcut.",
+    /** Pictured cards, two to a row; `span` is out of 10 columns, like the home page's features. */
+    cards: [
+      {
+        tag: "The sidebar",
+        body: "Spaces with their own colours and icons, favorites, pinned tabs and a Today list that archives itself after 12 hours to 30 days.",
+        art: "spaces",
+        span: 6,
+      },
+      {
+        tag: "Shortcuts",
+        body: "Arc’s keyboard shortcuts are the defaults, from ⌘T for the command bar to ⌃1–⌃9 for spaces, each rebindable in Settings.",
+        art: "commandBar",
+        span: 4,
+      },
+      {
+        tag: "Windows",
+        body: "Little Arc as Little Windows, Peek, Split View with up to four panes, Picture in Picture and Air Traffic Control.",
+        art: "little",
+        span: 4,
+      },
+      {
+        tag: "Boosts, Easels and Live Folders",
+        body: "Boosts with Zap, Easels, the Library and Live Folders for your GitHub, GitLab or Azure DevOps pull requests.",
+        art: "liveFolder",
+        span: 6,
+      },
+    ],
+    more: [
+      { icon: "profiles", title: "A profile per space", body: "Work and personal sign-ins stay apart. Developer Mode brings Chrome’s DevTools." },
+      {
+        icon: "max",
+        title: "Arc Max, on your Mac",
+        body: "Tidy Tabs, Tidy Tab Titles, Tidy Downloads, Ask on Page, Instant Links and 5-Second Previews run on your Mac’s own Apple Intelligence, and stay hidden when it’s off.",
+      },
+      { icon: "script", title: "AppleScript", body: "Arc’s dictionary, so scripts and Shortcuts written for Arc keep working." },
+      {
+        icon: "iphone",
+        title: "Arc Search on your iPhone",
+        body: "Cra for iPhone is free on the App Store: the search sheet, Browse for Me and Summarize on the phone’s own Apple Intelligence, and your Mac’s spaces when they sync through iCloud.",
+      },
+    ],
+    links: [
+      { label: "Arc and Cra side by side", href: "/#arc" },
+      { label: "Everything Cra can do", href: "/features" },
+      { label: "Cra for iPhone", href: "/iphone" },
+    ],
+  },
+  different: {
+    title: "What’s different",
+    lede: "Same sidebar, different foundations.",
+    items: [
+      { icon: "engine", title: "Chrome’s engine, kept current", body: "Cra runs on Chrome’s own framework at the version Chrome ships. A check every morning opens a public issue on GitHub when Chrome is ahead." },
+      { icon: "shield", title: "Ads and trackers blocked", body: "Built in and on by default, from a list of more than 22,000 domains." },
+      { icon: "extensions", title: "Manifest V2 still runs", body: "uBlock Origin and other Manifest V2 extensions keep working." },
+      { icon: "sync", title: "Sync through iCloud or a folder", body: "Your Macs sync through iCloud or a folder you pick. Logins, cookies and history stay on each Mac." },
+      { icon: "updates", title: "Two update channels", body: "New gets each version the day it ships, Stable once it has held up on New." },
+      {
+        icon: "streaming",
+        title: "Streaming in Safari’s engine",
+        body: "Netflix, Spotify, Disney+ and other DRM services refuse Chromium browsers without Google’s paid certificate, so they play in Safari’s engine inside Cra. Extensions don’t run on those pages.",
+      },
+    ],
+    links: [{ label: "How Cra handles security", href: "/security" }],
+  },
+  missing: {
+    title: "What’s missing, and what’s new",
+    lede: "Cra isn’t Arc, and some of Arc won’t come back. Plainly:",
+    groups: [
+      {
+        title: "Only in Arc",
+        rows: [
+          { feature: "Notes", note: "Arc itself no longer makes new notes. Easels hold text, pictures and drawings instead.", arc: "Stopped", cra: false },
+          { feature: "Sharing a space or an easel", note: "It ran on Arc’s servers.", arc: true, cra: false },
+          { feature: "Arc’s own sync", note: "It ran on Arc’s servers. Cra’s sync is its own and goes through iCloud or a folder.", arc: true, cra: false },
+          { feature: "ChatGPT in the command bar", note: "Cra has no AI of its own beyond what runs on your Mac’s Apple Intelligence.", arc: true, cra: false },
+          {
+            feature: "Passkeys saved in iCloud Keychain",
+            note: "That needs a permission Apple grants to each browser, and Cra is still waiting for it. Passkeys on your Mac with Touch ID, on your phone or on a security key work today.",
+            arc: true,
+            cra: "Waiting",
+          },
+          { feature: "Windows and Android", note: "Cra runs on Macs with macOS 14 and later, and on iPhone and iPad with iOS 17 and later.", arc: true, cra: false },
+        ],
+      },
+      {
+        title: "Things Arc never had",
+        rows: [
+          { feature: "The sidebar on the right", arc: false, cra: true },
+          { feature: "Your own block lists", arc: false, cra: true },
+          { feature: "A local server for your AI agents", note: "Lets the AI agents you already use drive your tabs. Off until you turn it on.", arc: false, cra: true },
+        ],
+      },
+    ],
+    links: [{ label: "The roadmap", href: "/roadmap" }],
+  },
+  openSource: {
+    title: "Why open source matters now",
+    paragraphs: [
+      "Arc is ending because the company behind it moved on. However good a browser is, if only one company can keep it going, it ends when that company stops.",
+      "Your spaces, tabs and archive are plain files on your Mac, not rows on someone’s server.",
+    ],
+    items: [
+      { icon: "code", title: "MIT licence", body: "Cra’s code is on GitHub. If Cra stopped tomorrow, anyone could build it, fix it and keep shipping it." },
+      { icon: "eye", title: "Nothing taken on trust", body: "What Cra sends, how it updates and every change in every release are public, and anyone can report a bug or send a fix." },
+      { icon: "independent", title: "Independent", body: "Not affiliated with The Browser Company. Free, with no investors, and paid for by the people who sponsor it." },
+    ],
+    links: [
+      { label: "What leaves your Mac", href: "/privacy" },
+      { label: "Build Cra from source", href: "/build" },
+      { label: "Support Cra", href: "/support" },
+    ],
+  },
   faqTitle: "Questions",
   faq: [
     {
       q: "Is Cra free?",
-      a: "Yes. Cra is free and open source under the MIT licence, with no account and no subscription. Sponsoring unlocks nothing; every feature is free for everyone.",
+      a: "Yes. Cra is free and open source under the MIT licence, with no subscription. Sponsoring unlocks nothing; every feature is free for everyone.",
     },
     {
       q: "Can I bring my Arc spaces over?",
@@ -144,20 +206,8 @@ export const moveFromArc = {
       title: "Import from Arc",
       paragraphs: [
         "The first time Cra opens it offers to import. Pick Arc, choose which spaces to bring, and tick what else should come along. Later, choose Cra ▸ Import from Arc or Dia…, or Settings ▸ Advanced ▸ Import from another browser.",
-        "What comes over from Arc:",
-      ],
-      items: [
-        "Your spaces, with their names, colours and icons.",
-        "Each space’s pinned tabs and folders, GitHub live folders included, and its Today tabs.",
-        "Your favorites.",
-        "Your archive, up to the 1,500 most recently archived tabs.",
-        "Settings: when tabs archive, the sidebar’s width, the toolbar, and your Air Traffic Control rules for links from other apps.",
-        "Profiles: a space on its own Arc profile gets its own Cra profile, so its sign-ins stay apart.",
-        "Passwords and sign-ins. macOS asks once for your password to unlock Arc’s saved data, and Cra restarts once to bring them in.",
-        "Extensions, the ones you pick. Cra restarts once to load them. Their own settings and sign-ins stay in Arc, so sign in to them again.",
       ],
       after: [
-        "Arc’s browsing history, Boosts and Easels stay in Arc, and a split view arrives as a folder holding its tabs.",
         "Importing again is safe: spaces with the same name merge and tabs you already have are skipped. If macOS keeps Arc’s data from Cra, the import says so and asks you to turn Cra on in Full Disk Access.",
       ],
       links: [{ label: "Importing from other browsers", href: "/help#import" }],
@@ -187,17 +237,45 @@ export const moveFromArc = {
       title: "Find your way around, and ask when you’re stuck",
       paragraphs: [
         "The shortcuts are Arc’s: ⌘T for the command bar, ⌃1–⌃9 for spaces, ⌃⇧= for split view. The help centre has a short guide to every part of the app.",
-        "Something broken, or missing from Arc? Open an issue on GitHub, or choose Help ▸ Report an Issue… in Cra. Questions and ideas go to GitHub Discussions or r/CraBrowser on Reddit.",
+        "Something broken, or missing from Arc? Open an issue on GitHub, or choose Help ▸ Report an Issue… in Cra. Questions and ideas go to the Discord, GitHub Discussions or r/CraBrowser on Reddit.",
       ],
       links: [
         { label: "Help centre", href: "/help" },
         { label: "All shortcuts", href: "/shortcuts" },
         { label: "GitHub issues", href: site.issuesUrl },
+        { label: "Discord", href: site.discordUrl },
         { label: "Discussions", href: site.discussionsUrl },
         { label: "r/CraBrowser", href: site.redditUrl },
       ],
     },
   ] satisfies readonly GuideSection[],
+  /** What an Arc import brings, one card each on /move-from-arc. `icon` names a lucide icon the page maps. */
+  brings: {
+    title: "What comes over from Arc",
+    items: [
+      { icon: "spaces", title: "Spaces", body: "With their names, colours and icons." },
+      { icon: "pinned", title: "Pinned tabs and folders", body: "GitHub live folders included, and each space’s Today tabs." },
+      { icon: "favorites", title: "Favorites", body: "The grid at the top of every space." },
+      { icon: "archive", title: "Archive", body: "Up to the 1,500 most recently archived tabs." },
+      { icon: "settings", title: "Settings", body: "When tabs archive, the sidebar’s width, the toolbar, and your Air Traffic Control rules." },
+      { icon: "profiles", title: "Profiles", body: "A space on its own Arc profile gets its own Cra profile, so its sign-ins stay apart." },
+      { icon: "passwords", title: "Passwords and sign-ins", body: "macOS asks once for your password to unlock Arc’s saved data, and Cra restarts once." },
+      { icon: "extensions", title: "Extensions", body: "The ones you pick. Their own settings stay in Arc, so sign in to them again." },
+    ],
+    staysTitle: "What stays in Arc",
+    stays: [
+      { icon: "history", title: "Browsing history" },
+      { icon: "boosts", title: "Boosts" },
+      { icon: "easels", title: "Easels" },
+      { icon: "split", title: "Split views", body: "Arrive as a folder holding their tabs." },
+    ],
+  },
+  /** The shortcuts step's keycaps. */
+  keys: [
+    { keys: ["⌘", "T"], label: "Command bar" },
+    { keys: ["⌃", "1–9"], label: "Switch space" },
+    { keys: ["⌃", "⇧", "="], label: "Split view" },
+  ],
   cta: {
     heading: "Ready when you are",
     body: "Arc ends on 22 December 2026. Your spaces don’t have to.",

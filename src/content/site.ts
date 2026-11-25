@@ -24,6 +24,7 @@ export const site = {
   discussionsUrl: "https://github.com/VictorKildahl/cra/discussions",
   /** The community subreddit, run by u/CraBrowser. */
   redditUrl: "https://www.reddit.com/r/CraBrowser/",
+  discordUrl: "https://discord.gg/nQMSBTgFRy",
   /** GitHub Sponsors takes monthly and one-time sponsorships, with no fee on a personal account. */
   sponsorUrl: "https://github.com/sponsors/VictorKildahl",
   /** Optional public address for the help page and structured data; GitHub is the contact point when unset. */
@@ -38,7 +39,7 @@ export const nav = [
   { label: "What's New", href: "/release-notes" },
   { label: "Features", href: "/features" },
   { label: "iPhone", href: "/iphone" },
-  { label: "Privacy", href: "/privacy" },
+  { label: "Move from Arc", href: "/move-from-arc" },
 ] as const;
 
 /**
@@ -522,6 +523,7 @@ export const footer = {
         { label: "Issues", href: site.issuesUrl },
         { label: "Discussions", href: site.discussionsUrl },
         { label: "Reddit", href: site.redditUrl },
+        { label: "Discord", href: site.discordUrl },
       ],
     },
   ],

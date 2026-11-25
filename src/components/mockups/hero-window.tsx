@@ -24,7 +24,7 @@ function Done() {
 }
 
 /** The left column of Cra's import window after an Arc import, as the app draws it. */
-function ImportedFromArc() {
+export function ImportedFromArc() {
   return (
     <WindowFrame style={{ background: "#000", borderRadius: `${u(16)} ${u(16)} 0 0`, boxShadow: `0 0 0 ${u(0.5)} rgb(255 255 255 / 0.18), 0 ${u(30)} ${u(80)} rgb(0 0 40 / 0.55)` }}>
       <TrafficLights gray top={14} left={14} />
