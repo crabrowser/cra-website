@@ -61,6 +61,8 @@ export const boostLinks = {
 
 /** The first Cra that knows Open in Cra (cra-boost:). */
 export const boostsMinVersion = "0.1.41";
+/** The first Cra whose Share Easel… and Open in Cra (cra-easel:) exist. */
+export const easelsMinVersion = "0.1.57";
 
 export const boostsPage = {
   eyebrow: "Boosts",
