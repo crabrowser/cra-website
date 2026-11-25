@@ -470,7 +470,7 @@ const entries: readonly Entry[] = [
     id: "protected-media",
     title: "Spotify, Netflix and Disney+",
     line: "DRM services play in Safari’s engine inside Cra, with Apple’s FairPlay.",
-    body: "The big streaming services refuse Chromium browsers without Google’s paid Verified Media Path certificate. Cra opens their players in Safari’s engine instead, where FairPlay plays them, in a tab, split view, Little Window or Picture in Picture. Any other site that asks for DRM gets a Safari’s Engine switch in the Site Control Center.",
+    body: "The big streaming services refuse Chromium browsers without Google’s paid Verified Media Path certificate. Cra opens their players in Safari’s engine instead, where FairPlay plays them, in a tab, split view, Little Window or Picture in Picture. Any other site that asks for DRM gets a Safari’s Engine switch in the Site Control Center, and one whose video Chromium can’t play moves there by itself, still signed in.",
     category: "windows",
     src: "/releases/0.1.31/protected-media.mp4",
   },
@@ -1425,6 +1425,15 @@ const entries: readonly Entry[] = [
     body: "Settings ▸ General ▸ Pages ▸ Margin sets how much room is left around your pages, and at a narrow margin the page’s corners follow the window’s.",
     category: "look",
     src: "/releases/0.1.55/margin-slider.mp4",
+  },
+  {
+    id: "player-colour",
+    title: "The player in your space’s colour",
+    line: "Now-playing cards that take the space’s colour.",
+    body: "Settings ▸ General ▸ Player in the space’s colour gives the sidebar’s now-playing cards the space’s own colour, like a selected tab, instead of Arc’s white or black.",
+    category: "look",
+    craOnly: true,
+    src: "/releases/0.1.56/player-colour.mp4",
   },
 ];
 

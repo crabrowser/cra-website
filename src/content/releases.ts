@@ -69,6 +69,124 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.56",
+    date: "2026-11-25",
+    sponsors: [
+      { login: "joodaloop", name: "Judah" },
+      { login: "farmerpaul", name: "Farmer Paul" },
+      { login: "davidpoteet", name: "davidpoteet" },
+    ],
+    title: "Streaming that finds its engine",
+    lede: "A streaming site Chromium can’t play moves to Safari’s engine by itself, still signed in. Discord stays signed in, ⌘T searches all your history, and the Library slides in as Arc’s does. Reports from twenty-two people are in this one.",
+    summary:
+      "0.1.56 moves a site whose protected video Chromium can’t play to Safari’s engine by itself, still signed in, and keeps Discord signed in when a tab closes or a second one opens. ⌘T searches every page the profile has visited and keeps to the window’s space, the Library slides in and out as Arc’s does, and a setting gives the player the space’s colour. Imports bring every tab and bookmark with its icon and say what was left out, and the engine is Chrome 159.0.8154.45, with the fix for a critical security bug. Thank you, Andrei Yakuta and Hritish Mahajan, for the pull requests; and Parth K, Rafael Polanco, Louis Cuvelier, Md Rubel Amin, whyady, John Lago, rabbit-roger, MotasR, Chandraprakash Darji, kcussiefil, 23Aaron, Falchion, Quinn Battersby, Farmer Paul, Daniel McDonald, Abhishek Kanani, xEsk, Ammiel Yawson, Judah and nckh_ for the reports.",
+    highlights: [
+      {
+        title: "Streaming moves to Safari’s engine by itself",
+        // no clip: needs a streaming account whose Widevine licence Chromium is refused
+        lead: true,
+        body: "When a site’s protected video won’t play in Chromium (its Widevine licence refused or never answered, or its keys not allowed to play), Cra moves the site to Safari’s engine, which plays it with FairPlay, and reopens the page there still signed in: its cookies go with it. Sites built on Shaka Player are caught too. Turning its Safari’s Engine switch off in the Site Control Center keeps the site in Chromium, and sites you set yourself, incognito windows and mixed pages are never moved.",
+      },
+      {
+        title: "Discord stays signed in",
+        // no clip: needs a signed-in Discord account
+        lead: true,
+        body: "Closing a tab now lets the page say goodbye, as Chrome’s ⌘W does, so Discord writes its sign-in back before it goes and ⇧⌘T brings it back signed in. Cra still never asks “Leave site?”, as Arc never does. A second Discord tab opens signed in too: a page now sees its own column as its window, not Cra’s whole window with the sidebar. Thank you, Parth K and Rafael Polanco, for #705.",
+      },
+      {
+        title: "⌘T searches all your history",
+        // no clip: rows from a long history; the demo profile has none
+        body: "The command bar asks the profile’s whole history as you type, as Arc’s does, not only the 5,000 newest pages, and history is no longer cut at 90 days. It keeps to the window’s space by default, as Arc does (Settings ▸ Advanced ▸ Only this space’s tabs), and its tab list follows a space change under the open bar. Thank you, Hritish Mahajan, for #730; Louis Cuvelier, for #716; and Md Rubel Amin, for #721.",
+      },
+      {
+        title: "The Library slides in",
+        body: "The Library button, ⇧⌘L and the Library’s back arrow slide it in and out on the swipe’s spring, as Arc’s do, from a hidden sidebar too, where it used to appear at once with the tab list showing through. Thank you, Md Rubel Amin, for #726.",
+        media: {
+          src: "/releases/0.1.56/library-slide.mp4",
+          poster: "/releases/0.1.56/library-slide.jpg",
+          alt: "With the sidebar hidden over Wikipedia’s Typography article, the pointer brings the floating sidebar out and clicks the Library button: the Library slides in from the window’s edge and lands docked, and its back arrow slides it out again to the hidden sidebar",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The player in your space’s colour",
+        body: "Settings ▸ General ▸ Player in the space’s colour gives the now-playing cards the sidebar’s own colour with a selected tab’s white over it, instead of Arc’s white or black. Arc’s look stays the default; this one isn’t in Arc. Thank you, whyady, for the idea (#366).",
+        media: {
+          src: "/releases/0.1.56/player-colour.mp4",
+          poster: "/releases/0.1.56/player-colour.jpg",
+          alt: "In the dark Personal space, Settings ▸ General ▸ Player in the space’s colour is switched on and the sidebar’s black now-playing player turns the space’s purple; switching to Weekend turns it green, and Studio a light lavender",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Imports bring everything",
+        // no clip: needs another browser’s data on the Mac
+        items: [
+          "Tabs and bookmarks come over whatever their address, as from Arc; only Cra’s own cra: pages stay behind (#742, Andrei Yakuta).",
+          "Each tab brings its icon from the other browser’s disk: Yab’s icons, Arc’s cache and every browser’s Favicons database (#748, Andrei Yakuta).",
+          "Each import tile reads how many of its items came over, “N of M”, and lists what was left out and why (#747, Andrei Yakuta).",
+          "From Yab with “Pins in every space” on, a space’s own favorites come over, and the shared ones go to the spaces that share sign-ins (#734, Andrei Yakuta).",
+          "Cra’s first launch reads no other browser’s folder, so macOS no longer shows “Data Access Blocked” (#757, nckh_).",
+        ],
+      },
+      {
+        title: "Also new",
+        items: [
+          "A right-click on a pinned extension adds the extension’s own menu items and Remove from Cra, as Arc’s menu does (#695, John Lago).",
+          "An extension’s own keyboard commands reach it, as in Chrome (#701, rabbit-roger), and a key Cra’s menu can’t use in that window goes to the extension, so Obsidian Web Clipper’s ⌘⇧O works (#744, MotasR).",
+          "⌘W in an extension’s popup closes the popup, not the tab behind it, as in Arc (#727, Chandraprakash Darji).",
+          "⌘W on a Favorite deselects it and its page keeps running, as in Arc (#740, Hritish Mahajan).",
+          "A click on Picture in Picture with Cra in the background brings Cra forward without its window, so a pinch resizes it, as in Arc (#741, kcussiefil).",
+          "The Segments icon follows macOS’s icon style (Dark, Clear, Tinted) in the Dock again; picked icons stay as drawn (#739, 23Aaron).",
+          "The engine is Chrome 159.0.8154.45, with the fix for the critical CVE-2026-134401 (#750).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "An extension’s toolbar popup runs on the page under its button, so uBlock Lite no longer says “not a website” (#731, Falchion).",
+          "Bitwarden’s toolbar button opens Chrome’s own popup again, not a 48 pt window of its own (#752, Quinn Battersby).",
+          "Live Calendar’s Join card comes up once and stays during a call, and Cra in the background no longer comes over the app you’re in every 30 seconds (#758, Farmer Paul).",
+          "Resting the pointer on the Library’s recent downloads no longer shows the names of the tabs under the list (#770, Daniel McDonald).",
+          "A light favicon on ⌘T’s selected row, such as GitHub’s white octocat, shows in the row’s colour instead of as a blank white square (#755, Abhishek Kanani).",
+          "Moving straight to the folder above or below shows its preview, as any other folder does (#743, xEsk).",
+          "Closing the last Little Window on a desktop stays on that desktop (#738, Ammiel Yawson), and closing one from Slack leaves the browser window behind the app you’re in (#659, Rafael Polanco).",
+          "A picked app icon no longer goes on Cra.app, where it broke the app’s signature; one an earlier Cra put there comes off (#724, Judah).",
+          "On macOS 15, Quit Cra? and the other dialogs round their corners with their sheet, with no white showing (#753, Judah).",
+          "The Site Control Center’s arrow has the panel’s fill, so the two are one shape, as in Arc (#723, Md Rubel Amin).",
+          "⌘T history from before 0.1.53 keeps to its own profile’s spaces (#729, #732, Hritish Mahajan).",
+          "A white page opened from a dark website gets a white toolbar again, not a black one until a reload.",
+          "The toolbar buttons’ hover on a light bar is Arc’s own (#694, John Lago).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Protected video moves to Safari’s engine by itself, signed in",
+        "Player in the space’s colour (#366, whyady)",
+        "Import: “N of M” and what was left out (#747), icons from disk (#748), any address (#742), Andrei Yakuta",
+        "Pinned extension’s own items and Remove from Cra (#695, John Lago), extension commands (#701, rabbit-roger; #744, MotasR)",
+      ],
+      changed: [
+        "⌘T searches the profile’s whole history (#730, Hritish Mahajan), keeps to the space (#716, Louis Cuvelier), follows a space change (#721, Md Rubel Amin)",
+        "The Library slides in and out (#726, Md Rubel Amin)",
+        "⌘W: closes an extension popup (#727, Chandraprakash Darji), deselects a Favorite (#740, Hritish Mahajan)",
+        "PiP click brings Cra forward (#741, kcussiefil), Segments follows the icon style (#739, 23Aaron)",
+        "Engine Chrome 159.0.8154.45 (CVE-2026-134401)",
+      ],
+      fixed: [
+        "Discord signed out on tab close or a second tab (#705, Parth K, Rafael Polanco)",
+        "“Data Access Blocked” on first launch (#757, nckh_), Yab pins (#734, Andrei Yakuta)",
+        "Extension popups: “not a website” (#731, Falchion), Bitwarden 48 pt (#752, Quinn Battersby)",
+        "Join card every 30 s (#758, Farmer Paul), downloads tooltips (#770, Daniel McDonald), white favicon (#755, Abhishek Kanani)",
+        "Folder preview (#743, xEsk), Little Windows (#738, Ammiel Yawson; #659, Rafael Polanco), icon signature and dialog corners (#724, #753, Judah)",
+        "Site Control Center arrow (#723), old history’s profile (#729), dark-site toolbar, light-bar hover (#694)",
+      ],
+    },
+  },
+  {
     version: "0.1.55",
     date: "2026-11-23",
     title: "Arc’s link preview",
