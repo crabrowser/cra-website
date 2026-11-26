@@ -1,5 +1,31 @@
 [
   {
+    "slug": "fandom-no-ads",
+    "v": 1,
+    "name": "Hide Ads",
+    "host": "fandom.com",
+    "about": "Hides the banner above the article, the ads in the side rail and between sections, and the autoplaying video at the top of the page.",
+    "by": "aashishvinu",
+    "preview": "https://starwars.fandom.com/wiki/Luke_Skywalker",
+    "zapped": [
+      ".fandom-ad-sticky-container",
+      ".fandom-ad-wrapper",
+      "fandom-ad",
+      ".featured-video-player-container"
+    ],
+    "added": "2026-11-26",
+    "updated": "2026-11-26",
+    "commit": "584809dc",
+    "payload": "TU89T8QwDP0rkee0FWs3NgY2RoSQ2_iuVlsnit1GPcR_Rw0nuO35fVjvfQEOcTPo4YUDqbOJ3IAilB0OcadKYDYeF_K_R1DHUqFyIJeRF4cS3EBWiMQpjcZR1Fe2RjaLacGD5ep2DhQdWhUsJhcvFSa8UgsehgN6QNSJddpZNvAwRT0LXlBCXNsxruBBcKV7afccFDykTDtTgR4ms6R916lhLpi1_U92hWfuXreZPt_mo-AyUwYPO_RPHm6YEgXo3-GeaDA0ajzORzNGMWSp7ge15DNzkn9cNRDalik0dW1zbqf88OPj-wc",
+    "check": {
+      "on": "2026-11-26",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": null
+  },
+  {
     "slug": "github-wide",
     "v": 1,
     "name": "Full Width",
@@ -10,7 +36,7 @@
     "css": ".container-xl, .container-lg, .container-md { max-width: none !important; }",
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "Vc6xbsMwDEXRX2HfrNjIqu5dunVoZ9kmIgKy6IpUnCLIvxee2ox3uMC5I03aHREfvKmJaxO2QGLW2SjVhbZeCjX-7mxu1I3JM9OetTDtUhfdBwRMP4j4lNm1vUtZUi4ImM0QMcxaPUnldrqVQP-yXJ5yXehOa7qddlk8R6pamV5k3bR5qv5KDwRktYN7Ec99GmZdEVDTyoh4O6Rfx4uArfFVeEdEdt8sjuPfMj5Bx7klBFwRz49f",
     "check": {
       "on": "2026-11-11",
@@ -33,7 +59,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "bY2xCsJAEAV_ZXn1kWB7XyDYWNmIxeWykMXk9rhdI1H8d1EsLaeYmSfSoDdHxF5GNvKJqaoUN9JC5tqELZApbXqjKvlKw0YuPnOgov6hVZ2tQ8CwIeIk2bUdZB7TNCNgUvvkC9-t27Iug5Tk2rqsCwJKWvg3p-P3i4DaeBW-I2Jyrxb7_p_dI2BF3AU8Uq08Ip7RWdbGuLze",
     "check": {
       "on": "2026-11-11",
@@ -55,7 +81,7 @@
     "invert": true,
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "bcyxCsIwEAbgVzn-ObQIuuQJBMHR_RpPE2xz5XJtKeK7i7vbN31v8KCLI-LM6SVGV9kalUp3thclHXWxFmguyReTRqM8nLiRZ9mJTToEDDsibiW52qWMd84jApJWN26OeDwFZP0JVbbW7UmnoVR2tS7phIBSVzFHdFskoPIkiLiWZ3YEzCZrkQ0R2X1use__LT0CVsTD5ws",
     "check": {
       "on": "2026-11-11",
@@ -76,7 +102,7 @@
     "css": "#hnmain { width: min(100%, 880px) !important; }\n.titleline { font-size: 15px !important; }\n.subtext, .subline { font-size: 11px !important; }\ntr.athing td.title { padding-top: 6px; }\n.commtext { font-size: 14px !important; line-height: 1.5; }",
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "bZBBT8MwDIX_ijFCAinrVgnQlJ04c-PAiUvamsZS40SJt3ZU---o2wm2myX7fc_vzeiauFe0-Abico4jZWjjsA8CI6uHhvueMihNCk46CDETlORagoZ0JBIoGjNTOa_bGAKJlgoNNke0-MmtxvzOQ-f8gAbbUtDivZfgWGCGkTv1FgLLY73ZPBjYbjdpeoI7DilmdaI7OH1JpawDDSwEM3xH0VXhH7JQv6Tp6rbsm-VfA8t0Q1NfazRXTj1LD9pdvGCG5LqOpV9pTBZe03ShLxHPdfyFPv-DLr4rT9x7tVBXLzs4oUEfy1K20FiqYxtDw-I05gWKBsUFQosf5DrXDIQGU6YD04gWvWoqdr2-JV2jwQPa-vQL",
     "check": {
       "on": "2026-11-11",
@@ -85,6 +111,31 @@
     },
     "pictures": true,
     "icon": "/boosts/icons/news.ycombinator.com.svg"
+  },
+  {
+    "slug": "mdn-no-ads",
+    "v": 1,
+    "name": "Hide Ads",
+    "host": "developer.mozilla.org",
+    "about": "Hides the ad banner above each page, the ad under the table of contents and the one at the bottom.",
+    "by": "aashishvinu",
+    "preview": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display",
+    "zapped": [
+      "mdn-placement-top",
+      "mdn-placement-sidebar",
+      "mdn-placement-bottom"
+    ],
+    "added": "2026-11-26",
+    "updated": "2026-11-26",
+    "commit": "a3ab8b12",
+    "payload": "bY8xT8QwDIX_SuQ5bcTaDbEwIk6IATE4zbtrpNaOErfoDvHf0RVYgM3-np_83jtx1NVooPuc0JxNcJxcZBFUx1E3OPA4ucIn-B95lYS6L8ZxhtOjG1UMYs2xpF1RgWPbx6hmuvTkKZ5pIOY25TZtWVbyNGm7vk_YMGtB7Re95HnmXuuJPAkv-E7nblMjT6Viy3ijgSaz0oYQ_vUGSPd0CEnHFp4Rw93hEB5xRIWMCA_1em8ZLaTcysxn8rTRcOPpwqUg0fBCS5KuzDxigVhnWsj_Yi0nRK5_-Fdjev34BA",
+    "check": {
+      "on": "2026-11-26",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/developer.mozilla.org.png"
   },
   {
     "slug": "reddit-hide-promoted",
@@ -101,7 +152,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "TY7LSgQxEEV_pbjrdAe3-YIBEQXBzeCiuqu0A5MHqThBB_9dGkfG7X2dewEv5aMj4BBFjWorqXQVqsW6Ucz0pipGnIVYjBbtQzXTWlLS3G2Gw_KJgJe49tLu40l4O8FhK7avNhWJfV5LgkPmpFcSPV1BcKhNz1EHArbeqwXvxxjzrembf-D18dnD4Yxw5_DFtaogHGHbb25imfbLcDfp7-NU-V0nlv-eRdGF266-fv8A",
     "check": {
       "on": "2026-11-11",
@@ -124,7 +175,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "RY6xagMxEAV_Rby08om0-gJDsFMY3IQUOml9WjhpD2nPh2P878a4SD3MMHeEUVaFx54TdaOZTOMp6y6HmkyUeS3VyMVEKWWtrDfD9SLmBfs6TdSVpfYBFuMNHmeOKu2L5xTyDIss_RVvlBLrEKXAooZC8DiKOXGiMTRYLI2uTBs8surSvXPbtg3_mmvuEOL3ycHiCv9p8ReWhRL8Dz7ew_0d20WpGrhSw-_jCQ",
     "check": {
       "on": "2026-11-11",
@@ -146,7 +197,7 @@
     "textScale": 1.1,
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "VYyxasRADAV_Rbx6sXG7XdJeEzhIyiDbOlt4b7XIyjkh5N-DixQpZ2DmGzzaRyDjyUOnIjtppRcuHFotEVPRiCJU2BfxREU3IabmWkNmarxIh4TxCxmvOoX5RcvMa0HCzep5_rshYbX9NIdu2mRW7swXJFS-CzKezTYkNJeHyoGMNaLtue-ldv-S_qT-Tcb30e3YxZEQ8hnXiYsgD92Q8EAefn4B",
     "check": {
       "on": "2026-11-11",
@@ -167,7 +218,7 @@
     "css": ".mw-page-container { max-width: none !important; }\n.vector-feature-limited-width-clientpref-1 .mw-content-container, .mw-body { max-width: none !important; }",
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "hY-xbsMwDER_heUs2ciqTl26dG-WAIVs0TFRmTQkOkoQ5N8Lt0PRqeMd8N7h7hgH3QwDvhTjMVOFrRLYTNBmzQSNJWkDlmoUE-gEESa-UoJR87ZIhw6HGwZ859G0vHFOcc7ocKwVA3ZL82s8kx9VLLJQgTss8eobJ5sDiArBEy-rFotiz_A4SXehXeUnirYV8pkXNko_iB8zk9haaPIH2PW7mcR-F9x3PWi6_beFDmet-_vGn7xS4thpOaNDiQthwNctZzjuODpcC12YGgaczdYa-p6k-wP2e-qPNHwMRVulgg4vGA6PLw",
     "check": {
       "on": "2026-11-11",
@@ -190,7 +241,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "TY4xa8MwFAb_ivgKnlSbLCYITIdCCSRkSHCHlA6y9KgEtmXsJwmn9L-XQA3dbrnjvqG7EBkKB29pEexImDAMNPIi4mhpFpRoXkXylkIJiW6Fwrs3HOaj7612PSRcWB6NNUSOHZUmDJAY9UBQOAfx-leExDRT8pSh4JinRVVVzrn8J1ZZs3EvqWnf9vFS3-rjyRSub2gsvvqmvUIiQe0k7nqayEJ9YGX7vE0_bYDPn18",
     "check": {
       "on": "2026-11-11",
@@ -213,7 +264,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "Tc3BSsQwFEbhVwn_Yty0U90GipsRBGE2UjcikjZ3mkiaW5Obdqr47mJX7s_H-YbpuQg0Hr2lrMSRGjiUKSq-qFzGkbKQVYu3xFn1lL2lveJIauNyk0itRgbn43hEhX6DxosfhNOTD9a4gAqO899i4yKlp-PAEypEMxE0zqy6WZ3pKqgwJ1o8rdBwInPWTbOu6_Gfa_bX_dLevp8-TvbyKd3DwYWW4mEMbfeMCgv0XYUvM89koV-xia13VUe6Sp1p4GhN2upEuQTJdaJoKVHC288v",
     "check": {
       "on": "2026-11-11",
@@ -240,10 +291,35 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": null,
+    "commit": "761153e1",
     "payload": "lZBPSwMxEMW_SphDUUy2eF1YvBY8Fr20RbLJ2ATzZ51Juqzid5e2W6k3PQ5vfu-9mU_Qfa4FWlh5iyzWLlNhwQ7DAVn4JBg1GSd0siInscoR5WmYN30SxaFgb1FETLUBCf0ELTx7UzI9-mC1CyDBZT7GTLmW2mNjcgQJSUecs2dDkDAQHjyO0IIrZeB2uRzHsbkCl4RcQ-GHc7eX94o0dVGbu57yyEgLFzpMi33ontYg4QDtvYQPPQxood3AnrxVxxNf1TFIxWwxtE7zzVSi4lMPFbJ5q8PVwi1ImIpVhBhmmjBZJKSL4o1TjKb4nH60P_vuq7eoMBWafsN6U3wJ2G3h_KIt7C5M9Mn_E9x9fQM",
     "check": {
       "on": "2026-11-11",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/youtube.com.png"
+  },
+  {
+    "slug": "youtube-no-sponsored",
+    "v": 1,
+    "name": "Hide Sponsored",
+    "host": "youtube.com",
+    "about": "Hides sponsored videos at the top of search results, ad slots in the feed, and the ad box beside the player.",
+    "by": "aashishvinu",
+    "preview": "https://www.youtube.com/results?search_query=mac+browser&hl=en&gl=US",
+    "zapped": [
+      "ytd-search-pyv-renderer",
+      "ytd-ad-slot-renderer",
+      "#player-ads"
+    ],
+    "added": "2026-11-26",
+    "updated": "2026-11-26",
+    "commit": "872f765f",
+    "payload": "TY9NS8QwEIb_yjDCXkxbvBaKV-_LnkRk0pk1gW4SM0lrFf-7bLvCHt8veN4fJBtrwR5fPIuCphg0ZmGYPUtUoALFCZSYIJ5BhfLoIIvWqagBYtApFgUfttpZhA1Q4E0Rg41fYEU9y-akiVbJLRq0K_ZIpM6rm32oaNBFvYKssZZqpR3jBQ0GusiNDo7_cGgwZZm9LNijKyVp33XLsrR32-4G-bwzv39WyetwofHR5rio5IObBgmHj2k4HdHgjP2TwW9KSRj7V1wLN_u0SevcZAksWTKaLSFursfv7Yf9XEOs-Pb7Bw",
+    "check": {
+      "on": "2026-11-26",
       "works": true,
       "note": null
     },
