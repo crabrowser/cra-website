@@ -84,6 +84,23 @@ const entries: readonly Entry[] = [
     src: "/releases/0.1.29/drag-to-favorites.mp4",
   },
   {
+    id: "favorite-separate",
+    title: "⌘-click a Favorite",
+    line: "Its page gets a tab of its own, and the Favorite goes home.",
+    body: "A ⌘-click on a Favorite that has wandered off its pinned page moves that page to a new Today tab at the top and takes the Favorite back to its pinned page, as in Arc 1.174. ⌘W on a wandered Favorite takes it home too, and ⌘Z right after Remove Favorite puts it back.",
+    category: "spaces",
+    keys: [["⌘", "click"]],
+    src: "/releases/0.1.58/favorite-cmd-click.mp4",
+  },
+  {
+    id: "sidebar-default-width",
+    title: "Double-click the sidebar’s edge",
+    line: "Back to Arc’s default width in one frame.",
+    body: "Drag the sidebar’s edge to make it as wide as you like; a double-click on the edge sets it back to Arc’s default width at once.",
+    category: "spaces",
+    src: "/releases/0.1.58/sidebar-edge-double-click.mp4",
+  },
+  {
     id: "space-menu",
     title: "The space menu",
     line: "Hover a space’s name for ••• : icon, name, theme, profile, folders.",
@@ -576,6 +593,14 @@ const entries: readonly Entry[] = [
     src: "/releases/0.1.47/boosts.mp4",
   },
   // Tools & privacy
+  {
+    id: "ad-blocking",
+    title: "Ad blocking, Standard or Strict",
+    line: "One switch for ads and trackers, and a pause for one site.",
+    body: "Settings ▸ Privacy has one Block ads and trackers switch, on by default. Standard blocks well-known ad and tracker servers; Strict adds EasyList and EasyPrivacy. Advanced… lists every filter list one by one and takes your own rules, and Ad Blocking in the site menu pauses it on one site.",
+    category: "tools",
+    src: "/releases/0.1.58/ad-blocking.mp4",
+  },
   {
     id: "capture",
     title: "Capture",

@@ -69,6 +69,128 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.58",
+    date: "2026-11-26",
+    title: "One switch for ads",
+    lede: "Blocking ads and trackers is one switch, Standard or Strict, with a pause for one site. A Web Store extension can go to every profile, Cra imports from Phi, and ⌘T holds fifteen rows and undoes what you typed.",
+    summary:
+      "0.1.58 makes ad and tracker blocking one switch, Standard or Strict, with every filter list, your own rules and a pause for one site there for whoever wants them. A Chrome Web Store extension can be shared with every profile, and Cra imports from Phi. ⌘T holds fifteen rows, ⌘Z undoes typing in it and a click outside closes it at once. Favorites work as in Arc 1.174: ⌘-click gives the page its own tab, ⌘W takes a Favorite home and ⌘Z brings back one just removed. Easels share as a link, screenshots show up in the Library, a Little Window’s strip takes the page’s colour, and a mail link no longer opens Little Windows without end. Thank you, Daddio, Aleksey Shelementev, Elia Orsini and Onur Ugur, for the pull requests; and Alvin, Anoninz, Brady Sewall, Satoshi Morita, Judah, Ido S., Vibhas Reddy, Boris Smiyan, Koji Hayashi, John Lago, Abhishek Kanani, Tsunehito Tomita, 23Aaron, EzraNz, MotasR, MbpMelborp, sandro_lpld and PiunikaWeb for the reports.",
+    highlights: [
+      {
+        title: "Ad blocking, Standard or Strict",
+        body: "Settings ▸ Privacy has one Block ads and trackers switch, on by default, and one choice under it. Standard blocks well-known ad and tracker servers and rarely gets in a page’s way; Strict adds EasyList and EasyPrivacy and catches more. Advanced… has every list one by one for those who know them: a catalog of 45 lists, off until you pick one, a list by its address, and your own rules, element hiding included. Ad Blocking in the site menu pauses it on one site. Thank you, Daddio, for PR #791, and Alvin for #507.",
+        media: {
+          src: "/releases/0.1.58/ad-blocking.mp4",
+          poster: "/releases/0.1.58/ad-blocking.jpg",
+          alt: "Settings ▸ Privacy is open over the Studio space, with Block ads and trackers on and Blocking on Standard. The pointer moves to Strict and clicks it: Strict turns blue and the line under it changes to say Strict also blocks what EasyList and EasyPrivacy know about",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "One extension, every profile",
+        // no clip: sharing installs from the Chrome Web Store into signed-in profiles
+        lead: true,
+        body: "Settings ▸ Extensions says under each extension which profiles have it. Share… on a Chrome Web Store extension installs it in every profile, profiles made later too, and each keeps its own settings for it, as in Arc. Its Profiles menu takes it out of one profile, Stop Sharing leaves each install as that profile’s own, and Remove takes it out of all of them. Thank you, Anoninz, for discussion #595.",
+      },
+      {
+        title: "Import from Phi",
+        // no clip: needs Phi installed with its data
+        lead: true,
+        body: "Import… in Settings ▸ Advanced brings Phi’s spaces, pinned pages, folders and Favorites, with its sign-ins, passwords and extensions, as from Arc. A space on another of Phi’s profiles lands on a Cra profile. Open tabs stay in Phi. Thank you, Brady Sewall, for #802.",
+      },
+      {
+        title: "⌘T: fifteen rows, and ⌘Z",
+        body: "The command bar holds fifteen rows and shows five, as Arc’s does: ↓ past the fifth slides the list a row at a time, so the rest of the history matching what you typed is in reach. ⌘Z undoes what you typed in it and ⇧⌘Z types it again, and a click outside the bar closes it however soon after ⌘T it comes. Thank you, Judah, for #805 and #807, and Ido S. for #809.",
+        media: {
+          src: "/releases/0.1.58/cmdt-fifteen-rows.mp4",
+          poster: "/releases/0.1.58/cmdt-fifteen-rows.jpg",
+          alt: "Over crabrowser.app, ⌘T opens and “type” is typed: the bar shows five rows, a search for type and four visited Wikipedia pages. ↓ walks down the rows, and past the fifth the list slides up a row at a time, bringing Type metal, Typesetting, Typeface, Type design and Typeface anatomy into view, the selected page’s address filling the field",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Favorites, as in Arc 1.174",
+        body: "A ⌘-click on a Favorite gives its page a Today tab of its own at the top and keeps the Favorite open, back on its pinned page. ⌘W on a Favorite that has wandered off takes it back to its pinned page, and ⌘Z right after Remove Favorite puts it back where it was, with its colour, icon and panes. Thank you, Onur Ugur, for PR #808, Satoshi Morita for #801, sandro_lpld for #804 and PiunikaWeb for #806.",
+        media: {
+          src: "/releases/0.1.58/favorite-cmd-click.mp4",
+          poster: "/releases/0.1.58/favorite-cmd-click.jpg",
+          alt: "The Wikipedia Favorite is open on the Typography article, away from its pinned page. The pointer ⌘-clicks its tile: a Typography tab appears at the top of Today, under New Tab, and the Favorite goes back to Wikipedia’s Main Page",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Little Windows in the page’s colour",
+        body: "A Little Window’s strip takes the page’s colour, as a window’s toolbar and Peek do, and its address, buttons and menu read on it. Thank you, Aleksey Shelementev, for #810 and PR #813.",
+        media: {
+          src: "/releases/0.1.58/little-window-colour.mp4",
+          poster: "/releases/0.1.58/little-window-colour.jpg",
+          alt: "Over Are.na in the Studio space, a Little Window opens on crabrowser.app and its strip, with the address and Open in Studio, turns the page’s blue. ⌘W closes it, and a second Little Window opens on Linear, whose strip is the page’s black",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Double-click the sidebar’s edge",
+        body: "A double-click on the sidebar’s edge sets Arc’s default width at once, as Arc’s does. Thank you, Judah, for #819, and Elia Orsini for PR #824.",
+        media: {
+          src: "/releases/0.1.58/sidebar-edge-double-click.mp4",
+          poster: "/releases/0.1.58/sidebar-edge-double-click.jpg",
+          alt: "The pointer takes the sidebar’s edge and drags it out about a hundred points, the page narrowing beside it. A double-click on the edge snaps the sidebar back to Arc’s default width in a single frame",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "Share Easel… copies a crabrowser.app link that carries the whole easel, pictures shrunk to fit; anyone with Cra adds a copy from it, as Arc did on arc.net.",
+          "Screenshots and screen recordings you take show up in the Library button’s downloads list for a day, ready to drag onto a page, as in Arc. The Media button’s Screenshots tick turns it off.",
+          "A pinned extension’s menu has Arc’s site access line: when you click it, on this site, or on all sites (#695, John Lago).",
+          "A pinned tab dragged out of the window stays in its place, its folder too, and the new window opens a copy, as in Arc (#219, MbpMelborp).",
+          "DevTools take the keys back after the element picker, and their hidden windows stay out of Mission Control (#778, PR #812, Aleksey Shelementev).",
+          "The MCP server can open a tab in Split View beside another, without moving your window (PR #799, Elia Orsini).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "With Cra as the Mac’s mail app, a mailto: link no longer opens Little Windows without end until Cra froze (#821, Vibhas Reddy).",
+          "A download with Cra on a second display no longer swipes the main display off a full-screen app (#774, Boris Smiyan).",
+          "Live Calendar reads a signed-in Google Calendar’s events again (#817, Koji Hayashi).",
+          "The Japanese Kana and Eisu keys switch the input source in the command bar, the find bar and a tab’s rename field again (#794, Tsunehito Tomita).",
+          "The sidebar’s + menu is light in Light mode and dark in Dark mode, as Arc’s (#822, Judah).",
+          "No dead space between the sidebar’s ← → ↻ and the sidebar button: a click there hits one (#818, Judah).",
+          "A Favorite closed with ⌘W leaves the ⌃Tab switcher, as in Arc (#784, Abhishek Kanani).",
+          "Cra’s icon follows the Dock’s Dark, Clear and Tinted styles (#739, 23Aaron and EzraNz).",
+          "An extension’s popup stays in its frame through a whole drag (#786, MotasR), and a popup an extension opens by itself shows every time.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Ad blocking: Standard or Strict, every list under Advanced…, a pause per site (PR #791, Daddio; #507, Alvin)",
+        "Share a Web Store extension with every profile (#595, Anoninz)",
+        "Import from Phi (#802, Brady Sewall)",
+        "Share Easel…, screenshots in the Library, MCP Split View (PR #799, Elia Orsini)",
+      ],
+      changed: [
+        "⌘T: fifteen rows (#805), quick click closes (#807), Judah; ⌘Z (#809, Ido S.)",
+        "Favorites: ⌘-click (#801, Satoshi Morita; PR #808, Onur Ugur), ⌘W goes home, ⌘Z after Remove",
+        "Little Window strip in the page’s colour (#810), DevTools keys (#778), Aleksey Shelementev",
+        "Sidebar edge double click (#819, PR #824, Elia Orsini), site access line (#695, John Lago), pinned tab tear-off (#219, MbpMelborp)",
+      ],
+      fixed: [
+        "Mail links looping Little Windows (#821, Vibhas Reddy)",
+        "Downloads on a second display (#774, Boris Smiyan), Live Calendar (#817, Koji Hayashi), Kana and Eisu (#794, Tsunehito Tomita)",
+        "+ menu in Light mode (#822), header dead space (#818), Judah; ⌃Tab after ⌘W (#784, Abhishek Kanani)",
+        "Icon styles (#739, 23Aaron, EzraNz), extension popups (#786, MotasR)",
+      ],
+    },
+  },
+  {
     version: "0.1.57",
     date: "2026-11-25",
     title: "Hand it to your iPhone",

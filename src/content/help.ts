@@ -256,6 +256,7 @@ export const guides: readonly Guide[] = [
     steps: [
       "Cra offers to import on first launch. Later, choose Import in the Cra menu or Settings → Advanced → Import from Another Browser.",
       "From Arc and Dia, Cra brings your spaces, pinned tabs, folders, favorites and archive. Spaces with the same name merge and tabs you already have are skipped, so it is safe to run again.",
+      "From Phi, Cra brings your spaces, pinned pages, folders and favorites, with sign-ins, passwords and extensions. Phi’s open tabs stay in Phi.",
       "From Chrome, Brave, Edge, Opera, Vivaldi, Helium and Chromium, each profile becomes a space with its bookmarks bar pinned and its last open tabs in Today. Passwords, sign-ins and extensions can come too; macOS asks once to unlock that browser’s saved data.",
       "From Firefox and Zen, Cra brings bookmarks and open tabs. For passwords, export them from Firefox (Settings → Passwords → ⋯ → Export Passwords) and drop the file in.",
       "Safari keeps its data locked away, so export it first (File → Export Browsing Data to File in Safari) and drop the file in. Bookmarks and passwords come along.",
@@ -373,7 +374,7 @@ export const faq: readonly { q: string; a: string; link?: { label: string; href:
   { q: "Do Chrome extensions work?", a: "Yes. Install them from the Chrome Web Store, load an unpacked folder, or import them from another Chromium browser." },
   { q: "Do I need an account?", a: "No. Cra has no account. Everything lives on your Mac." },
   { q: "Does Cra collect analytics?", a: "Only a count of users, unless you turn on more. Once a day Cra sends a random ID with its version and chip, so its users can be counted, and nothing else. Cra can also share anonymous usage stats and crash reports to help improve it; both are off until you choose to share, and neither ever includes the sites you visit. This website counts visits with a small self-hosted analytics script and sets no cookies; the privacy page lists exactly what each records." },
-  { q: "Can I bring my tabs over?", a: "Yes, from Arc, Dia, Chrome, Brave, Edge, Opera, Vivaldi, Helium, Firefox, Zen and Safari, including passwords and sign-ins. Cra offers it on first launch." },
+  { q: "Can I bring my tabs over?", a: "Yes, from Arc, Dia, Phi, Chrome, Brave, Edge, Opera, Vivaldi, Helium, Firefox, Zen and Safari, including passwords and sign-ins. Cra offers it on first launch." },
   { q: "Can I keep work and personal accounts apart?", a: "Yes. Give a space its own profile in Edit Space and its cookies, sign-ins and site data stay separate from your other spaces, like Firefox containers. Settings → Profiles lists them.", link: { label: "Profiles and incognito", href: "/help#profiles" } },
   { q: "Which Chromium version am I running?", a: "Settings → Advanced shows it next to About, as does the first line of the Help menu. The security page explains how Chromium fixes reach Cra.", link: { label: "Security", href: "/security" } },
   { q: "How do I update?", a: "You don’t have to: from 0.1.2 on, Cra checks for updates every 8 hours and installs them when you quit, or choose Cra ▸ Check for Updates…. Copies of 0.1.0 and 0.1.1 need one manual update: download Cra.dmg again or rerun the install line." },
