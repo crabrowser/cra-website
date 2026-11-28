@@ -69,6 +69,150 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.59",
+    date: "2026-11-28",
+    title: "Ask ChatGPT, skip the ads",
+    lede: "⌘T and ⌥⌘G start a ChatGPT message, as in Arc Max. Ad blocking reaches YouTube’s video ads and pages in Safari’s engine, Capture has Arc’s editor, the Boost wheel is Arc’s, and Cra imports from Crest.",
+    summary:
+      "0.1.59 puts ChatGPT in the Command Bar, with ⌥⌘G for a new message, as in Arc Max. Ad blocking now takes out YouTube’s video ads and X’s and Instagram’s promoted posts, works in pages that open in Safari’s engine, and lets a page scroll again after it hides a consent wall. Capture ▸ Edit opens Arc’s image editor, the Boost editor’s wheel is Arc’s, Cra imports from Crest, Air Traffic Control follows links and redirects, and Cra has a new icon that follows the Dock’s styles. Thank you, Gilad S., Chintan Goyal, Daddio, Elia Orsini, Nawazish Khan, Aashish Vinu, Andrei Yakuta, Moumen Et-taibi and 0xJeu, for the pull requests; and Daniel McDonald, Balajitechlabs, Judah, Falchion, sandro_lpld, Ammiel Yawson, EzraNz, 23Aaron, stevenyang406, bowhead, sugarbun, Vibhas Reddy, Wladimir, whyady, Jared, Patrick Bassner, Davide Conte, Anoninz, PiunikaWeb, Macstein23 and Lucas Losantos for the reports.",
+    sponsors: [
+      { login: "AmmDuncan", name: "Ammiel Yawson" },
+      { login: "its-julian", name: "Julian" },
+      { login: "quape", name: "quape" },
+    ],
+    highlights: [
+      {
+        title: "ChatGPT in the Command Bar",
+        body: "Type in ⌘T and Ask ChatGPT is one of the rows: ↩ on it opens ChatGPT with what you typed already sent. ⌥⌘G opens a new ChatGPT message from anywhere, as in Arc Max. Thank you, Daniel McDonald, for #828.",
+        media: {
+          src: "/releases/0.1.59/chatgpt.mp4",
+          poster: "/releases/0.1.59/chatgpt.jpg",
+          alt: "Over the Typography article on Wikipedia, ⌘T opens and “how to pair fonts” is typed. ↓ twice moves to the third row, “how to pair fonts” with Ask ChatGPT at its end, and ↩ opens chatgpt.com in the tab, which starts answering the question",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Ads gone from more places",
+        // no clip: what blocking does is what a real site no longer shows, and ads change from load to load
+        lead: true,
+        items: [
+          "Filter lists’ scriptlets and procedural hiding run, so YouTube’s in-stream video ads and X’s and Instagram’s promoted posts go (#845, Balajitechlabs).",
+          "Pages that open in Safari’s engine block with the same lists, scriptlets and site switch as every other page (Macstein23).",
+          "A page that hid a consent dialog or an adblock notice scrolls again, and empty ad slots close up (PRs #827 #861, Daddio).",
+          "Advanced… groups the optional lists, and each list says how many rules it has (PR #830, Daddio; #849, Balajitechlabs).",
+          "Cra’s own filter helper no longer shows in chrome://extensions, where it could be switched off by mistake (#844).",
+          "Settings ▸ Privacy ▸ DNS over HTTPS names each provider’s address and offers Cloudflare’s malware filter (PR #826, Daddio; #133, Wladimir).",
+        ],
+      },
+      {
+        title: "Capture, with Arc’s editor",
+        body: "Edit on a capture opens Arc’s image editor, the Easel’s pens, shapes and text over the picture, ready to copy or save. Capture (⇧⌘2) and Capture Image… work in a Little Window too, and its ring stays readable on dark pages. Thank you, Balajitechlabs, for #851 and #850, sandro_lpld for #835 and Nawazish Khan for PR #857.",
+        media: {
+          src: "/releases/0.1.59/capture-edit.mp4",
+          poster: "/releases/0.1.59/capture-edit.jpg",
+          alt: "On the Typography article, Capture greys the page and a region is dragged over the Trajan type specimen. In the menu beside it the pointer clicks Edit: the capture opens large in Arc’s editor with its tools along the bottom. The circle tool puts a red circle on the Q, and the arrow tool draws a blue arrow pointing at it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s Boost wheel",
+        body: "The Boost editor’s colour wheel is Arc’s, frame, ring colours, dot grid and handles included, and its small handle moves on its own to set the hue that dark parts of the page take. A boosted site’s page opened from a link, a popup or a redirect gets its Boost, and a page with no background of its own stays readable when the Boost inverts it. Thank you, Elia Orsini, for PRs #889, #890 and #846, sugarbun for #478, and Chintan Goyal for #869 and PR #871. The gallery has new Boosts for YouTube, MDN and Fandom, thank you, Aashish Vinu, for PRs #832, #833 and #834.",
+        media: {
+          src: "/releases/0.1.59/boost-wheel.mp4",
+          poster: "/releases/0.1.59/boost-wheel.jpg",
+          alt: "On the Typography article, New Boost opens the editor beside the page with Arc’s colour wheel. The big handle is dragged around the wheel and the page turns pink, then light blue. Then the small handle is dragged on its own from the top of the wheel down its right side, and the page’s dark text and links turn purple while the background stays blue",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Import from Crest",
+        // no clip: needs Crest installed with its data
+        lead: true,
+        body: "Import… brings Crest’s spaces, favorites, pinned tabs, folders, open tabs and archive, with its sign-ins, passwords and extensions. Thank you, Jared, for discussion #688.",
+      },
+      {
+        title: "A new icon",
+        // no clip: the Dock icon isn’t in Cra’s window
+        lead: true,
+        body: "Cra’s Segments icon is now Gilad S.’s Icon Composer icon, and on macOS 26 it follows the Dock’s Default, Dark, Clear and Tinted styles. Settings ▸ Icon shows the icon the Dock shows. Thank you, Gilad S., for PRs #690 and #863, and 23Aaron, EzraNz and stevenyang406 for #739, #865 and #884.",
+      },
+      {
+        title: "Air Traffic Control follows links",
+        // no clip: needs a route and a live redirect chain
+        lead: true,
+        body: "A link opened in a new tab goes to its route’s space, through redirects too, client-side ones included, and a navigation inside an open tab stays in that tab, as in Arc. A link’s tab you’ve already left moves on its own, marked unread, and the window stays where you are. An address typed in ⌘T that a route sends to another profile counts in that profile’s history. Thank you, Chintan Goyal, for #868 and PRs #872 and #887, and EzraNz for #864.",
+      },
+      {
+        title: "Zoom with Arc’s steps",
+        body: "⌘+ and ⌘− take Chrome’s steps, 110 %, 125 % and on, and every zoom change shows Arc’s toast with the percentage. ⌘0 also undoes a trackpad pinch. Thank you, Balajitechlabs, for #856, and Judah for #825.",
+        media: {
+          src: "/releases/0.1.59/zoom-toast.mp4",
+          poster: "/releases/0.1.59/zoom-toast.jpg",
+          alt: "On the Typography article, Zoom In twice shows Arc’s zoom toast at the top of the window, first 110 % then 125 %, with − + and Reset, as the page grows. Actual Size brings it back to 100 % with the toast once more",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "Settings ▸ Tabs ▸ Player with artwork shows the sidebar’s player as a slim bar with the cover, title and artist. The player says Live on a YouTube live stream and shows Bandcamp’s album cover (discussion #761, whyady).",
+          "A double-click on a space’s or a folder’s name renames it, as one on a tab does (PiunikaWeb).",
+          "The Library button’s downloads list lights up the download under the pointer, and shows it picked while pressed or dragged out (#896, Lucas Losantos).",
+          "Settings ▸ Extensions comes in sections, and Share across Profiles… lets you pick the profiles, one of them holding the data they all share (discussion #595, Anoninz).",
+          "Help ▸ Troubleshooting ▸ Open Task Manager opens Chrome’s, even with no tab in front, and Settings ▸ Shortcuts can give it ⇧⎋ (#855, Balajitechlabs).",
+          "The site menu has Clear Site Data beside Clear Cache and Clear Cookies (#853, Balajitechlabs).",
+          "Search engines you add get their keyword in ⌘T and one can be the default, as in Arc (#854, Balajitechlabs).",
+          "Hover a pull request in a GitHub live folder for its checks, as in Arc (#837, PR #838, 0xJeu).",
+          "Settings ▸ Advanced ▸ Agents sets how long an agent stays on screen, and an agent working out of sight shows only its face (discussions #862 and #579, Patrick Bassner and Davide Conte).",
+          "A dragged folder ticks the trackpad at each new place, as a tab does (#883, bowhead).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "A Little Window opened from another app’s link no longer comes up white on macOS 27 (#848, Balajitechlabs).",
+          "1Password’s extension reaches the 1Password app with nothing imported (#847, Balajitechlabs).",
+          "⌘W again and again goes back through the Favorites you visited, not back and forth between the two newest (#870, sandro_lpld).",
+          "Back to Tab on a shared Favorite’s Picture in Picture returns to the space it came from (#843, Ammiel Yawson; PR #858, Nawazish Khan).",
+          "The capture menu, the Back and Forward history menu and the sidebar’s ••• menu are light in Light mode (#822, Judah).",
+          "The sidebar button and ← → ↻ line up with the traffic lights, the Quit box’s keys have Arc’s size, and on macOS Dark an unfocused window’s sidebar goes darker, as in Arc (#876, Falchion).",
+          "A text field in a Cra dialog is focused when it opens and takes paste (PR #873, Moumen Et-taibi).",
+          "A download that’s still running no longer shows Cancelled, for example after its tab closed (#895).",
+          "Little Window’s Open in <space> keeps the page as it is (#852, Balajitechlabs).",
+          "Remove… in Settings ▸ Extensions opens the extension’s page in a profile that has it (#842).",
+          "An extension’s popup moves with its page through a whole drag (#786).",
+          "⌘W on a Favorite keeps its page, as in Arc (#841, Vibhas Reddy).",
+          "Picking a browser to import from no longer stalls the window while Cra reads it (PR #836, Andrei Yakuta).",
+          "Switching appearance right after a Favorite’s preview closed no longer crashes Cra.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "ChatGPT in the Command Bar, ⌥⌘G (#828, Daniel McDonald)",
+        "Capture ▸ Edit (#851, Balajitechlabs), Capture in Little Windows (#835, sandro_lpld; PR #857, Nawazish Khan)",
+        "Import from Crest (#688, Jared), Player with artwork (#761, whyady), Task Manager, Clear Site Data (#855 #853, Balajitechlabs)",
+        "Ad blocking for YouTube video ads (#845, Balajitechlabs) and Safari-engine pages",
+      ],
+      changed: [
+        "Boost wheel as Arc’s (PRs #889 #890 #846, Elia Orsini; #478, sugarbun); Boosts on linked pages (#869, Chintan Goyal)",
+        "Air Traffic Control follows links and redirects (#868, PRs #872 #887, Chintan Goyal; #864, EzraNz)",
+        "New icon (PRs #690 #863, Gilad S.; #739 #884, 23Aaron, EzraNz, stevenyang406), zoom steps and toast (#856, Balajitechlabs; #825, Judah)",
+        "Filter list groups, consent walls, ad slots, DNS over HTTPS (PRs #826 #827 #830 #861, Daddio)",
+      ],
+      fixed: [
+        "White Little Window on macOS 27 (#848), 1Password (#847), Balajitechlabs",
+        "⌘W through Favorites (#870, sandro_lpld), PiP Back to Tab (#843, Ammiel Yawson; PR #858, Nawazish Khan)",
+        "Light menus (#822, Judah), sidebar alignment and dark unfocused sidebar (#876, Falchion), dialog paste (PR #873, Moumen Et-taibi)",
+        "Downloads shown Cancelled (#895), extension Remove (#842), popup drag (#786)",
+      ],
+    },
+  },
+  {
     version: "0.1.58",
     date: "2026-11-26",
     title: "One switch for ads",
