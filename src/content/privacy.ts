@@ -243,11 +243,6 @@ export const privacyPage = {
         ],
       },
       {
-        icon: "split",
-        title: "Two versions of the home page",
-        body: "The home page tries two versions of some of its parts (with or without its Arc section; two headlines), each picked at random and remembered in your browser’s local storage, and records which ones you got and whether you then downloaded Cra, so the versions can be compared.",
-      },
-      {
         icon: "tag",
         title: "Links from the app",
         body: "Links in the app to this site, such as What’s new, carry a tag naming the button (`utm_source=cra-app`), so visits from the app can be counted; the tag says nothing about you, and the site removes it from the address bar.",

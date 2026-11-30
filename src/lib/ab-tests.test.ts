@@ -3,15 +3,21 @@ import { test } from "node:test";
 import vm from "node:vm";
 import { abTests, pickVariant, variantScript, withVariants, type AbTestName } from "./ab-tests.ts";
 
-test("the live Arc test keeps the key, parameter and fields its data started with (22 Nov 2026)", () => {
-  assert.deepEqual(
-    { param: abTests.arc.param, key: abTests.arc.key, viewEvent: abTests.arc.viewEvent, viewProp: abTests.arc.viewProp, downloadProp: abTests.arc.downloadProp },
-    { param: "arc", key: "cra-arc-section", viewEvent: "arc_test_view", viewProp: "variant", downloadProp: "arcVariant" },
-  );
+/** Two tests as they'd be registered, for the behaviour below; none is running on the site. */
+const fixtures = {
+  one: { param: "one", key: "cra-ab-one", viewEvent: "one_test_view", viewProp: "one", downloadProp: "oneVariant", start: "2026-12-01T12:00+01:00", a: "a", b: "b" },
+  two: { param: "two", key: "cra-ab-two", viewEvent: "two_test_view", viewProp: "two", downloadProp: "twoVariant", start: "2026-12-01T12:00+01:00", a: "a", b: "b" },
+};
+
+/** The registry as the site has it, before the fixtures go in below. */
+const live = { ...abTests };
+
+test("no test is running: the arc and headline tests ended on 30 Nov 2026", () => {
+  assert.deepEqual(live, {});
 });
 
 test("no two tests share a key, parameter, event or field (Phantom would merge them)", () => {
-  const specs = Object.values(abTests);
+  const specs = [...Object.values(live), ...Object.values(fixtures)];
   for (const field of ["param", "key", "viewEvent"] as const) {
     assert.equal(new Set(specs.map((s) => s[field])).size, specs.length, field);
   }
@@ -45,6 +51,8 @@ test("a stored side is kept; an invalid one is replaced by a fresh draw", () => 
   assert.equal(pickVariant("arc", "", null, 0.5), "b");
 });
 
+Object.assign(abTests, fixtures);
+
 /** Runs a test's inline script against a fake page; `storage` null means localStorage throws. */
 function runScript(name: AbTestName, search: string, storage: Map<string, string> | null) {
   const attrs: Record<string, string> = {};
@@ -69,7 +77,7 @@ function runScript(name: AbTestName, search: string, storage: Map<string, string
 }
 
 test("the inline script marks the wrapper and keeps the choice, per test", () => {
-  for (const name of Object.keys(abTests) as AbTestName[]) {
+  for (const name of Object.keys(fixtures) as AbTestName[]) {
     const { key, param } = abTests[name];
     const storage = new Map<string, string>();
     const first = runScript(name, "", storage);
@@ -97,22 +105,22 @@ test("each test splits 50/50, and the two coins are independent", () => {
   const counts = { aa: 0, ab: 0, ba: 0, bb: 0 };
   for (let i = 0; i < n; i++) {
     const storage = new Map<string, string>();
-    const arc = runScript("arc", "", storage);
-    const headline = runScript("headline", "", storage);
-    counts[`${arc}${headline}` as keyof typeof counts]++;
+    const one = runScript("one", "", storage);
+    const two = runScript("two", "", storage);
+    counts[`${one}${two}` as keyof typeof counts]++;
   }
   // Every cell near a quarter: five standard deviations (sqrt(.25·.75/n) ≈ 0.0031) either side.
   for (const [cell, c] of Object.entries(counts)) assert.ok(Math.abs(c / n - 0.25) < 0.016, `${cell} share ${c / n}`);
 });
 
 test("download events carry every test the visitor is in, and nothing for the rest", () => {
-  const storage = new Map<string, string>([["cra-arc-section", "b"], ["cra-ab-headline", "a"], ["unrelated", "x"]]);
+  const storage = new Map<string, string>([["cra-ab-one", "b"], ["cra-ab-two", "a"], ["cra-arc-section", "a"], ["unrelated", "x"]]);
   const g = globalThis as Record<string, unknown>;
   g.localStorage = { getItem: (k: string) => storage.get(k) ?? null };
   try {
-    assert.deepEqual(withVariants({ from: "button" }), { from: "button", arcVariant: "b", headlineVariant: "a" });
-    storage.delete("cra-ab-headline");
-    assert.deepEqual(withVariants({ from: "guide" }), { from: "guide", arcVariant: "b" });
+    assert.deepEqual(withVariants({ from: "button" }), { from: "button", oneVariant: "b", twoVariant: "a" });
+    storage.delete("cra-ab-two");
+    assert.deepEqual(withVariants({ from: "guide" }), { from: "guide", oneVariant: "b" });
     storage.clear();
     assert.deepEqual(withVariants({ from: "guide" }), { from: "guide" });
   } finally {

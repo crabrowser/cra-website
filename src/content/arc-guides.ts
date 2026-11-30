@@ -84,7 +84,7 @@ export const arcAlternative = {
       },
     ],
     links: [
-      { label: "Arc and Cra side by side", href: "/#arc" },
+      { label: "How to move from Arc", href: "/move-from-arc" },
       { label: "Everything Cra can do", href: "/features" },
       { label: "Cra for iPhone", href: "/iphone" },
     ],

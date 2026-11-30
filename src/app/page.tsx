@@ -1,8 +1,6 @@
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Hero } from "@/components/sections/hero";
-import { ArcParity } from "@/components/sections/arc-parity";
-import { AbTest } from "@/components/site/ab-test";
 import { LoveWall } from "@/components/sections/love-wall";
 import { Steps } from "@/components/sections/steps";
 import { Features } from "@/components/sections/features";
@@ -29,8 +27,6 @@ export default function Home() {
         <div className="relative">
           <Hero />
           <DownloadDock />
-          {/* A/B test: the Arc section or none (lib/ab-tests.ts). id="arc" keeps the #arc links. */}
-          <AbTest test="arc" id="arc" a={<ArcParity />} />
           <LoveWall />
           <Steps />
           <Features />

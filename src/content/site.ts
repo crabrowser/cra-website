@@ -211,8 +211,6 @@ export const thanks = {
 
 export const hero = {
   headline: "More than tabs. A calmer way to browse.",
-  /** Side b of the headline A/B test (lib/ab-tests.ts). */
-  headlineB: "The Arc replacement. Free and open source.",
   cta: "Download Cra for free",
   /** The page open in the hero window: the post Cra started from, quoted with its source, and Cra's answer. */
   story: {
@@ -225,39 +223,9 @@ export const hero = {
   },
 } as const;
 
-/**
- * The Arc section on the landing page: Arc's name for each feature on the left,
- * Cra's on the right. Every row is something the app does today; `notYet` keeps
- * the claim honest about what is still missing.
- */
+/** The trademark line under the Arc pages (/move-from-arc, /arc-alternative). */
 export const arc = {
-  eyebrow: "Coming from Arc",
-  heading: "A one-to-one replacement for Arc",
-  lede: "Same sidebar, same shortcuts, same muscle memory. Bring your Arc spaces over in one go and keep browsing the way you already do.",
-  rows: [
-    { arc: "Spaces, pinned tabs and Today", cra: "The same sidebar, with a colour and emoji per space", keys: ["⌃", "1–9"] },
-    { arc: "Favorites", cra: "The grid at the top, a different set in each space", keys: [] },
-    { arc: "Command bar", cra: "Tabs, archive, history and actions, ranked by what you pick", keys: ["⌘", "T"] },
-    { arc: "Site Search", cra: "Type YouTube, GitHub or another site and press Tab to search it", keys: ["Tab"] },
-    { arc: "Auto-archive", cra: "Today tabs tidy themselves after 12 hours to 30 days", keys: ["⌘", "Y"] },
-    { arc: "Library", cra: "Media, downloads, easels, boosts and archived tabs, in the sidebar", keys: ["⇧", "⌘", "L"] },
-    { arc: "Tab switcher", cra: "Your five most recent tabs in the space, with previews", keys: ["⌃", "Tab"] },
-    { arc: "Little Arc", cra: "Little Windows, promoted into a space with ⌘O", keys: ["⌥", "⌘", "N"] },
-    { arc: "Peek", cra: "Links to other sites open over the page; Shift-click any link", keys: [] },
-    { arc: "Split View", cra: "Up to four panes, side by side or stacked", keys: ["⌃", "⇧", "="] },
-    { arc: "Picture in Picture", cra: "Pops out on its own when you leave a playing tab", keys: [] },
-    { arc: "Air Traffic Control", cra: "Links from other apps go to the space you choose", keys: [] },
-    { arc: "Site Control Center", cra: "Quick actions, your extensions and the site’s settings", keys: [] },
-    { arc: "Live Folders", cra: "Your GitHub pull requests and reviews, kept up to date", keys: [] },
-    { arc: "Profiles", cra: "A profile per space keeps sign-ins and cookies apart", keys: [] },
-    { arc: "Developer Mode", cra: "The full URL and Chrome DevTools, per site", keys: ["⌃", "D"] },
-    { arc: "Arc’s keyboard shortcuts", cra: "The same defaults, rebindable in Settings", keys: [] },
-    { arc: "Your Arc sidebar", cra: "Spaces, pinned tabs, folders, favorites and archive, imported", keys: [] },
-  ],
-  notYet: "Not in Cra: Notes, which Arc stopped making; Easels hold text, pictures and drawings instead. Of Arc Max, Tidy Tabs, Tidy Tab Titles and Tidy Downloads run on your Mac’s own Apple Intelligence; nothing goes to an AI server.",
   disclaimer: "Arc is a trademark of The Browser Company. Cra is an independent project and is not affiliated with it.",
-  linkLabel: "How to move from Arc",
-  linkHref: "/move-from-arc",
 } as const;
 
 export const steps = {

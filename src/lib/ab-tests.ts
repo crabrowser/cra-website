@@ -20,7 +20,8 @@
  * with the range from the test's `start` and OS = macOS (only Macs download): in the event properties
  * card, `viewProp` a/b = visitors per side, `downloadProp` a/b = those who then downloaded.
  *
- * Ending a test: keep the winner in the page (drop the <AbTest> around it), delete its entry here and
+ * Starting a test: its entry here and a sentence on the privacy page (content/privacy.ts) saying what is
+ * compared. Ending one: keep the winner in the page (drop the <AbTest> around it), delete its entry here and
  * its sentence on the privacy page. The key left in visitors' browsers is harmless and no longer read.
  *
  * Imports nothing, so `node --test` and the script run it as it is, and `pickVariant` can be written
@@ -43,32 +44,16 @@ export type AbTestSpec = {
   b: string;
 };
 
-export const abTests = {
-  /** Victor, 22 Nov 2026: does "Coming from Arc" help, or would the page do better without it? */
-  arc: {
-    param: "arc",
-    key: "cra-arc-section",
-    viewEvent: "arc_test_view",
-    viewProp: "variant",
-    downloadProp: "arcVariant",
-    start: "2026-11-22T19:45+01:00",
-    a: "Arc section shown",
-    b: "Arc section left out",
-  },
-  /** Victor, 22 Nov 2026: today's headline against one that says what Cra is. */
-  headline: {
-    param: "headline",
-    key: "cra-ab-headline",
-    viewEvent: "headline_test_view",
-    viewProp: "headline",
-    downloadProp: "headlineVariant",
-    start: "2026-11-22T20:03+01:00",
-    a: "More than tabs. A calmer way to browse.",
-    b: "The Arc replacement. Free and open source.",
-  },
-} as const satisfies Record<string, AbTestSpec>;
+/**
+ * The tests running now: none. Ended 30 Nov 2026 on their final look (scripts/ab-result.mjs, Mac visitors), both
+ * with no difference: "arc" ("Coming from Arc" shown 32.6 % of 920 downloaded, left out 35.6 % of 943, p=0.17),
+ * so the section went; "headline" (today's 34.9 % of 970, "The Arc replacement. Free and open source." 33.3 % of
+ * 892, p=0.45), so today's stayed. Their fields (variant, arcVariant, headline, headlineVariant) hold their data in
+ * Phantom: a new test takes other names.
+ */
+export const abTests: Record<string, AbTestSpec> = {};
 
-export type AbTestName = keyof typeof abTests;
+export type AbTestName = string;
 
 /**
  * The side to show: `?<param>=a|b` wins (for review), then a stored "a" or "b", then a coin flip on
