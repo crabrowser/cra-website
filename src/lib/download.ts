@@ -1,12 +1,7 @@
 import { site } from "@/content/site";
 import { detectPlatform } from "@/lib/platform";
 import { withVariants } from "@/lib/ab-tests";
-
-declare global {
-  interface Window {
-    phantomAnalytics?: { track(name: string, data?: Record<string, string>): void };
-  }
-}
+import { sectionOnScreen } from "@/lib/track";
 
 /** Where every download button lands: the install guide, as on diabrowser.com. */
 export const thanksPath = "/download/thanks";
@@ -20,12 +15,12 @@ const flag = "cra:fromDownload";
  * Mac (an iPad asking for the desktop site included) go to the download page instead, which
  * says what Cra runs on.
  */
-export function startDownload(navigate: (path: string) => void, from: string) {
+export function startDownload(navigate: (path: string) => void, from: string, place: string) {
   if (detectPlatform(navigator.userAgent, navigator.maxTouchPoints) !== "mac") {
     navigate("/download");
     return;
   }
-  window.phantomAnalytics?.track("download_dmg", withVariants({ from }));
+  trackDownload(from, place);
   const link = document.createElement("a");
   link.href = site.dmgUrl;
   link.download = "Cra.dmg";
@@ -38,6 +33,15 @@ export function startDownload(navigate: (path: string) => void, from: string) {
     // Storage blocked: the guide shows its manual download link instead.
   }
   setTimeout(() => navigate(thanksPath), 100);
+}
+
+/**
+ * The download event: `from` as before ("button" or "guide"), `place` the button that was pressed (DownloadButton's
+ * `place`), `at` the home page section on screen then, and each A/B test's side.
+ */
+export function trackDownload(from: string, place: string) {
+  const at = sectionOnScreen();
+  window.phantomAnalytics?.track("download_dmg", withVariants(at ? { from, place, at } : { from, place }));
 }
 
 export type DownloadState = "started" | "direct";

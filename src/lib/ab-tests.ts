@@ -40,18 +40,63 @@ export type AbTestSpec = {
   downloadProp: string;
   /** When the test went live, for ab-result.mjs: its days count from here. */
   start: string;
+  /**
+   * Phantom's filter for reading it (the URL's `f=`), "os:macOS" when left out: only Macs download. Empty for a
+   * test whose view event already picks its visitors.
+   */
+  phantomFilter?: string;
+  /** The smallest lift worth acting on, which sets the visitors needed (lib/ab-stats.ts); 25 % when left out. */
+  minLift?: number;
   a: string;
   b: string;
 };
 
 /**
- * The tests running now: none. Ended 30 Nov 2026 on their final look (scripts/ab-result.mjs, Mac visitors), both
- * with no difference: "arc" ("Coming from Arc" shown 32.6 % of 920 downloaded, left out 35.6 % of 943, p=0.17),
- * so the section went; "headline" (today's 34.9 % of 970, "The Arc replacement. Free and open source." 33.3 % of
- * 892, p=0.45), so today's stayed. Their fields (variant, arcVariant, headline, headlineVariant) hold their data in
- * Phantom: a new test takes other names.
+ * The tests running now. Ended: "arc" and "headline" (22–30 Nov 2026, both no difference: the Arc section went,
+ * today's headline stayed). Their fields (variant, arcVariant, headline, headlineVariant) and keys (cra-arc-section,
+ * cra-ab-headline) hold their data: a new test takes other names (`retired` below, checked by the tests).
  */
-export const abTests: Record<string, AbTestSpec> = {};
+export const abTests: Record<string, AbTestSpec> = {
+  /**
+   * Victor, 30 Nov 2026: the hero's window as drawn (a), or a real recording of Cra (b: ⌘T, Peek, Split View, cut
+   * from the 12 Nov one-take). Mac downloads decide it.
+   */
+  hero: {
+    param: "hero",
+    key: "cra-ab-hero",
+    viewEvent: "hero_test_view",
+    viewProp: "hero",
+    downloadProp: "heroVariant",
+    start: "2026-11-30T14:15+01:00",
+    a: "Drawn window",
+    b: "Recording of Cra",
+  },
+  /**
+   * Victor, 30 Nov 2026: on an iPhone or iPad, the App Store as the pill with "Or send Cra to your Mac" under it
+   * (a), or "Send Cra to my Mac" as the pill with "Or get Cra for iPhone" under it (b). Counts every iPhone and
+   * iPad visitor shown the button, on any page; a tap on either (App Store, finished share, copied link) converts.
+   * Phones are few and tap rarely, so it is sized for a 50 % lift.
+   */
+  phone: {
+    param: "phone",
+    key: "cra-ab-phone",
+    viewEvent: "phone_test_view",
+    viewProp: "phone",
+    downloadProp: "phoneVariant",
+    start: "2026-11-30T14:15+01:00",
+    a: "App Store first",
+    b: "Send to my Mac first",
+    phantomFilter: "",
+    minLift: 0.5,
+  },
+};
+
+/** Fields and keys of ended tests, never to be used again. */
+export const retired = {
+  fields: ["variant", "arcVariant", "headline", "headlineVariant"],
+  keys: ["cra-arc-section", "cra-ab-headline"],
+  params: ["arc", "headline"],
+} as const;
 
 export type AbTestName = string;
 

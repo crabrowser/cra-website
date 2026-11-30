@@ -239,8 +239,13 @@ export const privacyPage = {
         title: "Visits, counted by Phantom",
         body: [
           "Phantom is a small analytics service hosted by Cra’s developer, served from this domain. The script keeps a random visitor id in your browser’s local storage.",
-          "It records the pages you view, links you follow off the site, the site or campaign that sent you, your browser, operating system, language and screen size, and the country, region and city your IP address points to. The IP address itself is not stored.",
+          "It records the pages you view, how far down the home page you get, which download or App Store button you press, links you follow off the site, the site or campaign that sent you, your browser, operating system, language and screen size, and the country, region and city your IP address points to. The IP address itself is not stored.",
         ],
+      },
+      {
+        icon: "split",
+        title: "Two versions of some parts",
+        body: "The site tries two versions of some of its parts (the picture at the top of the home page: the app drawn, or a recording of it; on an iPhone or iPad, which button comes first), each picked at random and remembered in your browser’s local storage, and records which ones you got and whether you then downloaded Cra or pressed a button, so the versions can be compared.",
       },
       {
         icon: "tag",

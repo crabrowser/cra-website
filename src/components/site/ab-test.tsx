@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { abTests, assignVariant, variantScript, type AbTestName, type Variant } from "@/lib/ab-tests";
+import { track } from "@/lib/track";
 
 /** React warns about rendered <script>s; the client renders this one inert (Next's InlineScript pattern). */
 function InlineScript({ html }: { html: string }) {
@@ -12,16 +13,6 @@ function InlineScript({ html }: { html: string }) {
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
-}
-
-/** Sends a Phantom event, waiting up to ten seconds for the script if it hasn't loaded yet. */
-function track(name: string, data: Record<string, string>) {
-  let tries = 0;
-  const send = () => {
-    if (window.phantomAnalytics) window.phantomAnalytics.track(name, data);
-    else if (++tries < 20) setTimeout(send, 500);
-  };
-  send();
 }
 
 /**

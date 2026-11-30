@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import vm from "node:vm";
-import { abTests, pickVariant, variantScript, withVariants, type AbTestName } from "./ab-tests.ts";
+import { abTests, pickVariant, retired, variantScript, withVariants, type AbTestName } from "./ab-tests.ts";
 
-/** Two tests as they'd be registered, for the behaviour below; none is running on the site. */
+/** Two tests as they'd be registered, for the behaviour below. */
 const fixtures = {
   one: { param: "one", key: "cra-ab-one", viewEvent: "one_test_view", viewProp: "one", downloadProp: "oneVariant", start: "2026-12-01T12:00+01:00", a: "a", b: "b" },
   two: { param: "two", key: "cra-ab-two", viewEvent: "two_test_view", viewProp: "two", downloadProp: "twoVariant", start: "2026-12-01T12:00+01:00", a: "a", b: "b" },
@@ -12,8 +12,23 @@ const fixtures = {
 /** The registry as the site has it, before the fixtures go in below. */
 const live = { ...abTests };
 
-test("no test is running: the arc and headline tests ended on 30 Nov 2026", () => {
-  assert.deepEqual(live, {});
+const lockedFields = (name: string) => {
+  const { param, key, viewEvent, viewProp, downloadProp, phantomFilter, minLift } = live[name];
+  return { param, key, viewEvent, viewProp, downloadProp, phantomFilter, minLift };
+};
+
+test("the live tests keep the key, parameter, fields and reading rules their data started with (30 Nov 2026)", () => {
+  assert.deepEqual(Object.keys(live).sort(), ["hero", "phone"]);
+  assert.deepEqual(lockedFields("hero"), { param: "hero", key: "cra-ab-hero", viewEvent: "hero_test_view", viewProp: "hero", downloadProp: "heroVariant", phantomFilter: undefined, minLift: undefined });
+  assert.deepEqual(lockedFields("phone"), { param: "phone", key: "cra-ab-phone", viewEvent: "phone_test_view", viewProp: "phone", downloadProp: "phoneVariant", phantomFilter: "", minLift: 0.5 });
+});
+
+test("no live test reuses an ended test's field, key or parameter (their data is still in Phantom)", () => {
+  for (const s of Object.values(live)) {
+    for (const f of [s.viewProp, s.downloadProp]) assert.ok(!(retired.fields as readonly string[]).includes(f), f);
+    assert.ok(!(retired.keys as readonly string[]).includes(s.key), s.key);
+    assert.ok(!(retired.params as readonly string[]).includes(s.param), s.param);
+  }
 });
 
 test("no two tests share a key, parameter, event or field (Phantom would merge them)", () => {
@@ -22,7 +37,9 @@ test("no two tests share a key, parameter, event or field (Phantom would merge t
     assert.equal(new Set(specs.map((s) => s[field])).size, specs.length, field);
   }
   const props = specs.flatMap((s) => [s.viewProp, s.downloadProp]);
-  assert.equal(new Set([...props, "from"]).size, props.length + 1, "fields");
+  // The site's other event fields (lib/track.ts) are taken too.
+  const others = ["from", "place", "at", "section", "action", "platform"];
+  assert.equal(new Set([...props, ...others]).size, props.length + others.length, "fields");
   for (const s of specs) assert.ok(Number.isFinite(Date.parse(s.start)) && /[+-]\d{2}:\d{2}$/.test(s.start), s.start);
 });
 

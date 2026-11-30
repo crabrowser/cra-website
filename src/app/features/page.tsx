@@ -63,7 +63,7 @@ export default function FeaturesPage() {
 
         <section className="mx-auto mb-[100px] flex max-w-[760px] flex-col items-center gap-[24px] px-[20px] text-center md:mb-[150px]">
           <h2 className="h2-display">All of it, free, on your Mac</h2>
-          <DownloadButton withNote />
+          <DownloadButton place="features" withNote />
           <p className="text-[14px] text-black/50">
             Missing something you used in Arc?{" "}
             <Link href={site.issuesUrl} className="underline decoration-black/25 underline-offset-[3px] hover:decoration-current">

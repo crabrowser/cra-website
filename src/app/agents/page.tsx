@@ -51,7 +51,7 @@ export default function AgentsPage() {
             ))}
           </ul>
           <div className="mt-[32px] flex w-full flex-col items-center gap-[12px]">
-            <DownloadButton />
+            <DownloadButton place="agents-top" />
             <p className="caption text-[11px] text-black/45">Then {agentsPage.where}</p>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function AgentsPage() {
 
         <section className="mx-auto mb-[100px] flex max-w-[760px] flex-col items-center gap-[24px] px-[20px] text-center md:mb-[150px]">
           <h2 className="h2-display text-balance">{agentsClosing.heading}</h2>
-          <DownloadButton withNote />
+          <DownloadButton place="agents-bottom" withNote />
         </section>
       </main>
       <SiteFooter />

@@ -65,7 +65,7 @@ export function GuideCta({ heading, body, link }: { heading: string; body: strin
       <h2 className="h2-display max-w-[20ch]">{heading}</h2>
       <p className="p2-body mt-[14px] max-w-[44ch] text-pretty text-black/60">{body}</p>
       <div className="mt-[28px] flex w-full justify-center">
-        <DownloadButton withNote />
+        <DownloadButton place="arc-guide" withNote />
       </div>
       <Link href={link.href} className="group mt-[20px] flex items-center gap-[10px] text-[16px] text-black/60 transition-colors duration-200 hover:text-black">
         {link.label}

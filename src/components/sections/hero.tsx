@@ -1,6 +1,8 @@
 import { HeroWindow } from "@/components/mockups/hero-window";
 import { HeroCanvas } from "./hero-canvas";
 import { hero } from "@/content/site";
+import { AbTest } from "@/components/site/ab-test";
+import { HeroClip } from "./hero-clip";
 
 /**
  * Full-bleed hero in the brand colour. Layered like the reference: a live
@@ -24,7 +26,8 @@ export function Hero() {
       </h1>
 
       <div className="relative mt-[36px] w-full max-w-[568px] md:mt-[48px] md:max-w-[680px] lg:absolute lg:left-1/2 lg:mt-0 lg:top-[max(150px,14vw)] lg:w-[77.4vw] lg:max-w-none lg:-translate-x-1/2">
-        <HeroWindow />
+        {/* A/B test: the window as drawn, or a recording of Cra (lib/ab-tests.ts). */}
+        <AbTest test="hero" a={<HeroWindow />} b={<HeroClip />} />
       </div>
 
       {/* Soft shadow where the page curve meets the hero, like the reference edge shadow. */}

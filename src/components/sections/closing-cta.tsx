@@ -9,7 +9,7 @@ import { closing } from "@/content/site";
  */
 export function ClosingCta() {
   return (
-    <section className="relative">
+    <section id="closing" className="relative">
       <h2 className="h2-display mx-auto mt-[64px] mb-[24px] max-w-[760px] px-[20px] text-center text-black md:px-0 lg:mt-[150px] lg:mb-[100px]">
         {closing.heading}
       </h2>
@@ -23,7 +23,7 @@ export function ClosingCta() {
           }}
         />
         <div className="absolute inset-x-0 top-[116px] flex justify-center lg:hidden">
-          <DownloadButton label={closing.cta} withNote />
+          <DownloadButton place="closing" label={closing.cta} withNote />
         </div>
       </div>
     </section>

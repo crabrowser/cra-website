@@ -42,6 +42,7 @@ export default function DownloadPage() {
           </h1>
           <div className="mt-[40px]">
             <DownloadButton
+              place="download-page"
               label={download.cta}
               arrow={false}
               className="h-[56px] w-max max-w-none rounded-[14px] px-[28px] text-[18px] font-medium md:text-[20px]"

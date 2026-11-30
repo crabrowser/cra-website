@@ -11,6 +11,7 @@ import { Support } from "@/components/sections/support";
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { DownloadDock } from "@/components/sections/download-dock";
 import { JsonLd } from "@/components/site/json-ld";
+import { SectionReach } from "@/components/site/section-reach";
 import { iosSoftwareLd, organizationLd, pageMetadata, softwareLd, websiteLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import { latest } from "@/content/releases";
@@ -38,6 +39,7 @@ export default function Home() {
         </div>
       </main>
       <SiteFooter />
+      <SectionReach />
     </>
   );
 }

@@ -19,7 +19,7 @@ export function DownloadExtras() {
     return (
       <>
         <p className={`mt-[24px] md:mt-[40px] ${note}`}>{otherDevices.page.iphone}</p>
-        <SendToMacLink mode="share" className={textLink}>
+        <SendToMacLink mode="share" place="download-extras" className={textLink}>
           {otherDevices.sendToMac}
         </SendToMacLink>
         <Link href="/iphone" className={textLink}>

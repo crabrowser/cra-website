@@ -10,6 +10,8 @@ import { cn } from "cn";
 import type { CSSProperties } from "react";
 
 type DownloadButtonProps = {
+  /** Which button this is, for the download event's `place` field: "dock", "closing", "download-page"… */
+  place: string;
   label?: string;
   className?: string;
   /** The down arrow after the label; Dia's download page leaves it off. */
@@ -28,6 +30,7 @@ type DownloadButtonProps = {
  * becomes OtherDeviceButton after hydration; the server always renders the Mac pill.
  */
 export function DownloadButton({
+  place,
   label = "Download Cra for free",
   className,
   arrow = true,
@@ -41,6 +44,7 @@ export function DownloadButton({
     return (
       <OtherDeviceButton
         platform={platform}
+        place={place}
         className={className}
         withNote={withNote}
         noteClassName={noteClassName}
@@ -57,7 +61,7 @@ export function DownloadButton({
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
             e.preventDefault();
-            startDownload(router.push, "button");
+            startDownload(router.push, "button", place);
           }}
         />
       }

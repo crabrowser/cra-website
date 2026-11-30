@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { detectPlatform, isHandheld } from "./platform.ts";
+import { detectPlatform, isHandheld, otherDeviceActions } from "./platform.ts";
 
 const ua = {
   mac: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15",
@@ -41,4 +41,20 @@ test("handhelds are the phones and tablets", () => {
     (["mac", "iphone", "ipad", "android", "windows", "linux"] as const).filter(isHandheld),
     ["iphone", "ipad", "android"],
   );
+});
+
+test("iPhone and iPad: the App Store first on side a of the phone test, sending to the Mac first on side b", () => {
+  for (const platform of ["iphone", "ipad"] as const) {
+    assert.deepEqual(otherDeviceActions(platform), { pill: "app-store", line: "send" });
+    assert.deepEqual(otherDeviceActions(platform, "a"), { pill: "app-store", line: "send" });
+    assert.deepEqual(otherDeviceActions(platform, "b"), { pill: "send", line: "app-store" });
+  }
+});
+
+test("Android sends, Windows and Linux copy, whatever the phone test says", () => {
+  for (const v of ["a", "b"] as const) {
+    assert.deepEqual(otherDeviceActions("android", v), { pill: "send" });
+    assert.deepEqual(otherDeviceActions("windows", v), { pill: "copy" });
+    assert.deepEqual(otherDeviceActions("linux", v), { pill: "copy" });
+  }
 });

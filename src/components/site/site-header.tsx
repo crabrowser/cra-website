@@ -83,7 +83,7 @@ export function SiteHeader() {
               <SponsorLink />
             </div>
             <div className="mt-6 px-4">
-              <DownloadButton className="max-w-none" />
+              <DownloadButton place="menu" className="max-w-none" />
             </div>
           </SheetContent>
         </Sheet>

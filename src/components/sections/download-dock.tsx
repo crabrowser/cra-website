@@ -70,6 +70,7 @@ export function DownloadDock() {
       />
       <div className="pointer-events-auto absolute inset-x-0 top-[56px] flex justify-center lg:top-[33px]">
         <DownloadButton
+          place="dock"
           label={hero.cta}
           withNote
           className="shadow-[0_8px_30px_-6px_rgba(0,0,0,calc(0.45*var(--float)))] transition-shadow"
