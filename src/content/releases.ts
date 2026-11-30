@@ -124,13 +124,23 @@ export const releases: readonly Release[] = [
         items: [
           "Settings ▸ Tabs ▸ Compact tabs puts rows and favorites closer together (discussion #637, dkapo88; PR #956, Hritish Mahajan).",
           "Settings ▸ Tabs ▸ Open folders on cards puts an open folder and its rows on a card, in Dia’s colours (#971, Abhishek Kanani).",
-          "Settings ▸ Links ▸ Group links you ⌘-click keeps a tab and the links ⌘-clicked from it in a folder that goes when one tab is left, as in Dia.",
           "Settings ▸ Links has a picture for every switch, with Air Traffic Control first.",
         ],
         media: {
           src: "/releases/0.1.60/folder-cards.mp4",
           poster: "/releases/0.1.60/folder-cards.jpg",
           alt: "The Studio sidebar with the Launch and Reading list folders open: with Open folders on cards switched on, each open folder and its tabs sit on a rounded card, then Compact tabs brings the rows and favorites closer together",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Links you ⌘-click, grouped",
+        body: "With Settings ▸ Links ▸ Group links you ⌘-click on, ⌘-clicking a link in a Today tab puts that tab and the new one in a folder in its place, and every link ⌘-clicked from it joins the folder. When only one tab is left, the folder goes away again; rename it to keep it. As in Dia (#999).",
+        media: {
+          src: "/releases/0.1.60/link-groups.mp4",
+          poster: "/releases/0.1.60/link-groups.jpg",
+          alt: "Copenhagen on Wikipedia in the Personal space: ⌘-clicking Denmark makes a Group 1 folder in the Copenhagen tab’s place holding Copenhagen and Denmark, then ⌘-clicking Zealand and Øresund Bridge adds each to the end of the folder while Copenhagen stays in front",
           width: 1520,
           height: 968,
         },
