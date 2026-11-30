@@ -261,6 +261,7 @@ export const guides: readonly Guide[] = [
       "From Chrome, Brave, Edge, Opera, Vivaldi, Helium and Chromium, each profile becomes a space with its bookmarks bar pinned and its last open tabs in Today. Passwords, sign-ins and extensions can come too; macOS asks once to unlock that browser’s saved data.",
       "From Firefox and Zen, Cra brings bookmarks and open tabs. For passwords, export them from Firefox (Settings → Passwords → ⋯ → Export Passwords) and drop the file in.",
       "Safari keeps its data locked away, so export it first (File → Export Browsing Data to File in Safari) and drop the file in. Bookmarks and passwords come along.",
+      "From any browser’s exported bookmarks (.html), choose Bookmarks at the end of the import list and pick or drop the file. They arrive as one Bookmarks space, the bookmarks bar first.",
       "Everything is read on your Mac and written into Cra’s own files. Nothing is uploaded.",
     ],
   },
