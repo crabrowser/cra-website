@@ -74,7 +74,7 @@ export const releases: readonly Release[] = [
     title: "Sidebar sizes, Add to Cra",
     lede: "Choose how tall the sidebar’s tabs are and how big their text is, install from the Chrome Web Store with Add to Cra, pin a tab by dropping it on a collapsed space’s name, and keep a playing video where it is when a link opens.",
     summary:
-      "0.1.61 lets you set the sidebar’s tab height and text size, hide every space’s header and fit more in a narrow sidebar. Cra comes with a Web Store Boost, so the Chrome Web Store says Add to Cra, and Claude in Chrome reaches Claude Code with nothing imported. A tab dropped on a collapsed space’s name is pinned there, tabs picked together drag together, a Little Window’s link no longer covers a video that’s playing, and the space menu, Easels, Previews and the Boost editor match Arc 1.176. Thank you, Toni Biočić, Roman Borodavkin, Lev Khoroshansky and ProTimmy, for the pull requests; and Ido S., Rafael Polanco, Ethan, Bo-Han Lai, Evert van Brussel, Tarık Kavaz, Aneesh Melkot, Jimy, Brandon Williams, John Lago, Andreas Schäfer, Thomas Lu, EzraNz, sherpascott, Barnav M., Kawaiiosaurus, tronic1983, manonstreet, Stanly, Brady Sewall and Vivek Bheda for the reports.",
+      "0.1.61 lets you set the sidebar’s tab height and text size, hide every space’s header and fit more in a narrow sidebar. Cra comes with a Web Store Boost, so the Chrome Web Store says Add to Cra, and Claude in Chrome reaches Claude Code with nothing imported. A tab dropped on a collapsed space’s name is pinned there, tabs picked together drag together, a Little Window’s link no longer covers a video that’s playing, and the space menu, Easels, Previews and the Boost editor match Arc 1.176. Thank you, Toni Biočić, Roman Borodavkin, Lev Khoroshansky and ProTimmy, for the pull requests; and Ido S., Rafael Polanco, Ethan, Bo-Han Lai, Evert van Brussel, Tarık Kavaz, Aneesh Melkot, Jimy, Brandon Williams, John Lago, Andreas Schäfer, Thomas Lu, EzraNz, sherpascott, Barnav M., Kawaiiosaurus, tronic1983, manonstreet, Stanly, Brady Sewall, Vivek Bheda and whyady for the reports.",
     sponsors: [{ login: "heyitsbarish", name: "barish" }],
     highlights: [
       {
@@ -171,6 +171,7 @@ export const releases: readonly Release[] = [
           "Yabai’s window opacity no longer brings an empty Chrome window back behind Cra’s (#1008, Jimy).",
           "The Spaces cards in the Library scroll smoothly sideways (#1022, sherpascott).",
           "A window or video that fails to go into full screen lays out as a window again (PRs #1035 #1036, Toni Biočić).",
+          "The Now Playing player keeps its artwork beside the title in a narrower sidebar, and with Translucent sidebar on it’s see-through like the sidebar (whyady).",
           "Two macOS users on one Mac sync as two Macs.",
           "Crash fixed: a site’s service worker answering a page in the back/forward cache.",
         ],
