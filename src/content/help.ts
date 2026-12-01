@@ -182,7 +182,7 @@ export const guides: readonly Guide[] = [
     icon: "puzzle",
     art: "extensions",
     steps: [
-      "Open the Chrome Web Store from the extensions menu (the puzzle piece in the toolbar) and install as you would in Chrome.",
+      "Open the Chrome Web Store from the extensions menu (the puzzle piece in the toolbar) and press Add to Cra on the extension’s page, as you would Add to Chrome.",
       "To use an extension you built or downloaded, choose Settings → Extensions → Add Unpacked Extension and pick the folder that holds `manifest.json`.",
       "Manifest V2 extensions work in Cra. uBlock Origin is no longer in the Chrome Web Store: download its Chromium build from its GitHub releases, unzip it, and add the folder with Add Unpacked Extension.",
       "Extensions you have in Chrome, Brave, Edge or another Chromium browser can come along when you import.",

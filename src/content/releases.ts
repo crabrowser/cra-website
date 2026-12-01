@@ -69,6 +69,132 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.61",
+    date: "2026-12-01",
+    title: "Sidebar sizes, Add to Cra",
+    lede: "Choose how tall the sidebar’s tabs are and how big their text is, install from the Chrome Web Store with Add to Cra, pin a tab by dropping it on a collapsed space’s name, and keep a playing video where it is when a link opens.",
+    summary:
+      "0.1.61 lets you set the sidebar’s tab height and text size, hide every space’s header and fit more in a narrow sidebar. Cra comes with a Web Store Boost, so the Chrome Web Store says Add to Cra, and Claude in Chrome reaches Claude Code with nothing imported. A tab dropped on a collapsed space’s name is pinned there, tabs picked together drag together, a Little Window’s link no longer covers a video that’s playing, and the space menu, Easels, Previews and the Boost editor match Arc 1.176. Thank you, Toni Biočić, Roman Borodavkin, Lev Khoroshansky and ProTimmy, for the pull requests; and Ido S., Rafael Polanco, Ethan, Bo-Han Lai, Evert van Brussel, Tarık Kavaz, Aneesh Melkot, Jimy, Brandon Williams, John Lago, Andreas Schäfer, Thomas Lu, EzraNz, sherpascott, Barnav M., Kawaiiosaurus, tronic1983, manonstreet, Stanly, Brady Sewall and Vivek Bheda for the reports.",
+    sponsors: [{ login: "heyitsbarish", name: "barish" }],
+    highlights: [
+      {
+        title: "Tab height and text size",
+        body: "Settings ▸ General ▸ Sidebar has a Tab height and a Text size slider in place of Compact tabs, and a Space header switch hides every space’s header (discussion #637). “Fit more in a narrow sidebar” puts four square favorites in a row, seven pinned extensions in one row from 165 pt and every space’s icon in the dock. Thank you, tronic1983, for discussion #988 and the patches behind it.",
+        media: {
+          src: "/releases/0.1.61/sidebar-sizes.mp4",
+          poster: "/releases/0.1.61/sidebar-sizes.jpg",
+          alt: "Settings ▸ General’s Sidebar section beside the Studio sidebar: dragging Tab height from 40 to 33 pt makes every row and favorite shorter, Text size from 14 to 11 pt makes the tab names smaller, and Fit more in a narrow sidebar switches on",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Add to Cra in the Chrome Web Store",
+        body: "Cra comes with a Web Store Boost, on from the start: the install button says Add to Cra, and Google’s “Switch to Chrome” banner and popup stay away, as in Arc. Thank you, Toni Biočić, for PR #1001.",
+        media: {
+          src: "/releases/0.1.61/web-store.mp4",
+          poster: "/releases/0.1.61/web-store.jpg",
+          alt: "uBlock Origin Lite’s page in the Chrome Web Store, with no “Switch to Chrome” banner: the install button reads Add to Cra, and a click on it brings up “Add ‘uBlock Origin Lite’?” with Cancel and Add extension",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Pin a tab on a space’s name",
+        body: "Drop a Today tab on a collapsed space’s name and it joins that space’s pinned tabs, as in Arc (#1014, John Lago). Tabs picked with ⌘ or ⇧ drag together again (PR #946, ProTimmy), ⌘D pins or unpins every pick (#1018, Thomas Lu), and Move to Folder ▸ and ⌘T’s Pin to offer every folder, nested ones and other spaces’ too (#1040, discussion #987, tronic1983).",
+        media: {
+          src: "/releases/0.1.61/collapsed-drop.mp4",
+          poster: "/releases/0.1.61/collapsed-drop.jpg",
+          alt: "Studio’s pinned tabs are folded under its name. The OKLCH Color Picker tab is dragged up from Today onto the Studio name, which lights up as a band across the sidebar; dropped there, it leaves Today, and a click on Studio unfolds the pinned tabs with OKLCH Color Picker last",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "A playing video stays on screen",
+        // no clip: needs a video playing in one window while another app sends a link to a Little Window
+        lead: true,
+        body: "When a link from another app opens in a Little Window and the window it would go to is playing a video, ⌘O and the button send it to another window on the same profile, so the video keeps playing. Thank you, Roman Borodavkin, for #1007 and PR #1013.",
+      },
+      {
+        title: "Arc’s space menu and Light mode",
+        items: [
+          "A right-click under the sidebar’s rows opens the space’s menu, and Rename Space… opens Arc’s dialog, as in Arc 1.176 (PR #1038, Toni Biočić).",
+          "Easels are light in Light appearance, with a white canvas and tool bar (#1042, manonstreet).",
+          "The Live Calendar, mail and recent-pages card is light in Light mode (#992, Bo-Han Lai).",
+          "The Boost editor’s buttons darken under the pointer and the panel drags by its header (#1045, manonstreet).",
+        ],
+        media: {
+          src: "/releases/0.1.61/space-menu.mp4",
+          poster: "/releases/0.1.61/space-menu.jpg",
+          alt: "A right-click on the empty sidebar under Studio’s tabs opens the space’s menu: Change Space Icon…, Rename Space…, Edit Theme Color… and more. Rename Space… opens Arc’s dialog, “Rename ‘Studio’”, where Design is typed, and the sidebar reads Design",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Extensions",
+        items: [
+          "Claude in Chrome reaches Claude Code with nothing imported from Chrome, and loses it when Allow local agents to control Cra goes off (#920, Vivek Bheda; PR #997, Toni Biočić).",
+          "An extension’s side panel opened for one tab hides on other tabs and comes back with its tab, as in Chrome (PR #996, Toni Biočić).",
+          "AdGuard Browser Assistant finds AdGuard for Mac with nothing imported (#1009, Brandon Williams).",
+          "Requests from extensions reach tabs opened while Cra was still looking for them (PR #1027, Roman Borodavkin).",
+          "Settings ▸ Extensions shows each extension’s logo, and on Safari’s engine pinned extensions open their popup in a window and the Site Control Center has the Extensions grid.",
+        ],
+      },
+      {
+        title: "Also new",
+        items: [
+          "Settings ▸ General ▸ “Switch tabs from behind other apps”: one click on a sidebar tab while another app is in front opens it. Off, the click only brings Cra forward, as in Arc (#1015, Andreas Schäfer).",
+          "Settings ▸ Advanced ▸ “Swipe between spaces in the sidebar” can be switched off (#1003, Tarık Kavaz).",
+          "Automatic Picture in Picture can also start when you switch to another space (#1044, Stanly; discussion #986, Brady Sewall).",
+          "Importing from another browser brings what you typed there, so ⌘T completes a site’s name as it did (#809, Ido S.).",
+          "“what’s new”, “changelog” or “release notes” in ⌘T offers Release Notes (#1025, Kawaiiosaurus).",
+          "⌃Tab with a Peek open switches to the recent tab (#1026, Rafael Polanco).",
+          "Links ⌘-clicked from a pinned tab or a favorite group in Today too (#999, Brady Sewall).",
+          "A favorite dragged out of the window opens in a new window there (#1005, Aneesh Melkot).",
+          "Library ▸ Media finds pictures older than the newest 500, and each window keeps its own search (PRs #1030 #1033, Lev Khoroshansky).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "A Little Window no longer turns white after a while when a tab manager tries to put its page to sleep (#811, Rafael Polanco).",
+          "A link Air Traffic Control sends to a space opens in the window already showing that space (#1006, PR #1012, Roman Borodavkin).",
+          "A Peek opens as fast on a 5K display as on a small one (#989, Ethan), and its swipe away moves as far as Arc’s.",
+          "Automatic Picture in Picture starts when another window covers Cra a moment after it loses focus (#1043, Stanly).",
+          "⌘E with the sidebar hidden slides it out and opens the Site Control Center (#995), and a closed side panel leaves no resize cursor behind (#994), Evert van Brussel.",
+          "While websites are dark, a page loading for the first time gets a black bar, not a white one (#1024, Barnav M.).",
+          "The command bar keeps the row the arrows head for when a late answer comes in, and a deleted row takes its completion with it (PRs #1028 #1033, Lev Khoroshansky).",
+          "A title a page sets just after its load goes into History (PR #1029, Lev Khoroshansky).",
+          "A Little Window’s archived pages are suggested only on its own profile (#1019, EzraNz).",
+          "Yabai’s window opacity no longer brings an empty Chrome window back behind Cra’s (#1008, Jimy).",
+          "The Spaces cards in the Library scroll smoothly sideways (#1022, sherpascott).",
+          "A window or video that fails to go into full screen lays out as a window again (PRs #1035 #1036, Toni Biočić).",
+          "Two macOS users on one Mac sync as two Macs.",
+          "Crash fixed: a site’s service worker answering a page in the back/forward cache.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Tab height and Text size, Space header switch (discussion #637), Fit more in a narrow sidebar (discussion #988, tronic1983)",
+        "Web Store Boost with Add to Cra (PR #1001, Toni Biočić), Switch tabs from behind other apps (#1015, Andreas Schäfer)",
+        "Drop on a collapsed space’s name to pin (#1014, John Lago), auto PiP on space switch (#1044, Stanly)",
+      ],
+      changed: [
+        "Little Window links skip a window playing video (#1007, PR #1013, Roman Borodavkin)",
+        "Space menu and Rename Space as Arc 1.176 (PR #1038, Toni Biočić), light Easels and Previews (#1042 #992)",
+        "Extension side panels per tab (PR #996), Claude in Chrome with Claude Code (#920, PR #997, Toni Biočić)",
+      ],
+      fixed: [
+        "White Little Window (#811, Rafael Polanco), Peek on 5K (#989, Ethan), auto PiP when covered (#1043, Stanly)",
+        "⌘E with a hidden sidebar and side panel cursor (#994 #995, Evert van Brussel), dark loading bar (#1024, Barnav M.)",
+        "Command bar and History (PRs #1028 #1029 #1033, Lev Khoroshansky), full screen (PRs #1035 #1036, Toni Biočić)",
+      ],
+    },
+  },
+  {
     version: "0.1.60",
     date: "2026-11-30",
     title: "Native dialogs, RSS folders",
