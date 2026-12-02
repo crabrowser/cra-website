@@ -69,6 +69,128 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.62",
+    date: "2026-12-02",
+    title: "Settings search, Arc’s install sheet",
+    lede: "Search every setting with ⌘F, add extensions through Arc’s install sheet or a signed .crx, ⌥-drag a tab to copy it, and get Chrome stable’s latest security fixes.",
+    summary:
+      "0.1.62 runs on Chromium 159.0.8154.74 with Chrome stable’s latest security fixes, and userscript managers such as Tampermonkey work again. Settings has a search field (⌘F), extensions install through Arc’s sheet with Dia’s “It can:” box or from a signed .crx file, and Agents has a tab of its own. A tab ⌥-dragged in the sidebar is copied, ⌃Space slides a hidden sidebar out over the page, a tab dragged over a space’s name brings back its closed Favorites card, and Easels get Arc’s space handle. Ask on Page works in a Peek, Startpage is a search engine choice, and Power saving mode keeps an idle see-through window from drawing its shadow on every frame. Thank you, Toni Biočić, 0xJeu, Roman Borodavkin and Farmer Paul, for the pull requests; and Abhishek Kanani, Tarık Kavaz, sashkohristov, Satoshi Morita, Kunaal, Andreas Schäfer, zombopanda, Brandon Williams, manonstreet, Hritish Mahajan, Jared, EzraNz, MotasR, hnaandrianaivo-lab, quape, Birol Sevim, adhiboud, Brady Sewall, xtrats, Elia Orsini and dkapo88 for the reports.",
+    highlights: [
+      {
+        title: "Chrome’s security fixes, and userscripts run again",
+        media: {
+          src: "/releases/0.1.62/engine.mp4",
+          poster: "/releases/0.1.62/engine.jpg",
+          alt: "Cra’s About window over crabrowser.app in the Studio space, reading Version 0.1.62 and Chromium 159.0.8154.74",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Cra’s engine moves to Chromium 159.0.8154.74, with every security fix Chrome stable has shipped (#1086).",
+          "Tampermonkey, Violentmonkey and their scripts run again, with Chromium’s fix for events from a removed frame (#908, xtrats and Elia Orsini).",
+          "Calls from GoHighLevel and other Twilio phones connect: Cra handles WebRTC as Chrome and Arc do, so macOS may ask once whether Cra may find devices on your local network. Allow it for calls in the browser (#1046, hnaandrianaivo-lab).",
+          "An extension allowed in incognito opens its tabs from an incognito page in that incognito window (#1066, MotasR).",
+        ],
+      },
+      {
+        title: "Search Settings",
+        body: "A magnifier at the right end of Settings’ title bar, or ⌘F, searches every setting by name and description, and a pick scrolls to its row and lights it (discussion #1089, dkapo88). Connecting Claude, Codex or Cursor has a tab of its own, Agents, beside Max, and Cra ▸ Connect an Agent… opens it.",
+        media: {
+          src: "/releases/0.1.62/settings-search.mp4",
+          poster: "/releases/0.1.62/settings-search.jpg",
+          alt: "Settings open on General over a Cra window. A click on the magnifier at the title bar’s right end turns the window into Search Settings, and typing “side” lists Sidebar, Sidebar on the right, Fit more in a narrow sidebar, Translucent sidebar and more, each with its tab. A click on Translucent sidebar goes back to General, scrolled to that row, which is lit",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s install sheet for extensions",
+        body: "Adding an extension asks in Arc’s sheet with Dia’s “It can:” box in place of Chromium’s dialog (#998, PR #1101, Toni Biočić). Settings ▸ Extensions ▸ Install from .crx File… installs a signed package such as uBlock Origin’s, checked by Chrome and kept up to date from its own address (#1065, Andreas Schäfer).",
+        media: {
+          src: "/releases/0.1.62/install-sheet.mp4",
+          poster: "/releases/0.1.62/install-sheet.jpg",
+          alt: "Dark Reader’s page in the Chrome Web Store. A click on Add to Cra dims the page under Arc’s sheet: Cra’s icon and Dark Reader’s, “Add the ‘Dark Reader’ extension to Cra?”, an “It can:” box reading “Read and change all your data on all websites”, and Cancel and Add Extension. Cancel closes it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Drag, copy and reveal in the sidebar",
+        items: [
+          "A tab dragged with ⌥ held is copied where you let go, and the copy opens, as in Arc (#1067, sashkohristov).",
+          "A tab dragged over a space’s name brings back the Favorites card its × closed, and a space with no favorites takes its first one by drag again (#1095, quape; PR #1096, Toni Biočić).",
+          "Reveal Current Tab (⌃Space) with the sidebar hidden slides it out over the page, as in Arc (#1094, Birol Sevim).",
+          "A folder’s name renames only on a quick double-click, so two slower clicks open and close it (discussion #1087, dkapo88).",
+          "A quick flick between spaces keeps moving after your fingers lift (#1069, dkapo88).",
+        ],
+        media: {
+          src: "/releases/0.1.62/sidebar-drag.mp4",
+          poster: "/releases/0.1.62/sidebar-drag.jpg",
+          alt: "In the Studio space, the pinned Are.na tab is dragged with ⌥ held: a green plus badge rides with it up past Launch’s tabs. Let go between the first pinned tab and the Launch folder, a copy of Are.na lands there and opens, while the original stays in its place under Hacker News",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Easels’ space handle",
+        body: "With the pointer at the canvas’s left edge, Arc’s handle and line appear: drag it to move everything the line crosses and everything below it, in one undo step (#1059, manonstreet).",
+        media: {
+          src: "/releases/0.1.62/easel-handle.mp4",
+          poster: "/releases/0.1.62/easel-handle.jpg",
+          alt: "An easel with a green rectangle, a red ellipse, a blue arrow and a white stroke in a row. With the pointer at the canvas’s left edge above them, a round handle and a faint line across appear and the shapes below are outlined; dragging the handle down moves all four down together, leaving space under the title",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "Ask on Page works in a Peek: with Settings ▸ Max ▸ Ask on Page on, ⌘F asks about the Peek’s page (#1097, Abhishek Kanani).",
+          "Startpage is a search engine choice in Settings ▸ Profiles and a space’s Search Engine menu.",
+          "Settings ▸ Advanced ▸ Power saving mode: see-through windows go without their shadow, which on some Macs kept WindowServer drawing an idle window every frame. Off by default (#1068, Andreas Schäfer and zombopanda).",
+          "Settings ▸ Profiles: a profile’s search engine is that profile’s own, as in Arc (#1057, Brandon Williams).",
+          "⌃J and ⌃K move through the command bar’s rows, as ⌃N and ⌃P do, as in Arc (#1102, Kunaal).",
+          "A highlighted page in the command bar fills the field with https://, so it copies as a working link (#1074, Jared).",
+          "The save panel opens in the folder your last download went to, as in Chrome and Arc (#1091, adhiboud).",
+          "The ⌘T bar has Arc’s deep shadow, and the open favorite’s rim takes its icon’s main colour.",
+          "The Library has Arc’s gift button beside its back arrow, and Share Cra with a Friend’s ticket shows the whole message and link (PRs #1098 #1099, Toni Biočić).",
+          "The sidebar tells VoiceOver which tab is open and whether a folder is expanded, with Expand and Collapse (#1084 #1085, Satoshi Morita).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "A page no longer sits partly under the toolbar until Cra quits (#1037, Abhishek Kanani).",
+          "Back on a video’s tab, the video comes home from Picture in Picture even when Cra never heard its window open (#1061, Tarık Kavaz).",
+          "Google Meet’s automatic Picture in Picture stays up when you switch to another space (#1044, Brady Sewall).",
+          "⌃Tab no longer slows down the longer Cra runs (#1077, Hritish Mahajan).",
+          "A window behind another stays behind when its hidden sidebar comes out on hover (#1081, EzraNz).",
+          "A click on the floating sidebar while another app is in front follows “Switch tabs from behind other apps”, as the docked one does (#1070, PR #1073, Roman Borodavkin).",
+          "With Edge to edge on, a double-click on a toolbar button or the address stays with it instead of zooming the window (PR #1078, Farmer Paul).",
+          "The pinned tab’s subtitle fade finishes on the main thread (PR #1075, Roman Borodavkin).",
+          "Agents: page_upload fills the file chooser a button opens, and page_read reads back only what was added to a field (PRs #1058 #1063, 0xJeu).",
+          "Crashes fixed: closing a tab whose page dialog was open or waiting, a DevTools session left with no page, a stalled download in the downloads tray, Settings Sync cleaning up its folder, Cra’s performance watchdog, and closing a video’s Picture in Picture in a Safari-engine tab on macOS 15.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Settings search (discussion #1089, dkapo88), Agents tab, Install from .crx File… (#1065, Andreas Schäfer)",
+        "Arc’s extension install sheet (#998, PR #1101, Toni Biočić), ⌥-drag copies a tab (#1067, sashkohristov)",
+        "Easels’ space handle (#1059, manonstreet), Ask on Page in a Peek (#1097), Startpage, Power saving mode (#1068)",
+      ],
+      changed: [
+        "Chromium 159.0.8154.74 with Chrome’s security fixes (#1086), WebRTC as in Chrome (#1046, hnaandrianaivo-lab)",
+        "⌃Space slides out a hidden sidebar (#1094, Birol Sevim), Favorites card under a drag (#1095, PR #1096)",
+        "⌃J/⌃K in the command bar (#1102, Kunaal), https:// (#1074, Jared), per-profile search engine (#1057)",
+      ],
+      fixed: [
+        "Userscripts (#908, xtrats, Elia Orsini), page under the toolbar (#1037), PiP (#1061 #1044), ⌃Tab (#1077)",
+        "Window behind stays behind (#1081, EzraNz), toolbar double-click (PR #1078, Farmer Paul), six crashes",
+      ],
+    },
+  },
+  {
     version: "0.1.61",
     date: "2026-12-01",
     title: "Sidebar sizes, Add to Cra",
