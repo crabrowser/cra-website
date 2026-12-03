@@ -69,6 +69,133 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.63",
+    date: "2026-12-03",
+    title: "Email links in Gmail, Split View as in Arc",
+    lede: "Let Gmail open your email links, split tabs as quickly as Arc does, see which page an agent is working on, and put Tidy Tabs groups on cards.",
+    summary:
+      "0.1.63 lets a website you allow, such as Gmail, open email and other links, and Settings ▸ Links lists those websites. Split View works the way Arc does: a dragged tab offers the split after 0.2 s, new panes go at the end, and a page that goes full screen shows on its own. Agents are easier to see: the page an agent controls can glow at its edges, a favorite shows the agent’s face, and Settings ▸ Agents shows each agent’s launcher. With Open folders on cards, Tidy Tabs groups sit on cards. Restore in the Library keeps it open, ⌃Space toggles the sidebar, and Picture in Picture no longer starts on ⌘H or ⌘F. Thank you, Toni Biočić, Roman Borodavkin, Nicky Molina, gwsbhqt, Hritish Mahajan and jake, for the pull requests; and Anaro, Birol Sevim, Abhishek Kanani, Akihiro MATSUSHiMA, Yegor689, Bo-Han Lai, sherpascott, manonstreet, barish, 0xJeu, zhengziyi0117, ItsGreenFire, AetherGravity, Tarık Kavaz, MotasR, Ethan Doh, Davide Conte, Ady and nvestor for the reports.",
+    sponsors: [
+      { login: "lucasrcosta", name: "Lucas Costa" },
+      { login: "jonphipps", name: "Jon Phipps" },
+    ],
+    highlights: [
+      {
+        title: "Email links open in Gmail",
+        body: "When Gmail, or any other website, asks to open email links, Cra asks you on its own card. If you allow it, a mailto: link on a page, in a new tab or from another app opens in that website. Settings ▸ Links ▸ Websites… lists the websites you allowed or turned down in every profile, and you can remove any of them (#1103, Anaro).",
+        media: {
+          src: "/releases/0.1.63/email-links.mp4",
+          poster: "/releases/0.1.63/email-links.jpg",
+          alt: "A Fernway Studio contact page is open in Cra. A new tab opens Postbox, a webmail page, and Cra’s card hangs from the sidebar’s address field: “Allow 127.0.0.1:47163 to open a kind of link, like email or calendar links?” with Not Now and Allow. A click on Allow, then back on Fernway’s tab a click on its hello@fernway.studio button opens Postbox’s New message, addressed to hello@fernway.studio, in that tab",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Split View as in Arc",
+        items: [
+          "Drag a tab onto another tab and the split shows after 0.2 s, as in Arc, not after a full second (#1125, PR #1137, Yegor689 and Nicky Molina).",
+          "Add Split View, ⌥-click and Open Link in Split View put the new pane at the end of the split (#1112, Ethan Doh).",
+          "When a page in a split goes full screen, such as a video, it shows on its own, and the split comes back when you leave full screen (#1111).",
+          "A split started from a pinned tab keeps that tab’s page, history and sign-in, as in Arc (#1113, nvestor).",
+        ],
+        media: {
+          src: "/releases/0.1.63/split-view.mp4",
+          poster: "/releases/0.1.63/split-view.jpg",
+          alt: "In the Studio space, the pinned Are.na tab is dragged up onto Hacker News’s row. It rests there a moment, the row turns into a split preview, and on release Hacker News and Are.na open side by side as one split",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "See where an agent works",
+        items: [
+          "Settings ▸ Agents ▸ Glow on the page an agent controls: a soft edge in Dia’s gradient while an agent works on the page. Off by default (PRs #1130 #1154, Toni Biočić).",
+          "A favorite’s tile shows the agent’s face while an agent works in its tab, as a tab’s row already did (PR #1128, Toni Biočić).",
+          "The agent’s pill shrinks to its face as soon as you switch to another tab (discussion #579, Davide Conte; PR #1127, Toni Biočić).",
+          "Settings ▸ Agents can approve local agents without asking, off by default, and shows each agent’s launcher path and signature (PRs #1142 #1151, gwsbhqt).",
+        ],
+        media: {
+          src: "/releases/0.1.63/agents.mp4",
+          poster: "/releases/0.1.63/agents.jpg",
+          alt: "Cra’s home page open in the Studio space. A test agent starts working on it: the pill at the bottom says “Test agent is clicking on crabrowser.app” with Take Over, the agent’s face appears on the tab’s row, and the page takes a soft glow at its edges in Dia’s gradient while it scrolls down. Then the agent works in Linear too, and the Linear favorite’s tile wears the agent’s small face in its bottom right corner",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Tidy Tabs groups on cards",
+        body: "With Settings ▸ Tabs ▸ Open folders on cards on, a Tidy Tabs group sits on a card with its tabs one level in, and its header opens and closes it as a folder’s does (#1093, Abhishek Kanani; PR #1132, Toni Biočić).",
+        media: {
+          src: "/releases/0.1.63/tidy-cards.mp4",
+          poster: "/releases/0.1.63/tidy-cards.jpg",
+          alt: "With Open folders on cards on, a Tidy Tabs group named “Type & colour” sits on a card under New Tab, with Instrument Serif and OKLCH one level in and the folder glyph before its name. A click on its header closes it around the open Instrument Serif tab, which stays in sight, and a second click opens the card again",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Library and sidebar",
+        items: [
+          "Restore in Library ▸ Archived Tabs keeps the Library open and says “Tab restored to <space>. Click to view.”, as in Arc, and the restored tab stays past the next auto-archive (PR #1129, Toni Biočić).",
+          "Esc closes the Library from Spaces and every page after it, and a second click on a Spaces card’s brush closes the theme editor, as in Arc (PRs #1116 #1117, Toni Biočić).",
+          "⌃Space toggles the sidebar it slid out. Esc, a click outside it, or 3 s with the pointer elsewhere send it back, as in Arc (#1094, Birol Sevim).",
+          "With a Peek open, one click on a tab, folder or favorite opens it (#1124, PR #1141, Akihiro MATSUSHiMA and Nicky Molina).",
+          "A folder’s hover preview closes when the folder opens, and it is light in a light appearance (#1080, sherpascott; PRs #1118 #1145, Roman Borodavkin).",
+          "Hover tips are light in a light appearance (#1100, manonstreet), and a long tab title shows whole in its tip (#1119, PR #1120, Hritish Mahajan).",
+          "Esc closes every icon picker, as in Arc (PR #1135, Toni Biočić), and a Favorites card under a dragged tab hides its × and turns the tab into a tile (PR #1109, Toni Biočić).",
+          "The window’s traffic lights stay in colour while Cra is in the background, on macOS 26’s glass buttons too, and the floating sidebar’s buttons hover as one group (#1107, Birol Sevim; PRs #1121 #1139, Roman Borodavkin and Nicky Molina).",
+        ],
+        media: {
+          src: "/releases/0.1.63/library-restore.mp4",
+          poster: "/releases/0.1.63/library-restore.jpg",
+          alt: "Library ▸ Archived Tabs open beside Are.na in the Studio space, listing Copenhagen and Faroe Islands under Today. The pointer goes to Copenhagen’s row and clicks its restore arrow: the row goes, the Library stays open, and a toast at the top right says “Tab restored to Personal. Click to view.”",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Also new",
+        items: [
+          "Settings ▸ General ▸ Reopen tabs without switching to them: a tab closed from its row comes back without taking the open tab’s place. Off by default (PR #1133, Toni Biočić).",
+          "Settings ▸ Extensions ▸ Side panels ▸ Show the side panel’s name above its page, as Dia does. Off by default (PR #1134, Toni Biočić).",
+        ],
+        // no clip: two settings that are off by default; the pictures in Settings show them
+      },
+      {
+        title: "Fixes",
+        items: [
+          "⌘H no longer sends a playing video to Picture in Picture (#1126, PR #1140, Bo-Han Lai and Nicky Molina), and neither does ⌘F or a small window over Cra (#1122, ItsGreenFire).",
+          "YouTube no longer stays stuck on “Playing in picture-in-picture” after a tab switch (#1061, Tarık Kavaz).",
+          "A tab a page opens in front of it goes below the tab it came from, after the ones that page opened before, as in Arc (#1106, barish and 0xJeu).",
+          "After a page’s “Leave site?” stops a quit, Cra works as before (#1090, zhengziyi0117).",
+          "File ▸ Save Page As ▸ Web Page, HTML Only saves the page again (#1060, PR #1115, jake).",
+          "A Wacom pen’s Pan/Scroll drag switches spaces again (#1083, AetherGravity).",
+          "With Swipe between spaces off, a mouse’s sideways wheel over the sidebar no longer switches spaces either (#1003, Tarık Kavaz and MotasR).",
+          "The glass player in the auto-hiding sidebar matches the panel around it (#1114, Ady).",
+          "A double-click on the strip above the page zooms the window, and it stays zoomed.",
+          "The theme editor reads clicks on the main thread (PR #1110, Roman Borodavkin), and the test tools got sturdier (PRs #1131 #1147 #1150, Toni Biočić and Roman Borodavkin).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Websites open email links, Settings ▸ Links ▸ Websites… (#1103, Anaro)",
+        "Agent page glow (PRs #1130 #1154), agent face on favorites (PR #1128), auto-approve and launcher path (PRs #1142 #1151)",
+        "Tidy Tabs groups on cards (#1093, PR #1132), Reopen tabs without switching (PR #1133), side panel name (PR #1134)",
+      ],
+      changed: [
+        "Split hold 0.2 s (#1125, PR #1137), new panes at the end (#1112), full screen alone (#1111), pinned split (#1113)",
+        "Library Restore stays open (PR #1129), Esc (PRs #1116 #1135), ⌃Space toggles (#1094), Peek click (#1124, PR #1141)",
+        "Light folder previews and tips (#1080 #1100, PR #1145), long tips (#1119), traffic lights in colour (#1107)",
+      ],
+      fixed: [
+        "Picture in Picture on ⌘H (#1126), ⌘F (#1122) and YouTube (#1061), tabs a page opens (#1106), cancelled quit (#1090)",
+        "Save Page As HTML Only (#1060), Wacom pen (#1083), sideways wheel (#1003), glass player (#1114), strip zoom",
+      ],
+    },
+  },
+  {
     version: "0.1.62",
     date: "2026-12-02",
     title: "Settings search, Arc’s install sheet",

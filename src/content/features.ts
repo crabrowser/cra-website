@@ -411,6 +411,15 @@ const entries: readonly Entry[] = [
     src: "/releases/0.1.61/web-store.mp4",
   },
   {
+    id: "email-links",
+    title: "Email links in Gmail",
+    line: "Let Gmail, or any website, open your email links.",
+    body: "When a website such as Gmail asks to open email links, Cra asks on its own card. Allow it, and a mailto: link on a page, in a new tab or from another app opens in that website. Settings ▸ Links ▸ Websites… lists the websites you allowed or turned down, and removes any of them.",
+    category: "tools",
+    craOnly: true,
+    src: "/releases/0.1.63/email-links.mp4",
+  },
+  {
     id: "back-to-referrer",
     title: "Back closes a link’s tab",
     line: "Back on a tab a link opened takes you to the tab it came from.",
