@@ -69,6 +69,150 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.64",
+    date: "2026-12-04",
+    title: "Websites as apps, agents in the sidebar",
+    lede: "Install any website as an app with its own window and Dock icon, see agents at work in the sidebar, follow downloads on Arc’s blue ring, and pick any SF Symbol for a space.",
+    summary:
+      "0.1.64 installs a website as an app: File ▸ Install Page as App… gives it its own window, Dock icon and ⌘-Tab entry, and Settings ▸ Links ▸ Apps… lists the apps you installed. Settings ▸ Agents can show an agent’s pill only on the pages it works in, a card for each agent in the sidebar and a mark on its space. The Library button shows Arc’s blue ring while a download runs, a space’s Icon tab searches every SF Symbol, and an Easel capture goes live with ▶. Pinned tabs that aren’t loaded can fade, ⌘-click link groups are named after their site, the Little Window gets Arc’s extensions menu, and pages keep taking keys and clicks after an event they can’t read. Thank you, Toni Biočić, Robert Jandow, Dom Bavetta and gwsbhqt, for the pull requests; and Birol Sevim, manonstreet, Kunaal, grimenny, neolytic, atoll-quest, takboo, cysazi, Tarık Kavaz, Rafael Polanco, Chandra, Ugur Demirci and big_lofi007 for the reports.",
+    sponsors: [{ login: "gtrufitt", name: "Gareth Trufitt" }],
+    highlights: [
+      {
+        title: "Websites as apps",
+        items: [
+          "File ▸ Install Page as App…, or “install app” in the command bar, installs the page’s website as an app. It opens in its own window, with its own Dock icon and ⌘-Tab entry, and its launcher goes in Applications ▸ Cra Apps.",
+          "Settings ▸ Links ▸ Apps… lists the websites you installed, with Open and Remove. A link to another site opens in Cra, through Air Traffic Control, or stays in the app if you pick that.",
+        ],
+        media: {
+          src: "/releases/0.1.64/web-apps.mp4",
+          poster: "/releases/0.1.64/web-apps.jpg",
+          alt: "Tide, a tide-table website, is open in Cra. The command bar opens, “install app” is typed and Install Page as App… is picked. A sheet shows Tide’s wave icon and its name; a click on Install, Cra says “Installed Tide”, and Tide opens in a window of its own, with its own title bar, over Cra’s window",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Agents in the sidebar",
+        items: [
+          "Settings ▸ Agents ▸ Show the pill only on pages the agent works in: each page an agent works in gets its own pill, and other pages show none.",
+          "Agent card in the sidebar: a card above your tabs for each agent at work, with its face and what it’s doing.",
+          "Mark in the sidebar: a ring, a tint or the agent’s face on the space it works in. All three are off by default (discussion #1123, Toni Biočić).",
+          "With two agents at work, the pill is the one whose tab is in front, and its words no longer jump when the agent moves between its tabs (PRs #1161 #1176, Toni Biočić).",
+        ],
+        media: {
+          src: "/releases/0.1.64/agents-sidebar.mp4",
+          poster: "/releases/0.1.64/agents-sidebar.jpg",
+          alt: "Cra’s home page is open in the Studio space. An agent, Claude Code, starts working in the pinned Hacker News tab: a card at the bottom of the sidebar says “Claude Code is opening a page”, then “clicking on” and “typing on news.ycombinator.com”, and Hacker News’s row gets a ring round its icon and the agent’s face. A click on the row opens Hacker News, the card goes, and the agent’s pill shows over the page with Take Over",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s download ring",
+        body: "While a download runs, the Library button shows Arc’s blue ring in place of the file, and a click opens Library ▸ Downloads, never Finder. A running download’s row in the Library shows the same ring (#1172, Birol Sevim).",
+        media: {
+          src: "/releases/0.1.64/download-ring.mp4",
+          poster: "/releases/0.1.64/download-ring.jpg",
+          alt: "On a Fernway Studio brand kit page, a click on Download sends the file to the bottom of the sidebar, where the Library button shows a pale disc with a blue ring and arrow that fills as the download runs. Pointing at it shows the download; a click opens Library ▸ Downloads, where fernway-brand-kit.zip has the same blue ring and counts up its megabytes",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Every SF Symbol for a space",
+        body: "A space’s Icon tab searches every SF Symbol your Mac can draw, by name or keyword, and its menu browses them by category. Return picks the first match (PR #1185, Robert Jandow).",
+        media: {
+          src: "/releases/0.1.64/space-symbols.mp4",
+          poster: "/releases/0.1.64/space-symbols.jpg",
+          alt: "Library ▸ Spaces shows the Studio, Personal, Weekend and Reading cards. A click on Personal’s seedling icon opens its icon picker on Emoji; a click on Icon shows a grid of symbols, and typing “leaf” in the search field narrows it to five leaf symbols. A click on the filled leaf closes the picker, and Personal’s card has the leaf as its icon",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Easel captures go live",
+        body: "A capture on an Easel has Arc’s ▶ beside its ↗: it shows the live website in the card, and ⏸ goes back to the screenshot (#1168).",
+        media: {
+          src: "/releases/0.1.64/easel-live.mp4",
+          poster: "/releases/0.1.64/easel-live.jpg",
+          alt: "An Easel holds a capture of Tide, a tide-table page, frozen at “+0.23 m falling”. The pointer goes to the capture’s bar and clicks ▶; Cra asks “Replace this screenshot with the live website?” and Show Live Website is clicked. The card turns live: the tide’s height and its wave move. A click on ⏸ puts the screenshot back",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Sidebar and Library",
+        items: [
+          "Settings ▸ General ▸ Fade pinned tabs that aren’t loaded draws a pinned tab with no live page faded. Off by default (Chandra).",
+          "A ⌘-click link group is named after the site its links came from, such as “YouTube”, and Max ▸ Tidy Group Names names it from its tabs with Apple Intelligence (#999).",
+          "A ⌘-click or middle click that Air Traffic Control sends to another space says “New Tab Created in <space>”, also with the sidebar out, as in Arc (#1184, cysazi).",
+          "With Settings ▸ Tabs ▸ Translucent sidebar, the space’s Light or Dark picks the glass and its text, and the theme editor’s sun and moon change it, docked or out over the page (#1144, Birol Sevim).",
+          "Settings ▸ Tabs: Tab height goes up to 44 pt and Text size to 16 pt; Arc’s 40 and 14 stay the defaults (#1152, atoll-quest).",
+          "One click on a space’s name renames it when nothing is pinned, and one click on a Library ▸ Spaces card’s name renames it in place, as in Arc (PR #1166, Toni Biočić).",
+          "On Open folders on cards, a closed folder or group is one row, as in Dia, and its preview ends in a + row for a new tab (PR #1164, Toni Biočić).",
+          "↓ Clear above Today shows while the pointer is anywhere over the sidebar, and on each Library ▸ Spaces card (PR #1165, Toni Biočić).",
+          "Settings ▸ Tabs ▸ Click beside the Library closes it, off by default (PR #1136, Toni Biočić).",
+        ],
+        media: {
+          src: "/releases/0.1.64/faded-pinned.mp4",
+          poster: "/releases/0.1.64/faded-pinned.jpg",
+          alt: "In the Studio space, the pinned tabs that aren’t loaded (VictorKildahl/cra, SwiftUI, Roadmap, Hacker News, Are.na) are drawn faded, while the open Cra tab is whole. A click on Hacker News, then Are.na, then VictorKildahl/cra opens each one, and each row turns whole as its page loads",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Little Window",
+        items: [
+          "The puzzle piece opens Arc’s extensions menu, and shows only when the page’s profile has an extension. The profile sits at the address’s left (#1157, manonstreet).",
+          "Its strip takes the browser’s appearance, View ▸ Appearance included, never the page’s colour, as Little Arc does (#1178, manonstreet).",
+        ],
+        // no clip: the extensions menu needs an installed extension in the demo profile; the strip is a colour change
+      },
+      {
+        title: "For agents",
+        items: [
+          "page_screenshot takes the full page, an element by ref or selector, and PNG (PR #1158, gwsbhqt), works in WebKit tabs again, and leaves the page at its size when a capture times out (#1180, takboo).",
+          "page_console shows object previews and looks up an entry’s details by id (PR #1162, gwsbhqt).",
+        ],
+        // no clip: tools for agents, nothing to see in the window
+      },
+      {
+        title: "Fixes",
+        items: [
+          "A page keeps taking keys, clicks and scrolling after an input event it can’t read, such as coming back to Cra with ⌘-Tab (#1173).",
+          "The loading bar clears when the main document finishes, also while a late frame still loads, as in Arc (#1155, PR #1156, Dom Bavetta).",
+          "Exposé and Mission Control outline only Cra’s windows; Chrome’s find bar no longer leaves a 1×1 window in a corner (#1108, Rafael Polanco).",
+          "Cyrillic and other international domain names read as people write them, not as Punycode (#1148, grimenny).",
+          "⌘-click on ↻ duplicates the tab, as in Arc, and ⌘⇧-click brings the copy to the front (#1149, neolytic).",
+          "⌘S over a full-screen video slides the sidebar out over it, and back (#1171, Kunaal).",
+          "The green button leaves full screen after the hidden sidebar has slid out, and the traffic lights stay hidden on the way out (#1175, Birol Sevim).",
+          "Pause on the sidebar player pauses Spotify and other pages that play outside the page (#1188, Ugur Demirci).",
+          "A developer-mode tab’s address line shows only while it fits inside the ring (#1174, Tarık Kavaz).",
+          "With iCloud Drive off, Settings ▸ Sync asks you to turn it on, not only to sign in (#1167, big_lofi007).",
+          "A toast wider than its window is cut to fit and ends in “…” (PR #1160, Toni Biočić), and VoiceOver opens and closes a Tidy Tabs group’s header on cards (PR #1163, Toni Biočić).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Install websites as apps, Settings ▸ Links ▸ Apps… (discussion #470)",
+        "Agent pill per page, agent card and mark in the sidebar (discussion #1123), every SF Symbol for a space (PR #1185)",
+        "Easel capture ▶ live (#1168), fade unloaded pinned tabs, Tidy Group Names, ⌘-click ↻ duplicates (#1149)",
+      ],
+      changed: [
+        "Arc’s download ring opens Downloads (#1172), link groups named by site (#999), ATC toast (#1184)",
+        "Translucent sidebar Light/Dark (#1144), Tab height 44 pt (#1152), Little Window menu and strip (#1157 #1178)",
+        "One-click space rename (PR #1166), closed groups as rows (PR #1164), ↓ Clear on hover (PR #1165)",
+      ],
+      fixed: [
+        "Input after an unreadable event (#1173), loading bar (#1155), Exposé outline (#1108), Punycode (#1148)",
+        "⌘S over full-screen video (#1171), leaving full screen (#1175), Pause on Spotify (#1188), Sync wording (#1167)",
+        "MCP page_screenshot size (#1180) and WebKit tabs, developer-mode ring (#1174), toasts in narrow windows (PR #1160)",
+      ],
+    },
+  },
+  {
     version: "0.1.63",
     date: "2026-12-03",
     title: "Email links in Gmail, Split View as in Arc",
