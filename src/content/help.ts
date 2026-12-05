@@ -66,7 +66,7 @@ export const guides: readonly Guide[] = [
     steps: [
       "Download Cra.dmg, open it and drag Cra to Applications. Cra is signed and notarized by Apple, so it opens like any other app.",
       "Prefer Terminal? `curl -fsSL https://raw.githubusercontent.com/VictorKildahl/cra/main/scripts/install.sh | bash` puts the latest Cra in Applications and opens it.",
-      "Use Homebrew? `brew install --cask victorkildahl/tap/cra` installs the latest Cra on Apple silicon or Intel. Cra keeps itself up to date after that, the same as a DMG install.",
+      "Use Homebrew? `brew install --cask cra` installs the latest Cra on Apple silicon or Intel. Cra keeps itself up to date after that, the same as a DMG install.",
       "The first launch walks you through setting Cra as your default browser, turning on ad and tracker blocking, and importing from the browser you use now. Every step can be skipped.",
       "Press ⌘T and type where you want to go. Press ⌘, for Settings: search engine, auto-archive, Picture in Picture, Little Windows, extensions and shortcuts.",
     ],
