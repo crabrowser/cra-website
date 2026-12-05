@@ -12,6 +12,8 @@ import { Avatars } from "@/components/site/avatars";
 import { avatarUrl, peopleIn } from "@/content/people";
 import { breadcrumbLd, releaseLd } from "@/lib/seo";
 import { site } from "@/content/site";
+import { discordCopy } from "@/content/discord";
+import { DiscordIcon } from "@/components/site/logo";
 import { releases, releaseSlug, sponsorThanks, type Release } from "@/content/releases";
 
 export const releaseDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -314,6 +316,13 @@ export function ReleaseArticle({ release }: { release: Release }) {
               changelog
             </Link>
             .
+          </p>
+          <p className={`mt-[18px] flex flex-wrap items-center gap-x-[8px] ${bodyText}`}>
+            <DiscordIcon className="size-[18px] text-[#5865f2]" />
+            <span>{discordCopy.releaseLine.lead}</span>
+            <a href={site.discordUrl} target="_blank" rel="noreferrer" className="underline decoration-black/30 underline-offset-[3px] hover:decoration-current">
+              {discordCopy.releaseLine.link}
+            </a>
           </p>
         </Container>
 
