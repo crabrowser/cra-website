@@ -69,6 +69,163 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.65",
+    date: "2026-12-05",
+    title: "Reader, Translate on your Mac, Safari’s engine for any site",
+    lede: "Read an article on its own, translate pages on your Mac instead of sending them to Google, open any site in Safari’s engine, and get a notification when a page changes.",
+    summary:
+      "0.1.65 brings Reader to the Mac: ⌥⌘R lays a page’s article over it with its own font, size, width and colours. On macOS 15 and later, Translate uses Apple’s Translation framework, so the page is translated on your Mac and not sent to Google. Any site can open in Safari’s engine from its Site Control Center or the command bar, and Max ▸ Notify Me watches a page for you and sends a notification when what you asked for happens. Folders and groups take Dia’s eight colours or one of your own, a call left in a background tab gets Arc’s call card in the sidebar, and Unload Tab, suggestions under the toolbar’s address and a four-pane grid for Split View join the settings. Thank you, Robert Jandow, Toni Biočić, daniel-inderos and 0xJeu, for the pull requests; and Judah, Chandraprakash Darji, Ragul Sundaram, Birol Sevim, kcussiefil, Abhishek Kanani, manonstreet, martinandrewjames, 98719pear, Abrar Zha, VnctMgnr, Gulshan Kumar, Sayor Debbarma, Brady Sewall, zombopanda, RayTMM, Bing Wen, Roman Borodavkin, bowhead, NandiyaLive and nvestor for the reports and ideas.",
+    sponsors: [
+      { login: "gc4rzfwvw5-bot", name: "Themistoklis G" },
+      { login: "Assurance-Contractors", name: "Assurance Contractors" },
+    ],
+    highlights: [
+      {
+        title: "Reader on the Mac",
+        body: "View ▸ Show Reader (⌥⌘R), the command bar or the Reader button in the toolbar lays a page’s article over the page, without its ads and menus. The Aa menu picks the font, text size, column width and light, sepia or dark. Escape goes back to the page, which stays loaded underneath (#1202).",
+        media: {
+          src: "/releases/0.1.65/reader.mp4",
+          poster: "/releases/0.1.65/reader.jpg",
+          alt: "Cra’s blog post “Arc Browser vs Chrome: Which Should You Use Now?” is open, with the site’s menu bar and a large illustration. The pointer goes to the Reader button in the toolbar and the article opens over the page on its own, in a serif column. A click on Aa opens the Reader menu with Font, Text Size, Width and Page; a click on Sepia turns the page a warm beige",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Translate on your Mac",
+        body: "On macOS 15 and later, Translate uses Apple’s Translation framework: the page is translated on your Mac, not sent to Google, from Arc’s translate button and from the page menu’s Translate to English. Use Original puts the page’s own words back without a reload. On macOS 14, or for a pair of languages Apple can’t translate, Chromium translates as before (#1201).",
+        // no clip: on-device Translate in the clip copy (renamed, ad-hoc signed) stopped after “on the Mac” for fr→en and es→en with no download prompt and no translation, so there was nothing to film
+      },
+      {
+        title: "Safari’s engine for any site",
+        body: "Every page’s Site Control Center has the Safari’s Engine switch, and the command bar offers Open in Safari’s Engine, and Open in Chromium on the way back. Settings ▸ Advanced ▸ Sites with their own engine lists the sites you moved, and removing one gives it back the engine Cra picks (#1203).",
+        media: {
+          src: "/releases/0.1.65/site-engine.mp4",
+          poster: "/releases/0.1.65/site-engine.jpg",
+          alt: "Cra’s home page on crabrowser.app is open in the Studio space. The pointer goes to the sliders button in the sidebar’s address field and Site Control Center opens, listing Developer Mode, Ad Blocking, Automatic Picture-in-Picture and Safari’s Engine, Off. Safari’s Engine is switched on, the popover closes and the page loads again, now in Safari’s engine",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Notify Me",
+        body: "Max ▸ Notify Me watches a page for you: right-click a tab, pick Notify Me When This Page Changes…, say what to look for (“the price drops below 80”, “tickets go on sale”) and how often. Cra checks in the background and sends a notification when it happens. Prices are compared in code, only a changed page goes to Apple Intelligence on your Mac, and nothing leaves the Mac. Off by default (PR #1225, Robert Jandow).",
+        media: {
+          src: "/releases/0.1.65/notify-me.mp4",
+          poster: "/releases/0.1.65/notify-me.jpg",
+          alt: "Cra’s home page is open in the Studio space. A right-click on the pinned Hacker News tab opens its menu, and Notify Me When This Page Changes… is picked. Hacker News opens with the Notify Me popover beside its address: “a post about Cra” is typed into What should Cra look for?, with Check Every Day under it, and a note that notifications for this copy of Cra are off. A click on Notify Me closes it and a toast says “Cra will check this page every day”",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Folder and group colours",
+        items: [
+          "On Open folders on cards, a folder’s or group’s menu has Dia’s eight colours, measured on a running Dia, and a ring after them picks one of your own, with your last three kept (PRs #1216 #1235, Toni Biočić; discussion #915, bowhead).",
+          "A drag opens Dia’s gap where the tab will land, in place of Arc’s line, and the floating row takes the width of the level it lands at (PR #1240, Toni Biočić).",
+          "A folder inside another starts its card a level in, as in Dia (PR #1195, Toni Biočić).",
+          "Settings ▸ General ▸ Show loaded tabs in closed folders keeps a closed folder’s loaded tabs in sight. Off by default (PR #1208, Toni Biočić; discussion #1031).",
+        ],
+        media: {
+          src: "/releases/0.1.65/folder-colors.mp4",
+          poster: "/releases/0.1.65/folder-colors.jpg",
+          alt: "Right-clicking the Launch folder opens its menu with Dia's colour swatches; picking green tints the folder's card green, then a second pick turns it pink",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Calls in the sidebar",
+        body: "A Google Meet, or any call, left in a background tab gets Arc’s call card in the sidebar player: the tab’s icon, a microphone that mutes the call and a camera that turns it off, following Meet’s own buttons. The Island player shows them too (#1054, Chandraprakash Darji).",
+        media: {
+          src: "/releases/0.1.65/call-card.mp4",
+          poster: "/releases/0.1.65/call-card.jpg",
+          alt: "A test call left in a background tab shows its card in the sidebar player; clicking the card's microphone mutes the call and the camera button turns its camera off, both icons crossing out",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Unload Tab and more for tabs",
+        items: [
+          "Unload Tab, in a tab’s right-click menu and the command bar, closes its page now and keeps the tab where it was, with its back and forward list.",
+          "Settings ▸ General ▸ Show suggestions under the toolbar’s address, and Reset pinned tabs when Cra opens, which puts every pinned tab and Favorite back on its pinned page at launch.",
+          "Settings ▸ General ▸ Fade Today tabs that aren’t loaded, beside the switch for pinned tabs. All four are off Arc’s path, so the switches are off by default (NandiyaLive).",
+        ],
+        media: {
+          src: "/releases/0.1.65/unload-tab.mp4",
+          poster: "/releases/0.1.65/unload-tab.jpg",
+          alt: "Right-clicking the macOS tab in Today and choosing Unload Tab frees its page, and the row fades like the other unloaded Today tabs below it",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Four panes as a grid",
+        body: "Settings ▸ Links ▸ Show four panes as a grid shows a split of four panes two by two, and more in rows of three. Both dividers drag, and Flip Split View Orientation fills the columns first. Off by default, as Arc’s splits are one row (discussion #1050, RayTMM).",
+        media: {
+          src: "/releases/0.1.65/split-grid.mp4",
+          poster: "/releases/0.1.65/split-grid.jpg",
+          alt: "Four panes, Cra, Hacker News, Wikipedia and MDN, sit two by two; dragging the divider between the columns narrows the left pair, then widens it, and both rows follow",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "More",
+        items: [
+          "Settings ▸ Advanced ▸ Export Data saves every space and its tabs as one Markdown file, as Arc writes it (#1200).",
+          "Settings ▸ Agents ▸ Profiles agents can access: a local agent sees only the profiles you check (discussion #1183, Bing Wen).",
+          "Settings ▸ Advanced ▸ Power saving mode is Off, On battery or Always; On battery keeps the window’s shadow while plugged in (#1068, zombopanda).",
+          "Screen sharing goes through macOS’s own picker on macOS 15 and later, as in Chrome, and no longer asks for Screen Recording (#1194, Ragul Sundaram).",
+          "⇧⌘T and ⌘Z bring back a group closed with its ✕, a deleted folder (folder first, then a tab a press, as Arc 1.176 does) and a ⌘-click group that went with its tab; a ⌘-click group’s header has Tidy’s ✕ (PRs #1207 #1224, Toni Biočić; discussion #1104, Roman Borodavkin).",
+          "⌘1…⌘9 and Next and Previous Tab skip tabs hidden in a closed folder or a collapsed Pinned section, as in Arc (PR #1209, daniel-inderos).",
+          "On Open folders on cards, a link from a tab in a group opens at the group’s end or top, where new tabs go, and a switch makes ⌥⇧-click open it there behind the page (PR #1223, Toni Biočić).",
+          "⌘T from a video in full screen leaves full screen and opens the new page with the sidebar, as in Arc (PR #1222, Toni Biočić).",
+          "A click on the page that closes the command bar leaves the Library open (PR #1239, Toni Biočić).",
+          "The Settings member card tilts toward the pointer with a soft light, as Arc’s does, and lies still with Reduce Motion (PRs #1206 #1234, Toni Biočić).",
+          "A typed host and port, such as example.com:8443, opens over HTTPS, and only localhost itself opens over plain http (#1191 #1248, PRs #1193 #1198 #1249, 0xJeu).",
+          "Help ▸ Join the Cra Discord… and Help ▸ Star Cra on GitHub.",
+        ],
+        // no clip: settings and keys with nothing new to look at beyond the clips above
+      },
+      {
+        title: "Fixes",
+        items: [
+          "The open tab’s row casts Arc’s soft shadow below it, also in the slid-out sidebar and after ⇧⌘T (#831, Judah and Toni Biočić), and so does the open Favorite (#1237, Judah).",
+          "↓ in the ⌘T list moves a whole row at once past the fifth, as Arc’s does, not in a slide (#1236, Judah).",
+          "Out of full screen with the sidebar hidden, the window’s buttons stay hidden on macOS 27 (#1177, kcussiefil), and a window closed in full screen there takes its Space with it (#1238, Sayor Debbarma).",
+          "The floating sidebar’s buttons stay in its row once it has been out over a full-screen window (#1205, Abhishek Kanani), and in Dark it has Arc’s outline, round its right corners too (#1219, 98719pear and Abrar Zha).",
+          "Sync merges a sidebar another Mac wrote from an older copy, instead of replacing this Mac’s whole sidebar with it (#1199, nvestor on Discord).",
+          "Google Sheets’ ⌥⌘V pastes the format only, as the page asks, not the cell (#1217, martinandrewjames).",
+          "A new tab whose first page an extension or site sends to an app closes once the app opens, as in Chrome (#1221, VnctMgnr).",
+          "Esc or a click on another pane closes Add Split View’s empty pane with the command bar (#1226), and Apple Music’s Open in Music asks to open Music (#1228), Gulshan Kumar.",
+          "The theme editor’s pad keeps the knob under the pointer through the middle (#1196, Birol Sevim), its slider and dial are off with no colour picked (#1214, manonstreet), and the pointer on a colour dot grows them all, as in Arc (#1220).",
+          "Site Control Center’s circles and pinned badge take the space’s colour on a light popover, and its buttons have Arc’s outline (#1215, manonstreet).",
+          "A call’s Picture in Picture window opens once a video coming home from Picture in Picture has closed its own, and Cra’s log says where the call’s window went (#1044, Brady Sewall).",
+          "1Password’s popup shows when it opens after you unlock it, not only within 3 seconds.",
+          "Three crashes: an extension popup that asks with alert(), a tooltip macOS refused, and the floating sidebar’s window buttons after their window had gone.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Reader on the Mac (#1202), Safari’s engine for any site (#1203), Max ▸ Notify Me (PR #1225), Export Data (#1200)",
+        "Dia’s folder colours and drag gap (PRs #1216 #1235 #1240), call card (#1054), Unload Tab, four-pane grid (discussion #1050)",
+        "Profiles agents can access (discussion #1183), Show loaded tabs in closed folders (PR #1208), Power saving On battery (#1068)",
+      ],
+      changed: [
+        "Translate on the Mac with Apple’s Translation framework (#1201), macOS’s screen sharing picker (#1194)",
+        "⇧⌘T for groups and folders (PRs #1207 #1224), keys skip hidden tabs (PR #1209), typed host:port over HTTPS (#1191 #1248)",
+      ],
+      fixed: [
+        "Row and Favorite shadows (#831 #1237), ⌘T list (#1236), full screen on macOS 27 (#1177 #1238), floating sidebar (#1205 #1219)",
+        "Sync merge (#1199), Sheets ⌥⌘V (#1217), app-link tab (#1221), Split View Esc (#1226), Apple Music (#1228), theme editor (#1196 #1214 #1220)",
+        "Site Control Center (#1215), Meet PiP (#1044), 1Password popup, three crashes",
+      ],
+    },
+  },
+  {
     version: "0.1.64",
     date: "2026-12-04",
     title: "Websites as apps, agents in the sidebar",
