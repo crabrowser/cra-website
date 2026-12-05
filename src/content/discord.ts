@@ -72,6 +72,21 @@ export const discordCopy = {
       "No investors, no ads, no data to sell. Cra is paid for by the people who use it, and every feature stays free whether you sponsor or not.",
     link: "Sponsor on GitHub",
     more: "What sponsoring pays for",
+    /** How a sponsor gets the Sponsor role (src/lib/discord/linked-role.ts). */
+    role: "Already a sponsor? Open the server menu ▸ Linked Roles ▸ Sponsor to get the Sponsor role here.",
+  },
+  /** The page the Sponsor role's link ends on (src/app/api/discord/linked-role/callback/route.ts). */
+  linkedRole: {
+    sponsor: (login: string) =>
+      `Thank you for sponsoring Cra, ${login}. The Sponsor role is yours: go back to Discord and it shows on your name.`,
+    notSponsor: (login: string) =>
+      `GitHub doesn’t show a sponsorship from ${login} yet. Once you sponsor Cra, pick the Sponsor role again and it will find you.`,
+    noGitHub:
+      "Discord doesn’t show a verified GitHub account on your profile. Add it in Discord’s Settings ▸ Connections, then pick the Sponsor role again.",
+    failed: "That didn’t go through. Go back to Discord and pick the Sponsor role again in a minute.",
+    expired: "That link has expired. Go back to Discord and pick the Sponsor role again.",
+    back: "Back to Discord",
+    sponsorLink: "Sponsor Cra on GitHub",
   },
   unknown: "I don’t know that command yet.",
   /** The line under every release-notes page (src/components/site/release-article.tsx). */

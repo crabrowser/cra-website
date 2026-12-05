@@ -293,7 +293,7 @@ function roadmapReply(): InteractionResponse {
 }
 
 function sponsor(): InteractionResponse {
-  return embedReply({ title: copy.sponsor.title, url: links.sponsor, description: copy.sponsor.body }, [
+  return embedReply({ title: copy.sponsor.title, url: links.sponsor, description: `${copy.sponsor.body}\n\n${copy.sponsor.role}` }, [
     button(copy.sponsor.link, links.sponsor),
     button(copy.sponsor.more, links.support),
   ]);
