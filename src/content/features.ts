@@ -1644,6 +1644,23 @@ const entries: readonly Entry[] = [
     craOnly: true,
     src: "/releases/0.1.65/split-grid.mp4",
   },
+  {
+    id: "tab-groups",
+    title: "Your own tab groups",
+    line: "Make a group in Today from a tab’s menu, with Dia’s group menu.",
+    body: "With Open folders on cards, New Group with Tab and Move to Group ▸ in a tab’s menu make your own groups in Today. A group can hold a group, shows its icon or its site’s logo, and its menu has Dia’s colours, Rename…, Change Icon…, Pin, Separate Tabs, Duplicate and Share Group….",
+    category: "tabs",
+    src: "/releases/0.1.66/tab-groups.mp4",
+  },
+  {
+    id: "tab-card",
+    title: "Tab card on hover",
+    line: "A tab’s name, site and buttons when the pointer rests on it.",
+    body: "Turn on Settings ▸ General ▸ Sidebar ▸ Tab card on hover and resting the pointer on a tab shows its card, as in Dia: its name, its site, and Pin, Add to Favorites, Split View and Ask on Page.",
+    category: "tabs",
+    craOnly: true,
+    src: "/releases/0.1.66/tab-card.mp4",
+  },
 ];
 
 const media = new Map(

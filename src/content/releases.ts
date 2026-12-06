@@ -69,6 +69,116 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.66",
+    date: "2026-12-06",
+    title: "Your own tab groups, a tab card on hover, a smaller and faster Cra",
+    lede: "Make your own groups in Today with Dia’s group menu, see a tab’s card when the pointer rests on it, and download a Cra a third smaller that runs pages faster.",
+    summary:
+      "0.1.66 lets you make your own groups in Today on Open folders on cards: a tab’s menu makes a group in its place, a group holds another group and shows its icon or its site’s logo, and a group’s menu is Dia’s. Max can give a new group a colour and an emoji from its pages, with Apple Intelligence on your Mac. Tab card on hover shows a tab’s name, site and buttons as Dia does, Cra.dmg went from 195 to 137 MiB, and pages run Speedometer 3.1 about 10 % faster. Pinned tabs can load as Cra opens, the hidden sidebar can come out without waiting, and agents get page_styles, page_network details and their own windowless pages. Thank you, Toni Biočić, Shirish Pothi, gwsbhqt, Stock Value, Abrar Zha, ProTimmy, Benjamin Steinig, Robert Jandow and Roman Borodavkin, for the pull requests; and Neranjana Prasad, lynolynx, johanliebertness1-pixel, kcussiefil, Gulshan Kumar, mick-rudolph, Francesco Lucarelli, Omer Moskowitz, 0xJeu, manonstreet, Birol Sevim, Brady Sewall and EPIC Cy for the reports and ideas.",
+    sponsors: [{ login: "loeffelandi", name: "Andreas Schäfer" }],
+    highlights: [
+      {
+        title: "Your own tab groups",
+        body: "On Open folders on cards, a tab’s menu has New Group with Tab and Move to Group ▸, and picked tabs become New Group with N Tabs. The group takes the tab’s place in Today, its name ready to type, and ⌘Z right after puts it back. A group can hold another group, shows the icon picked with Change Icon… or its first site’s logo, and its menu is Dia’s: colours, Rename…, Pin, New Tab in Group, Separate Tabs, Duplicate, Copy All Links, Share Group… and Close. Its ✕ asks a page with unsaved work first, and one ⇧⌘T brings the whole group back (PRs #1260 #1288, Toni Biočić).",
+        media: {
+          src: "/releases/0.1.66/tab-groups.mp4",
+          poster: "/releases/0.1.66/tab-groups.jpg",
+          alt: "Cra’s home page is open in the Studio space with Open folders on cards on. A right-click on the Instrument Serif tab in Today opens its menu and New Group with Tab is picked: Group 1 takes the tab’s place with its name ready to type, and “Design” is typed. A right-click on the OKLCH tab and Move to Group ▸ Design moves it into the group. A right-click on the group opens Dia’s group menu, with its colours above Rename…, Change Icon…, Pin, New Tab in Group, Separate Tabs and Duplicate, and a click on the purple swatch tints the group purple",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Colour and emoji for new groups",
+        items: [
+          "Max ▸ Add color to new tab groups gives a group that first holds two or more sites one of Dia’s colours, picked from its pages by Apple Intelligence on your Mac, and ignores a site a loading or background tab has left (PRs #1259 #1286, Toni Biočić).",
+          "Max ▸ Add emoji to new tab groups gives such a group one emoji from its tab titles. Both are off by default (PR #1287, Toni Biočić).",
+        ],
+        // no clip: Apple Intelligence's picks differ from run to run and the clip copy isn't signed for it; the group itself is in the clip above
+      },
+      {
+        title: "Tab card on hover",
+        body: "Settings ▸ General ▸ Sidebar ▸ Tab card on hover shows a tab’s card when the pointer rests on its row, as in Dia: its name, its site, and Pin, Add to Favorites, Split View and Ask on Page. Off by default, as Arc has no card (PR #1262, Toni Biočić).",
+        media: {
+          src: "/releases/0.1.66/tab-card.mp4",
+          poster: "/releases/0.1.66/tab-card.jpg",
+          alt: "Cra’s home page is open in the Studio space with Tab card on hover on. The pointer rests on Hacker News, Are.na, Instrument Serif and OKLCH in turn, and beside each row a dark card shows the tab’s name, its site under it and buttons for Pin, Add to Favorites and Split View; the longer names take two lines and a taller card",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Smaller and faster",
+        items: [
+          "Cra.dmg is 137 MiB instead of 195, and updates are smaller too: the disk image is compressed with LZMA, Sparkle carries only your Mac’s CPU, and files Cra never loads are left out (PR #1246, Shirish Pothi).",
+          "Cra watches a page for videos only once one plays there, so pages that build and tear down many elements run faster: Speedometer 3.1 about 10 % higher (PR #1265, Shirish Pothi).",
+        ],
+        // no clip: a smaller download and a faster benchmark have nothing to film
+      },
+      {
+        title: "For agents",
+        items: [
+          "page_styles reads an element’s computed styles and the CSS rules behind them (PR #1271, gwsbhqt).",
+          "page_network looks up one request by id, filters by resource type, and can include request and response bodies, with secrets taken out (PR #1274, gwsbhqt).",
+          "Each agent has its own eight windowless pages, so one agent’s pages no longer use up another’s (PR #1272, Stock Value).",
+          "A stroke’s press counts as pointerdown in page_drag’s trusted events, not only mousedown (#1251, 0xJeu).",
+          "Mark in the sidebar ▸ Glow around the row replaces Ring around the icon: a soft glow in Dia’s colours round the agent’s row (discussion #1227, Toni Biočić).",
+        ],
+        // no clip: agent tools have no window of their own to film
+      },
+      {
+        title: "More",
+        items: [
+          "Settings ▸ General ▸ Load pinned tabs when Cra opens loads every Favorite and pinned tab behind the open tab, one at a time, once the windows are up. Off by default, as Arc loads a pinned tab when you open it (#1283, Neranjana Prasad).",
+          "Settings ▸ General ▸ Sidebar ▸ Show the hidden sidebar without waiting brings the hidden sidebar out as the pointer reaches the edge, as Zen does, without Arc’s 0.1 s wait. Off by default; with Arc’s wait, the sidebar now comes out the moment it ends (#1229, lynolynx).",
+          "Settings ▸ General ▸ Floating sidebar outline turns off the floating sidebar’s edge line (#1277, johanliebertness1-pixel; PR #1278, Abrar Zha).",
+          "Settings ▸ General ▸ Show the Reader button puts Reader’s button in the toolbar, between the extensions and Split View. Off by default; ⌥⌘R, the View menu and the command bar still open Reader (#1253).",
+          "With Kagi as a profile’s engine, Settings ▸ Profiles takes Kagi’s private session link, so the profile’s incognito windows search signed in (#1284, Francesco Lucarelli).",
+          "A GitHub live folder has Pull Requests ▸ Single Sign-On ▸ Required, as in Arc: unticked, organisations behind SSO no longer hold the folder back (#1279, Omer Moskowitz).",
+          "Proton Pass’s extension finds the desktop app, so its biometric unlock can appear (#1285, Francesco Lucarelli).",
+          "One letter in the command bar completes a site you often type, as Arc does, and typing on keeps it (#1244, Benjamin Steinig).",
+          "Focus on a Space comes first when the text names it, also before a tab’s address, and “lo s” finds LONG SPACE NEME (PR #1257, Toni Biočić).",
+          "Settings’ search field has the keyboard as Settings opens (PR #1255, Roman Borodavkin).",
+        ],
+        // no clip: settings and small changes with nothing new to look at beyond the clips above
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Back and Forward bring back the title of the page the tab returns to (PR #1245), and a page a site opens with pushState no longer takes the title of the page before it in the tab’s history (PR #1247), ProTimmy.",
+          "A window an extension opens with a real page in it, such as Trezor Connect’s, stays open while its page is a Cra tab, so the extension can find it (#1269, 0xJeu).",
+          "A click on a Picture in Picture window no longer takes you back to Cra’s full-screen Space (#1275, kcussiefil), and ⌘Tab back to Cra in full screen brings its Space back and the video home (#1280, Gulshan Kumar).",
+          "⌘N from a window in full screen opens the new window in full screen once, not as a window-sized window in a black Space on macOS 27 (#1289, mick-rudolph).",
+          "On Open folders on cards, the cards follow a resize of the sidebar (#1266, PR #1267, Toni Biočić; EPIC Cy on Discord).",
+          "A page that fails to load keeps the tab’s name, as in Arc (PR #1263), and a tab that sleeps, plays sound or ends a call in one window updates its row in every window (PR #1261), Toni Biočić.",
+          "On Safari’s engine, a ⌘-click from a tab in a group opens at the group’s top or end, as on Chromium (PR #1256, Toni Biočić).",
+          "Max ▸ Notify Me reads a discount badge such as −40 % as the discount (PR #1252, Robert Jandow).",
+          "The theme editor’s slider and dial no longer move with no colour on the pad (#1214), and Site Control Center’s buttons grow under the pointer, as Arc’s do (#1215), manonstreet.",
+          "Hide from Arc on the download bin’s download takes the bin off the Library button at once (#1172, Birol Sevim).",
+          "The sidebar player’s card keeps its blur as it opens and folds in the auto-hiding sidebar (#1276, kcussiefil).",
+          "Cra’s log says whether a call’s Picture in Picture window opened and when it closed (#1044, Brady Sewall).",
+          "Two crashes: Chrome loading its System profile for the profile picker, and an agent that starts Cra’s MCP bridge inside its own sandbox.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Your own tab groups (PRs #1260 #1288), Add color and emoji to new tab groups (PRs #1259 #1286 #1287), Tab card on hover (PR #1262)",
+        "Load pinned tabs when Cra opens (#1283), Show the hidden sidebar without waiting (#1229), Floating sidebar outline (#1277), Reader button setting (#1253)",
+        "Kagi private session link (#1284), live folders SSO switch (#1279), page_styles and page_network details (PRs #1271 #1274)",
+      ],
+      changed: [
+        "Cra.dmg 195 → 137 MiB (PR #1246), Speedometer 3.1 +10 % (PR #1265), eight windowless pages per agent (PR #1272)",
+        "One letter completes a site (#1244), a named Space first in the command bar (PR #1257), Glow around the row (discussion #1227)",
+      ],
+      fixed: [
+        "Tab titles on Back/Forward and pushState (PRs #1245 #1247), extension windows (#1269), Proton Pass (#1285)",
+        "Picture in Picture and full screen (#1275 #1280 #1289), cards on resize (#1266), failed page name (PR #1263), rows in every window (PR #1261)",
+        "Theme editor (#1214), Site Control Center (#1215), download bin (#1172), player card (#1276), Notify Me badge (PR #1252), two crashes",
+      ],
+    },
+  },
+  {
     version: "0.1.65",
     date: "2026-12-05",
     title: "Reader, Translate on your Mac, Safari’s engine for any site",
