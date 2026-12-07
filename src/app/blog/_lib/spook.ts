@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { blogRedirects } from "@/lib/blog-redirects";
 
 // Spook hosted-blog client. Fetches this site's published articles from Spook's
 // read API and lets the site render them as a blog - no CMS, no database.
@@ -82,7 +83,8 @@ const LIST_FETCH_LIMIT = 100;
 
 export async function getArticles(limit = 100): Promise<BlogArticleSummary[]> {
   const data = await feed<{ articles?: BlogArticleSummary[] }>(`/blog/articles?limit=${LIST_FETCH_LIMIT}`);
-  return (data?.articles ?? []).slice(0, limit);
+  // Posts a site page replaced redirect there, so nothing lists them (src/lib/blog-redirects.ts).
+  return (data?.articles ?? []).filter((a) => !(a.slug in blogRedirects)).slice(0, limit);
 }
 
 // One published article by slug, or null if it doesn't exist / isn't published.

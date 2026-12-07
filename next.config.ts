@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { releasePath, releases, releaseSlug } from "./src/content/releases";
 import { clipShapeProblems } from "./src/content/release-media-rules";
+import { blogRedirects } from "./src/lib/blog-redirects";
 
 // A new release's clips must fill the release page's 11:7 stage; refuse to build otherwise.
 const clipProblems = clipShapeProblems(releases);
@@ -54,6 +55,8 @@ const nextConfig: NextConfig = {
       { source: "/source", destination: "/build", permanent: true },
       { source: "/press", destination: "/brand", permanent: true },
       { source: "/logo", destination: "/brand", permanent: true },
+      // Blog posts a site page replaced (src/lib/blog-redirects.ts).
+      ...Object.entries(blogRedirects).map(([slug, destination]) => ({ source: `/blog/${slug}`, destination, permanent: true })),
     ];
   },
   // The Phantom tracker, served first-party so ad blockers don't drop it. Its
