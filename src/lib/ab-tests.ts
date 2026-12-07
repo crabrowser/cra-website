@@ -89,9 +89,10 @@ export const abTests: Record<string, AbTestSpec> = {
     b: "Free and open source · stars on GitHub",
   },
   /**
-   * Victor, 7 Dec 2026: the whole home page (a), or a short one (b): the hero, "Arc people, on Cra" and the closing
-   * band, without How it works, Features, iPhone, Benchmarks, Privacy and Support (their own pages stay). Mac
-   * downloads decide it, sized for a 15 % lift.
+   * Victor, 7 Dec 2026: the whole home page (a), or a shorter one (b): the hero, "Arc people, on Cra", How it works,
+   * Privacy and the closing band, without Features, iPhone, Benchmarks and Support (their own pages stay). Side b
+   * first went from the love wall straight to the closing band; Victor found that too short before data counted, so
+   * How it works and Privacy came back ahead of the start. Mac downloads decide it, sized for a 15 % lift.
    */
   short: {
     param: "short",

@@ -246,7 +246,7 @@ export const privacyPage = {
       {
         icon: "split",
         title: "Two versions of some parts",
-        body: "The home page tries two versions of some of its parts (the download button’s wording, a line about Cra being free and open source under it, and a shorter page without the middle sections), each picked at random and remembered in your browser’s local storage, and records which ones you got and whether you then downloaded Cra, so the versions can be compared.",
+        body: "The home page tries two versions of some of its parts (the download button’s wording, a line about Cra being free and open source under it, and a shorter page without some of the middle sections), each picked at random and remembered in your browser’s local storage, and records which ones you got and whether you then downloaded Cra, so the versions can be compared.",
       },
       {
         icon: "tag",

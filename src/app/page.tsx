@@ -30,20 +30,21 @@ export default function Home() {
           <Hero />
           <DownloadDock />
           <LoveWall />
-          {/* A/B test "short" (lib/ab-tests.ts): the whole page (a), or straight from the love wall to the closing band (b). */}
+          <Steps />
+          {/* A/B test "short" (lib/ab-tests.ts): the whole page (a), or without Features, iPhone, Benchmarks and Support (b). */}
           <AbTest
             test="short"
+            id="ab-short-middle"
             a={
               <>
-                <Steps />
                 <Features />
                 <IPhoneBand />
                 <Benchmarks />
-                <Privacy />
-                <Support />
               </>
             }
           />
+          <Privacy />
+          <AbTest test="short" id="ab-short-support" a={<Support />} />
           <ClosingCta />
         </div>
       </main>
