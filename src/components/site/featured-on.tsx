@@ -254,14 +254,6 @@ const BADGES: Badge[] = [
     width: 120,
     height: 20,
   },
-  {
-    // The free listing needs this badge on the site and in Cra's README before its review.
-    href: "https://www.opensourcealternatives.to",
-    src: "https://www.opensourcealternatives.to/badge-osa.svg",
-    alt: "As seen on Open Source Alternatives",
-    width: 378,
-    height: 28,
-  },
 ];
 
 /**
