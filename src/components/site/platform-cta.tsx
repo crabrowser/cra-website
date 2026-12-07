@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { detectPlatform, isHandheld, otherDeviceActions, type OtherDeviceAction, type Platform } from "@/lib/platform";
-import { abTests, assignVariant, withVariants, type Variant } from "@/lib/ab-tests";
-import { track, trackOnce } from "@/lib/track";
+import { withVariants } from "@/lib/ab-tests";
+import { track } from "@/lib/track";
 import { iphone, otherDevices } from "@/content/site";
 import { cn } from "cn";
 
@@ -28,8 +28,7 @@ type SendState = "idle" | "copied" | "failed";
 
 /**
  * A tap that did something on a device that can't install Cra for Mac, for Phantom: `action` is the App Store
- * link, a finished share ("send") or a copied link ("copy"). Carries each A/B test's side, so it is the "phone"
- * test's conversion.
+ * link, a finished share ("send") or a copied link ("copy"). Carries the side of each running A/B test.
  */
 export function trackOtherDevice(action: OtherDeviceAction, platform: Platform, place: string) {
   track("other_device", withVariants({ action, platform, place }));
@@ -87,31 +86,15 @@ type OtherDeviceButtonProps = {
 };
 
 /**
- * The visitor's side of the "phone" test on an iPhone or iPad (side a everywhere else), and its view event once
- * per page load. Only rendered after hydration (usePlatform says "mac" until then), so reading storage here
- * can't disagree with the server.
- */
-function usePhoneVariant(platform: Exclude<Platform, "mac">): Variant {
-  const ios = platform === "iphone" || platform === "ipad";
-  const [variant] = useState<Variant>(() => (ios ? assignVariant("phone") : "a"));
-  useEffect(() => {
-    if (!ios) return;
-    const { viewEvent, viewProp } = abTests.phone;
-    trackOnce("phone-test", viewEvent, { [viewProp]: variant });
-  }, [ios, variant]);
-  return variant;
-}
-
-/**
  * What the black download pill becomes where Cra for Mac can't be installed (otherDeviceActions in
- * lib/platform.ts): on an iPhone or iPad the App Store and "send Cra to my Mac", one as the pill and one as the
- * line under it, by the "phone" A/B test; "Send Cra to my Mac" on any other phone; a copy link with a plain
+ * lib/platform.ts): on an iPhone or iPad the App Store as the pill and "send Cra to my Mac" as the line under
+ * it; "Send Cra to my Mac" on any other phone; a copy link with a plain
  * "Mac-only for now" on Windows and Linux. Same pill, same size, so nothing around it moves.
  */
 export function OtherDeviceButton({ platform, place, className, withNote, noteClassName, noteStyle }: OtherDeviceButtonProps) {
   const handheld = isHandheld(platform);
   const { state, send } = useSendToMac(handheld ? "share" : "copy", (how) => trackOtherDevice(how, platform, place));
-  const actions = otherDeviceActions(platform, usePhoneVariant(platform));
+  const actions = otherDeviceActions(platform);
   const appStoreLabel = platform === "ipad" ? otherDevices.ipadCta : otherDevices.iphoneCta;
   const pillClass = cn(
     "h-[50px] w-full max-w-[443px] gap-3 rounded-full bg-black px-6 text-[18px] font-normal text-white transition-colors hover:bg-[#424242]",
@@ -140,12 +123,6 @@ export function OtherDeviceButton({ platform, place, className, withNote, noteCl
       <button type="button" onClick={send} className={lineClass} aria-live="polite">
         {sendLabel(state, otherDevices.orSendToMac)}
       </button>
-    );
-  } else if (actions.line === "app-store") {
-    note = (
-      <a href={iphoneHref} onClick={appStoreTap} className={lineClass}>
-        {platform === "ipad" ? otherDevices.orGetIpad : otherDevices.orGetIphone}
-      </a>
     );
   } else {
     note = handheld ? otherDevices.phoneNote : otherDevices.desktopNote;

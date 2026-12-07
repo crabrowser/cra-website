@@ -43,18 +43,14 @@ test("handhelds are the phones and tablets", () => {
   );
 });
 
-test("iPhone and iPad: the App Store first on side a of the phone test, sending to the Mac first on side b", () => {
+test("iPhone and iPad: the App Store is the pill and sending to the Mac the line under it (phone test kept side a, 7 Dec 2026)", () => {
   for (const platform of ["iphone", "ipad"] as const) {
     assert.deepEqual(otherDeviceActions(platform), { pill: "app-store", line: "send" });
-    assert.deepEqual(otherDeviceActions(platform, "a"), { pill: "app-store", line: "send" });
-    assert.deepEqual(otherDeviceActions(platform, "b"), { pill: "send", line: "app-store" });
   }
 });
 
-test("Android sends, Windows and Linux copy, whatever the phone test says", () => {
-  for (const v of ["a", "b"] as const) {
-    assert.deepEqual(otherDeviceActions("android", v), { pill: "send" });
-    assert.deepEqual(otherDeviceActions("windows", v), { pill: "copy" });
-    assert.deepEqual(otherDeviceActions("linux", v), { pill: "copy" });
-  }
+test("Android sends, Windows and Linux copy", () => {
+  assert.deepEqual(otherDeviceActions("android"), { pill: "send" });
+  assert.deepEqual(otherDeviceActions("windows"), { pill: "copy" });
+  assert.deepEqual(otherDeviceActions("linux"), { pill: "copy" });
 });

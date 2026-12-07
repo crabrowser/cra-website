@@ -53,49 +53,17 @@ export type AbTestSpec = {
 
 /**
  * The tests running now. Ended: "arc" and "headline" (22–30 Nov 2026, both no difference: the Arc section went,
- * today's headline stayed). Their fields (variant, arcVariant, headline, headlineVariant) and keys (cra-arc-section,
- * cra-ab-headline) hold their data: a new test takes other names (`retired` below, checked by the tests).
+ * today's headline stayed); "hero" and "phone" (30 Nov–7 Dec 2026: hero no difference, Victor kept the recording;
+ * phone ended at the early look with the App Store first ahead, 18.5 % vs 13.6 %, p=0.13, Victor kept it). Their
+ * fields, keys and parameters hold their data: a new test takes other names (`retired` below, checked by the tests).
  */
-export const abTests: Record<string, AbTestSpec> = {
-  /**
-   * Victor, 30 Nov 2026: the hero's window as drawn (a), or a real recording of Cra (b: ⌘T, Peek, Split View, cut
-   * from the 12 Nov one-take). Mac downloads decide it.
-   */
-  hero: {
-    param: "hero",
-    key: "cra-ab-hero",
-    viewEvent: "hero_test_view",
-    viewProp: "hero",
-    downloadProp: "heroVariant",
-    start: "2026-11-30T14:15+01:00",
-    a: "Drawn window",
-    b: "Recording of Cra",
-  },
-  /**
-   * Victor, 30 Nov 2026: on an iPhone or iPad, the App Store as the pill with "Or send Cra to your Mac" under it
-   * (a), or "Send Cra to my Mac" as the pill with "Or get Cra for iPhone" under it (b). Counts every iPhone and
-   * iPad visitor shown the button, on any page; a tap on either (App Store, finished share, copied link) converts.
-   * Phones are few and tap rarely, so it is sized for a 50 % lift.
-   */
-  phone: {
-    param: "phone",
-    key: "cra-ab-phone",
-    viewEvent: "phone_test_view",
-    viewProp: "phone",
-    downloadProp: "phoneVariant",
-    start: "2026-11-30T14:15+01:00",
-    a: "App Store first",
-    b: "Send to my Mac first",
-    phantomFilter: "",
-    minLift: 0.5,
-  },
-};
+export const abTests: Record<string, AbTestSpec> = {};
 
 /** Fields and keys of ended tests, never to be used again. */
 export const retired = {
-  fields: ["variant", "arcVariant", "headline", "headlineVariant"],
-  keys: ["cra-arc-section", "cra-ab-headline"],
-  params: ["arc", "headline"],
+  fields: ["variant", "arcVariant", "headline", "headlineVariant", "hero", "heroVariant", "phone", "phoneVariant"],
+  keys: ["cra-arc-section", "cra-ab-headline", "cra-ab-hero", "cra-ab-phone"],
+  params: ["arc", "headline", "hero", "phone"],
 } as const;
 
 export type AbTestName = string;

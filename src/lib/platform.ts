@@ -29,13 +29,12 @@ export type OtherDeviceAction = "app-store" | "send" | "copy";
 
 /**
  * What a device that can't install Cra for Mac is offered: the black pill, and the line under it.
- * iPhone and iPad have both the App Store and "send to my Mac"; the "phone" A/B test (lib/ab-tests.ts)
- * decides which is the pill (a: the App Store, as before; b: sending to the Mac). Android can only send;
- * Windows and Linux copy the link and get a note.
+ * iPhone and iPad get the App Store as the pill and "send to my Mac" under it (the 30 Nov phone A/B
+ * test's side a, kept 7 Dec 2026). Android can only send; Windows and Linux copy the link and get a note.
  */
-export function otherDeviceActions(platform: Exclude<Platform, "mac">, phoneVariant: "a" | "b" = "a"): { pill: OtherDeviceAction; line?: OtherDeviceAction } {
+export function otherDeviceActions(platform: Exclude<Platform, "mac">): { pill: OtherDeviceAction; line?: OtherDeviceAction } {
   if (platform === "iphone" || platform === "ipad") {
-    return phoneVariant === "b" ? { pill: "send", line: "app-store" } : { pill: "app-store", line: "send" };
+    return { pill: "app-store", line: "send" };
   }
   if (platform === "android") return { pill: "send" };
   return { pill: "copy" };

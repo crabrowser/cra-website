@@ -104,9 +104,6 @@ export const otherDevices = {
   shareText: "Cra, the free, open-source Arc replacement for macOS. Download it on your Mac:",
   sendToMac: "Send Cra to my Mac",
   orSendToMac: "Or send Cra to your Mac",
-  /** The line under "Send Cra to my Mac" on side b of the "phone" A/B test (lib/ab-tests.ts). */
-  orGetIphone: "Or get Cra for iPhone",
-  orGetIpad: "Or get Cra for iPad",
   copyLink: "Copy the link for your Mac",
   copied: "Link copied",
   /** Shown in place of the label when the browser won't copy, so the address can be typed. */
@@ -229,7 +226,7 @@ export const thanks = {
 
 export const hero = {
   headline: "More than tabs. A calmer way to browse.",
-  /** Side b of the "hero" A/B test (lib/ab-tests.ts): the real app, from scripts/hero-clip.py. */
+  /** The real app in the hero's window, from scripts/hero-clip.py. */
   clip: {
     src: "/hero/cra-take-2240.mp4",
     srcSmall: "/hero/cra-take-1280.mp4",
