@@ -72,6 +72,7 @@ export function DownloadDock() {
         <DownloadButton
           place="dock"
           label={hero.cta}
+          abTestId="dock"
           withNote
           className="shadow-[0_8px_30px_-6px_rgba(0,0,0,calc(0.45*var(--float)))] transition-shadow"
           noteClassName="transition-opacity duration-300"

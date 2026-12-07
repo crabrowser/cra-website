@@ -57,7 +57,54 @@ export type AbTestSpec = {
  * phone ended at the early look with the App Store first ahead, 18.5 % vs 13.6 %, p=0.13, Victor kept it). Their
  * fields, keys and parameters hold their data: a new test takes other names (`retired` below, checked by the tests).
  */
-export const abTests: Record<string, AbTestSpec> = {};
+export const abTests: Record<string, AbTestSpec> = {
+  /**
+   * Victor, 7 Dec 2026: the home page's download pill (the dock, and the closing band's pill on narrow windows)
+   * says "Download Cra for free" (a) or "Download for Mac" (b). Mac downloads decide it, sized for a 15 % lift.
+   */
+  button: {
+    param: "button",
+    key: "cra-ab-button",
+    viewEvent: "button_test_view",
+    viewProp: "button",
+    downloadProp: "buttonVariant",
+    start: "2026-12-07T16:15+01:00",
+    minLift: 0.15,
+    a: "Download Cra for free",
+    b: "Download for Mac",
+  },
+  /**
+   * Victor, 7 Dec 2026: under the home page's download pill, only the Mac requirements (a), or "Free and open
+   * source · ★ <stars> on GitHub" above them (b). Mac downloads decide it, sized for a 15 % lift.
+   */
+  trust: {
+    param: "trust",
+    key: "cra-ab-trust",
+    viewEvent: "trust_test_view",
+    viewProp: "trust",
+    downloadProp: "trustVariant",
+    start: "2026-12-07T16:15+01:00",
+    minLift: 0.15,
+    a: "Requirements only",
+    b: "Free and open source · stars on GitHub",
+  },
+  /**
+   * Victor, 7 Dec 2026: the whole home page (a), or a short one (b): the hero, "Arc people, on Cra" and the closing
+   * band, without How it works, Features, iPhone, Benchmarks, Privacy and Support (their own pages stay). Mac
+   * downloads decide it, sized for a 15 % lift.
+   */
+  short: {
+    param: "short",
+    key: "cra-ab-short",
+    viewEvent: "short_test_view",
+    viewProp: "short",
+    downloadProp: "shortVariant",
+    start: "2026-12-07T16:15+01:00",
+    minLift: 0.15,
+    a: "Whole home page",
+    b: "Short home page",
+  },
+};
 
 /** Fields and keys of ended tests, never to be used again. */
 export const retired = {

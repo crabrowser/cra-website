@@ -12,8 +12,19 @@ const fixtures = {
 /** The registry as the site has it, before the fixtures go in below. */
 const live = { ...abTests };
 
-test("no test is running: hero and phone ended on 7 Dec 2026, arc and headline on 30 Nov", () => {
-  assert.deepEqual(live, {});
+const lockedFields = (name: string) => {
+  const { param, key, viewEvent, viewProp, downloadProp, start, phantomFilter, minLift } = live[name];
+  return { param, key, viewEvent, viewProp, downloadProp, start, phantomFilter, minLift };
+};
+
+test("the live tests keep the key, parameter, fields and reading rules their data started with (7 Dec 2026)", () => {
+  assert.deepEqual(Object.keys(live).sort(), ["button", "short", "trust"]);
+  for (const name of ["button", "trust", "short"]) {
+    assert.deepEqual(lockedFields(name), {
+      param: name, key: `cra-ab-${name}`, viewEvent: `${name}_test_view`, viewProp: name, downloadProp: `${name}Variant`,
+      start: "2026-12-07T16:15+01:00", phantomFilter: undefined, minLift: 0.15,
+    });
+  }
 });
 
 test("no live test reuses an ended test's field, key or parameter (their data is still in Phantom)", () => {

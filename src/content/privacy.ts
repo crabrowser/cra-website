@@ -244,6 +244,11 @@ export const privacyPage = {
         ],
       },
       {
+        icon: "split",
+        title: "Two versions of some parts",
+        body: "The home page tries two versions of some of its parts (the download button’s wording, a line about Cra being free and open source under it, and a shorter page without the middle sections), each picked at random and remembered in your browser’s local storage, and records which ones you got and whether you then downloaded Cra, so the versions can be compared.",
+      },
+      {
         icon: "tag",
         title: "Links from the app",
         body: "Links in the app to this site, such as What’s new, carry a tag naming the button (`utm_source=cra-app`), so visits from the app can be counted; the tag says nothing about you, and the site removes it from the address bar. The app’s Star on GitHub and Sponsor Cra buttons pass through this site on their way to GitHub (crabrowser.app/go/…), so their clicks can be counted the same way: one count per click, with the button’s name and nothing else.",

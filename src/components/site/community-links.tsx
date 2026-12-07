@@ -18,6 +18,11 @@ export function StarsProvider({ stars, children }: { stars: number | null; child
   return <StarsContext value={stars}>{children}</StarsContext>;
 }
 
+/** The star count the root layout read, or null. */
+export function useStars(): number | null {
+  return useContext(StarsContext);
+}
+
 /** 464 → "464", 1234 → "1.2k", 12345 → "12k". */
 export function formatStars(n: number): string {
   if (n < 1000) return String(n);

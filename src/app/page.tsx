@@ -12,6 +12,7 @@ import { ClosingCta } from "@/components/sections/closing-cta";
 import { DownloadDock } from "@/components/sections/download-dock";
 import { JsonLd } from "@/components/site/json-ld";
 import { SectionReach } from "@/components/site/section-reach";
+import { AbTest } from "@/components/site/ab-test";
 import { iosSoftwareLd, organizationLd, pageMetadata, softwareLd, websiteLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import { latest } from "@/content/releases";
@@ -29,12 +30,20 @@ export default function Home() {
           <Hero />
           <DownloadDock />
           <LoveWall />
-          <Steps />
-          <Features />
-          <IPhoneBand />
-          <Benchmarks />
-          <Privacy />
-          <Support />
+          {/* A/B test "short" (lib/ab-tests.ts): the whole page (a), or straight from the love wall to the closing band (b). */}
+          <AbTest
+            test="short"
+            a={
+              <>
+                <Steps />
+                <Features />
+                <IPhoneBand />
+                <Benchmarks />
+                <Privacy />
+                <Support />
+              </>
+            }
+          />
           <ClosingCta />
         </div>
       </main>
