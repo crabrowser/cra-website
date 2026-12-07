@@ -85,6 +85,7 @@ export const arcAlternative = {
     ],
     links: [
       { label: "How to move from Arc", href: "/move-from-arc" },
+      { label: "What happens on 22 December", href: "/arc-shutting-down" },
       { label: "Everything Cra can do", href: "/features" },
       { label: "Cra for iPhone", href: "/iphone" },
     ],
@@ -280,5 +281,117 @@ export const moveFromArc = {
     heading: "Ready when you are",
     body: "Arc ends on 22 December 2026. Your spaces don’t have to.",
     otherLink: { label: "How Cra compares to Arc", href: "/arc-alternative" },
+  },
+} as const;
+
+/**
+ * /arc-shutting-down: for people searching what happens when Arc stops on 22 December 2026. The dates and what
+ * happens to Arc are The Browser Company's own words (resources.arc.net, "Arc Sunset: Key Dates and What to
+ * Expect", read 7 Dec 2026); check them there before changing a line. Dia is named fairly, as their choice.
+ */
+export const arcShutdown = {
+  metaTitle: "Arc is shutting down on 22 December 2026: what happens and what to do",
+  description:
+    "Arc for Mac stops working on 22 December 2026. The key dates, what happens to your spaces, tabs and passwords, and how to keep your Arc sidebar in a free, open-source replacement.",
+  eyebrow: "Arc shutting down",
+  title: "Arc stops working on 22 December",
+  lede: "The Browser Company is sunsetting Arc. Here is what happens and when, what happens to the spaces and tabs on your Mac, and the ways to keep them.",
+  source: {
+    label: "The Browser Company’s sunset page",
+    href: "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+  },
+  dates: {
+    title: "The key dates",
+    lede: "As The Browser Company gives them.",
+    rows: [
+      { date: "22 October 2026", body: "The sunset is announced. No new Arc accounts can be made." },
+      { date: "23 November 2026", body: "Arc Search on iPhone and Android loses its AI features and its sign-in and sync. Arc on the Mac starts showing reminders." },
+      { date: "15 December 2026", body: "Last day to ask The Browser Company for a copy of your Arc account data, or to delete it." },
+      {
+        date: "22 December 2026",
+        body: "Arc for macOS and Windows stops working, accounts are deactivated and Arc’s services are turned off. Account data is deleted within 30 days.",
+      },
+    ],
+  },
+  data: {
+    title: "What happens to your spaces and tabs",
+    paragraphs: [
+      "Your spaces, tabs, history and passwords live on your Mac, not on Arc’s servers. After 22 December Arc won’t open, so you can’t get to them from Arc itself.",
+      "The files stay where they are, though. Another browser that reads Arc’s files can still bring them over, as long as you haven’t deleted Arc’s data.",
+      "What Arc’s servers held goes: your account, Arc’s sync between Macs, and shared spaces and easels.",
+    ],
+  },
+  choices: {
+    title: "Your choices",
+    lede: "Three ways to keep what you have in Arc.",
+    items: [
+      {
+        icon: "dia",
+        title: "Move to Dia",
+        body: "The Browser Company’s new browser. It imports your Arc setup, and is their recommendation.",
+      },
+      {
+        icon: "export",
+        title: "Save your tabs as links",
+        body: "Arc can export your spaces and tabs as a list of links before 22 December, to open in any browser.",
+      },
+      {
+        icon: "cra",
+        title: "Keep Arc’s sidebar in Cra",
+        body: "Cra is a free, open-source Arc replacement. It imports your Arc sidebar as it is: spaces, pinned tabs, folders and favorites.",
+      },
+    ],
+  },
+  cra: {
+    title: "Keep your Arc sidebar in Cra",
+    paragraphs: [
+      "Cra is built to work like Arc, one to one: the sidebar, spaces, Little Arc, Peek, Split View, Boosts and Arc’s keyboard shortcuts.",
+      "On first launch it offers to import from Arc: your spaces, pinned tabs, folders, favorites, archive, passwords, sign-ins and extensions. It reads Arc’s files on your Mac and uploads nothing.",
+      "It is open source under the MIT licence, so it doesn’t end when one company moves on.",
+    ],
+    links: [
+      { label: "How Cra compares to Arc", href: "/arc-alternative" },
+      { label: "Move from Arc, step by step", href: "/move-from-arc" },
+    ],
+  },
+  faqTitle: "Questions",
+  faq: [
+    {
+      q: "Will Arc stop working on 22 December 2026?",
+      a: "Yes. The Browser Company says Arc for macOS and Windows stops working on 22 December 2026, you can no longer sign in, and all Arc services are turned off.",
+    },
+    {
+      q: "Can I still open Arc after 22 December?",
+      a: "No. After that date Arc won’t open, so you can’t get to your spaces, tabs or other browsing data from Arc itself.",
+    },
+    {
+      q: "Is my Arc data deleted?",
+      a: "Your Arc account is deactivated on 22 December and its personal data is deleted within 30 days. Your browsing data, such as history and passwords, is on your Mac, not in your account, and stays there.",
+    },
+    {
+      q: "Can I import my Arc spaces after 22 December?",
+      a: "Into Cra, yes, as long as Arc’s data is still on your Mac: Cra reads Arc’s files directly and doesn’t need Arc to open. Don’t delete Arc or its data until you’ve imported.",
+    },
+    {
+      q: "Will Arc get security updates until then?",
+      a: "Arc keeps getting basic updates and fixes until 22 December, with no new features. After that, nothing.",
+    },
+    {
+      q: "What happens to Arc Search on iPhone?",
+      a: "It keeps working as a browser, without its AI features, sign-in or sync. Cra for iPhone is a free alternative that works like Arc Search.",
+    },
+    {
+      q: "Is Cra made by The Browser Company?",
+      a: "No. Cra is an independent, open-source project and is not affiliated with The Browser Company. Arc is their trademark.",
+    },
+    {
+      q: "Is Cra free?",
+      a: "Yes. Cra is free and open source under the MIT licence, for macOS 14 or later on Apple silicon and Intel Macs.",
+    },
+  ],
+  cta: {
+    heading: "Bring your Arc sidebar along",
+    body: "Import your spaces on first launch and keep Arc installed while you decide.",
+    guideLink: { label: "Move from Arc, step by step", href: "/move-from-arc" },
   },
 } as const;

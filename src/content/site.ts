@@ -483,6 +483,7 @@ export const footer = {
         { label: "Help", href: "/help" },
         { label: "Blog", href: "/blog" },
         { label: "Arc alternative", href: "/arc-alternative" },
+        { label: "Arc shutting down", href: "/arc-shutting-down" },
         { label: "Move from Arc", href: "/move-from-arc" },
         { label: "Build from source", href: "/build" },
         { label: "Privacy", href: "/privacy" },
