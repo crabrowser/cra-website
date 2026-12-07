@@ -27,11 +27,11 @@ export type GuideSection = {
  * mockups. In the table, `true` is a tick, `false` a dash and a string a short word in its place.
  */
 export const arcAlternative = {
-  metaTitle: "Open-source Arc alternative for Mac",
+  metaTitle: "Arc browser alternative for Mac, free and open source",
   description:
-    "Arc ends on 22 December 2026. Cra is a free, open-source Arc replacement for macOS: Arc’s sidebar, spaces and shortcuts, your Arc sidebar imported, and an honest list of what’s missing.",
+    "Looking for an Arc browser alternative? Arc stops working on 22 December 2026. Cra is a free, open-source Mac browser with Arc’s sidebar, spaces and shortcuts, imports your Arc spaces, and says plainly what’s missing.",
   eyebrow: "Arc alternative",
-  title: "An open-source Arc replacement",
+  title: "An open-source alternative to the Arc browser",
   lede: "Arc is ending on 22 December 2026. Cra keeps the sidebar, spaces and shortcuts you already know, brings your Arc sidebar over in one go, and is open source, so it doesn’t depend on one company deciding to keep it going.",
   stats: [
     { value: "1:1", label: "Arc’s features, working the same way" },
@@ -158,6 +158,10 @@ export const arcAlternative = {
   faqTitle: "Questions",
   faq: [
     {
+      q: "What can I use instead of Arc?",
+      a: "Dia is The Browser Company’s own new browser and imports your Arc setup. If you want Arc’s sidebar, spaces and shortcuts to stay as they are, Cra is a free, open-source replacement for macOS that imports them.",
+    },
+    {
       q: "Is Cra free?",
       a: "Yes. Cra is free and open source under the MIT licence, with no subscription. Sponsoring unlocks nothing; every feature is free for everyone.",
     },
@@ -177,6 +181,10 @@ export const arcAlternative = {
       q: "Which Macs does Cra run on?",
       a: "macOS 14 Sonoma or later, on Apple silicon and Intel Macs.",
     },
+    {
+      q: "Will Cra still work after Arc shuts down?",
+      a: "Yes. Cra doesn’t depend on Arc or on The Browser Company’s servers, and it can import your Arc spaces after 22 December as long as Arc’s data is still on your Mac.",
+    },
   ],
   cta: {
     heading: "Try it with your own Arc sidebar",
@@ -186,11 +194,11 @@ export const arcAlternative = {
 } as const;
 
 export const moveFromArc = {
-  metaTitle: "How to switch from Arc",
+  metaTitle: "How to switch from Arc and import your Arc spaces",
   description:
-    "Step by step: download Cra, import your Arc spaces, pinned tabs, folders, favorites, passwords and extensions, make it your default browser and pick an update channel.",
+    "Step by step: download Cra, import your Arc spaces, pinned tabs, folders, favorites, passwords and extensions, make it your default browser and pick an update channel. Works after Arc stops on 22 December.",
   eyebrow: "Move from Arc",
-  title: "Moving from Arc to Cra",
+  title: "Moving from Arc, spaces and all",
   lede: "Five steps. Cra reads Arc’s files on your Mac and uploads nothing, so Arc can stay installed while you settle in.",
   steps: [
     {
@@ -276,6 +284,29 @@ export const moveFromArc = {
     { keys: ["⌘", "T"], label: "Command bar" },
     { keys: ["⌃", "1–9"], label: "Switch space" },
     { keys: ["⌃", "⇧", "="], label: "Split view" },
+  ],
+  faqTitle: "Questions",
+  faq: [
+    {
+      q: "Does Arc need to be open to import my spaces?",
+      a: "No. Cra reads Arc’s files on your Mac directly, so Arc can be closed. Nothing is uploaded, and nothing in Arc is changed.",
+    },
+    {
+      q: "Can I import my Arc spaces after 22 December?",
+      a: "Yes, as long as Arc’s data is still on your Mac. Arc won’t open after that date, but Cra doesn’t need it to. Don’t delete Arc’s data until you’ve imported.",
+    },
+    {
+      q: "Can I import some spaces now and more later?",
+      a: "Yes. Pick the spaces you want each time. Importing again is safe: spaces with the same name merge and tabs you already have are skipped.",
+    },
+    {
+      q: "Does my browsing history come over?",
+      a: "No. Browsing history, Boosts and Easels stay in Arc. Split views arrive as a folder holding their tabs.",
+    },
+    {
+      q: "What does Cra cost?",
+      a: "Nothing. Cra is free and open source under the MIT licence, for macOS 14 or later on Apple silicon and Intel Macs.",
+    },
   ],
   cta: {
     heading: "Ready when you are",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { DownloadNotice } from "@/components/site/download-notice";
+import { ShareArc } from "@/components/site/share-arc";
 import { InstallArt } from "@/components/mockups/install-art";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { pageMetadata } from "@/lib/seo";
@@ -55,6 +56,7 @@ export default function ThanksPage() {
               </li>
             ))}
           </ol>
+          <ShareArc place="thanks" className="justify-center text-center text-[18px] leading-[27px] tracking-[-0.02em] text-black/60" />
         </section>
 
         <section className="mx-auto my-[100px] max-w-[840px] px-[20px] md:my-[120px]">

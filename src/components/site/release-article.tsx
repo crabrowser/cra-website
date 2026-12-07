@@ -14,6 +14,7 @@ import { breadcrumbLd, releaseLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import { discordCopy } from "@/content/discord";
 import { DiscordIcon } from "@/components/site/logo";
+import { ShareArc } from "@/components/site/share-arc";
 import { releases, releaseSlug, sponsorThanks, type Release } from "@/content/releases";
 
 export const releaseDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -324,6 +325,7 @@ export function ReleaseArticle({ release }: { release: Release }) {
               {discordCopy.releaseLine.link}
             </a>
           </p>
+          <ShareArc place="release-notes" className={`mt-[18px] ${bodyText}`} />
         </Container>
 
         {past.length > 0 ? (

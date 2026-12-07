@@ -3,10 +3,10 @@ import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
 import { GuideCta } from "@/components/site/guide";
 import { KeyCombo } from "@/components/site/kbd";
-import { ArtCard, Bullets, FactGrid, MoreDetail, PillLinks, Rich, StepRow, type Icon } from "@/components/site/visual-page";
+import { ArtCard, BandHeading, Bullets, FactGrid, MoreDetail, PillLinks, Rich, StepRow, type Icon } from "@/components/site/visual-page";
 import { InstallArt } from "@/components/mockups/install-art";
 import { DefaultBrowserArt, ImportedArt, UpdateChannelArt } from "@/components/mockups/guide-art";
-import { breadcrumbLd, howToLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, faqLd, howToLd, pageMetadata } from "@/lib/seo";
 import { moveFromArc as page } from "@/content/arc-guides";
 import { arc } from "@/content/site";
 
@@ -42,6 +42,7 @@ export default function MoveFromArcPage() {
             page.description,
             page.steps.map((s) => `${s.title}. ${s.paragraphs[0].replaceAll("`", "")}`),
           ),
+          faqLd(page.faq),
         ]}
       />
 
@@ -92,6 +93,17 @@ export default function MoveFromArcPage() {
           <p><Rich text={help.paragraphs[1]} /></p>
           <PillLinks links={help.links} className="mt-[6px]" />
         </StepRow>
+
+        <section id="questions" className="mx-auto flex w-full max-w-[760px] scroll-mt-[120px] flex-col gap-[28px] md:gap-[40px]">
+          <BandHeading title={page.faqTitle} />
+          <div className="border-t border-black/10">
+            {page.faq.map((f) => (
+              <MoreDetail key={f.q} summary={f.q}>
+                <p>{f.a}</p>
+              </MoreDetail>
+            ))}
+          </div>
+        </section>
       </div>
 
       <div className="mx-auto max-w-[760px]">

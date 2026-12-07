@@ -143,6 +143,21 @@ export type RichText = readonly (string | { strong: string })[];
  * on diabrowser.com/download/thanks: three numbered steps, then questions.
  * `art` picks the illustration in install-art.tsx.
  */
+/**
+ * The "send Cra to a friend" line for Arc's last weeks, under every release and on /download/thanks: the
+ * button copies the link, or opens the share sheet on a phone. Always the public address, even on a preview.
+ */
+export const shareArc = {
+  lead: "Know someone still on Arc? Send them",
+  url: "https://crabrowser.app/move-from-arc",
+  display: "crabrowser.app/move-from-arc",
+  shareTitle: "Move from Arc to Cra",
+  shareText: "Cra is a free, open-source Mac browser that works like Arc and imports your Arc spaces:",
+  copy: "Copy link",
+  share: "Share",
+  copied: "Copied",
+} as const;
+
 export const thanks = {
   notice: { started: "Your download will start automatically. If it doesn’t, click", direct: "Haven’t downloaded Cra yet?" },
   titleLineOne: "Installing Cra",
