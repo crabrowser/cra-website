@@ -76,7 +76,7 @@ export const sections = {
       },
       {
         term: "User count, to crabrowser.app",
-        body: "Apart from updates, Cra sends crabrowser.app a random install ID once a day with its version and chip, to count its users; the [privacy page](/privacy#user-count) says exactly what it holds.",
+        body: "Apart from updates, Cra sends crabrowser.app a random install ID once a day with its version and chip, to count its users, unless you turn off Settings → Privacy → Send anonymous data to Cra; the [privacy page](/privacy#user-count) says exactly what it holds.",
       },
       {
         term: "Engine parts, from Google",

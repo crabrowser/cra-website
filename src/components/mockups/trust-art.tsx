@@ -242,12 +242,12 @@ function Switch({ on }: { on: boolean }) {
   );
 }
 
-/** Settings ▸ Privacy ▸ Data as a new copy of Cra has it: usage stats off, crash reports asked each time. */
+/** Settings ▸ Privacy ▸ Data as a new copy of Cra has it: sending on (the user count), usage stats off, crash reports asked each time. */
 export function SharingSettingsArt() {
   const button = { height: u(22), padding: `0 ${u(10)}`, borderRadius: u(6), background: "#fff", boxShadow: `0 0 0 ${u(0.5)} ${ink(0.18)}, 0 ${u(0.5)} ${u(1)} ${ink(0.1)}`, fontSize: u(11.5), color: ink(0.8), display: "flex", alignItems: "center" } as const;
   return (
     <Canvas {...card(460)}>
-      <div className="absolute" style={{ left: u(34), right: u(34), top: u(62), height: u(288) }}>
+      <div className="absolute" style={{ left: u(34), right: u(34), top: u(26), height: u(360) }}>
         <WindowFrame style={{ background: "#f4f4f3" }}>
           <TrafficLights top={16} left={16} />
           <p className="absolute inset-x-0 text-center" style={{ top: u(13), fontSize: u(13), fontWeight: 600, color: ink(0.75) }}>
@@ -256,6 +256,16 @@ export function SharingSettingsArt() {
           <div className="absolute" style={{ left: u(20), right: u(20), top: u(52) }}>
             <p style={{ fontSize: u(12), fontWeight: 600, color: ink(0.5), marginBottom: u(8) }}>Data</p>
             <div className="bg-white" style={{ borderRadius: u(12), boxShadow: hairline }}>
+              <div className="flex items-start justify-between" style={{ padding: `${u(14)} ${u(16)}`, gap: u(14) }}>
+                <span className="flex flex-col" style={{ gap: u(4) }}>
+                  <span style={{ fontSize: u(13), fontWeight: 600, color: ink(0.85) }}>Send anonymous data to Cra</span>
+                  <span style={{ fontSize: u(11), lineHeight: 1.4, color: ink(0.5) }}>
+                    A random ID once a day, to count users. Off, Cra sends nothing about itself.
+                  </span>
+                </span>
+                <Switch on />
+              </div>
+              <div style={{ height: u(0.5), background: ink(0.1), margin: `0 ${u(16)}` }} />
               <div style={{ padding: `${u(14)} ${u(16)}` }}>
                 <div className="flex items-start justify-between" style={{ gap: u(14) }}>
                   <span className="flex flex-col" style={{ gap: u(4) }}>

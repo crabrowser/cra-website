@@ -10,13 +10,13 @@ export const privacyPage = {
   lede: "Cra has no ads and no tracking, and it shares nothing about how you use it unless you turn that on. Here is exactly what it stores, what leaves your Mac and why.",
   description:
     "What Cra stores on your Mac, what leaves it, what you can choose to share, and how ad and tracker blocking works. No account, and nothing about how you use Cra shared unless you turn it on.",
-  updated: "12 November 2026",
+  updated: "7 December 2026",
 
   short: {
     title: "The short version",
     items: [
       "Cra has no account. What you browse is never sent to Cra.",
-      "To count its users, Cra sends a random ID once a day with its version and chip, and nothing else. [How it works](#user-count).",
+      "To count its users, Cra sends a random ID once a day with its version and chip, and nothing else. One switch turns it off, along with everything else Cra sends. [How it works](#user-count).",
       "You can choose to share anonymous usage stats and crash reports to help improve Cra. They are off until you turn them on, and never include the sites you visit or anything that identifies you. [What they hold](#sharing).",
       "Your sidebar, archive and settings are plain files on your Mac.",
       "Pages you visit talk to the sites you visit, as in any browser. Searches and search suggestions go to the engine you chose.",
@@ -82,7 +82,7 @@ export const privacyPage = {
         icon: "count",
         tag: "crabrowser.app",
         title: "User count",
-        body: "Once a day, a random ID with the Cra version and the kind of chip. [What it holds](#user-count).",
+        body: "Once a day, a random ID with the Cra version and the kind of chip, unless you turn it off. [What it holds](#user-count).",
       },
       {
         icon: "safe",
@@ -106,6 +106,7 @@ export const privacyPage = {
       "Once a day Cra sends this website, crabrowser.app, a random ID it made on your Mac the first time it ran, with the Cra version and whether the Mac has Apple silicon or Intel. That is how Cra counts how many people use it each day, week and month.",
       "It holds nothing about you, your Mac or what you do in Cra, and it is kept in Phantom, the analytics service [described below](#website), without your IP address.",
       "Deleting Cra’s data folder makes a new ID. Copies of Cra built from source, and test copies, never send it.",
+      "To stop it, turn off Settings → Privacy → Send anonymous data to Cra. Cra then sends nothing about itself: no user count, no usage stats and no crash reports, whatever else you chose. Its Show What’s Sent button shows the exact check-in. Checking for updates keeps working.",
     ],
   },
 
@@ -113,7 +114,7 @@ export const privacyPage = {
     eyebrow: "Off until you turn it on",
     title: "What you can choose to share",
     paragraphs: [
-      "The last step of setting up Cra, and Settings → Privacy, offer to help improve Cra by sharing usage stats and crash reports. Both are off until you turn them on, and you can turn them off again at any time.",
+      "The last step of setting up Cra, and Settings → Privacy, offer to help improve Cra by sharing usage stats and crash reports. Both are off until you turn them on, and you can turn them off again at any time. Settings → Privacy → Send anonymous data to Cra, off, stops both along with the [user count](#user-count).",
       "Settings → Privacy → Show What’s Sent opens the next usage report exactly as it would go out.",
     ],
     stats: {
@@ -257,7 +258,7 @@ export const privacyPage = {
         title: "Yours to stop",
         body: [
           "None of it is sold, shared or used for ads. Blocking the script, or clearing site data, stops or resets it.",
-          "The app sends nothing to Phantom unless you choose to share usage stats ([above](#sharing)).",
+          "Apart from the daily [user count](#user-count), the app sends nothing to Phantom unless you choose to share usage stats ([above](#sharing)). Settings → Privacy → Send anonymous data to Cra stops both.",
         ],
       },
     ],

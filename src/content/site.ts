@@ -207,7 +207,7 @@ export const thanks = {
     },
     {
       q: "Is my data private?",
-      a: "Cra has no account, and it shares nothing about how you use it unless you turn on anonymous usage stats. Your tabs, history and passwords stay on your Mac.",
+      a: "Cra has no account, and it shares nothing about how you use it unless you turn on anonymous usage stats. Apart from a daily random ID that counts its users, which one switch in Settings → Privacy turns off, your tabs, history and passwords stay on your Mac.",
       link: { label: "How Cra handles privacy", href: "/privacy" },
     },
     {

@@ -79,4 +79,5 @@ export const roadmap: readonly RoadmapItem[] = [
   { status: "not-planned", title: "Built-in AI assistant", body: "Cra stays a browser. Use the sites you already use." },
   { status: "not-planned", title: "Notes", body: "Arc stopped making new notes; Easels hold text, pictures and drawings instead." },
   { status: "shipped", area: "privacy", title: "Opt-in usage stats and crash reports", body: "Off until you turn them on, in setup or Settings → Privacy. Anonymous daily stats and crash reports, never the sites you visit, so crashes and slow spots get fixed sooner." },
+  { status: "shipped", area: "privacy", title: "One switch for everything Cra sends", body: "Settings → Privacy → Send anonymous data to Cra. Off, Cra sends nothing about itself: no user count, no usage stats, no crash reports (Discussion #1282)." },
 ];

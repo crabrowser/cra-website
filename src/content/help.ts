@@ -99,7 +99,7 @@ export const guides: readonly Guide[] = [
       "Create a space from the + at the bottom of the sidebar or by typing “space” in the command bar.",
       "Each space has its own favorites, pinned tabs and Today list.",
       "Switch with ⌃1 to ⌃9, ⌘⌥← and ⌘⌥→, or by clicking the emoji in the dock at the bottom.",
-      "Edit a space’s name, colours and emoji from the command bar (“edit space”). One or two colours blend into the gradient; intensity and grain are adjustable.",
+      "Edit a space’s name, colours and emoji from the command bar (“edit space”). One or two colours blend into the gradient; intensity and grain are adjustable, and a press on the grain dial’s centre picks Arc’s sand or denim.",
     ],
   },
   {
@@ -375,7 +375,7 @@ export const faq: readonly { q: string; a: string; link?: { label: string; href:
   { q: "What renders the pages?", a: "Chromium, Chrome’s own engine at the version Chrome ships, with Chrome’s DevTools." },
   { q: "Do Chrome extensions work?", a: "Yes. Install them from the Chrome Web Store, load an unpacked folder, or import them from another Chromium browser." },
   { q: "Do I need an account?", a: "No. Cra has no account. Everything lives on your Mac." },
-  { q: "Does Cra collect analytics?", a: "Only a count of users, unless you turn on more. Once a day Cra sends a random ID with its version and chip, so its users can be counted, and nothing else. Cra can also share anonymous usage stats and crash reports to help improve it; both are off until you choose to share, and neither ever includes the sites you visit. This website counts visits with a small self-hosted analytics script and sets no cookies; the privacy page lists exactly what each records." },
+  { q: "Does Cra collect analytics?", a: "Only a count of users, unless you turn on more. Once a day Cra sends a random ID with its version and chip, so its users can be counted, and nothing else. Cra can also share anonymous usage stats and crash reports to help improve it; both are off until you choose to share, and neither ever includes the sites you visit. Turn off Settings → Privacy → Send anonymous data to Cra and Cra sends none of it. This website counts visits with a small self-hosted analytics script and sets no cookies; the privacy page lists exactly what each records." },
   { q: "Can I bring my tabs over?", a: "Yes, from Arc, Dia, Phi, Crest, Chrome, Brave, Edge, Opera, Vivaldi, Helium, Firefox, Zen and Safari, including passwords and sign-ins. Cra offers it on first launch." },
   { q: "Can I keep work and personal accounts apart?", a: "Yes. Give a space its own profile in Edit Space and its cookies, sign-ins and site data stay separate from your other spaces, like Firefox containers. Settings → Profiles lists them.", link: { label: "Profiles and incognito", href: "/help#profiles" } },
   { q: "Which Chromium version am I running?", a: "Settings → Advanced shows it next to About, as does the first line of the Help menu. The security page explains how Chromium fixes reach Cra.", link: { label: "Security", href: "/security" } },

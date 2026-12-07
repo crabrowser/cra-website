@@ -69,6 +69,105 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.67",
+    date: "2026-12-07",
+    title: "cra in your terminal, more folder icons, Arc’s textures",
+    lede: "Agents that can run commands but not MCP servers drive Cra with the cra command, folders take an emoji or a symbol Apple Intelligence picks, and the theme editor has Arc’s sand, denim and tweed.",
+    summary:
+      "0.1.67 adds cra, a command that runs Cra’s agent tools from a shell, so an agent that may run commands but not MCP servers can open tabs and read pages; agents can also open Cra hidden when it isn’t running, size their windowless pages and give them a clean profile. More folder icons lets a folder take an emoji, its icon replace the folder, and Apple Intelligence suggest symbols. The theme editor’s grain dial picks Arc’s textures, Send anonymous data to Cra turns off everything Cra sends with one switch, and Cra ▸ Share Cra sits where Arc’s menu has Share Arc. Thank you, Toni Biočić, golfettina, Ruona Matthew and Pedro Calogero, for the pull requests; and tbkbossswaglord, bowhead, HamedH1999, Birol Sevim, Gulshan Kumar, Ethan Doh, Francesco Lucarelli, Abrar Zha, Judah, EzraNz, kattza and 0xJeu for the reports and ideas.",
+    sponsors: [
+      { login: "ivncarfax", name: "ivncarfax" },
+      { login: "bakari45", name: "bakari45" },
+    ],
+    highlights: [
+      {
+        title: "cra in your terminal",
+        body: "Some agents may run commands but not MCP servers. For them, cra runs Cra’s agent tools from a shell: cra tab_open url=…, cra page_read tabId=…, cra tools to list them and cra help <tool> for one. Commands one after another share a session for 30 s, so a page one opens is there for the next. Settings ▸ Agents ▸ Command line installs cra and a skill for Claude Code, Codex and Cursor, and the first command still waits for your Allow. When Cra isn’t running, cra opens it hidden and Cra quits again once the agent is done (asked on X by tbkbossswaglord).",
+        // no clip: a command in a terminal; the page it opens is an ordinary tab
+      },
+      {
+        title: "More folder icons",
+        body: "Settings ▸ General ▸ Sidebar ▸ More folder icons, after Dia and off by default: a folder’s Change Icon… offers emoji too, Replace Folder lets the icon take the folder’s place instead of sitting inside it, and with Apple Intelligence on your Mac a row of symbols that fit the folder’s name and tabs (PR #1290, Toni Biočić; discussion #915, bowhead).",
+        media: {
+          src: "/releases/0.1.67/folder-icons.mp4",
+          poster: "/releases/0.1.67/folder-icons.jpg",
+          alt: "Cra’s home page is open in the Studio space with More folder icons on. A right-click on the Reading list folder opens its menu, and Change Icon… opens the Emoji | Icon picker with Inside Folder | Replace Folder at its foot. “books” is typed in its search and 📚 is the only result. Replace Folder is clicked, then 📚: the picker closes and the books stand in the folder’s place in the sidebar",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Arc’s textures in the theme editor",
+        body: "A press on the grain dial’s centre goes from fine grain to sand to denim, as in Arc, and a drag still sets how much. A theme brought over from Arc keeps its texture, tweed too (#1293, bowhead). The theme editor now opens at the height of the click that opened it, as Arc’s does (#1196, Birol Sevim).",
+        media: {
+          src: "/releases/0.1.67/theme-textures.mp4",
+          poster: "/releases/0.1.67/theme-textures.jpg",
+          alt: "Cra’s home page is open in the Studio space and the theme editor opens beside the sidebar, with its colour pad, the swatches, the intensity slider and the grain dial. The pointer goes to the dial’s centre and presses it three times: its centre and the sidebar behind change from fine grain to sand to denim and back to fine grain",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Share Cra",
+        body: "Cra ▸ Share Cra sits under Settings…, where Arc’s menu has Share Arc, and the command bar finds it by its name, “invite” or “gift”. It opens Share Cra with a Friend, whose link now goes to crabrowser.app’s page for moving from Arc. Cra sends nothing itself.",
+        media: {
+          src: "/releases/0.1.67/share-cra.mp4",
+          poster: "/releases/0.1.67/share-cra.jpg",
+          alt: "Cra’s home page is open in the Studio space. ⌘T opens the command bar and “invite” is typed: Share Cra is the first row, and Return opens the Share Cra with a friend sheet over the window, with the Cra logo, a ticket holding the message and the crabrowser.app/move-from-arc link, a green COPY LINK button the pointer rests on, and Share… under it. Esc closes the sheet",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "For agents",
+        items: [
+          "The MCP bridge opens Cra hidden when it isn’t running, and nothing while Allow local agents to control Cra is off; a Cra an agent opened quits once agents are done, unless you start using it (PR #1299, Ruona Matthew).",
+          "Windowless pages take a size, and one can use a clean profile of its own (PR #1299, Ruona Matthew).",
+          "The Agents card names each allowed agent once, newest first, at most four.",
+        ],
+        // no clip: agent tools have no window of their own to film
+      },
+      {
+        title: "More",
+        items: [
+          "Settings ▸ Privacy ▸ Send anonymous data to Cra: off, Cra sends no daily check-in, no usage stats and no crash reports, whatever the rows below say (discussion #1282, HamedH1999).",
+          "A link dropped on a window with no page opens in a new tab there, as in Arc (#1296, Ethan Doh).",
+          "A video playing goes to Picture in Picture when AeroSpace switches to another workspace, and comes home when it switches back (PR #1300, Pedro Calogero).",
+          "Picture in Picture is one window at a time across engines: a video from a Safari’s-engine tab and one from a Chromium tab no longer float side by side; the newer replaces the older (#1309, Gulshan Kumar).",
+          "A space’s tint stays continuous through space swipes, and a Library opened from the hidden sidebar docks the tab sidebar in place, as in Arc (PRs #1254 #1303 #1305, golfettina).",
+        ],
+        // no clip: small changes; the swipes and Picture in Picture need a second app or a trackpad on film
+      },
+      {
+        title: "Fixes",
+        items: [
+          "⇧-click on a link in an incognito window opens it in a new incognito window again (#907, EzraNz).",
+          "A page an extension opens in its own window draws in its Cra tab (#1269, 0xJeu).",
+          "Kagi’s private session link stays when the Kagi Search extension’s provider takes the default’s place (#1297, Francesco Lucarelli).",
+          "An open tab picked in Add Split View’s command bar fills the empty pane again (#645, kattza).",
+          "The open row is white again on a light theme (#831, Judah).",
+          "The floating sidebar’s traffic lights stay in its top row when a screen recording starts (#1306, Abrar Zha).",
+          "Tab into a site search in the command bar no longer leaves a second frame of the bar behind (#1302, Birol Sevim).",
+          "A page script run without a click on Safari’s engine no longer crashes Cra.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "cra command line for agents, More folder icons (PR #1290), Arc’s textures in the theme editor (#1293), Cra ▸ Share Cra",
+        "Send anonymous data to Cra (discussion #1282), windowless page size and clean profile (PR #1299), link drop on an empty window (#1296)",
+      ],
+      changed: [
+        "The bridge opens Cra hidden (PR #1299), theme editor at the click (#1196), one Picture in Picture across engines (#1309), AeroSpace workspaces (PR #1300)",
+        "Space tint through swipes and Library docking (PRs #1254 #1303 #1305)",
+      ],
+      fixed: [
+        "Incognito ⇧-click (#907), extension windows (#1269), Kagi link (#1297), Add Split View (#645), light-theme row (#831)",
+        "Traffic lights while recording (#1306), command bar Tab (#1302), a WebKit crash",
+      ],
+    },
+  },
+  {
     version: "0.1.66",
     date: "2026-12-06",
     title: "Your own tab groups, a tab card on hover, a smaller and faster Cra",

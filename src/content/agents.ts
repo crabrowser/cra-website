@@ -55,6 +55,8 @@ export const sections: AgentSection[] = [
       "Tiles for Claude Code, Claude Cowork, Codex, Cursor, T3 Code and Conductor. VS Code, Windsurf, Gemini CLI and LM Studio are under Other Agent.",
       "Copy MCP Configuration covers any other agent that speaks MCP.",
       "Only Cra’s own entry changes. A tile says Added, or Update when the agent points at another copy of Cra; right-click it to remove Cra again.",
+      "An agent that may run commands but not MCP servers gets cra: Settings ▸ Agents ▸ Command line installs it, and cra tab_open url=… runs a tool from a shell.",
+      "When Cra isn’t running, the agent opens it hidden, and Cra quits again once the agent is done.",
     ],
     code: 'claude mcp add cra -- "/Applications/Cra.app/Contents/MacOS/Cra" --mcp "$HOME/Library/Application Support/Cra/mcp.sock"',
     art: "tiles",
