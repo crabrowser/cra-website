@@ -261,9 +261,7 @@ const BADGES: Badge[] = [
  * itself rather than showing a broken image. The <a href> stays in the
  * server-rendered HTML either way, which is what directory verifiers read.
  */
-function BadgeLink({ badge }: { badge: Badge }) {
-  const [broken, setBroken] = useState(false);
-  if (broken) return null;
+function BadgeLink({ badge, onBroken }: { badge: Badge; onBroken: () => void }) {
   return (
     <a
       href={badge.href}
@@ -280,23 +278,32 @@ function BadgeLink({ badge }: { badge: Badge }) {
         className="h-[32px] w-auto max-w-none object-contain"
         loading="lazy"
         draggable={false}
-        onError={() => setBroken(true)}
+        onError={onBroken}
       />
     </a>
   );
 }
 
-/** "Featured on" column at the right end of the footer links, on every page. */
+/**
+ * "Featured on" column at the right end of the footer links, on every page.
+ * Which badges are broken is kept here, not per badge: the marquee draws every
+ * badge twice, and a badge hidden in one copy only (the other copy's lazy
+ * image not loaded yet) left the copies different widths, so the loop jumped.
+ */
 export function FeaturedOn({ className }: { className?: string }) {
+  const [broken, setBroken] = useState<ReadonlySet<string>>(() => new Set());
+  const hide = (href: string) =>
+    setBroken((was) => (was.has(href) ? was : new Set(was).add(href)));
   return (
     <div className={className}>
       <h3 className="caption">Featured on</h3>
       <Marquee
-        gap="gap-[24px]"
-        className="mt-[10px] [--animate-marquee:marquee_160s_linear_infinite] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [&:hover_.animate-marquee]:[animation-play-state:paused]"
+        gap={24}
+        seconds={160}
+        className="mt-[10px] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [&:hover_.animate-marquee]:[animation-play-state:paused]"
       >
-        {BADGES.map((badge) => (
-          <BadgeLink key={badge.href} badge={badge} />
+        {BADGES.filter((badge) => !broken.has(badge.href)).map((badge) => (
+          <BadgeLink key={badge.href} badge={badge} onBroken={() => hide(badge.href)} />
         ))}
       </Marquee>
     </div>
