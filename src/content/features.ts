@@ -807,6 +807,13 @@ const entries: readonly Entry[] = [
     src: "/releases/0.1.9/find-count.mp4",
   },
   {
+    id: "passkeys",
+    title: "Passkeys from iCloud Keychain",
+    line: "Sign in with the passkeys you keep in iCloud Keychain, 1Password or another passkey app.",
+    body: "When a site asks for a passkey, macOS’s own sheet opens with the Passwords app, 1Password and the other passkey apps on your Mac, and Touch ID signs you in. New passkeys can be saved to iCloud Keychain too. Settings ▸ Privacy ▸ Passkeys shows whether Cra may use them. Security keys and your phone’s QR code work as well.",
+    category: "tools",
+  },
+  {
     id: "https-only",
     title: "Always use secure connections",
     line: "Every site over HTTPS, and a question before an insecure one.",

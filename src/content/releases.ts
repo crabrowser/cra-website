@@ -69,6 +69,60 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.69",
+    date: "2026-12-08",
+    title: "Passkeys from iCloud Keychain",
+    lede: "Sign in with the passkeys you already keep in iCloud Keychain. Apple gave Cra the permission a browser needs for them, so a site that asks for a passkey now opens macOS’s own sheet, with the Passwords app, 1Password and your other passkey apps.",
+    summary:
+      "0.1.69 brings the passkeys you keep in iCloud Keychain to Cra. Apple granted Cra the permission browsers need for them, so a site that asks for a passkey opens macOS’s own sheet with the Passwords app, 1Password and the other passkey apps on your Mac, and Settings ▸ Privacy ▸ Passkeys shows whether Cra may use them. Page notifications reach Macs that ran 0.1.65 to 0.1.67 again, the theme editor’s appearance glyphs move and its empty controls look as in Arc, and stacking panes in a split is on by default. Thank you, Haoyang Wu, Brady Sewall, Elia Orsini, Ragul Sundaram, Yusril Muttaqien, hnaandrianaivo-lab, manonstreet, Jayant Yadav and Joyce, for the reports and ideas, and everyone who asked Apple to put Cra on its list of browsers.",
+    sponsors: [{ login: "joodaloop", name: "Judah" }],
+    highlights: [
+      {
+        title: "Passkeys from iCloud Keychain",
+        lead: true,
+        body: "Websites in Cra can now use the passkeys you keep in iCloud Keychain, the same ones Safari and your iPhone sign in with. When a site asks for a passkey, macOS’s own sheet opens: pick one from the Passwords app, 1Password or another passkey app, confirm with Touch ID, and you’re signed in. A new passkey can be saved there too, so it follows you to your other Apple devices. The first time, macOS asks whether Cra may use your passkeys; Settings ▸ Privacy ▸ Passkeys shows the answer and asks again, or opens System Settings where it can be changed. A browser needs a permission from Apple for all this. Cra asked for it on 27 October and got it on 8 December, the day Apple also added Cra to its list of browsers, which the iCloud Passwords extension checks before it connects to the Passwords app (#188, Haoyang Wu and Brady Sewall; #437, Elia Orsini). Security keys, your phone’s QR code and the passkeys in Cra’s own profile work as before.",
+        // no clip: this Mac's management profile turns off AutoFill Passwords and Passkeys, so macOS offers no iCloud Keychain here to film
+      },
+      {
+        title: "The theme editor moves as in Arc",
+        body: "The chosen appearance glyph moves on its own, as Arc’s does: Auto’s sparkles and the moon’s stars twinkle one after another, and the sun turns (#1220, manonstreet). With no colour picked, the slider and the dial look empty, the wave one light tone and the dial an empty ring (#1214, manonstreet).",
+        media: {
+          src: "/releases/0.1.69/theme-editor.mp4",
+          poster: "/releases/0.1.69/theme-editor.jpg",
+          alt: "In the Studio space, the theme editor is open beside the sidebar with Light chosen and its sun slowly turning; pressing − twice removes both colours, and the editor says “Tap to pick a color for this space” with the slider’s wave in one light grey tone and the dial an empty ring; picking the blue swatch lights the wave and the dial again; pressing Auto turns the space dark and Auto’s three sparkles shrink and spring back one after another; pressing the moon keeps it dark and the moon’s two stars twinkle in turn",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Pages notify again on Macs that ran Cra 0.1.65 to 0.1.67, where macOS went on turning their banners away after 0.1.68; the first time a page notifies, macOS asks once (#1310, Ragul Sundaram, Yusril Muttaqien and hnaandrianaivo-lab).",
+          "Stack panes in a split is on by default, and turns on once for anyone coming from 0.1.68; turned off in Settings ▸ Links ▸ Split View, it stays off.",
+          "On macOS 27, the split menu’s Layout rows show their pictures, which macOS 27 hid (Joyce).",
+          "A new window from one in full screen, with its sidebar held out, no longer shows the sidebar’s buttons, and on macOS 27 puts the sidebar at the screen’s edge (#1318, Jayant Yadav).",
+          "Answering an alert from a frame its page had already removed no longer quits Cra.",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Passkeys from iCloud Keychain and other passkey apps through macOS’s sheet, Settings ▸ Privacy ▸ Passkeys (#188)",
+        "Theme editor: the chosen appearance glyph moves as in Arc (#1220)",
+      ],
+      changed: [
+        "Stack panes in a split is on by default",
+        "Theme editor: with no colour, the slider and dial look empty as in Arc (#1214)",
+      ],
+      fixed: [
+        "Page notifications on Macs that ran 0.1.65 to 0.1.67 (#1310)",
+        "The split menu’s Layout pictures on macOS 27",
+        "The floating sidebar of a new window going into full screen (#1318)",
+        "A crash answering an alert from a removed frame",
+      ],
+    },
+  },
+  {
     version: "0.1.68",
     date: "2026-12-08",
     title: "Stacked splits, Capture in Portrait Mode, Dark websites",

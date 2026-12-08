@@ -118,12 +118,6 @@ export const arcAlternative = {
           { feature: "Sharing a space or an easel", note: "It ran on Arc’s servers.", arc: true, cra: false },
           { feature: "Arc’s own sync", note: "It ran on Arc’s servers. Cra’s sync is its own and goes through iCloud or a folder.", arc: true, cra: false },
           { feature: "ChatGPT in the command bar", note: "Cra has no AI of its own beyond what runs on your Mac’s Apple Intelligence.", arc: true, cra: false },
-          {
-            feature: "Passkeys saved in iCloud Keychain",
-            note: "That needs a permission Apple grants to each browser, and Cra is still waiting for it. Passkeys on your Mac with Touch ID, on your phone or on a security key work today.",
-            arc: true,
-            cra: "Waiting",
-          },
           { feature: "Windows and Android", note: "Cra runs on Macs with macOS 14 and later, and on iPhone and iPad with iOS 17 and later.", arc: true, cra: false },
         ],
       },
