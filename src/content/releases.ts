@@ -69,6 +69,160 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.68",
+    date: "2026-12-08",
+    title: "Stacked splits, Capture in Portrait Mode, Dark websites",
+    lede: "A split can stack panes on top of each other, Capture in Portrait Mode frames a page the way Arc does, and Dark websites draws light-only pages dark.",
+    summary:
+      "0.1.68 lets a split stack panes and picks its layout from named pictures, brings Arc’s Capture in Portrait Mode popover, and adds Dark websites for pages that only come in light. Settings has a Web engine menu, Favorites per row and Attach popups to their icon, Standard ad blocking takes YouTube’s ads out, and page notifications arrive again. Thank you, golfettina, Toni Biočić, 0xJeu, Myron, Pedro Calogero, Roman Borodavkin, gwsbhqt, Dom Bavetta and Félix Legrelle, for the pull requests; and cysazi, 0xJeu, Myron, Birol Sevim, shoeipikaia, Adarsh V, Félix Legrelle, that1keroppi, snecserc, takboo and everyone below, for the reports and ideas.",
+    sponsors: [{ login: "Czeresnioch", name: "Czeresnioch" }],
+    highlights: [
+      {
+        title: "Stacked splits",
+        body: "Turn on Settings ▸ Links ▸ Split View ▸ Stack panes in a split, and a tab dropped on a pane’s top or bottom quarter stacks there, with the drop region saying where it goes. A pane’s split menu lists the layouts as named rows with a picture each, and with a split on screen, a tab outside it waits for the release, so a drag can aim at the split (after a split Joyce sent on X).",
+        media: {
+          src: "/releases/0.1.68/split-stacks.mp4",
+          poster: "/releases/0.1.68/split-stacks.jpg",
+          alt: "With a split of Wikipedia’s Web browser page and Linear’s changelog on screen, the Instrument Serif – Google Fonts tab is dragged from the sidebar onto the bottom of the Wikipedia pane, where the region says “Add Bottom Split”, and it stacks under Wikipedia; then the Wikipedia pane’s Split View Options button opens a menu whose Layout section lists the layouts with a picture each, and choosing One Left, Two Stacked puts Wikipedia on the left at full height with the other two stacked on the right",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Capture in Portrait Mode",
+        body: "Arc’s portrait capture: a popover with a preview of the page in a frame, the site’s colour or a colour slider or your wallpaper behind it, and a copy button. The developer bar has Capture Window and Capture between Copy Link and the DevTools buttons, as Arc’s does (#1295, Butanediol2 on X).",
+        media: {
+          src: "/releases/0.1.68/portrait-capture.mp4",
+          poster: "/releases/0.1.68/portrait-capture.jpg",
+          alt: "On crabrowser.app in Developer Mode, the developer bar’s Capture in Portrait Mode button opens a popover under it with a framed preview of the page on the site’s blue; the colour slider is dragged to orange and then teal and the preview’s background follows, the wallpaper button puts the desktop picture behind it, and the blue dot brings back the site’s colour",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Dark websites",
+        body: "Settings ▸ General ▸ Pages ▸ Dark websites, off by default: while websites are dark, a page that only comes in light is drawn dark too (discussion #751, that1keroppi and snecserc).",
+        media: {
+          src: "/releases/0.1.68/dark-websites.mp4",
+          poster: "/releases/0.1.68/dark-websites.jpg",
+          alt: "With websites dark, Hacker News is open beside Settings ▸ General ▸ Pages; turning on Dark websites draws the light Hacker News page dark at once, turning it off makes it light again, and turning it on darkens it again, without a reload",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Pick the web engine",
+        body: "Settings ▸ General ▸ Web engine picks Chromium, the default, or WebKit, Safari’s engine, for every page. Netflix and the other streaming sites still open on WebKit either way.",
+        media: {
+          src: "/releases/0.1.68/web-engine.mp4",
+          poster: "/releases/0.1.68/web-engine.jpg",
+          alt: "In Settings ▸ General ▸ Web engine, the Engine menu opens with Chromium (checked) and WebKit, each with its logo; picking WebKit changes the menu to WebKit and the description to “Pages open in WebKit, Safari’s engine. Extensions don’t run there.”",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "YouTube without ads",
+        body: "Ad blocking’s Standard level now takes YouTube’s ads out, as Brave does by default, and the videos after the first play without them, on Strict too (asked on X by chanankrivisky).",
+        // no clip: an ad that isn't there doesn't film
+      },
+      {
+        title: "Favorites per row",
+        body: "Settings ▸ General ▸ Sidebar ▸ Favorites per row puts up to 8 favorites side by side, as small squares past Arc’s 4, as many as the sidebar is wide enough for (Abid on Discord).",
+        media: {
+          src: "/releases/0.1.68/favorites-per-row.mp4",
+          poster: "/releases/0.1.68/favorites-per-row.jpg",
+          alt: "With Settings ▸ General open beside the sidebar, the Favorites per row slider is dragged from 4 to 8 one step at a time, and the sidebar’s eight favorites go from two rows of four to five and then six small squares in a row, as many as the 260 pt sidebar fits",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "More",
+        items: [
+          "Settings ▸ Extensions ▸ Popups ▸ Attach popups to their icon: an extension’s popup opens as a popover with an arrow at its button (#1379).",
+          "Traffic lights are drawn as in Apple’s apps: in colour while the window is in use, grey while it isn’t, in the floating sidebar too (#1321, Birol Sevim).",
+          "The command bar’s list follows two fingers on the trackpad point by point, a scroll leaves the selection alone, and Settings sets how many Recent tabs and Results it lists (#1333, shoeipikaia).",
+          "Settings ▸ Privacy ▸ Translate with Google, off by default, and pages translated on the Mac show their first words at once (#1311, Satoshi Morita).",
+          "Settings ▸ General ▸ Sidebar player turns off the now-playing card at the foot of the sidebar (#1317, Tarık Kavaz).",
+          "The address sits in the middle of the toolbar, as Arc’s does (#1357, Jess).",
+          "On a Developer Mode page, the narrow header’s ••• lists Force Reload and Clear Cookies, as Arc’s does (discussion #1336, Mateusz Major).",
+          "⇧⌘T in an Incognito window brings back the tab closed there (#1369, Adarsh V).",
+          "A pinned tab’s sign-in pop-up, such as Colab’s Mount Drive, opens in a Peek and keeps its opener (#1371, Adarsh V).",
+          "Rename… on a Favorite opens Arc’s Rename Tab… dialog (#1372, cysazi).",
+          "Importing from Zen or Firefox brings what you typed in their address bar, so ⌘T completes as it did there (#1341, that1keroppi), and the import list starts with Arc, Dia, Zen and Safari.",
+          "Swiping into the Library from a hidden sidebar takes the window controls along (PR #1323, golfettina), and a space’s Dock icon and empty-page tint follow a trackpad swipe (PR #1342, golfettina).",
+          "Duplicate gives a group’s copy an icon of its own (PR #1350, Toni Biočić).",
+        ],
+        // no clip: small changes, several need a second app or a trackpad
+      },
+      {
+        title: "Battery",
+        items: [
+          "A page is no longer captured again each time an ad or a widget frame loads, and a Peek or Little Window reads its bar colour once per page (#1366, PRs #1367 #1370, Myron).",
+          "A favicon reported again with the same pixels isn’t stored or drawn again (#1374, PR #1375 Myron, PR #1380 Pedro Calogero).",
+          "A tab’s page history isn’t written again when it didn’t change (#1383, PR #1384, Myron).",
+        ],
+        // no clip: nothing on screen changes
+      },
+      {
+        title: "For agents",
+        items: [
+          "page_styles takes box: true for box-model geometry, windowless pages take a colour scheme, and tab_open and page_navigate can capture the network from the first request (PRs #1315 #1316 #1320, gwsbhqt).",
+          "A full-page page_screenshot of the tab on screen no longer leaves the page small in a corner (#1180, takboo and Toni Biočić).",
+          "A clean windowless tab has no site notes, and one damaged value in mcp.json no longer opens every profile to agents (#1362 #1361, 0xJeu).",
+          "A Meet call still opens automatic Picture in Picture after an agent took a page snapshot (PR #1356, Roman Borodavkin).",
+        ],
+        // no clip: agent tools have no window of their own to film
+      },
+      {
+        title: "Fixes",
+        items: [
+          "Pages can send notifications again, and tabs whose site may notify, like Slack and Gmail, stay awake (#1310, Ragul Sundaram and hnaandrianaivo-lab).",
+          "New Group with Tab and ⌘-click groups work on a split view (#1338 #1339, cysazi; PR #1352, Toni Biočić), and a ⌘-click group with a folder inside stays (PR #1377, Toni Biočić).",
+          "The tab card’s Split View works on a tab opened from the keyboard (PR #1348, Toni Biočić).",
+          "Sync keeps profiles, a link group’s new name and Default’s name changed on this Mac (#1359, PR #1363, 0xJeu).",
+          "Settings ▸ Shortcuts records ⌫ and ⌦ with ⌘, ⌃ or ⌥ (#1360, PR #1364, 0xJeu).",
+          "Rapid clicks on a closing tab’s × close the tab that slid under the pointer (#1347, PR #1351, Dom Bavetta).",
+          "A page’s full screen in a window that is already full screen shows no “press ⎋” toast (#1373, shoeipikaia; PR #1376, Pedro Calogero).",
+          "⌘N from a full-screen window on macOS 27 opens its window full screen on the active Space (#1289, mick-rudolph).",
+          "The floating sidebar lies on the docked sidebar’s ground on macOS Dark (#1304, Abrar Zha), and shows the URL field’s buttons the whole time it is out (#1331, Félix Legrelle).",
+          "The theme editor opens a space imported from Arc on Arc’s own dots (#1330, Félix Legrelle), and onboarding’s import lists start below their fade (PR #1329, Félix Legrelle).",
+          "A short sidebar list has no scroller with Show scroll bars: Always, and a space swipe hides it (#1319, Birol Sevim).",
+          "StopTheMadness Pro’s extension reaches its Mac app (#1328, robert.aft on Discord).",
+          "A page an extension opens in its own window draws in its Cra tab, and its USB, HID and serial chooser opens (#1269 #1354, 0xJeu).",
+          "A click in an extension’s side panel leaves the page beside it the active tab, so Muse sees it (#1182, takboo).",
+          "An extension’s popup on a WebKit page opens at its own width, not a sliver (#1378).",
+          "Dropbox’s Print in a Little Window prints instead of reloading (#1335, nvestor on Discord).",
+          "A link dropped from another app brings Cra forward in the same cases as Arc (#1332, Ethan Doh).",
+          "The Cra Updated card’s links go through Air Traffic Control (#1334, cysazi).",
+          "A search typed in a new window’s command bar opens there, and that window stays in front (#1343, big_lofi007 on Discord).",
+          "chrome://history no longer shows a Sync history card that led to a Google 404 (#1344, Brandon Williams).",
+          "Boosts’ Zap works on YouTube, Gmail and Meet (#1346, Nikita Sirovskiy).",
+          "A Meet call opens automatic Picture in Picture on a switch to a space with another profile’s page on screen (#1044, Brady Sewall).",
+          "With the toolbar off, the loading bar takes the tab’s bar colour, so it shows on any Mac (#548, kcussiefil).",
+          "Two open folders one after the other have room between their cards (#971, Abhishek Kanani), and ⌘W on a Favorite playing sound stops it again.",
+          "Cra’s iCloud sync data is app data, no longer a Cra folder in iCloud Drive (#1368, Falchion).",
+          "Three crashes on quit and on update fixed, and Chromium’s DevTools replies are handled on the main thread (PR #1386, Roman Borodavkin).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Stacked splits, Capture in Portrait Mode (#1295), Dark websites (discussion #751), Web engine menu, YouTube ads on Standard",
+        "Favorites per row, Attach popups to their icon (#1379), Translate with Google (#1311), Sidebar player switch (#1317), agent tool options (PRs #1315 #1316 #1320)",
+      ],
+      changed: [
+        "Traffic lights as in Apple’s apps (#1321), command bar scrolling and rows (#1333), centred address (#1357), Developer Mode rows (discussion #1336)",
+        "Incognito ⇧⌘T (#1369), sign-in pop-ups in a Peek (#1371), Zen and Firefox typed history (#1341), battery (#1366 #1374 #1383)",
+      ],
+      fixed: [
+        "Page notifications (#1310), split groups (#1338 #1339), Sync merges (#1359), delete shortcuts (#1360), rapid closes (#1347), full screen (#1289 #1373)",
+        "Floating sidebar (#1304 #1331), extensions (#1182 #1269 #1328 #1354 #1378), Little Window Print (#1335), Zap (#1346), Meet (#1044), three crashes",
+      ],
+    },
+  },
+  {
     version: "0.1.67",
     date: "2026-12-07",
     title: "cra in your terminal, more folder icons, Arc’s textures",
