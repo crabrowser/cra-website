@@ -6,6 +6,15 @@
  * name only. Add a contributor here the first time a release thanks them.
  */
 export const people: Record<string, string> = {
+  "Felix Grassl": "felixgrassl",
+  "song54573": "song54573",
+  "GreyHuu": "GreyHuu",
+  "Alexander Arutyunov": "buldezir",
+  "Luis Felipe Zaguini": "zaguiini",
+  "mufaaf": "mufaaf",
+  "bren": "brenmiranda",
+  "Aurélien Allienne": "allienna",
+  "juyiam": "juyiam",
   "Jayant Yadav": "HeyJayant",
   Myron: "bdbb",
   "Félix Legrelle": "FelixLgr",

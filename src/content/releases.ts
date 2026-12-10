@@ -69,6 +69,135 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.70",
+    date: "2026-12-10",
+    title: "Unread dots on favorites, and Reveal Current Tab",
+    lede: "Favorites for Gmail, X, WhatsApp and Messenger show a dot while something is unread, ⌃Space finds the open tab in the sidebar, and Split View swaps its panes, all as in Arc.",
+    summary:
+      "0.1.70 puts Arc’s unread dot on Gmail, X, WhatsApp and Messenger favorites, brings Arc’s Reveal Current Tab to ⌃Space, and lets Split View swap its panes. The window’s own full screen says how to leave it and Esc leaves in two presses, Settings ▸ Icon builds the app icon from a mark and a background, an idle window costs less GPU, and full-screen videos can get a Space of their own. Spotify and SoundCloud play in Safari’s engine, ⌘W walks back through the tabs you were on, and many details of the sidebar, the command bar and the find bar now look as they do in Arc. Thank you, Abrar Zha, Pedro Calogero, Dom Bavetta, Robert Jandow, golfettina, Myron, gwsbhqt, Roman Borodavkin, Aurélien Allienne, Toni Biočić, Felix Grassl and Ruona Matthew, for the pull requests, and manonstreet, Nikita Sirovskiy, Luis Felipe Zaguini, mufaaf, Birol Sevim, song54573, GreyHuu, Mateusz Major, quape, Alexander Arutyunov, Andreas Schäfer, Jayant Yadav, bren, cysazi, 0xJeu, Md Rubel Amin, johanliebertness1-pixel, Artik, RaygekFox, juyiam, Charles, and Abid, Ady, GeneralGiggles and tomas2043 on Discord, for the reports and ideas.",
+    sponsors: [{ login: "Mtze", name: "Matthias Linhuber" }],
+    highlights: [
+      {
+        title: "Unread dots on favorites",
+        body: "A Gmail, X, WhatsApp or Messenger favorite wears a small dot in its bottom right corner while the site counts something unread, as Arc’s favorites do; Messenger’s count also shows in front of its title. The dot fades in and out as Arc’s does, and Show Unread Badge at the top of the favorite’s menu turns it off for that site.",
+        // no clip: the dot needs a real signed-in Gmail, X, WhatsApp or Messenger counting something unread, and the demo profile has none
+      },
+      {
+        title: "Reveal Current Tab",
+        body: "With the address in the sidebar, ⌃Space puts a ring on the open tab in the sidebar, as Arc’s Reveal Current Tab does. ↑ and ↓ move the ring through the sidebar and go round, Return opens the tab it’s on, Esc ends it, and typing searches (#1387, song54573).",
+        media: {
+          src: "/releases/0.1.70/reveal-current-tab.mp4",
+          poster: "/releases/0.1.70/reveal-current-tab.jpg",
+          alt: "In the Studio space with the address in the sidebar, ⌃Space puts a ring on the open tab, “Cra - Free, open-source Ar…”; ↓ moves the ring to the Launch folder, then to VictorKildahl/cra and to “SwiftUI | Apple Developer Documentation”, and Return opens the SwiftUI documentation",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Split View swaps its panes",
+        body: "Swap Panes in a pane’s menu swaps the two sides, and a pane dragged by its bar onto the other swaps them too. The divider keeps its resize cursor and ticks as it passes the middle, and Add Split View with the command bar open makes a third pane (#1417).",
+        media: {
+          src: "/releases/0.1.70/split-swap.mp4",
+          poster: "/releases/0.1.70/split-swap.jpg",
+          alt: "A split shows Wikipedia’s Web browser page on the left and Linear’s changelog on the right; the left pane’s Split View button opens its menu, Swap Panes is picked and the two pages change sides, then the right pane is dragged by its address bar onto the left one and they swap back",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Esc leaves full screen",
+        body: "Putting the window in full screen with ⌃⌘F, the green button or View ▸ Enter Full Screen shows Arc’s “To exit full screen, press ⎋.”, and Esc leaves in two presses: the first shows “⎋ again to exit fullscreen”, the next one leaves. An Esc the page uses itself, to close its dialog or in an editor, stays the page’s (#1398, manonstreet, with Pedro Calogero and Toni Biočić). A new window from one in full screen opens straight into full screen, as in Safari and Chrome (#1318, Jayant Yadav).",
+        // no clip: full screen moves the window to a Space of its own that fills the display, so it can’t be filmed as the 1100 × 700 window
+      },
+      {
+        title: "App icons from a mark and a background",
+        body: "Settings ▸ Icon builds Cra’s icon from a mark and a background, four marks on nine backgrounds with Auto among them, and Original is now drawn as a layered Icon Composer icon. The tiles wrap onto new lines instead of scrolling sideways (#1399, manonstreet; #1410 and #1421, Robert Jandow).",
+        media: {
+          src: "/releases/0.1.70/settings-icon.mp4",
+          poster: "/releases/0.1.70/settings-icon.jpg",
+          alt: "Settings ▸ Icon is open over a browser window with the Segments mark on Sand; clicking the backgrounds turns the preview to Midnight, then Blue, then Forest, and clicking the marks makes it the Violet mark on Forest and then Mono on Forest, the tiles and the Current Icon name following each click",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Less work for the GPU",
+        body: "A Cra window sitting idle on screen no longer keeps macOS redrawing what’s behind it: a window that draws a flat fill is opaque, grain too faint to change a pixel isn’t drawn, and only the window in front animates its loading bar, unless Power saving is on (#1068, Andreas Schäfer; #1433 and #1434, Myron). On a translucent theme, the window’s blur runs around the page cards instead of under them (#1402, Alexander Arutyunov).",
+        // no clip: less redrawing behind an idle window doesn’t change anything on screen
+      },
+      {
+        title: "New settings",
+        // no clip: a list of switches, several need a video, a trackpad or Discord’s setup to show
+        items: [
+          "Advanced ▸ Videos ▸ Full-screen videos in their own Space, off by default: the browser window stays as it was, and a swipe goes between them (tomas2043 on Discord).",
+          "Advanced ▸ Haptic feedback when switching spaces, and a space swipe now ticks as it sets off, so a quick flick ticks every time (#1392, Nikita Sirovskiy).",
+          "Tabs ▸ Show a toast when tabs are archived; with it off, tabs are still archived (#1422, quape).",
+          "Tabs ▸ Stretch the last row of favorites, off by default, as in Zen (Discussions #1456, Roman Borodavkin).",
+          "Tabs ▸ Site icons on folders, on by default; off, Open folders on cards keeps Arc’s folder on every folder (Ady on Discord), and Change Icon… ▸ Tab’s Logo | Folder puts Arc’s folder back on one (#1426, RaygekFox).",
+          "Dark websites keeps a list of sites light, and turns off for one site from its Site Control Center; the theme editor takes a hex code; Create a new Profile says profiles sync while Sync is on (#1452, #1453, #1454, Abid on Discord and juyiam).",
+        ],
+      },
+      {
+        title: "Closer to Arc",
+        // no clip: many small details, each a few pixels
+        items: [
+          "With no tab open, the sidebar’s address field shows a magnifier and “Search...”, in Arc’s medium weight, and so does the empty toolbar (#1400, Abrar Zha, with Pedro Calogero).",
+          "The command bar, its search rows, the Little Window and the find bar draw Arc’s short-handled magnifier (#1441, Abrar Zha).",
+          "The toolbar’s and sidebar’s ← → ↻ are Arc’s size and weight, smaller in a narrow sidebar, where a floating one sits them nearer the edge (#1463, Abrar Zha).",
+          "On a dark space, a page’s address is dim (#1397, Abrar Zha) and the open favorite’s tile is light, in its icon’s colour (#1396, Abrar Zha).",
+          "An opaque theme shifts when its window goes inactive (#1401, manonstreet).",
+          "The find bar’s ✕ takes clicks in Arc’s 26 pt square, with its faint fill under the pointer, and ⌘F with a word selected opens the bar searching it.",
+          "Every Space choice shows the Space’s icon, the Tabs Open in command included (#1455, Dom Bavetta).",
+          "⌥⌘← on the first space goes round to the last one (#1408, Mateusz Major).",
+          "With no grain, the theme editor’s dial is an empty ring (#1304, Abrar Zha).",
+        ],
+      },
+      {
+        title: "Fixes",
+        // no clip: fixes, most need a real site, a second app or another display
+        items: [
+          "⌘W, tab after tab, walks back through the tabs you were on before, past the ones already closed, as Favorites do (#1443, mufaaf).",
+          "spotify.com typed in plays in Safari’s engine instead of skipping every track (#1437, Charles), SoundCloud’s protected tracks play (#1447, bren), the sidebar player shows the track’s own time (#1448, Aurélien Allienne), and pages in Safari’s engine go light again when the Mac does (#1449).",
+          "Double-clicking a favorite to go back to its page after signing in also closes the sign-in Peek (#1460, GeneralGiggles on Discord).",
+          "The command bar closes when a shortcut moves to another tab (#1428), and leaves the keys to an app you switch to right after opening it (#1427, both Luis Felipe Zaguini); it opens with no jitter (#1442, Abrar Zha) and follows a space switch (#721, Md Rubel Amin).",
+          "A running download shows its speed on hover (#1172, Birol Sevim), and one a download manager extension takes over leaves the list; Free Download Manager connects without an import (#1382, GreyHuu).",
+          "Space swipes no longer flash the old or new theme (#1403, golfettina), the floating sidebar stays opaque through them with Translucent sidebar off (#1404 and #1281, golfettina), and it keeps its blur on a busy Mac instead of turning grey (#1461).",
+          "A click on Picture in Picture no longer brings Settings up over the app you’re in (#1411, Nikita Sirovskiy; #1416, Pedro Calogero), or pulls the browser window onto AeroSpace’s workspace (#1462, Felix Grassl).",
+          "A password manager’s “Sign in with a passkey” keeps its popup open (#1464, Ruona Matthew), and a page an extension’s window hands to a tab draws where its tab is (#1431, 0xJeu).",
+          "A split’s late page title also names the ⌘-click group around it (#1339, cysazi; #1406, Toni Biočić).",
+          "A “Leave site?” answer stays with its page, an archived tab forgets its video engine choice, and a page Chromium closes first clears its tab (#1413, #1414, #1415, Dom Bavetta).",
+          "A relaunch into full screen keeps the title bar hidden (#1394, johanliebertness1-pixel).",
+          "A page that says it’s English but isn’t no longer offers a translation (#310, Artik).",
+          "Safe Browsing updates its lists at launch only once a day (#1444).",
+          "Opening the command bar while an open or save panel is up no longer quits Cra.",
+          "Agents: page_screenshot can return unscaled images, and page_mock answers a local site’s requests with test data (#1438, #1439, gwsbhqt).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Unread dots on Gmail, X, WhatsApp and Messenger favorites",
+        "Reveal Current Tab on ⌃Space (#1387)",
+        "Split View: Swap Panes, drag a pane to swap, 50/50 snap (#1417)",
+        "Window full screen: Arc’s Esc hint, Esc leaves in two presses (#1398)",
+        "Settings ▸ Icon: a mark on a background (#1399)",
+        "Full-screen videos in their own Space, Haptic feedback when switching spaces, Show a toast when tabs are archived, Stretch the last row of favorites, Site icons on folders",
+      ],
+      changed: [
+        "⌘W walks back through the tabs shown before (#1443)",
+        "Arc’s magnifier, “Search...” placeholder and navigation glyphs (#1400, #1441, #1463)",
+        "Less GPU for an idle window (#1068)",
+      ],
+      fixed: [
+        "Spotify, SoundCloud and the sidebar player in Safari’s engine (#1437, #1447, #1448)",
+        "The command bar after a shortcut or an app switch (#1427, #1428)",
+        "Space swipe flashes and the floating sidebar (#1403, #1404, #1461)",
+        "Picture in Picture clicks (#1411, #1462)",
+        "A crash opening the command bar over an open or save panel",
+      ],
+    },
+  },
+  {
     version: "0.1.69",
     date: "2026-12-08",
     title: "Passkeys from iCloud Keychain",
