@@ -69,6 +69,143 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "0.1.71",
+    date: "2026-12-13",
+    title: "A home page, new Settings, and ⌃Tab across Spaces",
+    lede: "A window with no tab can open on Cra’s own home page, Settings has tabs with their pages listed down the left, and ⌃Tab goes to your recent tabs in every Space, as Arc does now.",
+    summary:
+      "0.1.71 adds a home page for windows and spaces with no tab, lays Settings out as tabs with their pages down the left, and lets ⌃Tab reach your recent tabs in every Space, as Arc 1.177 does. The sidebar can take the colour of the page in front, picked tabs drag as one stack with their count, Dark websites works page by page, and a see-through window costs macOS far less GPU. The command bar runs extensions and replaces a pin with the page in front, Split View glows round the focused pane, and many details and fixes land in the sidebar, Picture in Picture and extension popups. Thank you, Toni Biočić, golfettina, Abrar Zha, gwsbhqt, Roman Borodavkin, Shirish Pothi, Aurélien Allienne, Floyd Haremsa, Clément Knoderer, rocktane, Robert Jandow and Farmer Paul, for the pull requests, and Mares, Buniamin Shabanov, Birol Sevim, ryansegal1, manonstreet, Andreas Schäfer, zombopanda, Alexander Arutyunov, Luis Felipe Zaguini, Jules Lofficial, nooxiano, Ruona Matthew, softwarefollower, kirkeskov, Akshat Samdani, Toms Ernests Velme, Eric Jiang, Olegario, EzraNz, Alexandre Bonefons, tusharpandey13, Ellen, Sado4, Msilikale Msilanga, Adarsh V, KOTH, Mateusz Major, and Pacct, tomas2043 and casey on Discord, for the reports and ideas.",
+    sponsors: [{ login: "anik8das", name: "Aniket Das" }],
+    highlights: [
+      {
+        title: "A home page",
+        body: "With Settings ▸ General ▸ New tab opens ▸ Home Page, a window or space with no tab shows Cra’s own page: a search that works as the command bar does, the sites you added with Add Website…, a greeting and What’s New, each turned on or off from its right-click menu. ⌘T then opens a New Tab that shows it. Command Bar, Arc’s empty window, stays the default. The search bar’s look is Abrar Zha’s, from Discord.",
+        // clip: set New tab opens to Home Page, ⌘T in an empty space, type a search, then right-click and turn Sites off and on
+      },
+      {
+        title: "Settings, laid out again",
+        body: "Settings opens on General, the big choices on one page, and Design, Tabs & Links, AI and System list their pages down the left, after mockups by Pacct on Discord. A row that only matters while another setting is on shows only then, every row lines up, and each Design row has its picture. Your settings stay as they were.",
+        // clip: open Settings, click through General, Design ▸ Sidebar, Tabs & Links ▸ Behavior and AI ▸ Agents, and turn on a switch that brings out the row under it
+      },
+      {
+        title: "⌃Tab across Spaces, as in Arc",
+        body: "⌃Tab now goes to your recent tabs in every Space, and the sidebar changes Space with it, as Arc 1.177 does (#1526, #1561, Abrar Zha). ⌃→ and ⌃← move through the cards even while a page has the keyboard (#1611, Sado4), and after a launch it lists only the tabs you’ve opened since (#1576, Abrar Zha). Tabs & Links ▸ Behavior keeps the old way: “⌃Tab stays in the current Space” and a ring on tabs from another Space.",
+        // clip: in one space hold ⌃ and press Tab to land on a tab in another space, the sidebar sliding to it, then ⌃→ and ⌃← through the cards
+      },
+      {
+        title: "The sidebar can follow the page",
+        body: "Design ▸ Sidebar ▸ Sidebar follows the page, off by default, gives the sidebar and the window around your pages the colour the toolbar takes from the page in front, as Safari’s bar does. A translucent sidebar keeps its glass below the top. It isn’t in Arc (#1566, Aurélien Allienne).",
+        // clip: with the switch on, click between a dark page and a white page; the sidebar changes colour with each
+      },
+      {
+        title: "Picked tabs move as one",
+        body: "Tabs picked with ⌘ or ⇧ drag as one stack with their count and names, “B and 11 more” once five or more fold, and the rows stay where they are, as in Arc. Dropped on a split, they all go in or none do, and one ⇧⌘T or ⌘Z brings back every picked tab that a single ⌘W closed, as in Dia (#1507, #1508, #1515, #1516, Toni Biočić).",
+        // clip: ⌘-click three tabs in Today and drag them into a folder, the stack with its count under the pointer; then ⌘W and ⇧⌘T bring all three back
+      },
+      {
+        title: "Dark websites, page by page",
+        body: "Dark websites now darkens each page inside the engine from its first paint, with nothing added to the page, and a site can be dark on its own from its Site Control Center while the switch is off (#1529, Shirish Pothi).",
+        // clip: on a light site with Dark websites off, Site Control Center ▸ Dark Website turns that page dark while the next tab stays light, then back
+      },
+      {
+        title: "A lighter load on the Mac",
+        body: "A see-through window’s shadow is now drawn once under it, so macOS stops redrawing it whenever anything on screen moves: with an animation behind the window, WindowServer’s GPU went from 57 % busy to 11 % (#1068, Andreas Schäfer and zombopanda; #1402, Alexander Arutyunov). A hidden sidebar wakes Cra 19 times a second instead of 41 to 45, and tabs hidden for 30 seconds give their GPU memory back: 160 MB for 20 hidden tabs instead of 433. Power saving mode can also turn on at 20% battery, as Arc’s Battery Saver did (#1483, nooxiano).",
+        // no clip: less work for the GPU and fewer wake-ups change nothing on screen
+      },
+      {
+        title: "More new things",
+        // no clip: a list of small additions, each its own setting or command
+        items: [
+          "The command bar runs an extension’s action from Arc’s “Extension: <name>” rows (#1580, Mares), makes the page in front a pinned tab’s page with Arc’s “Replace Pin with Current Page” (#1537, Eric Jiang), and finds Open Passwords as “Manage Passwords” (#1543, ryansegal1).",
+          "Design ▸ Command bar ▸ Recent tabs can be None, so an empty ⌘T is the field alone, as in Zen (#1564, rocktane).",
+          "Exit (⎋) can be given other keys, and the full-screen hint has “Edit the shortcut ↗” under it, as in Arc (#1512, Toni Biočić).",
+          "Design ▸ Pages ▸ Show the toolbar without waiting brings the hidden toolbar out and puts it away at once (#1556, #1633, Abrar Zha).",
+          "AI ▸ Agents ▸ Show what agents do brings the pages an agent opens to the front as sidebar tabs (#1557, Msilikale Msilanga).",
+          "Your member card can carry a name of your choosing (#1625, Abrar Zha).",
+          "A second Clear on Today archives the last tab too, and each Clear is one ⌘Z (#1612, golfettina).",
+        ],
+      },
+      {
+        title: "Closer to Arc",
+        // no clip: many small details, each a few pixels or a few frames
+        items: [
+          "Split View’s gap follows the page margin and its divider’s pill always shows, the focused pane glows on a dark space (#1521, #1522, Abrar Zha), and holding ⌥ turns a pane’s ✕ into Separate from Split View (#1539, casey on Discord).",
+          "Pin Tab and Unpin Tab say where the tab went: “Pinned Tab to <space>” (#1503, softwarefollower).",
+          "A closed folder with open tabs in sight offers Arc’s − (Close This Folder) to close them (#1493, Mateusz Major).",
+          "Copy URL leaves out Google Ads’ gad_ keys, srsltid and the rest of Arc’s tracking keys (#1517, kirkeskov).",
+          "The sidebar’s address field slides its text as the magnifier comes and goes, and a long address fades out instead of a “…” in the middle (#1489, #1492, Abrar Zha).",
+          "Folder cards move with their rows when the list shifts (#1477, Abrar Zha), and two folder cards in a row sit 6 pt apart (Discussion #1511, Toni Biočić).",
+          "The tab card is as wide as its name and site and shows the page’s icon, as in Dia (#1524, #1579, Toni Biočić).",
+          "⌘-clicked links line up after their page’s whole list, ⌘W after a ⌘-click goes back to its opener, a ⌘-click on a long list scrolls to the new tab, and a ⌘-click group from a favorite shows its first link’s logo (#1505, #1509, #1525, #1578, Toni Biočić).",
+          "A drop on an open group’s card goes into that group, and a group closing at the end of a scrolled list stays put (#1502, #1504, Toni Biočić).",
+          "A light colourless theme is Arc’s grey, and an opaque light theme dims by its intensity behind another app (#1401, manonstreet).",
+          "The floating sidebar: a click in it brings its window forward (#1491), a popover it opens keeps it out (#1487), a confirmation it asks for hangs on the window (#1519), and a press on its empty space closes the Site Control Center (#1514, all Abrar Zha).",
+          "The hidden sidebar comes out at the edge while the Dock is up (#1528, Toms Ernests Velme) and stays in while Capture is up (#1583, Mares).",
+          "Chrome’s device chooser and “Save password?” sit centred at the top of the page, where Arc puts its chooser (#1513, Abrar Zha).",
+          "Recent screenshots join the Library button’s list only once Library ▸ Media is on (#1468, Birol Sevim), and come from the folders Arc watches, without freezing Cra (#1501, Toni Biočić).",
+          "A Developer Mode site’s row is Arc’s ← → ↻⌄ with the toolbar hidden too (#1544, ryansegal1).",
+          "The address pill’s glyphs, the narrow docked sidebar’s ← → ↻ and the sidebar toggle take the navigation’s weight (#1472, #1475, Abrar Zha; #1597, Clément Knoderer).",
+          "The Space icons at the sidebar’s foot keep fading after a swipe is let go (#1553, Clément Knoderer), and shared favorites blend through a Space swipe and stay still on a jump past the next one (#1609, golfettina; #1488, Abrar Zha).",
+          "Picture in Picture follows a pinch smoothly, springs back from the screen’s edge, and a flick sends it to a corner (#1534, golfettina).",
+          "The theme editor shrinks away when you change Space or open the Library, and the sidebar and toolbar follow its Light or Dark at once (#1485, #1495, #1496, golfettina).",
+        ],
+      },
+      {
+        title: "Fixes",
+        // no clip: fixes, most need a real site, an extension, a second Mac or full screen
+        items: [
+          "Dark websites turned off stays off after updating from 0.1.70, and the Site Control Center’s Dark Website row shows what the page really does.",
+          "A full-screen video in its own Space leaves no black window behind (#1538, tomas2043 on Discord; #1518, KOTH and Adarsh V), and a window quit in full screen comes back into full screen without a black Space (#1467, Jules Lofficial).",
+          "A pinned tab closed with ⌘W, and any tab whose page went, loads fresh when shown again instead of an old copy (#1476, Luis Felipe Zaguini; #1533).",
+          "Extension popups that load slowly keep their window, from their button or a shortcut (#1640; #1582, Mares); with no tab open they fit their content and close on a second click (#1601, golfettina); and the Extensions menu shows their icons (#1606, golfettina).",
+          "Extension shortcuts set with ⌃ fire on ⌃ (#1552, Floyd Haremsa), welcome pages don’t reopen in a space opened later (#1558, Buniamin Shabanov), Enpass finds the Enpass app (#1473, Birol Sevim), and a passkey prompt keeps more popups open (#1498, Ruona Matthew).",
+          "Reddit’s comment pictures open from a Peek (#1545, Olegario), and a video going full screen in a Peek moves to a tab (#1642, gwsbhqt).",
+          "Outlook.com loads with the ad blocker on (#1549, Alexandre Bonefons), Lexware’s print view gets its PDF (#1530, Andreas Schäfer), YouTube can open in Safari’s engine (#1540), and Google’s “Continue as” and Chrome’s other bubbles draw their buttons readable (#1595, Ellen).",
+          "A page without a title names its tab by its address (#1560, Buniamin Shabanov), and the Cra menu no longer waits on macOS’s login item check (#1584, Buniamin Shabanov).",
+          "A hover shade follows the resting pointer when the sidebar or Archive moves under it (#1546, EzraNz), and a tab blurred because another window showed it comes back once that window moves on (#1499, Mares).",
+          "A Tidy Tabs group’s name gets its width back after a hover (#1479, Abrar Zha), and a folder’s preview leaves with the floating sidebar (#1527, Akshat Samdani).",
+          "Little Windows: a download asks where to save on the Little Window (#1459), a video leaving full screen comes back over the browser window (#1536, Roman Borodavkin), a link into Little Cra keeps you on your Space (#1523, Toni Biočić), and opening Cra again leaves the window you used last in front (#1639, Floyd Haremsa).",
+          "Sync keeps Today tabs in place when two Macs merge (#1568, Floyd Haremsa) and removes the sync providers’ conflict copies (#1562), leaving your own files alone.",
+          "⌘S hides the sidebar on the home page (#1569), ⌃Tab keeps the tab you left by switching Space, and Home Page keeps an empty tab you named.",
+          "Clear on a Spaces card asks before leaving a page with unsaved changes, and the find bar keeps its search when only an ad or widget loads in the page.",
+          "Space swipes and the Library keep the floating sidebar’s material, its backdrop opaque while it settles, the sidebar toggle fading with the window buttons and the player card’s colours (#1484, #1486, #1494, #1497, #1608, #1610, golfettina).",
+          "The Boost editor keeps Done and Undo in reach with a long name (#1480, Farmer Paul).",
+          "Live Calendar rests while the Mac is idle and frees memory when its hidden pages close, and the glass player card shows no line across its top (#1567, #1632, Shirish Pothi).",
+          "The app icon’s C sits where it looks centred, and Segments’ overlaps are see-through (#1469, Robert Jandow).",
+          "No empty AutoFill box flashes over the command bar, and two crashes are gone: a fast double-click on a sidebar button, and closing a Safari’s engine tab while its camera card is up.",
+          "Usage stats count where links from other apps open only by kind, never by a space (#1599, Toni Biočić).",
+          "Agents: an agent session opens Cra only at its first tool call, a Cra an agent opens stays hidden, and one restarted is yours again (#1570, tusharpandey13); agent tabs and unloaded pages no longer keep the Mac awake (#1554, #1555, gwsbhqt).",
+          "Agents: page_snapshot pages, scopes and caps what it returns, input tools say whether a click was sent and why a target was refused, page_wait names what it’s still waiting for, and page_read, page_console, page_network, page_drag, page_batch, tabs_list and cra doctor --mcp take new options (#1573, #1574, #1590, #1592, #1602–#1605, #1613–#1616, #1626, #1627, #1629, #1630, #1635–#1638, gwsbhqt).",
+          "Thanks for the steadier tests and the agent bridge’s sandboxed build (#1541, #1572, #1575, #1577, #1587, #1596, #1598, #1600, #1634, Roman Borodavkin; #1542, golfettina).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Home Page for windows and spaces with no tab (New tab opens ▸ Home Page)",
+        "Settings: tabs with their pages down the left, General for the big choices",
+        "⌃Tab across Spaces, as Arc 1.177, and ⌃← ⌃→ in the switcher (#1526, #1611)",
+        "Sidebar follows the page (#1566)",
+        "Command bar: Extension rows, Replace Pin with Current Page, Manage Passwords (#1580, #1537, #1543)",
+        "Recent tabs ▸ None, Show the toolbar without waiting, Show what agents do, Power saving at 20% battery (#1564, #1556, #1557, #1483)",
+      ],
+      changed: [
+        "Picked tabs drag as one stack; one ⇧⌘T brings back every tab one ⌘W closed (#1515, #1516)",
+        "Dark websites per page, and per site with the switch off (#1529)",
+        "Drawn window shadow, quieter hidden sidebar, hidden tabs give GPU memory back (#1068, #1402)",
+        "Split View gap, divider and focus glow (#1521, #1522, #1539)",
+      ],
+      fixed: [
+        "Black windows after a video’s own-Space full screen or a full-screen relaunch (#1538, #1467)",
+        "Pinned and unloaded tabs load fresh (#1476, #1533)",
+        "Slow extension popups, extension shortcuts and welcome pages (#1640, #1552, #1558)",
+        "Outlook.com, Reddit pictures in a Peek, Lexware print view (#1549, #1545, #1530)",
+        "Dark websites off after an update from 0.1.70",
+        "Two crashes",
+      ],
+    },
+  },
+  {
     version: "0.1.70",
     date: "2026-12-10",
     title: "Unread dots on favorites, and Reveal Current Tab",
