@@ -80,32 +80,68 @@ export const releases: readonly Release[] = [
       {
         title: "A home page",
         body: "With Settings ▸ General ▸ New tab opens ▸ Home Page, a window or space with no tab shows Cra’s own page: a search that works as the command bar does, the sites you added with Add Website…, a greeting and What’s New, each turned on or off from its right-click menu. ⌘T then opens a New Tab that shows it. Command Bar, Arc’s empty window, stays the default. The search bar’s look is Abrar Zha’s, from Discord.",
-        // clip: set New tab opens to Home Page, ⌘T in an empty space, type a search, then right-click and turn Sites off and on
+        media: {
+          src: "/releases/0.1.71/home-page.mp4",
+          poster: "/releases/0.1.71/home-page.jpg",
+          alt: "With New tab opens set to Home Page, ⌘T opens a New Tab showing Cra’s home page, and typing in its search box lists suggestions",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Settings, laid out again",
         body: "Settings opens on General, the big choices on one page, and Design, Tabs & Links, AI and System list their pages down the left, after mockups by Pacct on Discord. A row that only matters while another setting is on shows only then, every row lines up, and each Design row has its picture. Your settings stay as they were.",
-        // clip: open Settings, click through General, Design ▸ Sidebar, Tabs & Links ▸ Behavior and AI ▸ Agents, and turn on a switch that brings out the row under it
+        media: {
+          src: "/releases/0.1.71/settings-layout.mp4",
+          poster: "/releases/0.1.71/settings-layout.jpg",
+          alt: "Settings opens on the member card, then General, Design with its pages down the left (Address bar, Sidebar, Pages) and Tabs & Links",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "⌃Tab across Spaces, as in Arc",
         body: "⌃Tab now goes to your recent tabs in every Space, and the sidebar changes Space with it, as Arc 1.177 does (#1526, #1561, Abrar Zha). ⌃→ and ⌃← move through the cards even while a page has the keyboard (#1611, Sado4), and after a launch it lists only the tabs you’ve opened since (#1576, Abrar Zha). Tabs & Links ▸ Behavior keeps the old way: “⌃Tab stays in the current Space” and a ring on tabs from another Space.",
-        // clip: in one space hold ⌃ and press Tab to land on a tab in another space, the sidebar sliding to it, then ⌃→ and ⌃← through the cards
+        media: {
+          src: "/releases/0.1.71/ctrl-tab-across-spaces.mp4",
+          poster: "/releases/0.1.71/ctrl-tab-across-spaces.jpg",
+          alt: "⌃Tab shows recent tabs from two Spaces as cards; letting go on a tab in Personal slides the sidebar there, and ⌃Tab again goes back to Studio",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "The sidebar can follow the page",
         body: "Design ▸ Sidebar ▸ Sidebar follows the page, off by default, gives the sidebar and the window around your pages the colour the toolbar takes from the page in front, as Safari’s bar does. A translucent sidebar keeps its glass below the top. It isn’t in Arc (#1566, Aurélien Allienne).",
-        // clip: with the switch on, click between a dark page and a white page; the sidebar changes colour with each
+        media: {
+          src: "/releases/0.1.71/sidebar-follows-page.mp4",
+          poster: "/releases/0.1.71/sidebar-follows-page.jpg",
+          alt: "With Sidebar follows the page on, the sidebar turns blue on crabrowser.app, white on Wikipedia and dark on GitHub",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Picked tabs move as one",
         body: "Tabs picked with ⌘ or ⇧ drag as one stack with their count and names, “B and 11 more” once five or more fold, and the rows stay where they are, as in Arc. Dropped on a split, they all go in or none do, and one ⇧⌘T or ⌘Z brings back every picked tab that a single ⌘W closed, as in Dia (#1507, #1508, #1515, #1516, Toni Biočić).",
-        // clip: ⌘-click three tabs in Today and drag them into a folder, the stack with its count under the pointer; then ⌘W and ⇧⌘T bring all three back
+        media: {
+          src: "/releases/0.1.71/picked-tabs-move-as-one.mp4",
+          poster: "/releases/0.1.71/picked-tabs-move-as-one.jpg",
+          alt: "Hacker News, Are.na and Instrument Serif are picked with ⌘-click and dragged as one stack into the Launch folder",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Dark websites, page by page",
         body: "Dark websites now darkens each page inside the engine from its first paint, with nothing added to the page, and a site can be dark on its own from its Site Control Center while the switch is off (#1529, Shirish Pothi).",
-        // clip: on a light site with Dark websites off, Site Control Center ▸ Dark Website turns that page dark while the next tab stays light, then back
+        media: {
+          src: "/releases/0.1.71/dark-website-per-site.mp4",
+          poster: "/releases/0.1.71/dark-website-per-site.jpg",
+          alt: "Dark Website for This Site from the command bar turns Wikipedia dark while Hacker News stays light, then turns it light again",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "A lighter load on the Mac",
