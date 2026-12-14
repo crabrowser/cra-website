@@ -59,13 +59,13 @@ export function GuideSections({ sections, numbered = false }: { sections: readon
 }
 
 /** The closing band of a guide: a serif line, one sentence, the download pill and a next page. */
-export function GuideCta({ heading, body, link }: { heading: string; body: string; link: GuideLink }) {
+export function GuideCta({ heading, body, link, place = "arc-guide" }: { heading: string; body: string; link: GuideLink; place?: string }) {
   return (
     <div className="mt-[64px] flex flex-col items-center rounded-[12px] border border-dashed border-black/25 px-[20px] py-[48px] text-center md:py-[56px]">
       <h2 className="h2-display max-w-[20ch]">{heading}</h2>
       <p className="p2-body mt-[14px] max-w-[44ch] text-pretty text-black/60">{body}</p>
       <div className="mt-[28px] flex w-full justify-center">
-        <DownloadButton place="arc-guide" withNote />
+        <DownloadButton place={place} withNote />
       </div>
       <Link href={link.href} className="group mt-[20px] flex items-center gap-[10px] text-[16px] text-black/60 transition-colors duration-200 hover:text-black">
         {link.label}

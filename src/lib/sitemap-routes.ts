@@ -19,6 +19,7 @@ export const sitemapRoutes: {
   { path: "/arc-alternative", priority: 0.8, changeFrequency: "monthly" },
   { path: "/arc-shutting-down", priority: 0.8, changeFrequency: "weekly" },
   { path: "/move-from-arc", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/compare", priority: 0.7, changeFrequency: "monthly" },
   { path: "/benchmarks", priority: 0.6, changeFrequency: "monthly" },
   { path: "/love", priority: 0.6, changeFrequency: "weekly" },
   { path: "/boosts", priority: 0.7, changeFrequency: "weekly" },
