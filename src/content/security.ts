@@ -58,7 +58,7 @@ export const sections = {
     title: "Which Chromium you are running",
     lede: "Three places show it. Each release note says when the engine moved.",
     items: [
-      { icon: "settings", title: "Settings ▸ Advanced", body: "Next to About." },
+      { icon: "settings", title: "Settings ▸ System ▸ About", body: "Under Cra’s version." },
       { icon: "help", title: "The Help menu", body: "Its first line." },
       { icon: "info", title: "Cra ▸ About Cra", body: "The About window." },
     ],

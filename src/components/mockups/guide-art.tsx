@@ -61,7 +61,7 @@ export function DefaultBrowserArt() {
   );
 }
 
-/** Settings ▸ Advanced ▸ Update channel, with New picked, as every Mac starts. */
+/** Settings ▸ System ▸ About ▸ Update channel, with New picked, as every Mac starts. */
 export function UpdateChannelArt() {
   const options = [
     { name: "New", body: "Each version the day it comes out", on: true },

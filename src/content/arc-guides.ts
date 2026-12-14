@@ -208,7 +208,7 @@ export const moveFromArc = {
       id: "import",
       title: "Import from Arc",
       paragraphs: [
-        "The first time Cra opens it offers to import. Pick Arc, choose which spaces to bring, and tick what else should come along. Later, choose Cra ▸ Import from Arc or Dia…, or Settings ▸ Advanced ▸ Import from another browser.",
+        "The first time Cra opens it offers to import. Pick Arc, choose which spaces to bring, and tick what else should come along. Later, choose Cra ▸ Import from Arc or Dia…, or Import… under Your data on Settings’ first tab.",
       ],
       after: [
         "Importing again is safe: spaces with the same name merge and tabs you already have are skipped. If macOS keeps Arc’s data from Cra, the import says so and asks you to turn Cra on in Full Disk Access.",
@@ -227,7 +227,7 @@ export const moveFromArc = {
       id: "update-channel",
       title: "Pick an update channel",
       paragraphs: [
-        "Cra checks for updates every 8 hours and installs them when you quit. Settings ▸ Advanced ▸ Update channel decides which:",
+        "Cra checks for updates every 8 hours and installs them when you quit. Settings ▸ System ▸ About ▸ Update channel decides which:",
       ],
       items: [
         "New, where every Mac starts, gets each version the day it comes out.",

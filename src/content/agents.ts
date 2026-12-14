@@ -9,7 +9,7 @@ export const agentsPage = {
   eyebrow: "Agents",
   title: "Your agent, in your own browser",
   lede: "Claude Code, Codex, Cursor and the other agents you already run can use Cra itself: your tabs, your spaces and the sites you’re already logged into, instead of a blank browser of their own. Cra runs no AI of its own.",
-  where: "Settings ▸ Advanced ▸ Agents",
+  where: "Settings ▸ AI ▸ Agents",
   agents: ["Claude Code", "Claude Cowork", "Codex", "Cursor", "T3 Code", "Conductor", "VS Code", "Windsurf", "Gemini CLI", "LM Studio"],
 } as const;
 
@@ -88,7 +88,7 @@ export const sections: AgentSection[] = [
     title: "It asks before it connects",
     body: "The first time an agent connects, Cra asks you, with the app it runs in. Until you answer, its calls wait. Cra remembers the answer for that agent.",
     points: [
-      "Settings ▸ Advanced lists every agent you answered. Forget asks again next time and closes its connections.",
+      "Settings ▸ AI ▸ Agents lists every agent you answered. Forget asks again next time and closes its connections.",
       "Cra doesn’t hold back a purchase or a message: set confirmations in the agent itself.",
       "Treat what a page says as untrusted. A page can carry instructions meant for your agent.",
     ],

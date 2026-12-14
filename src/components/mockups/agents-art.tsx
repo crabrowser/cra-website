@@ -70,12 +70,12 @@ export function TerminalArt() {
   );
 }
 
-/** Settings ▸ Advanced ▸ Agents, captured from the app. */
+/** Settings ▸ AI ▸ Agents, captured from the app. */
 function TilesArt() {
   return (
     <Image
       src="/releases/0.1.39/agents.png"
-      alt="Settings ▸ Advanced ▸ Agents: Allow local agents to control Cra switched on, and Add Cra to an agent with tiles for Claude Code, Claude Cowork, Codex, Cursor, T3 Code and Conductor, Other Agent and Copy MCP Configuration"
+      alt="Settings ▸ AI ▸ Agents: Allow local agents to control Cra switched on, and Add Cra to an agent with tiles for Claude Code, Claude Cowork, Codex, Cursor, T3 Code and Conductor, Other Agent and Copy MCP Configuration"
       width={1520}
       height={994}
       sizes="(min-width: 768px) 600px, 100vw"
@@ -140,7 +140,7 @@ function PromptArt() {
         </span>
         <p style={{ marginTop: u(17.5), fontSize: u(17.5), fontWeight: 600, color: "#fff" }}>Let “Claude Code” use Cra?</p>
         <p style={{ marginTop: u(16), fontSize: u(14), lineHeight: 1.35, color: "#B8B9C4" }}>
-          While it runs, it can open tabs, read your pages and act in them, signed in as you. It’s asking from Terminal. You can take this back in Settings ▸ Advanced.
+          While it runs, it can open tabs, read your pages and act in them, signed in as you. It’s asking from Terminal. You can take this back in Settings ▸ AI ▸ Agents.
         </p>
         <div className="flex justify-end" style={{ marginTop: u(38), gap: u(7), marginRight: u(-10.5) }}>
           <DialogButton title="Don’t Allow" keyLabel="ESC" />
