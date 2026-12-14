@@ -58,8 +58,8 @@ function PickCards({ r }: { r: Rival }) {
   );
   return (
     <div className="grid gap-[12px] md:grid-cols-2 md:gap-[20px]">
-      {card(`Pick ${r.name} if`, r.pickThem, false)}
-      {card("Pick Cra if", r.pickCra, true)}
+      {card(r.titles?.them ?? `Pick ${r.name} if`, r.pickThem, false)}
+      {card(r.titles?.cra ?? "Pick Cra if", r.pickCra, true)}
     </div>
   );
 }
@@ -115,10 +115,12 @@ export default async function ComparePage({ params }: Params) {
         <section id="moving" className="mx-auto flex w-full max-w-[760px] scroll-mt-[120px] flex-col items-center gap-[24px] text-center">
           <BandHeading title={`Moving from ${r.name}`} lede={r.moving} />
           <PillLinks
-            links={[
-              { label: "How importing works", href: "/help#import" },
-              { label: "Everything Cra can do", href: "/features" },
-            ]}
+            links={
+              r.links ?? [
+                { label: "How importing works", href: "/help#import" },
+                { label: "Everything Cra can do", href: "/features" },
+              ]
+            }
             className="justify-center"
           />
         </section>

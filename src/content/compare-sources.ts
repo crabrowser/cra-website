@@ -3,6 +3,25 @@
  * Shown under "Where the facts come from" on its page.
  */
 export const compareSources: Record<string, readonly { label: string; url: string }[]> = {
+  "helium": [
+    { "label": "github.com/imputnet/helium", "url": "https://github.com/imputnet/helium" },
+    { "label": "helium.computer", "url": "https://helium.computer/" },
+    { "label": "imput.net", "url": "https://imput.net/" },
+    { "label": "github.com/imputnet/helium/releases", "url": "https://github.com/imputnet/helium/releases" },
+    { "label": "github.com/imputnet/helium/releases/tag/0.22.6", "url": "https://github.com/imputnet/helium/releases/tag/0.22.6" },
+    { "label": "github.com/imputnet/helium/releases/tag/0.22.2", "url": "https://github.com/imputnet/helium/releases/tag/0.22.2" },
+    { "label": "github.com/imputnet/helium/tree/main/patches/helium", "url": "https://github.com/imputnet/helium/tree/main/patches/helium" },
+    { "label": "github.com/imputnet/helium/blob/main/patches/ungoogled-\u2026", "url": "https://github.com/imputnet/helium/blob/main/patches/ungoogled-chromium/extensions-manifestv2.patch" },
+    { "label": "github.com/imputnet/helium/blob/main/chromium/chrome/ut\u2026", "url": "https://github.com/imputnet/helium/blob/main/chromium/chrome/utility/importer/arc_sidebar_importer.cc" },
+    { "label": "github.com/imputnet/helium/blob/main/patches/ungoogled-\u2026", "url": "https://github.com/imputnet/helium/blob/main/patches/ungoogled-chromium/disable-ai.patch" }
+  ],
+  "arc": [
+    { "label": "arc.net", "url": "https://arc.net/" },
+    { "label": "resources.arc.net (Arc Max)", "url": "https://resources.arc.net/hc/en-us/articles/19335160678679" },
+    { "label": "techcrunch.com: Arc Max uses OpenAI’s and Anthropic’s models", "url": "https://techcrunch.com/2023/10/03/arc-browsers-new-ai-powered-features-combine-openai-and-anthropics-models" },
+    { "label": "en.wikipedia.org/wiki/Arc_(web_browser)", "url": "https://en.wikipedia.org/wiki/Arc_(web_browser)" },
+    { "label": "alternativeto.net: Chrome fully blocks Manifest V2", "url": "https://alternativeto.net/news/2026/6/chrome-moves-to-fully-block-mv2-extensions-effectively-killing-ublock-origin-workarounds/" }
+  ],
   "chrome": [
     {
       "label": "chromereleases.googleblog.com/2026/12",

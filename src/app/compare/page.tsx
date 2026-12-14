@@ -80,7 +80,7 @@ function Overview() {
 
 export default function CompareIndexPage() {
   const groups = [
-    { title: "Other Arc-style browsers", items: rivals.filter((r) => r.kind === "arc-style") },
+    { title: "Arc, and the browsers like it", items: rivals.filter((r) => r.kind === "arc-style") },
     { title: "Everyday browsers", items: rivals.filter((r) => r.kind === "everyday") },
   ];
   return (

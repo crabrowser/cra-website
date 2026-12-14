@@ -73,7 +73,7 @@ export const rows: readonly Row[] = [
   { key: "sync", group: "moving", label: "Sync between devices", cra: { value: "iCloud or a folder", note: "No server of Cra’s own." } },
   { key: "mobile", group: "moving", label: "Phone app", cra: { value: "iPhone and iPad" } },
   { key: "drm", group: "more", label: "Netflix, Disney+ and Spotify", cra: { value: true } },
-  { key: "ai", group: "more", label: "AI", cra: { value: "On your Mac only", note: "Apple Intelligence, off when it’s off. No cloud AI." } },
+  { key: "ai", group: "more", label: "AI", cra: { value: "On your Mac", note: "Apple Intelligence, off when it’s off. Ask ChatGPT opens ChatGPT’s own site." } },
 ];
 
 export type Rival = {
@@ -88,6 +88,10 @@ export type Rival = {
   pickThem: readonly string[];
   /** Where Cra is the better pick. */
   pickCra: readonly string[];
+  /** The two cards' headings when "Pick <name> if" doesn't fit (Arc, which is ending). */
+  titles?: { them: string; cra: string };
+  /** Pages under "Moving from <name>", when there's a better one than the import help. */
+  links?: readonly { label: string; href: string }[];
   values: Record<RowKey, Value>;
   /** What Cra brings over from it, from the app's importers (help.ts "import" says the same). */
   moving: string;
@@ -107,6 +111,57 @@ const chromiumMoving = (name: string) =>
   `Cra imports each ${name} profile as a space, with its bookmarks bar pinned and its last open tabs in Today. Passwords, sign-ins and extensions can come too; macOS asks once to unlock ${name}’s saved data.`;
 
 export const rivals: readonly Rival[] = [
+  {
+    slug: "arc",
+    name: "Arc",
+    owner: "The Browser Company",
+    icon: "arc",
+    kind: "arc-style",
+    summary: "Arc is the browser Cra rebuilds one to one. The Browser Company stops it on 22 December 2026 and points its users to Dia.",
+    titles: { them: "What only Arc has, until 22 December", cra: "Why move to Cra" },
+    pickThem: [
+      "Sharing a space or an easel with someone, which runs on Arc’s servers.",
+      "Arc’s own sync, and Arc on Windows.",
+    ],
+    pickCra: [
+      "Cra keeps going after 22 December, with Arc’s sidebar, spaces, shortcuts, Little Arc, Boosts and Easels.",
+      "Cra is open source, so it doesn’t depend on one company deciding to keep it.",
+      "Cra adds what Arc doesn’t have: ads blocked out of the box, the full uBlock Origin, and the sidebar on the right if you like.",
+    ],
+    values: {
+      platforms: say("Mac and Windows", "Arc Search on iPhone and Android."),
+      engine: say("Chromium"),
+      price: say("Free"),
+      openSource: no(),
+      maker: say("The Browser Company", "Owned by Atlassian since 2025."),
+      sidebarTabs: yes(),
+      spaces: yes(),
+      profiles: yes(),
+      pinnedTabs: yes(),
+      folders: yes(),
+      autoArchive: yes(),
+      splitView: yes(),
+      peek: yes("Little Arc and Peek."),
+      commandBar: yes(),
+      boosts: yes(),
+      chromeExtensions: yes(),
+      mv2: no("Gone with Chrome’s; Arc runs Chromium 159."),
+      adBlocker: no("Only in Arc Search on the phone."),
+      arcImport: say("It’s Arc"),
+      sync: say("Arc account", "Ends with Arc."),
+      mobile: say("Arc Search, iPhone and Android"),
+      drm: yes(),
+      ai: say("Arc Max, in the cloud", "ChatGPT in the command bar, previews and tidying."),
+    },
+    moving: "Cra imports your Arc sidebar as it is: spaces, pinned tabs, folders, favorites, the archive and your Air Traffic Control routes. Keep Arc installed while you try it.",
+    links: [
+      { label: "Move from Arc, step by step", href: "/move-from-arc" },
+      { label: "What happens on 22 December", href: "/arc-shutting-down" },
+      { label: "What carries over, and what doesn’t", href: "/arc-alternative" },
+    ],
+    checked: { version: "1.177.0", date: "2026-12-14" },
+    sources: compareSources.arc,
+  },
   {
     slug: "dia",
     name: "Dia",
@@ -655,6 +710,51 @@ export const rivals: readonly Rival[] = [
     sources: compareSources.vivaldi,
   },
   {
+    slug: "helium",
+    name: "Helium",
+    icon: "helium",
+    kind: "everyday",
+    summary: "Helium is a free, open-source browser on Chrome’s engine with Google’s services taken out and uBlock Origin built in, for Mac, Windows and Linux.",
+    pickThem: [
+      "You want a plain, de-Googled Chrome on Windows and Linux as well as the Mac.",
+      "You want the full uBlock Origin built in, and a browser that asks before it connects to anything.",
+      "You want the services behind it (updates, extension downloads, filter lists) open source and yours to host.",
+    ],
+    pickCra: [
+      "You want Arc’s spaces, folders, Little Arc, Peek, Boosts and a command bar.",
+      "You want your Macs and your iPhone to sync.",
+      "You want Arc’s shortcuts, and old tabs that tidy themselves away.",
+    ],
+    values: {
+      platforms: say("Mac, Windows and Linux", "No phone app."),
+      engine: say("Chromium (ungoogled)"),
+      price: say("Free"),
+      openSource: yes("GPL 3.0."),
+      maker: say("imput, a two-person team", "Paid for by its users."),
+      sidebarTabs: yes(),
+      spaces: no("Tab groups and container tabs come closest."),
+      profiles: part("Profiles and container tabs, with no spaces to tie them to."),
+      pinnedTabs: yes(),
+      folders: part("Tab groups, one level."),
+      autoArchive: no("Idle tabs hibernate but stay open."),
+      splitView: yes("Two tabs."),
+      peek: no(),
+      commandBar: part("The address bar has !bangs and tab search."),
+      boosts: no(),
+      chromeExtensions: yes(),
+      mv2: yes("Through ungoogled-chromium’s patch, with no promise it lasts."),
+      adBlocker: yes("uBlock Origin, built in and on."),
+      arcImport: part("Pinned tabs and folders, as bookmarks."),
+      sync: say("Not yet"),
+      mobile: no(),
+      drm: yes("Asks before it installs Widevine."),
+      ai: say("None", "Chromium’s AI features are taken out."),
+    },
+    moving: chromiumMoving("Helium"),
+    checked: { version: "0.23.1", date: "2026-12-14" },
+    sources: compareSources.helium,
+  },
+  {
     slug: "orion",
     name: "Orion",
     owner: "Kagi Inc.",
@@ -705,7 +805,7 @@ export const rivals: readonly Rival[] = [
 export const comparePage = {
   metaTitle: "Cra compared with other browsers",
   description:
-    "How Cra, the free and open-source Arc replacement for Mac, compares with Chrome, Safari, Brave, Firefox, Edge, Zen, Dia and the other Arc-style browsers, row by row.",
+    "How Cra, the free and open-source Arc replacement for Mac, compares with Arc, Dia, Zen, Chrome, Safari, Brave, Firefox, Edge, Helium and the other Arc-style browsers, row by row.",
   eyebrow: "Compare",
   title: "Cra beside the browsers you’re choosing between",
   lede: "The same questions for every browser, answered from each maker’s own pages, including where the other browser is the better pick.",

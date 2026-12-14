@@ -117,7 +117,6 @@ export const arcAlternative = {
           { feature: "Notes", note: "Arc itself no longer makes new notes. Easels hold text, pictures and drawings instead.", arc: "Stopped", cra: false },
           { feature: "Sharing a space or an easel", note: "It ran on Arc’s servers.", arc: true, cra: false },
           { feature: "Arc’s own sync", note: "It ran on Arc’s servers. Cra’s sync is its own and goes through iCloud or a folder.", arc: true, cra: false },
-          { feature: "ChatGPT in the command bar", note: "Cra has no AI of its own beyond what runs on your Mac’s Apple Intelligence.", arc: true, cra: false },
           { feature: "Windows and Android", note: "Cra runs on Macs with macOS 14 and later, and on iPhone and iPad with iOS 17 and later.", arc: true, cra: false },
         ],
       },
