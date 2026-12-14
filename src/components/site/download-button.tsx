@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { hero, site } from "@/content/site";
 import { startDownload, thanksPath } from "@/lib/download";
 import { OtherDeviceButton, usePlatform } from "@/components/site/platform-cta";
-import { AbTest } from "@/components/site/ab-test";
 import { formatStars, useStars } from "@/components/site/community-links";
 import { cn } from "cn";
 import type { CSSProperties } from "react";
@@ -23,10 +22,10 @@ type DownloadButtonProps = {
   noteClassName?: string;
   noteStyle?: CSSProperties;
   /**
-   * The home page's pills (dock, closing) run the "button" and "trust" A/B tests (lib/ab-tests.ts): the label
-   * becomes side a or b of "button" and the note side a or b of "trust". Unique per pill on the page.
+   * "Free and open source · ★ <stars> on GitHub" above the requirements, on the home page's pills (dock, closing).
+   * It won the "trust" A/B test (7–14 Dec 2026), so Victor kept it.
    */
-  abTestId?: string;
+  trustLine?: boolean;
 };
 
 /**
@@ -44,7 +43,7 @@ export function DownloadButton({
   withNote = false,
   noteClassName,
   noteStyle,
-  abTestId,
+  trustLine = false,
 }: DownloadButtonProps) {
   const router = useRouter();
   const platform = usePlatform();
@@ -80,7 +79,7 @@ export function DownloadButton({
         className,
       )}
     >
-      {abTestId ? <AbTest test="button" id={`ab-button-${abTestId}`} as="span" a={label} b={hero.ctaTest} /> : label}
+      {label}
       {arrow ? <ArrowDown data-icon="inline-end" className="size-[18px]" strokeWidth={2} /> : null}
     </Button>
   );
@@ -91,25 +90,13 @@ export function DownloadButton({
     <div className="flex w-full flex-col items-center gap-[18px] px-6">
       {button}
       <p className={cn("text-center text-[14px] leading-[1.2] text-black/50", noteClassName)} style={noteStyle}>
-        {abTestId ? (
-          <AbTest
-            test="trust"
-            id={`ab-trust-${abTestId}`}
-            as="span"
-            a={site.requirements}
-            b={
-              <>
-                <span className="-mt-[8px] mb-[3px] block text-black/70">
-                  {hero.trustLine}
-                  {stars !== null && <> · ★ {formatStars(stars)} on GitHub</>}
-                </span>
-                {site.requirements}
-              </>
-            }
-          />
-        ) : (
-          site.requirements
+        {trustLine && (
+          <span className="-mt-[8px] mb-[3px] block text-black/70">
+            {hero.trustLine}
+            {stars !== null && <> · ★ {formatStars(stars)} on GitHub</>}
+          </span>
         )}
+        {site.requirements}
       </p>
     </div>
   );

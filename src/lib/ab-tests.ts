@@ -54,40 +54,12 @@ export type AbTestSpec = {
 /**
  * The tests running now. Ended: "arc" and "headline" (22–30 Nov 2026, both no difference: the Arc section went,
  * today's headline stayed); "hero" and "phone" (30 Nov–7 Dec 2026: hero no difference, Victor kept the recording;
- * phone ended at the early look with the App Store first ahead, 18.5 % vs 13.6 %, p=0.13, Victor kept it). Their
- * fields, keys and parameters hold their data: a new test takes other names (`retired` below, checked by the tests).
+ * phone ended at the early look with the App Store first ahead, 18.5 % vs 13.6 %, p=0.13, Victor kept it); "button"
+ * and "trust" (7–14 Dec 2026, ended at the early look with no clear winner: "Download Cra for free" 35.6 % vs
+ * "Download for Mac" 35.0 %, p=0.78; the GitHub line 35.5 % vs requirements only 35.2 %, p=0.87; Victor kept the
+ * side ahead in each). Their fields, keys and parameters hold their data: a new test takes other names (`retired` below, checked by the tests).
  */
 export const abTests: Record<string, AbTestSpec> = {
-  /**
-   * Victor, 7 Dec 2026: the home page's download pill (the dock, and the closing band's pill on narrow windows)
-   * says "Download Cra for free" (a) or "Download for Mac" (b). Mac downloads decide it, sized for a 15 % lift.
-   */
-  button: {
-    param: "button",
-    key: "cra-ab-button",
-    viewEvent: "button_test_view",
-    viewProp: "button",
-    downloadProp: "buttonVariant",
-    start: "2026-12-07T16:15+01:00",
-    minLift: 0.15,
-    a: "Download Cra for free",
-    b: "Download for Mac",
-  },
-  /**
-   * Victor, 7 Dec 2026: under the home page's download pill, only the Mac requirements (a), or "Free and open
-   * source · ★ <stars> on GitHub" above them (b). Mac downloads decide it, sized for a 15 % lift.
-   */
-  trust: {
-    param: "trust",
-    key: "cra-ab-trust",
-    viewEvent: "trust_test_view",
-    viewProp: "trust",
-    downloadProp: "trustVariant",
-    start: "2026-12-07T16:15+01:00",
-    minLift: 0.15,
-    a: "Requirements only",
-    b: "Free and open source · stars on GitHub",
-  },
   /**
    * Victor, 7 Dec 2026: the whole home page (a), or a shorter one (b): the hero, "Arc people, on Cra", How it works,
    * Privacy and the closing band, without Features, iPhone, Benchmarks and Support (their own pages stay). Side b
@@ -109,9 +81,10 @@ export const abTests: Record<string, AbTestSpec> = {
 
 /** Fields and keys of ended tests, never to be used again. */
 export const retired = {
-  fields: ["variant", "arcVariant", "headline", "headlineVariant", "hero", "heroVariant", "phone", "phoneVariant"],
-  keys: ["cra-arc-section", "cra-ab-headline", "cra-ab-hero", "cra-ab-phone"],
-  params: ["arc", "headline", "hero", "phone"],
+  fields: ["variant", "arcVariant", "headline", "headlineVariant", "hero", "heroVariant", "phone", "phoneVariant",
+    "button", "buttonVariant", "trust", "trustVariant"],
+  keys: ["cra-arc-section", "cra-ab-headline", "cra-ab-hero", "cra-ab-phone", "cra-ab-button", "cra-ab-trust"],
+  params: ["arc", "headline", "hero", "phone", "button", "trust"],
 } as const;
 
 export type AbTestName = string;

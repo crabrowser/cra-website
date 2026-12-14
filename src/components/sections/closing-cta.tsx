@@ -23,7 +23,7 @@ export function ClosingCta() {
           }}
         />
         <div className="absolute inset-x-0 top-[116px] flex justify-center lg:hidden">
-          <DownloadButton place="closing" label={closing.cta} withNote abTestId="closing" />
+          <DownloadButton place="closing" label={closing.cta} withNote trustLine />
         </div>
       </div>
     </section>

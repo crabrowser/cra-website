@@ -18,8 +18,8 @@ const lockedFields = (name: string) => {
 };
 
 test("the live tests keep the key, parameter, fields and reading rules their data started with (7 Dec 2026)", () => {
-  assert.deepEqual(Object.keys(live).sort(), ["button", "short", "trust"]);
-  for (const name of ["button", "trust", "short"]) {
+  assert.deepEqual(Object.keys(live).sort(), ["short"]);
+  for (const name of ["short"]) {
     assert.deepEqual(lockedFields(name), {
       param: name, key: `cra-ab-${name}`, viewEvent: `${name}_test_view`, viewProp: name, downloadProp: `${name}Variant`,
       start: "2026-12-07T16:15+01:00", phantomFilter: undefined, minLift: 0.15,

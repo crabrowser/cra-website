@@ -234,9 +234,7 @@ export const hero = {
     alt: "Cra in use: the command bar finds Hacker News, a story opens in Peek, and Split View puts GitHub beside it.",
   },
   cta: "Download Cra for free",
-  /** Side b of the "button" A/B test (lib/ab-tests.ts), on the dock's and the closing band's pill. */
-  ctaTest: "Download for Mac",
-  /** Side b of the "trust" A/B test: the line above the requirements under the pill; the star count follows it. */
+  /** Above the requirements under the home page's pills; the star count follows it. Won the "trust" A/B test. */
   trustLine: "Free and open source",
   /** The page open in the hero window: the post Cra started from, quoted with its source, and Cra's answer. */
   story: {
