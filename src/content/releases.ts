@@ -69,6 +69,146 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.0",
+    date: "2026-12-15",
+    title: "Cra 1.0",
+    lede: "Cra is 1.0. Arc’s sidebar, Spaces, Peek, Little Windows and split view on Chromium, with your Arc spaces, tabs and passwords brought over in one go, and nothing leaving your Mac.",
+    summary:
+      "Cra 1.0 is the stable Cra. Tab containers keep a tab’s cookies and site data apart, Liquid Glass can dress the sidebar’s controls, folders work as in Arc, ⌘-clicked links open in Arc’s order by default and toasts take Arc 1.177’s look, along with fixes for windows, downloads, extensions and agents. Thank you to the 74 contributors who sent code, to everyone who reported one of the 940 issues fixed so far, to our sponsors, and to everyone on r/CraBrowser and Discord who tried every build. Thank you, Dom Bavetta, Toni Biočić, golfettina, gwsbhqt, Abrar Zha, Aurélien Allienne and Roman Borodavkin, for the pull requests, and Vy, cipher-neo, davidpoteet, Sam Shepherd, Buniamin Shabanov, Chandraprakash Darji, nooxiano, nematatu, Fragers, Tiziano Galizia, barish, citizen of glass, Andreas Schäfer, EzraNz, Mares, Stanly, Tinus, VonkOne on Reddit, and Abid, nyx and Sztaba on Discord, for the reports and ideas.",
+    sponsors: [{ login: "pugson", name: "pugson" }],
+    highlights: [
+      {
+        title: "What 1.0 means",
+        body: "1.0 is the stable Cra. It does what Arc does, every day, for the people who left Arc for it, and around 3,000 Macs open it each day. Every bug fixed since October came with a test that fails without it. 3,622 of those tests are locked to the issue or crash they fixed, and no release goes out while one of them fails.",
+        lead: true,
+        // no clip: what the release means, nothing to film
+      },
+      {
+        title: "Tab containers",
+        body: "Containers keep a tab’s cookies and site data apart from your other tabs in the same Space, so you can be signed in to two accounts on one site side by side. Cra starts with Firefox’s four, Personal, Work, Banking and Shopping. Pick Move to Container in a tab’s menu, and the links it opens stay in its container. Settings ▸ Tabs & Links ▸ Containers lists them, and Clear Data… empties one without removing it (#1535, Vy).",
+        media: {
+          src: "/releases/1.0.0/tab-containers.mp4",
+          poster: "/releases/1.0.0/tab-containers.jpg",
+          alt: "Two Postbox tabs are both signed in as Anna. One tab is moved to the Work container, its row gets Work’s orange bar and the page shows Not signed in. It signs in as Ben, and the other tab is still signed in as Anna.",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Liquid Glass in the sidebar",
+        body: "Settings ▸ Design ▸ Liquid Glass sidebar controls, off by default, gives the favorites, the address field, the header buttons and the tab you’re on macOS’s own glass, with a slider for how much shows through (PR #1465, Dom Bavetta, with Abrar Zha).",
+        // no clip: filmed after the launch, when the Mac is free
+      },
+      {
+        title: "Folders work as in Arc",
+        body: "New Folder puts the folder at the end of Pinned, and Settings ▸ Tabs & Links ▸ New folders at the top puts it first if you liked that better (#1649, cipher-neo). A folder opens and closes in its own window only (#1664, davidpoteet), and one press of Close This Folder on a closed folder closes every open tab inside it (#1493).",
+        // no clip: filmed after the launch, when the Mac is free
+      },
+      {
+        title: "Arc’s ⌘-click order by default",
+        body: "⌘-clicked links open below the tab you’re on, as in Arc, and a pinned tab’s next link goes to the top once newer tabs came in past its list. The switch stays in Settings for anyone who wants it the other way (PR #1506, PR #1667, Toni Biočić, #1607, Sam Shepherd).",
+        // no clip: where new tabs land, shown by the containers clip's sidebar as it is
+      },
+      {
+        title: "Arc’s toast",
+        body: "Toasts take Arc 1.177’s look, your theme’s colour under a light sheen with semibold text, measured on four themes (#1531, Abrar Zha).",
+        // no clip: filmed after the launch, when the Mac is free
+      },
+      {
+        title: "Sidebar and tabs",
+        items: [
+          "Settings ▸ Tabs & Links ▸ Renamed pinned tabs show the page you’re on, off by default as in Arc (#1560, Buniamin Shabanov).",
+          "A tab that’s open in another window says so, with Show Here, instead of a blur (Abid on Discord).",
+          "The island player’s artist line goes back to the playing tab, and no click on the island reaches the tab behind it (#1657, Chandraprakash Darji, PR #1663, Toni Biočić).",
+          "The island opens without an empty band when the page gives no track length (#1666, nooxiano).",
+          "Peek opens and closes smoothly around the link it came from (PR #1644, golfettina).",
+          "The Library swipe moves as Arc’s does, and the sidebar’s controls fade with the Space (PR #1650, golfettina).",
+          "Folder previews close when the sidebar starts paging (PR #1648, golfettina).",
+          "Dragging the edge of a floating sidebar on the right follows the pointer, not half of it (#1631, nematatu).",
+          "Back and Forward keep their history menu open after a hold (PR #1679, Roman Borodavkin).",
+          "A double click on Back, Forward or Refresh beside the traffic lights goes back or forward and leaves the window’s size alone (#1671, Fragers).",
+          "A tab you left on the iPhone lands at the top of a Space’s Today, and follows the phone’s next page until you touch it (VonkOne on Reddit).",
+          "A toolbar that slid out stays while the pointer goes up to 24 pt past the window’s top edge (PR #1656, Abrar Zha).",
+        ],
+      },
+      {
+        title: "Settings",
+        items: [
+          "Settings search finds British spellings, so “favourites” finds Share Favorites across Spaces (#1678, Tiziano Galizia).",
+          "The first tab and the window’s title take the name you chose for the member card (Discussion #1585, Abrar Zha).",
+          "General’s address bar choice has colour pictures, like New tab opens below it.",
+        ],
+      },
+      {
+        title: "Windows",
+        items: [
+          "On macOS 27 a see-through window keeps macOS’s own shadow, not a light box under it (#1672, barish, citizen of glass).",
+          "A window right under the menu bar keeps its shadow round it and leaves the menu bar see-through (#1068, Andreas Schäfer, PR #1665, Aurélien Allienne).",
+          "The title bar that slides down over a full-screen video is solid behind the traffic lights (#1651, EzraNz).",
+          "A window that gets its page back in the background leaves the keyboard with the window you’re in (#1499, Mares).",
+          "The command bar no longer floats over another app after you switch away, and coming back with ⌘Tab no longer waits on a system lookup (nyx on Discord).",
+          "Picture in Picture starts when another app leaves only a thin strip of Cra’s window in sight (#1043, Stanly).",
+        ],
+      },
+      {
+        title: "Downloads",
+        items: [
+          "With Ask Where to Save Each File, the download animation waits for Save and never plays on Cancel (#1645, Tinus).",
+          "A download from a Little Window no longer slides in a full-screen window from another Space (#1459, Sztaba on Discord).",
+        ],
+      },
+      {
+        title: "Extensions",
+        items: [
+          "The command bar lists an extension from the start of its name, so “dark” finds Dark Reader (#1580, Mares).",
+          "Running an extension’s action while its popup is open closes the popup, however it was opened (#1654, Mares).",
+          "A shortcut’s popup in full screen with the sidebar hidden gets its frame (#1582, Mares).",
+          "NordPass opens even when no tab is open (PR #1646, golfettina).",
+        ],
+      },
+      {
+        title: "For agents",
+        items: [
+          "page_snapshot takes a selector, page_wait waits for a title or for text to go, sessions can stay alive for a set time and be listed and closed, windowless agent pages no longer open Mail or other apps from links, agents hear about permission cards and other native prompts, and cra schema shows one tool’s full schema (PRs #1659, #1660, #1661, #1673, #1674, #1675, gwsbhqt).",
+          "When the bridge is off, its message points to Settings ▸ AI ▸ Agents (#1559, Buniamin Shabanov).",
+        ],
+      },
+      {
+        title: "Fixes",
+        items: [
+          "The find bar searches the page a link loads under it again, as it did in 0.1.70.",
+          "Cra no longer quits at launch on a Mac where macOS can’t read Cra’s bundle identifier.",
+        ],
+      },
+      {
+        title: "What’s next",
+        body: "The iPhone app keeps its own track on the App Store, and Arc’s last day is 22 December. Cra still imports Arc’s data from disk after that.",
+        // no clip: a note on what comes after 1.0
+      },
+    ],
+    changes: {
+      added: [
+        "Tab containers, on by default with Firefox’s four (#1535)",
+        "Liquid Glass sidebar controls, off by default (#1465)",
+        "New folders at the top and Renamed pinned tabs show the page you’re on, both off as in Arc (#1649, #1560)",
+        "A tab open in another window says so, with Show Here",
+      ],
+      changed: [
+        "New Folder goes to the end of Pinned, folders open per window (#1649, #1664)",
+        "Arc’s ⌘-click order is the default (#1506, #1607)",
+        "Toasts in Arc 1.177’s look (#1531)",
+        "Peek and Library swipe animations (#1644, #1650)",
+      ],
+      fixed: [
+        "Window shadows on macOS 27 and under the menu bar (#1672, #1068)",
+        "Extension popups, the command bar’s extension rows, NordPass (#1654, #1580, #1582, #1646)",
+        "Save As animation, Little Window downloads (#1645, #1459)",
+        "Find bar on a page a link loads",
+        "One crash at launch",
+      ],
+    },
+  },
+  {
     version: "0.1.71",
     date: "2026-12-13",
     title: "A home page, new Settings, and ⌃Tab across Spaces",

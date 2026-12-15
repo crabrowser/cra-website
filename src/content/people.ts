@@ -6,6 +6,14 @@
  * name only. Add a contributor here the first time a release thanks them.
  */
 export const people: Record<string, string> = {
+  Vy: "vySoSerious",
+  "cipher-neo": "cipher-neo",
+  "Sam Shepherd": "sajomes",
+  Fragers: "Fragers",
+  "Tiziano Galizia": "tgalizia",
+  "citizen of glass": "Estrarc",
+  nematatu: "nematatu",
+  Tinus: "Tinus-tech",
   "Floyd Haremsa": "floydnant",
   "Clément Knoderer": "Risengan",
   rocktane: "rocktane",
