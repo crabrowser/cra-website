@@ -63,6 +63,8 @@ export type Release = {
 export function sponsorThanks(release: Release) {
   const names = (release.sponsors ?? []).map((s) => s.name);
   if (!names.length) return null;
+  // A long list (1.0 thanked every public sponsor) reads as a wall; the avatars below carry the names.
+  if (names.length > 6) return "Thank you to everyone who sponsors Cra.";
   const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
   return `Thank you, ${list}, for sponsoring Cra.`;
 }
@@ -75,7 +77,42 @@ export const releases: readonly Release[] = [
     lede: "Cra is 1.0. Arc’s sidebar, Spaces, Peek, Little Windows and split view on Chromium, with your Arc spaces, tabs and passwords brought over in one go, and nothing leaving your Mac.",
     summary:
       "Cra 1.0 is the stable Cra. Tab containers keep a tab’s cookies and site data apart, Liquid Glass can dress the sidebar’s controls, folders work as in Arc, ⌘-clicked links open in Arc’s order by default and toasts take Arc 1.177’s look, along with fixes for windows, downloads, extensions and agents. Thank you to the 74 contributors who sent code, to everyone who reported one of the 940 issues fixed so far, to our sponsors, and to everyone on r/CraBrowser and Discord who tried every build. Thank you, Dom Bavetta, Toni Biočić, golfettina, gwsbhqt, Abrar Zha, Aurélien Allienne and Roman Borodavkin, for the pull requests, and Vy, cipher-neo, davidpoteet, Sam Shepherd, Buniamin Shabanov, Chandraprakash Darji, nooxiano, nematatu, Fragers, Tiziano Galizia, barish, citizen of glass, Andreas Schäfer, EzraNz, Mares, Stanly, Tinus, VonkOne on Reddit, and Abid, nyx and Sztaba on Discord, for the reports and ideas.",
-    sponsors: [{ login: "pugson", name: "pugson" }],
+    sponsors: [
+      { login: "jake-dev-99", name: "jake-dev-99" },
+      { login: "jelenajansson", name: "Jelena Jansson" },
+      { login: "rabbit-roger", name: "rabbit-roger" },
+      { login: "idStar", name: "Sohail Ahmed" },
+      { login: "komatsushima", name: "Ko Matsushima" },
+      { login: "saivan", name: "theChosenOne" },
+      { login: "nobig-deals", name: "nobig.deals" },
+      { login: "guilebarbosa", name: "Guilherme Barbosa" },
+      { login: "kevh-c", name: "Kevin Healy-Clarke" },
+      { login: "adhiboud", name: "adhiboud" },
+      { login: "joodaloop", name: "Judah" },
+      { login: "farmerpaul", name: "Farmer Paul" },
+      { login: "davidpoteet", name: "davidpoteet" },
+      { login: "AmmDuncan", name: "Ammiel Yawson" },
+      { login: "its-julian", name: "Julian" },
+      { login: "quape", name: "quape" },
+      { login: "sirlaughalot90", name: "Jan Schaller" },
+      { login: "annihalated", name: "Nihal Sahu" },
+      { login: "maiksuke", name: "Mairon Mihkelsoo" },
+      { login: "michalcerny", name: "Michal Černý" },
+      { login: "heyitsbarish", name: "barish" },
+      { login: "lucasrcosta", name: "Lucas Costa" },
+      { login: "jonphipps", name: "Jon Phipps" },
+      { login: "gtrufitt", name: "Gareth Trufitt" },
+      { login: "gc4rzfwvw5-bot", name: "Themistoklis G" },
+      { login: "Assurance-Contractors", name: "Assurance Contractors" },
+      { login: "loeffelandi", name: "Andreas Schäfer" },
+      { login: "ivncarfax", name: "ivncarfax" },
+      { login: "bakari45", name: "bakari45" },
+      { login: "Czeresnioch", name: "Czeresnioch" },
+      { login: "Mtze", name: "Matthias Linhuber" },
+      { login: "anik8das", name: "Aniket Das" },
+      { login: "snecserc", name: "snecserc" },
+      { login: "pugson", name: "pugson" },
+    ],
     highlights: [
       {
         title: "What 1.0 means",
