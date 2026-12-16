@@ -186,6 +186,7 @@ export const releases: readonly Release[] = [
           "Bitwarden’s popup keeps its window, title bar and traffic lights however long it loads (#1710, Chandraprakash Darji).",
           "An attached popup with no tab open keeps its colours, with no grey wash over it (#1787, Shantanu).",
           "Pinned extensions’ badges no longer refresh Favorites in every Space, which made scrolling and typing lag (PR #1695, Jordan Etzler).",
+          "Favorites’ icons sit on whole pixels at their tiles’ middles, as in Arc, instead of up to a pixel left and blurred (#1763, Gilad S.).",
           "With Ask Where to Save Each File, a download is listed once Save gives it a place, and Cancel leaves no row (#1706, PR #1713, Phil Glass).",
           "⇧⌘S on a PDF saves the PDF itself (#1699, elsinge).",
           "A link that only downloads closes its blank Peek as the download starts, as in Arc (#1756, cipher-neo).",
