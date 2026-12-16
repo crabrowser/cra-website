@@ -84,6 +84,7 @@ export const releases: readonly Release[] = [
       { login: "mgray88", name: "Mike Gray" },
       { login: "kevinisyoung", name: "Kevin Young" },
       { login: "yegor-korobeynikov", name: "Yegor Korobeynikov" },
+      { login: "Cliffpro", name: "Cliff Huizenga" },
     ],
     highlights: [
       {
