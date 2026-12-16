@@ -71,6 +71,176 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.1",
+    date: "2026-12-17",
+    title: "Chrome’s security fixes, and sync through CloudKit",
+    lede: "Cra 1.0.1 brings Chrome stable’s latest security fixes, sync that works with iCloud Drive off, pictures behind the home page, and Arc’s Developer Mode and Refresh button.",
+    summary:
+      "Cra 1.0.1 moves the engine to Chromium 159.0.8154.108 with Chrome stable’s 15 December security fixes. Sync with iCloud can run through CloudKit, so it works on a Mac where iCloud Drive is off, the home page can show a picture behind it, and a Corners slider rounds or squares Cra’s own shapes. Developer Mode, the Refresh button, link previews and the Site Control Center look and behave as Arc’s, a Space uses a profile or containers, and many fixes land for windows, extensions, downloads, imports and sync. Thank you, Clément Knoderer, Toni Biočić, Farmer Paul, Floyd Haremsa, Ian Zhelezniak, gwsbhqt, Devi Prasad Tripathy, Phil Glass, Roman Borodavkin, Dom Bavetta, Jordan Etzler, Shirish Pothi and Aurélien Allienne, for the pull requests, and Gilad S., Tats Shibata, Samuel Awini, Abrar Zha, Mares, EzraNz, Chandraprakash Darji, kouzhigang, Rick Stokkingreef, hnaandrianaivo-lab, Satoshi Morita, Mario Habenbacher, elsinge, dhruvsheth10, Jayant Yadav, Dasein, Rizqi Mubarak, Paulo Molina, papurikamac-ops, softwarefollower, quape, cipher-neo, Duro, Shantanu, Filip Bednarik, Stock Value, Maxdme124 on Reddit, Macstein23 on Discord and Tracey on Arc’s Discord, for the reports and ideas.",
+    sponsors: [
+      { login: "dennis-ryan", name: "Dennis Ryan" },
+      { login: "elwafdy", name: "Ali El-Wafdy" },
+      { login: "vace117", name: "vace117" },
+      { login: "mgray88", name: "Mike Gray" },
+      { login: "kevinisyoung", name: "Kevin Young" },
+      { login: "yegor-korobeynikov", name: "Yegor Korobeynikov" },
+    ],
+    highlights: [
+      {
+        title: "Chrome’s security fixes",
+        body: "Cra’s engine moves to Chromium 159.0.8154.108, with every security fix in Chrome stable’s 15 December update (#1784).",
+        lead: true,
+        // no clip: an engine update, nothing on screen changes
+      },
+      {
+        title: "Sync through CloudKit",
+        body: "Settings ▸ Sync ▸ Sync through CloudKit, off by default and set on each Mac, keeps Sync with iCloud going even with iCloud Drive off, as on a Mac whose company turns it off. It switches while Cra runs, with no restart, and your other Macs and iPhone keep syncing with this one while iCloud Drive is on. Settings ▸ Sync says in plain words when iCloud is full or asks Cra to wait, and Details… shows what each round did (#1670, Tats Shibata).",
+        // clip: to record, Settings ▸ Sync with Sync through CloudKit turned on and Details… open
+      },
+      {
+        title: "Pictures behind the home page",
+        body: "The home page’s corner button has Background: Cra’s own Sand, Ribbons, Dusk and Space Colors, your desktop wallpaper, or a picture of your own, kept for each Space. The page turns light or dark to suit the picture (#1684, Samuel Awini).",
+        // clip: to record, Background in the home page's corner menu going through Sand, Ribbons, Dusk and a chosen picture
+      },
+      {
+        title: "Corners",
+        body: "Settings ▸ Design ▸ Sidebar ▸ Tab size has a third slider beside Height and Text: Corners, from square to round for every corner Cra draws in the sidebar and around the page, with Arc’s at 100 %. The window’s own corners, menus and popovers keep macOS’s shapes (Ideas #1755, PR #1779, Devi Prasad Tripathy).",
+        // clip: to record, the Corners slider dragged from square to round with the sidebar in view
+      },
+      {
+        title: "Developer Mode and Refresh, as in Arc",
+        // clip: to record, Developer Mode's row and bar on a page, the ⌄ menu, and an address edited in the bar
+        items: [
+          "Developer Mode’s ← → ↻ ⌄ take Arc’s sizes, ⌄ lights up under the pointer and opens its menu where you pressed (#1730, #1733, Gilad S.).",
+          "The Developer Mode bar has Arc’s lock and address sizes and a red lock on http, and its address edits as Arc’s does: the caret lands where you click, suggestions open with your first edit, and an edit stays after a click away (#1731, #1736, Gilad S.).",
+          "Refresh shows its ✕ only half a second into a load, Refresh (Ignore Cache) has Arc’s double arrow, and the menu has Arc’s rows and words, Reload and Refresh (Ignore Cache) (#1733, Gilad S.).",
+          "A slow page shows it in the loading bar, which widens into its sweeping track after 3 seconds as Arc’s does, in place of the “Still waiting” notice (#942, Gilad S.).",
+          "Tooltips no longer show once the window lost the focus or the pointer left (#1732, Gilad S.).",
+        ],
+      },
+      {
+        title: "Tab containers",
+        // no clip: rules about which tabs land in which container, shown in the 1.0 clip
+        items: [
+          "A Space uses either a profile or containers, never both. Move to Container shows in Spaces on Default, and a container’s tab moved into a profile’s Space asks first (Discussion #1749, Toni Biočić).",
+          "A container’s tabs get your Spaces’ extensions with their data, and a tab an extension opens from a container’s tab stays in that container (Macstein23 on Discord).",
+          "Links a container’s tab opens with ⌥-click or a middle click into a split, or with ⌥⌘-click into a Little Window, stay in that container (#1751, #1752, Toni Biočić).",
+          "Clear Data… also empties a container on sites that open in Safari’s engine, and Clear Browsing Data for a profile clears the profile, not the container whose tab is open (#1753, PR #1808, Toni Biočić).",
+          "Other apps can open a page in a named container with an ext+container: link, the format of Firefox’s container extension (#1716, Rick Stokkingreef).",
+        ],
+      },
+      {
+        title: "Sidebar and tabs",
+        // no clip: many small details, each a few pixels or a few frames
+        items: [
+          "Folders open and close at Arc’s pace with their front edge drawn throughout, folder and split rows take the tabs’ corners, and hover shades fade as Arc’s do (PRs #1685, #1690, #1694, #1712, #1722, Clément Knoderer).",
+          "A folder’s SF Symbol is sized by what it draws, so it matches Arc’s glyphs (PR #1683, Clément Knoderer).",
+          "Three-colour themes are drawn as Arc draws them, and an Arc import keeps all three colours (#1581, Abrar Zha, with Tracey on Arc’s Discord).",
+          "The floating sidebar takes a tint from the page behind it again, as in Arc (#1689, Abrar Zha).",
+          "Pinned tabs and folders collapsed under a Space’s header show while the header is hidden, and Favorites that aren’t loaded can fade as tabs do (#1715, hnaandrianaivo-lab).",
+          "A quick flick between Spaces still slides to the next one, at Arc’s pace (#1700, Maxdme124 on Reddit).",
+          "Dragging a Space in the Space dock no longer crashes Cra (#1764, EzraNz).",
+          "Hovering the download bin’s thumbnail opens the downloads list, as the Library button does (#1718, Chandraprakash Darji).",
+          "With combined tabs and the toolbar hidden, ← → ↻ show only in the panes’ bars (#1796, Paulo Molina).",
+          "The sidebar’s address field shows Arc’s red crossed-out lock on an http page, and the site controls button draws Arc’s squircle (#1737, #1742, Gilad S.).",
+          "Sidebar follows the page takes a page’s colour half a second after it loads, not two or three (#1704, Satoshi Morita).",
+          "A search opened by dropping text reads “apple - Google Search” at once, not its address (#1800, papurikamac-ops).",
+          "Pinning to a folder from the command bar says “Pinned to <folder>” (#1503, softwarefollower).",
+        ],
+      },
+      {
+        title: "Command bar and links",
+        // no clip: rows and wording, nothing that moves
+        items: [
+          "A command whose name you start typing comes in view above the pages, so “dar” lists Extension: Dark Reader (#1775, Mares).",
+          "A site search without %s opens its address on its keyword and Return, and words that go in an address’s path keep their slashes (#1785, #1777, kouzhigang).",
+          "⇧⌘C with the command bar on a page’s row copies that page’s address and closes the bar (#1758, Duro).",
+          "⌥⌘-click opens a Little Window by default, as in Arc, and the link preview says where a link opens, on a capsule in a dark shade of the Space’s colour (#1771, Gilad S.).",
+          "In the Site Control Center a right-click on an extension opens its menu, and with a Boost on the button is Arc’s filled squircle with its sparks (#1769, Gilad S.).",
+          "The home page’s command bar keeps no hover shade on rows that move under a resting pointer (#1765, EzraNz).",
+        ],
+      },
+      {
+        title: "Windows",
+        // no clip: fixes that need full screen, macOS Spaces, Mission Control or another app
+        items: [
+          "Mission Control’s outline hugs a see-through window on macOS 26 too (#1693, Abrar Zha, Aurélien Allienne).",
+          "The window’s top edge shows the resize cursor on hover, as the other edges do (#1711, Abrar Zha).",
+          "Switching away from a tab open in two full-screen windows no longer takes you to the other window’s Space (#1774, Rizqi Mubarak).",
+          "A new window opened in full screen keeps what you start typing (#1318, Jayant Yadav, PR #1680, Roman Borodavkin).",
+          "An Incognito window stays dark, its empty card and command bar too, under View ▸ Appearance ▸ Light or on a light Mac (#1702, dhruvsheth10).",
+          "The bar that slides down over a full-screen video is solid behind the traffic lights on macOS 27 too (#1651, EzraNz).",
+          "A Raycast hotkey brings Cra’s window to the front (#1789, quape).",
+          "A stacked page in Split View no longer creeps up its pane when the window is resized (#1668, Dasein).",
+          "⌘` goes between the browser window and Settings past a video’s Picture in Picture window (#1051, Chandraprakash Darji).",
+          "A tab open in another window says “Click here to see it in this window.” (#1499, Mares).",
+          "A new Incognito or Blank Window on the home page opens on its search, and the search shows its caret at launch and after a sidebar rename.",
+          "Before a page paints, its card fills out to the toolbar’s edges, with no strip down the sides.",
+        ],
+      },
+      {
+        title: "Extensions, downloads and boosts",
+        // no clip: fixes that need a real extension, a download or a boost
+        items: [
+          "An extension’s popup opened by its shortcut or ⌘T’s row opens at the window’s top left, as in Arc (#1703, Filip Bednarik, Mares).",
+          "Bitwarden’s popup keeps its window, title bar and traffic lights however long it loads (#1710, Chandraprakash Darji).",
+          "An attached popup with no tab open keeps its colours, with no grey wash over it (#1787, Shantanu).",
+          "Pinned extensions’ badges no longer refresh Favorites in every Space, which made scrolling and typing lag (PR #1695, Jordan Etzler).",
+          "With Ask Where to Save Each File, a download is listed once Save gives it a place, and Cancel leaves no row (#1706, PR #1713, Phil Glass).",
+          "⇧⌘S on a PDF saves the PDF itself (#1699, elsinge).",
+          "A link that only downloads closes its blank Peek as the download starts, as in Arc (#1756, cipher-neo).",
+          "A page in a Little Window or Peek gets its site’s boost, the blocker’s hiding, the cookie banner rules and theme data, as a tab does (#1739, PR #1743, Farmer Paul).",
+          "A boost’s JavaScript runs only on its own site (#1740), and a boost switched off before its page loaded leaves no background behind (#1741, Farmer Paul).",
+          "A long Peek swipe keeps following your fingers with growing resistance, as in Arc (#1728, Gilad S.).",
+        ],
+      },
+      {
+        title: "Settings, import and sync",
+        // no clip: small settings and data fixes
+        items: [
+          "Settings’ switches are macOS’s own, in your accent colour, as in Arc’s Settings (#1772, Gilad S., #1788, Shantanu).",
+          "An Arc import brings Arc’s ⌘T memory, and its archive up to the 10,000 tabs Cra’s archive keeps (#1726, PRs #1729, #1745, Ian Zhelezniak).",
+          "Sync keeps settings an older Mac leaves out of its bundle (#1723, PR #1725, Dom Bavetta).",
+          "A page that keeps changing its title no longer makes Cra rewrite its sync bundle every 2 seconds, so iCloud finishes uploading (#1707, Mario Habenbacher).",
+          "Links passed to other apps, Handoff and Share keep their escapes, so SharePoint documents open in Office (PRs #1735, #1738, Floyd Haremsa).",
+          "A new tab sent on to an app’s address that no app opens stays open, as in Chrome (PR #1814, Shirish Pothi).",
+        ],
+      },
+      {
+        title: "For agents",
+        // no clip: agent tools, nothing on screen
+        items: [
+          "browser_headers sets HTTP headers for an agent’s own tabs, in their session only, and refuses the headers that protect a page (PR #1721, gwsbhqt).",
+          "tab_handoff hands a windowless agent page to you in place, and a page taken with ⌘O becomes your ordinary tab (Discussion #1064, Stock Value, PR #1709, gwsbhqt).",
+          "Agents can type into a field inside a hidden block, such as Gmail’s compose window (#1717).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Sync through CloudKit, off by default (#1670)",
+        "Home page backgrounds (#1684)",
+        "Corners slider in Tab size (#1779)",
+        "ext+container: links (#1716)",
+        "browser_headers and tab_handoff for agents (#1721, #1709)",
+      ],
+      changed: [
+        "Chromium 159.0.8154.108 with Chrome’s 15 December security fixes (#1784)",
+        "Developer Mode, Refresh, link previews and Site Control Center as in Arc (#942, #1730, #1731, #1733, #1736, #1769, #1771)",
+        "A Space uses a profile or containers (Discussion #1749)",
+        "Native switches in Settings (#1772)",
+        "Folder animation, corners and hover fades as in Arc (#1685, #1690, #1694, #1712, #1722)",
+      ],
+      fixed: [
+        "Space dock drag crash (#1764)",
+        "Mission Control outline on macOS 26, Space jumps in full screen (#1693, #1774)",
+        "Container links and Clear Data… (#1751, #1752, #1753)",
+        "Extension popups, downloads, boosts in Little Windows (#1703, #1710, #1706, #1739)",
+        "Sync with older Macs and busy pages (#1723, #1707)",
+      ],
+    },
+  },
+  {
     version: "1.0.0",
     date: "2026-12-15",
     title: "Cra 1.0",

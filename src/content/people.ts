@@ -6,6 +6,21 @@
  * name only. Add a contributor here the first time a release thanks them.
  */
 export const people: Record<string, string> = {
+  "Tats Shibata": "rewse",
+  "Samuel Awini": "samuelawini",
+  "Phil Glass": "cemiu",
+  "Ian Zhelezniak": "Ian-Georgii",
+  "Jordan Etzler": "jordanetzler",
+  kouzhigang: "XQ-Gang",
+  "Rick Stokkingreef": "stokkie90",
+  "Mario Habenbacher": "mario-hab",
+  elsinge: "elsinge",
+  Dasein: "JYDAG",
+  "Rizqi Mubarak": "bayoook",
+  "Paulo Molina": "polochamps",
+  Duro: "DuroCodes",
+  Shantanu: "Shantanu9310",
+  "Filip Bednarik": "Cleedek",
   Vy: "vySoSerious",
   "cipher-neo": "cipher-neo",
   "Sam Shepherd": "sajomes",
