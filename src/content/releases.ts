@@ -154,10 +154,10 @@ export const releases: readonly Release[] = [
         items: [
           "A command whose name you start typing comes in view above the pages, so “dar” lists Extension: Dark Reader (#1775, Mares).",
           "A site search without %s opens its address on its keyword and Return, and words that go in an address’s path keep their slashes (#1785, #1777, kouzhigang).",
-          "⇧⌘C with the command bar on a page’s row copies that page’s address and closes the bar (#1758, Duro).",
+          "⇧⌘C with the command bar on a page’s row copies that page’s address and closes the bar (#1758, Duro and Nicky Molina).",
           "⌥⌘-click opens a Little Window by default, as in Arc, and the link preview says where a link opens, on a capsule in a dark shade of the Space’s colour (#1771, Gilad S.).",
           "In the Site Control Center a right-click on an extension opens its menu, and with a Boost on the button is Arc’s filled squircle with its sparks (#1769, Gilad S.).",
-          "The home page’s command bar keeps no hover shade on rows that move under a resting pointer (#1765, EzraNz).",
+          "The home page’s command bar keeps no hover shade on rows that move under a resting pointer (#1765, EzraNz and Nicky Molina).",
         ],
       },
       {
@@ -190,7 +190,7 @@ export const releases: readonly Release[] = [
           "⇧⌘S on a PDF saves the PDF itself (#1699, elsinge).",
           "A link that only downloads closes its blank Peek as the download starts, as in Arc (#1756, cipher-neo).",
           "A page in a Little Window or Peek gets its site’s boost, the blocker’s hiding, the cookie banner rules and theme data, as a tab does (#1739, PR #1743, Farmer Paul).",
-          "A boost’s JavaScript runs only on its own site (#1740), and a boost switched off before its page loaded leaves no background behind (#1741, Farmer Paul).",
+          "A boost’s JavaScript runs only on its own site (#1740), and a boost switched off before its page loaded leaves no background behind (#1741, Farmer Paul and Nicky Molina).",
           "A long Peek swipe keeps following your fingers with growing resistance, as in Arc (#1728, Gilad S.).",
         ],
       },
