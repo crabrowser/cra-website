@@ -96,21 +96,39 @@ export const releases: readonly Release[] = [
       {
         title: "Sync through CloudKit",
         body: "Settings ▸ Sync ▸ Sync through CloudKit, off by default and set on each Mac, keeps Sync with iCloud going even with iCloud Drive off, as on a Mac whose company turns it off. It switches while Cra runs, with no restart, and your other Macs and iPhone keep syncing with this one while iCloud Drive is on. Settings ▸ Sync says in plain words when iCloud is full or asks Cra to wait, and Details… shows what each round did (#1670, Tats Shibata).",
-        // clip: to record, Settings ▸ Sync with Sync through CloudKit turned on and Details… open
+        // no clip: Sync through CloudKit turns on only in a copy signed with Cra’s iCloud entitlements, and the clip copy isn’t
       },
       {
         title: "Pictures behind the home page",
         body: "The home page’s corner button has Background: Cra’s own Sand, Ribbons, Dusk and Space Colors, your desktop wallpaper, or a picture of your own, kept for each Space. The page turns light or dark to suit the picture (#1684, Samuel Awini).",
-        // clip: to record, Background in the home page's corner menu going through Sand, Ribbons, Dusk and a chosen picture
+        media: {
+          src: "/releases/1.0.1/home-background.mp4",
+          poster: "/releases/1.0.1/home-background.jpg",
+          alt: "The home page’s corner button opens Background, and Sand, Ribbons and Dusk are picked in turn, each drawn behind the page, which turns dark on Dusk. Last, Your Picture puts a photo behind the search.",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Corners",
         body: "Settings ▸ Design ▸ Sidebar ▸ Tab size has a third slider beside Height and Text: Corners, from square to round for every corner Cra draws in the sidebar and around the page, with Arc’s at 100 %. The window’s own corners, menus and popovers keep macOS’s shapes (Ideas #1755, PR #1779, Devi Prasad Tripathy).",
-        // clip: to record, the Corners slider dragged from square to round with the sidebar in view
+        media: {
+          src: "/releases/1.0.1/corners.mp4",
+          poster: "/releases/1.0.1/corners.jpg",
+          alt: "Settings ▸ Design ▸ Sidebar beside the sidebar. The Corners slider is dragged from 100 % to 0 %, and the favorites and the selected tab turn square, then to 200 %, and they turn round, the tab a capsule.",
+          width: 1520,
+          height: 968,
+        },
       },
       {
         title: "Developer Mode and Refresh, as in Arc",
-        // clip: to record, Developer Mode's row and bar on a page, the ⌄ menu, and an address edited in the bar
+        media: {
+          src: "/releases/1.0.1/developer-mode.mp4",
+          poster: "/releases/1.0.1/developer-mode.jpg",
+          alt: "Developer Mode turns on for crabrowser.app: the sidebar’s row gets ← → ↻ ⌄ and the page the developer bar. ⌄ opens Reload, Refresh (Ignore Cache), Clear Cookies and Refresh, View Source and Developer Tools. A click at the end of the bar’s address puts the caret there, roadmap is typed with suggestions under it, and Return opens the roadmap.",
+          width: 1520,
+          height: 968,
+        },
         items: [
           "Developer Mode’s ← → ↻ ⌄ take Arc’s sizes, ⌄ lights up under the pointer and opens its menu where you pressed (#1730, #1733, Gilad S.).",
           "The Developer Mode bar has Arc’s lock and address sizes and a red lock on http, and its address edits as Arc’s does: the caret lands where you click, suggestions open with your first edit, and an edit stays after a click away (#1731, #1736, Gilad S.).",
