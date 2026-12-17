@@ -64,7 +64,7 @@ export const privacyPage = {
         icon: "suggestions",
         tag: "Your search engine",
         title: "Suggestions",
-        body: "As you type in the command bar, Cra sends what you’ve typed to your search engine to get suggestions, as Chrome and Arc do. You can turn this off in Settings → Advanced.",
+        body: "As you type in the command bar, Cra sends what you’ve typed to your search engine to get suggestions, as Chrome and Arc do. You can turn this off in Settings → Profiles → Include search engine suggestions.",
       },
       {
         icon: "extensions",

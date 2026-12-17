@@ -23,7 +23,7 @@ export const securityPage = {
 } as const;
 
 export const glance: readonly { label: string; status: SecurityStatus; note: string; href: string; icon: string }[] = [
-  { label: "Chromium security updates", status: "on", note: "Watched daily, shipped as a new engine build", href: "#updates", icon: "engine" },
+  { label: "Chromium security updates", status: "on", note: "Watched every hour, shipped as a new engine build", href: "#updates", icon: "engine" },
   { label: "Automatic updates", status: "on", note: "Signed by Cra, checked every 8 hours", href: "#updates", icon: "refresh" },
   { label: "Signed and notarized", status: "on", note: "Developer ID, notarized by Apple", href: "#signing", icon: "badge" },
   { label: "Site isolation", status: "on", note: "Each site in its own process, as in Chrome", href: "#isolation", icon: "split" },
