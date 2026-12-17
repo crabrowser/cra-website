@@ -3,7 +3,7 @@ import { test } from "node:test";
 import vm from "node:vm";
 import { abTests, pickVariant, retired, variantScript, withVariants, type AbTestName } from "./ab-tests.ts";
 
-/** Two tests as they'd be registered, for the behaviour below. */
+/** Two tests as they'd be registered, for the behaviour below; none is running on the site. */
 const fixtures = {
   one: { param: "one", key: "cra-ab-one", viewEvent: "one_test_view", viewProp: "one", downloadProp: "oneVariant", start: "2026-12-01T12:00+01:00", a: "a", b: "b" },
   two: { param: "two", key: "cra-ab-two", viewEvent: "two_test_view", viewProp: "two", downloadProp: "twoVariant", start: "2026-12-01T12:00+01:00", a: "a", b: "b" },
@@ -12,23 +12,12 @@ const fixtures = {
 /** The registry as the site has it, before the fixtures go in below. */
 const live = { ...abTests };
 
-const lockedFields = (name: string) => {
-  const { param, key, viewEvent, viewProp, downloadProp, start, phantomFilter, minLift } = live[name];
-  return { param, key, viewEvent, viewProp, downloadProp, start, phantomFilter, minLift };
-};
-
-test("the live tests keep the key, parameter, fields and reading rules their data started with (7 Dec 2026)", () => {
-  assert.deepEqual(Object.keys(live).sort(), ["short"]);
-  for (const name of ["short"]) {
-    assert.deepEqual(lockedFields(name), {
-      param: name, key: `cra-ab-${name}`, viewEvent: `${name}_test_view`, viewProp: name, downloadProp: `${name}Variant`,
-      start: "2026-12-07T16:15+01:00", phantomFilter: undefined, minLift: 0.15,
-    });
-  }
+test("no test is running: the short page test ended on 17 Dec 2026 (whole page kept)", () => {
+  assert.deepEqual(live, {});
 });
 
-test("no live test reuses an ended test's field, key or parameter (their data is still in Phantom)", () => {
-  for (const s of Object.values(live)) {
+test("no test, live or fixture, reuses an ended test's field, key or parameter (their data is still in Phantom)", () => {
+  for (const s of [...Object.values(live), ...Object.values(fixtures)]) {
     for (const f of [s.viewProp, s.downloadProp]) assert.ok(!(retired.fields as readonly string[]).includes(f), f);
     assert.ok(!(retired.keys as readonly string[]).includes(s.key), s.key);
     assert.ok(!(retired.params as readonly string[]).includes(s.param), s.param);

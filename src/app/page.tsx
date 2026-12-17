@@ -12,7 +12,6 @@ import { ClosingCta } from "@/components/sections/closing-cta";
 import { DownloadDock } from "@/components/sections/download-dock";
 import { JsonLd } from "@/components/site/json-ld";
 import { SectionReach } from "@/components/site/section-reach";
-import { AbTest } from "@/components/site/ab-test";
 import { iosSoftwareLd, organizationLd, pageMetadata, softwareLd, websiteLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import { latest } from "@/content/releases";
@@ -31,20 +30,11 @@ export default function Home() {
           <DownloadDock />
           <LoveWall />
           <Steps />
-          {/* A/B test "short" (lib/ab-tests.ts): the whole page (a), or without Features, iPhone, Benchmarks and Support (b). */}
-          <AbTest
-            test="short"
-            id="ab-short-middle"
-            a={
-              <>
-                <Features />
-                <IPhoneBand />
-                <Benchmarks />
-              </>
-            }
-          />
+          <Features />
+          <IPhoneBand />
+          <Benchmarks />
           <Privacy />
-          <AbTest test="short" id="ab-short-support" a={<Support />} />
+          <Support />
           <ClosingCta />
         </div>
       </main>

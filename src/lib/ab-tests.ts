@@ -57,34 +57,17 @@ export type AbTestSpec = {
  * phone ended at the early look with the App Store first ahead, 18.5 % vs 13.6 %, p=0.13, Victor kept it); "button"
  * and "trust" (7–14 Dec 2026, ended at the early look with no clear winner: "Download Cra for free" 35.6 % vs
  * "Download for Mac" 35.0 %, p=0.78; the GitHub line 35.5 % vs requirements only 35.2 %, p=0.87; Victor kept the
- * side ahead in each). Their fields, keys and parameters hold their data: a new test takes other names (`retired` below, checked by the tests).
+ * side ahead in each); "short" (7–17 Dec 2026, final look, no difference: whole home page 831 of 2,266 downloaded,
+ * 36.7 %, short page 832 of 2,289, 36.3 %, p=0.82; Victor kept the whole page). Their fields, keys and parameters hold their data: a new test takes other names (`retired` below, checked by the tests).
  */
-export const abTests: Record<string, AbTestSpec> = {
-  /**
-   * Victor, 7 Dec 2026: the whole home page (a), or a shorter one (b): the hero, "Arc people, on Cra", How it works,
-   * Privacy and the closing band, without Features, iPhone, Benchmarks and Support (their own pages stay). Side b
-   * first went from the love wall straight to the closing band; Victor found that too short before data counted, so
-   * How it works and Privacy came back ahead of the start. Mac downloads decide it, sized for a 15 % lift.
-   */
-  short: {
-    param: "short",
-    key: "cra-ab-short",
-    viewEvent: "short_test_view",
-    viewProp: "short",
-    downloadProp: "shortVariant",
-    start: "2026-12-07T16:15+01:00",
-    minLift: 0.15,
-    a: "Whole home page",
-    b: "Short home page",
-  },
-};
+export const abTests: Record<string, AbTestSpec> = {};
 
 /** Fields and keys of ended tests, never to be used again. */
 export const retired = {
   fields: ["variant", "arcVariant", "headline", "headlineVariant", "hero", "heroVariant", "phone", "phoneVariant",
-    "button", "buttonVariant", "trust", "trustVariant"],
-  keys: ["cra-arc-section", "cra-ab-headline", "cra-ab-hero", "cra-ab-phone", "cra-ab-button", "cra-ab-trust"],
-  params: ["arc", "headline", "hero", "phone", "button", "trust"],
+    "button", "buttonVariant", "trust", "trustVariant", "short", "shortVariant"],
+  keys: ["cra-arc-section", "cra-ab-headline", "cra-ab-hero", "cra-ab-phone", "cra-ab-button", "cra-ab-trust", "cra-ab-short"],
+  params: ["arc", "headline", "hero", "phone", "button", "trust", "short"],
 } as const;
 
 export type AbTestName = string;
