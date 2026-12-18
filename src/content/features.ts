@@ -903,7 +903,7 @@ const entries: readonly Entry[] = [
     id: "import",
     title: "Bring your Arc sidebar",
     line: "Spaces, pinned tabs, folders, favorites and archive, imported in one go.",
-    body: "Cra imports your Arc sidebar as it is: spaces, pinned tabs, folders, favorites, the archive and your Air Traffic Control routes. Coming from somewhere else? Cra imports from Chrome, Safari, Firefox, Zen, Dia and other browsers too.",
+    body: "Cra imports your Arc sidebar as it is: spaces, pinned tabs, folders, favorites, the archive and your Air Traffic Control routes, with your whole history for ⌘T. Coming from somewhere else? Cra imports from Chrome, Safari, Firefox, Zen, Dia and other browsers too.",
     category: "tools",
     clip: {
       name: "import",

@@ -71,6 +71,184 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.2",
+    date: "2026-12-18",
+    title: "Chrome’s security fixes, Peek and the Library as in Arc",
+    lede: "Cra 1.0.2 brings Chrome stable’s 17 December security fixes, Peek and the Library moving as Arc’s do, your whole history from other browsers, and Arc’s own sheet for saving passwords.",
+    summary:
+      "Cra 1.0.2 moves the engine to Chromium 159.0.8154.113 with Chrome stable’s 17 December security fixes, among them a critical one. Peek opens, expands and closes on Arc’s springs, the Library’s lists, Media and Boosts match Arc 1.177, an import brings the other browser’s whole history and each Dia profile, and Chrome’s “Save password?” is asked in Arc’s own sheet. A Space’s home page can have sites of its own, split panes open and switch from the keyboard, each window keeps its own recent tabs, and many fixes land for the floating sidebar, Little Windows, Picture in Picture, the command bar, extensions and agents. Thank you, Clément Knoderer, Shirish Pothi, Toni Biočić, gwsbhqt, Abrar Zha, Devi Prasad Tripathy, Sado4, Naman Rusia, Quinn Battersby, Jordy Koppen, shepardxia, Aaweg Bhaladhare, Ruona Matthew, Mike Medved, imad-ghandour, golfettina, Yegor Korobeynikov, Yurii Karpinets and Javier Diaz, for the pull requests, and Gilad S., Abrar Zha, EzraNz, edte, cysazi, matteo845, 0xJeu, MotasR, Ian Zhelezniak, pugson, cipher-neo, Shantanu, Buniamin Shabanov, papurikamac-ops, wfles, Josh Shepherd, Eric Jiang, Cam Adair, Satoshi Morita, nocedias, Eric Wang, albinlbin, baptistechretien, calebcng, Nik, Simon, sherpascott, YashashGaurav, mikolwang321, antisnare and YamauchiT, for the reports and ideas.",
+    sponsors: [{ login: "Joshua-Shepherd", name: "Josh Shepherd" }],
+    highlights: [
+      {
+        title: "Chrome’s security fixes",
+        body: "Cra’s engine moves to Chromium 159.0.8154.113, with every security fix in Chrome stable’s 17 December update, CVE-2026-155242 (critical) and 15 more (#1925).",
+        lead: true,
+        // no clip: an engine update, nothing on screen changes
+      },
+      {
+        title: "Peek, as in Arc",
+        media: {
+          src: "/releases/1.0.2/peek.mp4",
+          poster: "/releases/1.0.2/peek.jpg",
+          alt: "A GitHub link clicked in the pinned crabrowser.app tab opens in Peek as the page behind draws back; Close sends the Peek back into its link, and a second Peek’s Expand turns it into a tab with a small bounce.",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "The page behind a Peek draws back as a card, 9 pt on every side at any window size, fades to 30 % and moves on Arc’s springs, taken from Arc 1.177 (#1826, Gilad S., with Aaweg Bhaladhare’s numbers in PR #1867).",
+          "Expanding a Peek into a tab bounces its card a little as it lands, and a Peek closes into its link in Arc’s 0.16 s again (#1827, Gilad S.; #1757, cipher-neo).",
+          "A favorite’s Peek badge springs out of the tile’s middle and eases back into it, and follows the Peek to another site (#1767, Gilad S.).",
+          "Over a Peek, the sidebar’s address field keeps your pinned extensions and the Site Control Center, acting on the Peek’s page (#1891, baptistechretien).",
+          "⇧-, ⌥-, ⌥⌘- and ⇧⌘-clicks in a Peek, a Little Window, a split and a page’s frames do what Arc 1.178 does, and the link preview names it (#1771, Gilad S.; PRs #1837, #1838, #1872, Toni Biočić).",
+          "The Peek’s round Close, Expand and Add to Split buttons are white in Light, as Arc’s (#1869, edte).",
+        ],
+      },
+      {
+        title: "Your whole history comes along",
+        // no clip: an import runs in the background, its result is ⌘T knowing old pages
+        items: [
+          "Importing from Arc, Chrome or another browser brings its whole history into Cra’s, so ⌘T finds every page you visited there, however old (#1726, Ian Zhelezniak; #1761, Gilad S.).",
+          "Each Dia profile after the first becomes a Cra profile of its own, with Dia’s name and its spaces (#1913).",
+          "Zen with separate Essentials gives each Space only its own workspace’s Essentials (#1853, matteo845).",
+          "The importer lists the browsers this Mac can import from first, and its fourth row peeks out so the list reads as one that scrolls (#1917, Simon).",
+        ],
+      },
+      {
+        title: "Save passwords in Arc’s sheet",
+        body: "Chrome’s “Save password?” is asked in Arc’s own sheet, “Save password for <site>?” over the key tile, with Never on this site, No and Save, instead of Chrome’s bubble at the window’s top right (#1513, Abrar Zha).",
+        media: {
+          src: "/releases/1.0.2/save-password.mp4",
+          poster: "/releases/1.0.2/save-password.jpg",
+          alt: "A sign-in form on a local test page is filled in and submitted, Cra asks “Save password for studio.localhost?” in Arc’s sheet over the key tile with Never on this site, No and Save, and Save is clicked.",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "The Library, as in Arc 1.177",
+        media: {
+          src: "/releases/1.0.2/library.mp4",
+          poster: "/releases/1.0.2/library.jpg",
+          alt: "The Library opens on an empty Downloads page whose message rises in; on Media, tiles grow under the pointer, and a picture’s preview grows out of its thumbnail and shrinks back into it when closed.",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Media’s grid, its white rim and Play badge take Arc’s sizes, a tile grows under the pointer, and a preview grows out of its thumbnail and goes back into it (PRs #1945, #1946, #1947, Clément Knoderer).",
+          "Downloads and Archived Tabs have Arc’s search and Filter row, footer glyphs and row actions that light up under the pointer, and an empty page’s message sits in the middle and rises in (PRs #1898, #1907, #1908, #1933, #1935, #1936, #1951, Clément Knoderer).",
+          "Boosts line up with the other lists and their switch slides, and the rail’s icons animate as Arc’s (PRs #1878, #1934, #1952, #1953, Clément Knoderer).",
+          "The Library opens over a page in full screen edge to edge and sends the floating sidebar away (PRs #1896, #1897, Clément Knoderer).",
+          "The downloads list has Arc’s four rows over the player, a running row’s badge and ✕, and “Cancelled · from <site>” (#1747, Gilad S.).",
+        ],
+      },
+      {
+        title: "Sites for each Space on the home page",
+        body: "Right-click the home page’s sites ▸ Sites for This Space Only gives a Space its own row of sites. The search bar has Arc’s magnifier, a grey Go button and more room around its divider, and a click in the hidden sidebar no longer keeps the keys from it (#1920, sherpascott; PRs #1840, #1845, #1851, Abrar Zha; PR #1923, Yurii Karpinets).",
+        media: {
+          src: "/releases/1.0.2/home-space-sites.mp4",
+          poster: "/releases/1.0.2/home-space-sites.jpg",
+          alt: "On the home page, right-click ▸ Sites for This Space Only is ticked and Spotify is removed from the Studio space’s row; the Personal space still shows all four sites, and back in Studio the row has three.",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Selected tab glow and Clear glass",
+        body: "Settings ▸ Design has Selected tab glow, which lights the open tab in the sidebar, and Clear glass, a quieter Liquid Glass whose favorites take their icon’s colours. Both are off by default (PR #1782, Devi Prasad Tripathy).",
+        // no clip: the glow is too faint on a light theme to read in a clip
+      },
+      {
+        title: "Split View and windows",
+        // no clip: keyboard moves and window placement
+        items: [
+          "Add Right Split (⇧⌘↑) and Add Bottom Split (⇧⌘↓) open a pane beside the focused one, and ⌃⌘ with an arrow moves the focus between panes (PR #1876, Mike Medved).",
+          "A tab dragged over the page slides the panes aside over Arc’s 0.2 s, and a split row’s divider is as tall as its icons (#1828, #1817, Gilad S.).",
+          "Each window keeps its own recent tabs, so ⌃Tab in one window no longer takes a tab another window showed (#1910, calebcng).",
+          "Links from other apps open in a Cra window on the macOS desktop you’re on (#1930, YashashGaurav).",
+          "New Window and New Incognito Window from a video in full screen go full screen on a Space of their own (#1843, EzraNz).",
+          "A see-through window draws macOS’s 1 pt light line inside its edge again (#1881, albinlbin).",
+          "Duplicate Tab keeps the page’s session storage and history (#1893, PR #1894, imad-ghandour).",
+        ],
+      },
+      {
+        title: "Sidebar and tabs",
+        // no clip: many small details, each a few pixels or a few frames
+        items: [
+          "Favorite tiles, their icons and the Space’s name grow with Text size past Arc’s 14 pt (#1919, matteo845).",
+          "A held button’s fill shrinks about its middle and Back and Forward nudge the way they point; tab-row buttons fade their hover in Arc’s 100 ms (#1750, Gilad S.; PRs #1861 to #1864, Clément Knoderer).",
+          "Rows hold still under a dragged tab, and the URL field’s buttons fade out before its line comes back (#1760, #1748, Gilad S.).",
+          "A light-theme tab row’s speaker and ✕ are darker, as Arc’s (#1790, Shantanu).",
+          "A new tab ends ⌘- and ⇧-click picks, Tidy Tabs joins a group with a similar name, and an empty Space deletes without asking and takes you to the Space on its left (#1931, #1929, cysazi; #1944, #1943, Abrar Zha).",
+          "A swipe between Spaces blends from one page’s colour to the other’s instead of darkening (#1850, Satoshi Morita).",
+          "A paused tab gets no Now Playing card, and the card opens and folds on Arc’s 0.2 s (#1818, Gilad S.).",
+          "Closing a Today tab can follow the sidebar’s order, a setting (PR #1810, Quinn Battersby), and a Space’s one-colour picture takes the theme’s ink (PR #1848, Jordy Koppen).",
+          "Share Favorites keeps a copy’s custom icon, name and colour (#1830, antisnare), and the address starts 1 pt further in, as Arc’s (#1763, Gilad S.).",
+        ],
+      },
+      {
+        title: "Floating sidebar, Little Windows and Picture in Picture",
+        // no clip: fixes to cases that each take a setup to show
+        items: [
+          "The floating sidebar slides in already tinted by the page, leaves as Quit’s and other sheets not asked from it start, stays out while its ••• is open, and Esc there no longer closes the window (#1689, #1841, #1939, #1938, Abrar Zha).",
+          "A click on Picture in Picture with another app’s window over Cra’s no longer hides the browser window or brings it over that app, and the pointer gets its arrow back (#1882, #1909, #1883, Abrar Zha).",
+          "A video on Safari’s engine comes back from Picture in Picture under the floating sidebar, and in full screen its sliding bar is solid (#1844, #1651, EzraNz).",
+          "A Little Window shows Little Arc’s download card, opens centred with Peeks around, and its clicks do what Little Arc’s do (#1928, cysazi; #1871, edte; #1771, Gilad S.).",
+          "A dragged Space icon follows the pointer again (#1764, EzraNz).",
+        ],
+      },
+      {
+        title: "Command bar, find and link previews",
+        // no clip: text and timing details
+        items: [
+          "The command bar’s rows are Arc’s 13 pt medium with Arc’s arrow, ⌘A then Delete empties it, it follows text still being composed in an input method, and an archived tab’s row can be deleted (#1759, Gilad S.; #1846, Cam Adair; #1803, papurikamac-ops; #779, MotasR).",
+          "Typing “Pin to <folder>” finds that folder’s row (#1832, Eric Jiang), and Quick Actions open a saved address from an alias (PR #1687, Naman Rusia).",
+          "Find in page is Arc’s 32 pt bar with arrows once words are found and a red NOT FOUND (#1812, Gilad S.).",
+          "The link preview waits 80 ms and fades, so it no longer flickers across links, and leaves with its page (#1811, wfles; PR #1895, golfettina).",
+          "⌘. over a page runs the shortcut put on it, with no “Esc again to exit full screen” (#1955, mikolwang321).",
+        ],
+      },
+      {
+        title: "Extensions, pages and agents",
+        // no clip: fixes behind the scenes
+        items: [
+          "An extension’s sale or welcome page for another Space waits in that Space instead of switching the window, a passkey prompt keeps its popup open, and Inspect views opens the service worker’s DevTools on screen (#1792, Buniamin Shabanov; #1498, Ruona Matthew; #1823, Gilad S.).",
+          "Extensions see the right tab index, so Surfingkeys acts on the tab in front (#1854, edte).",
+          "chrome:// settings pages leave out what Arc’s leave out and About says Cra, and DevTools docked to a page has Arc’s handle (#1768, #1762, Gilad S.).",
+          "chrome://flags’ Auto Dark Mode for Web Contents darkens pages again, and Secure Input goes off as soon as a password field loses focus (#1831, Josh Shepherd; #1865, Eric Wang).",
+          "Edit ▸ AutoFill Verification Code fills a page’s one-time code, Copy Link strips trackers from every copy menu, and the update offer shows the release notes (PRs #1801, #1902, #1890, Shirish Pothi).",
+          "Boost’s Zap and eyedropper line up at any Boost Size, Capture Full Page keeps a Boost on Safari’s engine, and a site can have several Boosts, one on at a time (#1911, Nik; #1857, nocedias).",
+          "Cookie banners give clicks back where a lock outlives the banner (PR #1906, Yegor Korobeynikov), Japanese input’s Return and Esc stay in a dialog’s field (PR #1874, Sado4), and adding a shared Easel says when it can’t save (PR #1859, shepardxia).",
+          "Agents read pages faster and in fewer tokens, their face stays steady on the tab, a full-page screenshot no longer shrinks the page, the header banner is per pane with Pause and Resume, and Codex’s config no longer doubles a quoted header (PRs #1804, #1884, #1885, Shirish Pothi; #1833, #1834, 0xJeu; PRs #1855, #1860, #1899, gwsbhqt; PR #1870, Sado4).",
+          "Notifications keep Cra’s own icon whatever app icon you pick: macOS reads it from Cra.app (#1746, pugson).",
+        ],
+      },
+    ],
+    changes: {
+      added: [
+        "Sites for This Space Only on the home page (#1920)",
+        "Add Right/Bottom Split and ⌃⌘ arrows between panes (PR #1876)",
+        "Selected tab glow and Clear glass, off by default (PR #1782)",
+        "AutoFill Verification Code (PR #1801)",
+        "Quick Actions aliases in the command bar (PR #1687)",
+        "Whole-history import from other browsers (#1726, #1761)",
+      ],
+      changed: [
+        "Chromium 159.0.8154.113 with Chrome’s 17 December security fixes (#1925)",
+        "Peek, the Library, the command bar and find in page as in Arc (#1757, #1812, #1826, #1827, #1759)",
+        "Save password in Arc’s sheet (#1513)",
+        "Recent tabs per window (#1910)",
+        "Each Dia profile imports as a Cra profile (#1913)",
+        "CEF builds are gone (#1793)",
+      ],
+      fixed: [
+        "Floating sidebar, Picture in Picture and Little Window fixes (#1689, #1841, #1882, #1909, #1928, #1938, #1939)",
+        "Command bar ⌘A Delete, input methods and Pin to (#1846, #1803, #1832)",
+        "Links from other apps on the current desktop (#1930)",
+        "Secure Input and force-dark flag (#1865, #1831)",
+      ],
+    },
+  },
+  {
     version: "1.0.1",
     date: "2026-12-17",
     title: "Chrome’s security fixes, and sync through CloudKit",
