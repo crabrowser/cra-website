@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem in the Cra app
+    url: https://github.com/crabrowser/cra/issues/new/choose
+    about: Bugs and missing Arc features in Cra for Mac or iPhone go to the app's repository.
+  - name: Idea for Cra
+    url: https://github.com/crabrowser/cra/discussions/categories/ideas
+    about: Ideas for the browser go to the app's Discussions, where others can upvote them.
+  - name: Security problem
+    url: https://github.com/crabrowser/cra-website/security/advisories/new
+    about: Report vulnerabilities privately, not as a public issue.
+  - name: Discord
+    url: https://discord.gg/nQMSBTgFRy
+    about: Chat with others using Cra.

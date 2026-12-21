@@ -1,0 +1,28 @@
+name: Website problem
+description: Something on crabrowser.app is wrong, broken, out of date or hard to read.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is for the website. A problem in the Cra app goes to [crabrowser/cra](https://github.com/crabrowser/cra/issues/new/choose).
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page.
+      placeholder: https://crabrowser.app/help
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: What you saw and what you expected. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Cra 1.0.3 on a 14-inch MacBook Pro / Safari on iPhone 16

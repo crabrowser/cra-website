@@ -1,8 +1,12 @@
 # Cra website
 
-Private. The browser itself is open source at https://github.com/crabrowser/cra; this site is not.
+The code for [crabrowser.app](https://crabrowser.app), the website of the Cra browser. The browser itself is at
+[crabrowser/cra](https://github.com/crabrowser/cra).
 
-Marketing site for the Cra browser. Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, TypeScript, shadcn/ui on Base UI, Motion for reveals.
+Want to help? [CONTRIBUTING.md](CONTRIBUTING.md) says what fits and how to send a change; comment `/take` on an
+issue to claim it.
+
+The site is built with Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, TypeScript, shadcn/ui on Base UI, Motion for reveals.
 
 The page follows the structure and measurements of diabrowser.com (pill nav, full-bleed hero with a serif wordmark behind the app window, a sticky download pill that rides the bottom of the viewport and settles on the closing arc, sticky two-column steps, hairline feature cards, dashed privacy block with a toggle marquee, mono footer) in Cra's own cobalt palette.
 
@@ -44,3 +48,10 @@ SEO: each page sets title, description, canonical and Open Graph through `pageMe
 Fonts: Instrument Serif for headings, Italiana for the hero wordmark, Geist and Geist Mono for text.
 
 Brand: the logo geometry lives in `src/components/site/brand-marks.ts`; `node scripts/gen-brand.mjs` regenerates the SVGs in `public/brand/`. The app repo keeps its own copies under `brand/` and `resources/brand/`.
+
+## Licence
+
+The code is MIT, see [LICENSE](LICENSE). That covers the code only: the Cra name and logo aren't licensed for
+naming or branding anything else, and the screenshots, videos and photos in `public/` are © Victor Kildahl
+(use them to write about Cra). Arc and Dia are trademarks of The Browser Company. Cra is an independent project
+and is not affiliated with it.

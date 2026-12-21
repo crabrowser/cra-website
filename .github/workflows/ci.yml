@@ -1,0 +1,44 @@
+name: CI
+
+# Lint, the unit tests and a full production build, on every pull request and every push to main. Vercel builds
+# the site too, but only once a maintainer lets a fork's pull request deploy: this check runs for everyone and is
+# the one main requires. The build needs no secrets: every variable in .env.example is optional.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A pull request's newer push cancels its older run; main finishes every run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # The pnpm version package.json pins, so CI resolves the lockfile the way a contributor's Mac does.
+      - name: Install pnpm
+        run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Repository scripts
+        run: python3 scripts/test_issue_take.py
+
+      - name: Build
+        run: pnpm build
