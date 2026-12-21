@@ -1,9 +1,10 @@
 """Makes public/hero/ (the "hero" A/B test's side b): cuts the hero loop from take r9 (12 Nov, real Cra): the browsing part, waits sped up as in the reel's edit.py,
 cropped to the window, with a crossfade from the end into the start so the loop has no jump."""
-import subprocess, sys
+import os, subprocess, sys
 
-SRC = "/Users/vkp/Documents/Projects/morph-reel/reels/cra-mkbhd-take/recording/take.mov"
-OUT = "/Users/vkp/Documents/Projects/cra-website/public/hero"
+# The recording isn't in this repo: pass its path as CRA_HERO_TAKE (take r9 of the cra-mkbhd-take reel).
+SRC = os.environ.get("CRA_HERO_TAKE") or sys.exit("Set CRA_HERO_TAKE to the take's .mov")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "hero")
 MASTER = sys.argv[1] if len(sys.argv) > 1 else "/tmp/cra-hero-master.mp4"
 # (from, to, speed) in take time: from crabrowser.app in Studio (after ⌃1; the other spaces' tabs never painted in
 # this fresh profile) through ⌘T, Hacker News, Peek and Split View. The only gaps are the fresh profile's black first
