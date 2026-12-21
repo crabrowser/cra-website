@@ -15,7 +15,7 @@
     ],
     "added": "2026-11-26",
     "updated": "2026-11-26",
-    "commit": "584809dc",
+    "commit": "584809dc5",
     "payload": "TU89T8QwDP0rkee0FWs3NgY2RoSQ2_iuVlsnit1GPcR_Rw0nuO35fVjvfQEOcTPo4YUDqbOJ3IAilB0OcadKYDYeF_K_R1DHUqFyIJeRF4cS3EBWiMQpjcZR1Fe2RjaLacGD5ep2DhQdWhUsJhcvFSa8UgsehgN6QNSJddpZNvAwRT0LXlBCXNsxruBBcKV7afccFDykTDtTgR4ms6R916lhLpi1_U92hWfuXreZPt_mo-AyUwYPO_RPHm6YEgXo3-GeaDA0ajzORzNGMWSp7ge15DNzkn9cNRDalik0dW1zbqf88OPj-wc",
     "check": {
       "on": "2026-11-26",
@@ -35,9 +35,9 @@
     "preview": "https://github.com/crabrowser/cra",
     "css": ".container-xl, .container-lg, .container-md { max-width: none !important; }",
     "added": "2026-11-11",
-    "updated": "2026-11-11",
-    "commit": "761153e1",
-    "payload": "Vc6xbsMwDEXRX2HfrNjIqu5dunVoZ9kmIgKy6IpUnCLIvxee2ox3uMC5I03aHREfvKmJaxO2QGLW2SjVhbZeCjX-7mxu1I3JM9OetTDtUhfdBwRMP4j4lNm1vUtZUi4ImM0QMcxaPUnldrqVQP-yXJ5yXehOa7qddlk8R6pamV5k3bR5qv5KDwRktYN7Ec99GmZdEVDTyoh4O6Rfx4uArfFVeEdEdt8sjuPfMj5Bx7klBFwRz49f",
+    "updated": "2026-12-21",
+    "commit": "71446a134",
+    "payload": "VY6xTsQwEAV_ZXm1Lyda09PQUUDtJKvzSo43eNfnQ6f7d5QK6GaKkeaONGt3RLzzriauTdgCiVlno1RX2nsp1Pirs7lRNybPTCNrYRpSVx0TAuZvRHzI4trepKwpFwQsZoiYFq2epHI73UqgP1ou_3Rb6U5bup2GrJ4jVa1MT7Lt2jxVf6EHArLasXsRz32eFt0QUNPGiHg9Tj-PFgF746vwQER23y2ez7_JeWlpbjqM24EIuCI-P34A",
     "check": {
       "on": "2026-11-11",
       "works": true,
@@ -59,7 +59,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "bY2xCsJAEAV_ZXn1kWB7XyDYWNmIxeWykMXk9rhdI1H8d1EsLaeYmSfSoDdHxF5GNvKJqaoUN9JC5tqELZApbXqjKvlKw0YuPnOgov6hVZ2tQ8CwIeIk2bUdZB7TNCNgUvvkC9-t27Iug5Tk2rqsCwJKWvg3p-P3i4DaeBW-I2Jyrxb7_p_dI2BF3AU8Uq08Ip7RWdbGuLze",
     "check": {
       "on": "2026-11-11",
@@ -81,7 +81,7 @@
     "invert": true,
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "bcyxCsIwEAbgVzn-ObQIuuQJBMHR_RpPE2xz5XJtKeK7i7vbN31v8KCLI-LM6SVGV9kalUp3thclHXWxFmguyReTRqM8nLiRZ9mJTToEDDsibiW52qWMd84jApJWN26OeDwFZP0JVbbW7UmnoVR2tS7phIBSVzFHdFskoPIkiLiWZ3YEzCZrkQ0R2X1use__LT0CVsTD5ws",
     "check": {
       "on": "2026-11-11",
@@ -102,7 +102,7 @@
     "css": "#hnmain { width: min(100%, 880px) !important; }\n.titleline { font-size: 15px !important; }\n.subtext, .subline { font-size: 11px !important; }\ntr.athing td.title { padding-top: 6px; }\n.commtext { font-size: 14px !important; line-height: 1.5; }",
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "bZBBT8MwDIX_ijFCAinrVgnQlJ04c-PAiUvamsZS40SJt3ZU---o2wm2myX7fc_vzeiauFe0-Abico4jZWjjsA8CI6uHhvueMihNCk46CDETlORagoZ0JBIoGjNTOa_bGAKJlgoNNke0-MmtxvzOQ-f8gAbbUtDivZfgWGCGkTv1FgLLY73ZPBjYbjdpeoI7DilmdaI7OH1JpawDDSwEM3xH0VXhH7JQv6Tp6rbsm-VfA8t0Q1NfazRXTj1LD9pdvGCG5LqOpV9pTBZe03ShLxHPdfyFPv-DLr4rT9x7tVBXLzs4oUEfy1K20FiqYxtDw-I05gWKBsUFQosf5DrXDIQGU6YD04gWvWoqdr2-JV2jwQPa-vQL",
     "check": {
       "on": "2026-11-11",
@@ -127,7 +127,7 @@
     ],
     "added": "2026-11-26",
     "updated": "2026-11-26",
-    "commit": "a3ab8b12",
+    "commit": "a3ab8b128",
     "payload": "bY8xT8QwDIX_SuQ5bcTaDbEwIk6IATE4zbtrpNaOErfoDvHf0RVYgM3-np_83jtx1NVooPuc0JxNcJxcZBFUx1E3OPA4ucIn-B95lYS6L8ZxhtOjG1UMYs2xpF1RgWPbx6hmuvTkKZ5pIOY25TZtWVbyNGm7vk_YMGtB7Re95HnmXuuJPAkv-E7nblMjT6Viy3ijgSaz0oYQ_vUGSPd0CEnHFp4Rw93hEB5xRIWMCA_1em8ZLaTcysxn8rTRcOPpwqUg0fBCS5KuzDxigVhnWsj_Yi0nRK5_-Fdjev34BA",
     "check": {
       "on": "2026-11-26",
@@ -152,7 +152,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "TY7LSgQxEEV_pbjrdAe3-YIBEQXBzeCiuqu0A5MHqThBB_9dGkfG7X2dewEv5aMj4BBFjWorqXQVqsW6Ucz0pipGnIVYjBbtQzXTWlLS3G2Gw_KJgJe49tLu40l4O8FhK7avNhWJfV5LgkPmpFcSPV1BcKhNz1EHArbeqwXvxxjzrembf-D18dnD4Yxw5_DFtaogHGHbb25imfbLcDfp7-NU-V0nlv-eRdGF266-fv8A",
     "check": {
       "on": "2026-11-11",
@@ -175,7 +175,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "RY6xagMxEAV_Rby08om0-gJDsFMY3IQUOml9WjhpD2nPh2P878a4SD3MMHeEUVaFx54TdaOZTOMp6y6HmkyUeS3VyMVEKWWtrDfD9SLmBfs6TdSVpfYBFuMNHmeOKu2L5xTyDIss_RVvlBLrEKXAooZC8DiKOXGiMTRYLI2uTBs8surSvXPbtg3_mmvuEOL3ycHiCv9p8ReWhRL8Dz7ew_0d20WpGrhSw-_jCQ",
     "check": {
       "on": "2026-11-11",
@@ -197,7 +197,7 @@
     "textScale": 1.1,
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "VYyxasRADAV_Rbx6sXG7XdJeEzhIyiDbOlt4b7XIyjkh5N-DixQpZ2DmGzzaRyDjyUOnIjtppRcuHFotEVPRiCJU2BfxREU3IabmWkNmarxIh4TxCxmvOoX5RcvMa0HCzep5_rshYbX9NIdu2mRW7swXJFS-CzKezTYkNJeHyoGMNaLtue-ldv-S_qT-Tcb30e3YxZEQ8hnXiYsgD92Q8EAefn4B",
     "check": {
       "on": "2026-11-11",
@@ -218,7 +218,7 @@
     "css": ".mw-page-container { max-width: none !important; }\n.vector-feature-limited-width-clientpref-1 .mw-content-container, .mw-body { max-width: none !important; }",
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "hY-xbsMwDER_heUs2ciqTl26dG-WAIVs0TFRmTQkOkoQ5N8Lt0PRqeMd8N7h7hgH3QwDvhTjMVOFrRLYTNBmzQSNJWkDlmoUE-gEESa-UoJR87ZIhw6HGwZ859G0vHFOcc7ocKwVA3ZL82s8kx9VLLJQgTss8eobJ5sDiArBEy-rFotiz_A4SXehXeUnirYV8pkXNko_iB8zk9haaPIH2PW7mcR-F9x3PWi6_beFDmet-_vGn7xS4thpOaNDiQthwNctZzjuODpcC12YGgaczdYa-p6k-wP2e-qPNHwMRVulgg4vGA6PLw",
     "check": {
       "on": "2026-11-11",
@@ -227,6 +227,27 @@
     },
     "pictures": true,
     "icon": "/boosts/icons/wikipedia.org.png"
+  },
+  {
+    "slug": "x-dim",
+    "v": 1,
+    "name": "Dim",
+    "host": "x.com",
+    "about": "A deep navy take on Twitter's old Dim theme: navy background, soft borders, blue-grey text and a blue Post button. Works while X is in its dark theme.",
+    "by": "HumayounBaig",
+    "preview": "https://x.com/X",
+    "css": "/* Twitter \"Dim\" for X. Only acts while X is in its dark (Lights out) theme. */\n:root[data-theme=\"dark\"],\n:root[data-theme=\"dark\"] [data-theme=\"dark\"] {\n  --x-bg-primary: #050f19 !important;\n  --x-bg-secondary: #0c1824 !important;\n  --x-bg-tertiary: #142230 !important;\n  --x-bg-modal: #0c1824 !important;\n  --x-bg-sheets: #0c1824 !important;\n  --x-fg-primary: #f7f9f9 !important;\n  --x-fg-secondary: #8b98a5 !important;\n  --x-fg-tertiary: #5c6e7e !important;\n  --x-border-normal: #172430 !important;\n  --x-border-divider: #172430 !important;\n  --x-btn-secondary: #142230 !important;\n  --x-btn-secondary-hover: #1a2a3a !important;\n  --x-btn-secondary-pressed: #213344 !important;\n}\n\n/* shortcut: r-* are X's generated class names, re-check them if black patches return */\n:root[data-theme=\"dark\"] body,\n:root[data-theme=\"dark\"] .r-kemksi { background-color: #050f19 !important; }\n:root[data-theme=\"dark\"] .r-5zmot { background-color: rgba(5, 15, 25, 0.75) !important; }\n:root[data-theme=\"dark\"] .r-cl2sl0 { background-color: #0c1824 !important; }\n:root[data-theme=\"dark\"] .r-1kqtdi0,\n:root[data-theme=\"dark\"] .r-1roi411,\n:root[data-theme=\"dark\"] .r-j7xza8 { border-color: #172430 !important; }\n\n/* Grey text (handles, times, counts) */\n:root[data-theme=\"dark\"] [style*=\"color: rgb(113, 118, 123)\"]:not([style*=\"-color: rgb(113, 118, 123)\"]) { color: #8b98a5 !important; }\n\n/* Blue Post button, as it was on Twitter */\n:root[data-theme=\"dark\"] [data-testid=\"SideNav_NewTweet_Button\"],\n:root[data-theme=\"dark\"] [data-testid=\"tweetButton\"],\n:root[data-theme=\"dark\"] [data-testid=\"tweetButtonInline\"] { background-color: #1d9bf0 !important; }\n:root[data-theme=\"dark\"] [data-testid=\"SideNav_NewTweet_Button\"] *,\n:root[data-theme=\"dark\"] [data-testid=\"tweetButton\"] *,\n:root[data-theme=\"dark\"] [data-testid=\"tweetButtonInline\"] * { color: #ffffff !important; }",
+    "added": "2026-12-22",
+    "updated": "2026-12-22",
+    "commit": "dc8ce067f",
+    "payload": "rVZhb9owEP0rN_dDASWAAwyaqR9WTdomTd2kVVqlpqqc-EI8EpvZFyit-t8nQmlpC2Rbl4-X55f3zs_n3DIRm5JYyN6DRJyCFrMFkJggGA1nc0WE9tCBySV8UAVQhgWGK1QsksnYmlJLD5xJCWJjJVrnQZyX6I8tLoDwmkBoCaIqwjfjCOKSyOg2_DB24mCeqRzhHJQDpUGRAynsZPWlNvNYvGAh-1QWYmFKfSLUmHkscY6FrNNaK4SIfVBFxCA1Fs7b8FXnCxAJ7WRvfFHjjByYkpr3n4JWJ9KhNYYupCDhV9XjiC3xEbv09r2E7dXbSAP4_rUfj_2pVYWwixAOuoNuyo_gjSqmxpLQ9G4D5jAxWt4DEz4K-juAhJbUCsf7QdDr7sAVRoq8jsxliOT2otJNC-kwPUq3WkifWhjFRyMx2AHcsDBI3uIQt6qrQuVrY4vKBx8G_R1mV0ipZkqi3Q8l_UTmng5uIv3MzFbMIhA9UY-fWnQOZQgHAe_1-s8aexfpSHda4DJjKSkpBOu3QFiE80MHY9RoBaGEJBfOgRYFOg8s-kmGyeqAgEohzkUygamgJEMHFqm0uibLEBu52B_otvUnWEycgtuNg-4nJjd2a4bhro5vcFMY2kpnx7FoDDzgAw-CgQfd9nDQ_DvyJA9c3t0h9kWo6_n45BdJ1a1tErdG9Tmvxf0cXt-I0VLfKqVrbS8zCutYfHwYoI1MaJkvd59UFYLElJpcs26bLxwtcmwdR-yx0Q3Oex5wPvKAB71mxC5DbajxCPX3YZtwC2vpL8_2g_STZ7PeA-FAEcyF27hXauWvquhIyeOIfVcST8Xs6hTnZ3NEujqpuP90Nq9paLn21Us_61xprIb8tshxeRSnL7b1f3iF1ivc_vviR7-tjQik1fPUJvNYZtzyl-K6nZiCeWw5uVi4vKGZx6YWZwrnLGQZ0dSFnU4F65wzj81YyO9-Aw",
+    "check": {
+      "on": "2026-12-21",
+      "works": true,
+      "note": null
+    },
+    "pictures": true,
+    "icon": "/boosts/icons/x.com.png"
   },
   {
     "slug": "youtube-no-comments",
@@ -241,7 +262,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "TY4xa8MwFAb_ivgKnlSbLCYITIdCCSRkSHCHlA6y9KgEtmXsJwmn9L-XQA3dbrnjvqG7EBkKB29pEexImDAMNPIi4mhpFpRoXkXylkIJiW6Fwrs3HOaj7612PSRcWB6NNUSOHZUmDJAY9UBQOAfx-leExDRT8pSh4JinRVVVzrn8J1ZZs3EvqWnf9vFS3-rjyRSub2gsvvqmvUIiQe0k7nqayEJ9YGX7vE0_bYDPn18",
     "check": {
       "on": "2026-11-11",
@@ -264,7 +285,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "Tc3BSsQwFEbhVwn_Yty0U90GipsRBGE2UjcikjZ3mkiaW5Obdqr47mJX7s_H-YbpuQg0Hr2lrMSRGjiUKSq-qFzGkbKQVYu3xFn1lL2lveJIauNyk0itRgbn43hEhX6DxosfhNOTD9a4gAqO899i4yKlp-PAEypEMxE0zqy6WZ3pKqgwJ1o8rdBwInPWTbOu6_Gfa_bX_dLevp8-TvbyKd3DwYWW4mEMbfeMCgv0XYUvM89koV-xia13VUe6Sp1p4GhN2upEuQTJdaJoKVHC288v",
     "check": {
       "on": "2026-11-11",
@@ -291,7 +312,7 @@
     ],
     "added": "2026-11-11",
     "updated": "2026-11-11",
-    "commit": "761153e1",
+    "commit": "761153e14",
     "payload": "lZBPSwMxEMW_SphDUUy2eF1YvBY8Fr20RbLJ2ATzZ51Juqzid5e2W6k3PQ5vfu-9mU_Qfa4FWlh5iyzWLlNhwQ7DAVn4JBg1GSd0siInscoR5WmYN30SxaFgb1FETLUBCf0ELTx7UzI9-mC1CyDBZT7GTLmW2mNjcgQJSUecs2dDkDAQHjyO0IIrZeB2uRzHsbkCl4RcQ-GHc7eX94o0dVGbu57yyEgLFzpMi33ontYg4QDtvYQPPQxood3AnrxVxxNf1TFIxWwxtE7zzVSi4lMPFbJ5q8PVwi1ImIpVhBhmmjBZJKSL4o1TjKb4nH60P_vuq7eoMBWafsN6U3wJ2G3h_KIt7C5M9Mn_E9x9fQM",
     "check": {
       "on": "2026-11-11",
@@ -316,7 +337,7 @@
     ],
     "added": "2026-11-26",
     "updated": "2026-11-26",
-    "commit": "872f765f",
+    "commit": "872f765f0",
     "payload": "TY9NS8QwEIb_yjDCXkxbvBaKV-_LnkRk0pk1gW4SM0lrFf-7bLvCHt8veN4fJBtrwR5fPIuCphg0ZmGYPUtUoALFCZSYIJ5BhfLoIIvWqagBYtApFgUfttpZhA1Q4E0Rg41fYEU9y-akiVbJLRq0K_ZIpM6rm32oaNBFvYKssZZqpR3jBQ0GusiNDo7_cGgwZZm9LNijKyVp33XLsrR32-4G-bwzv39WyetwofHR5rio5IObBgmHj2k4HdHgjP2TwW9KSRj7V1wLN_u0SevcZAksWTKaLSFursfv7Yf9XEOs-Pb7Bw",
     "check": {
       "on": "2026-11-26",

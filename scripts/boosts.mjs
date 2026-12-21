@@ -87,6 +87,10 @@ async function check(browser, listing) {
     // site's own column, so the difference shows.
     const wide = /max-width/i.test(listing.css ?? "");
     await page.setViewport(wide ? { width: 1920, height: 1080, deviceScaleFactor: 1 } : { width: 1600, height: 1000, deviceScaleFactor: 1.2 });
+    // A boost for a site's dark theme does nothing in the light one: its page is opened in dark mode.
+    if (/data-theme=\W*dark|prefers-color-scheme:\s*dark/i.test(listing.css ?? "")) {
+      await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
+    }
     await page.setUserAgent((await browser.userAgent()).replace("HeadlessChrome", "Chrome"));
     await page.setExtraHTTPHeaders({ "Accept-Language": "en-US,en;q=0.9" });
     // Google's consent page (EU) would be all the pictures show: answered as "reject all".
@@ -181,7 +185,8 @@ async function saveIcon(page, listing) {
 
 const pct = (v) => `${(v * 100).toFixed(1)} %`;
 
-/** The share of pixels that differ between two pictures, worked out by Chrome itself. */
+/** The share of pixels that differ between two pictures, worked out by Chrome itself. Black to a dark navy (0,0,0 to
+ * 5,15,25, x-dim) counts as a change. */
 async function difference(browser, a, b) {
   const page = await browser.newPage();
   try {
@@ -199,7 +204,7 @@ async function difference(browser, a, b) {
         const [x, y] = await Promise.all([load(a), load(b)]);
         let differ = 0;
         for (let i = 0; i < x.length; i += 4) {
-          if (Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2]) > 48) differ++;
+          if (Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2]) > 30) differ++;
         }
         return differ / (x.length / 4);
       },
