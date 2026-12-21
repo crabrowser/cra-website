@@ -714,10 +714,10 @@ function AppIconArt() {
   );
 }
 
-/* Import (ImportFlowViews): Dia's onboarding layout in dark, 215 × 80 browser cards. */
+/* Import (ImportFlowViews): the onboarding layout in dark, 215 × 80 browser cards. */
 const browsers: { name: string; icon: string; caption?: string }[] = [
   { name: "Arc", icon: "arc", caption: "3 of 4 spaces" },
-  { name: "Dia", icon: "dia" },
+  { name: "Zen", icon: "zen" },
   { name: "Chrome", icon: "chrome" },
   { name: "Firefox", icon: "firefox" },
   { name: "Safari", icon: "safari" },

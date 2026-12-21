@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 });
 
 /**
- * One screen, as on diabrowser.com/download: the icon, a headline and the
+ * One screen: the icon, a headline and the
  * button, which starts the DMG and opens the install guide at /download/thanks.
  */
 export default function DownloadPage() {

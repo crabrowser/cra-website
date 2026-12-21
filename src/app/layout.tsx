@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   category: "technology",
-  keywords: ["Cra", "browser", "macOS browser", "sidebar browser", "vertical tabs", "spaces", "split view", "ad blocker", "Arc alternative", "Dia alternative", "Chromium", "iPhone browser", "Arc Search alternative"],
+  keywords: ["Cra", "browser", "macOS browser", "sidebar browser", "vertical tabs", "spaces", "split view", "ad blocker", "Arc alternative", "Chromium", "iPhone browser", "Arc Search alternative"],
   /** Safari on iPhone and iPad shows the App Store banner for Cra for iPhone. */
   itunes: { appId: "6834101298" },
   authors: [{ name: site.name, url: site.url }],

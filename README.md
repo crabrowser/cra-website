@@ -8,7 +8,7 @@ issue to claim it.
 
 The site is built with Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, TypeScript, shadcn/ui on Base UI, Motion for reveals.
 
-The page follows the structure and measurements of diabrowser.com (pill nav, full-bleed hero with a serif wordmark behind the app window, a sticky download pill that rides the bottom of the viewport and settles on the closing arc, sticky two-column steps, hairline feature cards, dashed privacy block with a toggle marquee, mono footer) in Cra's own cobalt palette.
+The landing page is built from a few large pieces (pill nav, full-bleed hero with a serif wordmark behind the app window, a sticky download pill that rides the bottom of the viewport and settles on the closing arc, sticky two-column steps, hairline feature cards, dashed privacy block with a toggle marquee, mono footer) in Cra's own cobalt palette.
 
 Two pieces are scripted:
 
@@ -53,5 +53,5 @@ Brand: the logo geometry lives in `src/components/site/brand-marks.ts`; `node sc
 
 The code is MIT, see [LICENSE](LICENSE). That covers the code only: the Cra name and logo aren't licensed for
 naming or branding anything else, and the screenshots, videos and photos in `public/` are © Victor Kildahl
-(use them to write about Cra). Arc and Dia are trademarks of The Browser Company. Cra is an independent project
+(use them to write about Cra). Arc is a trademark of The Browser Company. Cra is an independent project
 and is not affiliated with it.

@@ -122,7 +122,7 @@ export const otherDevices = {
   },
 } as const;
 
-/** /download, modelled on diabrowser.com/download: one headline and one button. */
+/** /download: one headline and one button. */
 export const download = {
   titleLineOne: "Meet Cra,",
   titleLineTwo: "a calmer way to browse",
@@ -132,12 +132,12 @@ export const download = {
   iphone: "On iPhone? Get Cra on the App Store",
 } as const;
 
-/** One run of an install step: plain text, or a word set in black like Dia's guide. */
+/** One run of an install step: plain text, or a word set in black. */
 export type RichText = readonly (string | { strong: string })[];
 
 /**
- * The install guide at /download/thanks, after the download starts. Modelled
- * on diabrowser.com/download/thanks: three numbered steps, then questions.
+ * The install guide at /download/thanks, after the download starts: three
+ * numbered steps, then questions.
  * `art` picks the illustration in install-art.tsx.
  */
 /**
@@ -190,7 +190,7 @@ export const thanks = {
     },
     {
       q: "Can I bring my tabs over from Arc?",
-      a: "Yes. On first launch Cra offers to import your spaces, pinned tabs and favorites from Arc, and your tabs, passwords and sign-ins from Dia, Chrome, Brave, Edge, Opera, Vivaldi, Helium, Firefox, Zen and Safari, with extensions from the Chromium ones. Every step can be skipped.",
+      a: "Yes. On first launch Cra offers to import your spaces, pinned tabs and favorites from Arc, and your tabs, passwords and sign-ins from Chrome, Brave, Edge, Opera, Vivaldi, Helium, Firefox, Zen and Safari, with extensions from the Chromium ones. Every step can be skipped.",
     },
     {
       q: "What are the most important things to try after I install?",
@@ -334,7 +334,7 @@ export const features = {
       },
       {
         tag: "Import",
-        body: "Move in from Arc, Dia, Chrome, Brave, Edge, Helium, Firefox, Safari and more. Your spaces, tabs, favorites, passwords and sign-ins come along, so you start where you left off.",
+        body: "Move in from Arc, Chrome, Brave, Edge, Helium, Firefox, Safari and more. Your spaces, tabs, favorites, passwords and sign-ins come along, so you start where you left off.",
         art: "import",
         span: 6,
       },

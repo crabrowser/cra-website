@@ -5,7 +5,7 @@ import { latest, releases, releaseSlug } from "@/content/releases";
 
 const cover = releaseCover(latest);
 
-// /release-notes is the newest release, as on Dia; its own page is the canonical one.
+// /release-notes is the newest release; its own page is the canonical one.
 export const metadata = pageMetadata({
   title: `${latest.version}: ${latest.title}`,
   description: releaseDescription(latest),

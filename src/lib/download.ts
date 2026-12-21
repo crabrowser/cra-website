@@ -3,13 +3,13 @@ import { detectPlatform } from "@/lib/platform";
 import { withVariants } from "@/lib/ab-tests";
 import { sectionOnScreen } from "@/lib/track";
 
-/** Where every download button lands: the install guide, as on diabrowser.com. */
+/** Where every download button lands: the install guide. */
 export const thanksPath = "/download/thanks";
 
 const flag = "cra:fromDownload";
 
 /**
- * Starts the DMG download the way Dia does: click a temporary link to the file
+ * Starts the DMG download: click a temporary link to the file
  * (GitHub serves it as an attachment, so the page stays put), remember that a
  * download started, then move to the install guide. Visitors on anything but a
  * Mac (an iPad asking for the desktop site included) go to the download page instead, which

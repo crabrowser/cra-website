@@ -152,7 +152,7 @@ export const arcAlternative = {
   faq: [
     {
       q: "What can I use instead of Arc?",
-      a: "Dia is The Browser Company’s own new browser and imports your Arc setup. If you want Arc’s sidebar, spaces and shortcuts to stay as they are, Cra is a free, open-source replacement for macOS that imports them.",
+      a: "If you want Arc’s sidebar, spaces and shortcuts to stay as they are, Cra is a free, open-source replacement for macOS that imports them from Arc in one go.",
     },
     {
       q: "Is Cra free?",
@@ -207,7 +207,7 @@ export const moveFromArc = {
       id: "import",
       title: "Import from Arc",
       paragraphs: [
-        "The first time Cra opens it offers to import. Pick Arc, choose which spaces to bring, and tick what else should come along. Later, choose Cra ▸ Import from Arc or Dia…, or Import… under Your data on Settings’ first tab.",
+        "The first time Cra opens it offers to import. Pick Arc, choose which spaces to bring, and tick what else should come along. Later, choose Import… under Your data on Settings’ first tab.",
       ],
       after: [
         "Importing again is safe: spaces with the same name merge and tabs you already have are skipped. If macOS keeps Arc’s data from Cra, the import says so and asks you to turn Cra on in Full Disk Access.",
@@ -311,7 +311,7 @@ export const moveFromArc = {
 /**
  * /arc-shutting-down: for people searching what happens when Arc stops on 22 December 2026. The dates and what
  * happens to Arc are The Browser Company's own words (resources.arc.net, "Arc Sunset: Key Dates and What to
- * Expect", read 7 Dec 2026); check them there before changing a line. Dia is named fairly, as their choice.
+ * Expect", read 7 Dec 2026); check them there before changing a line.
  */
 export const arcShutdown = {
   metaTitle: "Arc is shutting down on 22 December 2026: what happens and what to do",
@@ -347,13 +347,8 @@ export const arcShutdown = {
   },
   choices: {
     title: "Your choices",
-    lede: "Three ways to keep what you have in Arc.",
+    lede: "Two ways to keep what you have in Arc.",
     items: [
-      {
-        icon: "dia",
-        title: "Move to Dia",
-        body: "The Browser Company’s new browser. It imports your Arc setup, and is their recommendation.",
-      },
       {
         icon: "export",
         title: "Save your tabs as links",

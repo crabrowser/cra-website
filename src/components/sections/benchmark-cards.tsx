@@ -18,7 +18,7 @@ export type Look = {
   caption: string;
   badge: string;
   badgeWin: string;
-  /** Show a check instead of the "1st of 4" pill when Cra wins. */
+  /** Show a check instead of the "1st of 3" pill when Cra wins. */
   checkOnWin?: boolean;
   check?: string;
   barTrack: string;
@@ -44,7 +44,6 @@ const logos: Record<BrowserId, string> = {
   cra: "/mockups/app-icons/segments.png",
   helium: "/mockups/browsers/helium.png",
   arc: "/mockups/browsers/arc.png",
-  dia: "/mockups/browsers/dia.png",
 };
 
 /** A browser's icon and name, as one label. */
@@ -68,8 +67,8 @@ export function Bar({ look, isCra, width }: { look: Look; isCra: boolean; width:
 }
 
 function Badge({ look, rank }: { look: Look; rank: number }) {
-  if (rank === 1 && look.checkOnWin) return <Check className={cn("size-[20px] shrink-0", look.check)} strokeWidth={2.5} aria-label="Cra 1st of 4" />;
-  return <span className={cn("shrink-0 rounded-[5px] px-[7px] py-[2px] font-mono text-[10px] tracking-[0.06em] uppercase", rank === 1 ? look.badgeWin : look.badge)}>Cra {ordinal[rank - 1]} of 4</span>;
+  if (rank === 1 && look.checkOnWin) return <Check className={cn("size-[20px] shrink-0", look.check)} strokeWidth={2.5} aria-label={`Cra 1st of ${browsers.length}`} />;
+  return <span className={cn("shrink-0 rounded-[5px] px-[7px] py-[2px] font-mono text-[10px] tracking-[0.06em] uppercase", rank === 1 ? look.badgeWin : look.badge)}>Cra {ordinal[rank - 1]} of {browsers.length}</span>;
 }
 
 function Card({ look, card }: { look: Look; card: BenchCard }) {

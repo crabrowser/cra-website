@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
   noIndex: true,
 });
 
-/** Grid placement from Dia's guide: 3, 4 and 3 of 12 columns, the middle step widest. */
+/** Grid placement: 3, 4 and 3 of 12 columns, the middle step widest. */
 const columns = [
   "min-[1000px]:col-span-3 min-[1000px]:col-start-2",
   "min-[1000px]:col-span-4 min-[1000px]:col-start-5",
@@ -27,7 +27,7 @@ function Rich({ text }: { text: RichText }) {
   return text.map((part, i) => (typeof part === "string" ? part : <span key={i} className="font-medium text-black">{part.strong}</span>));
 }
 
-/** The page every download button opens, modelled on diabrowser.com/download/thanks. */
+/** The page every download button opens. */
 export default function ThanksPage() {
   return (
     <>

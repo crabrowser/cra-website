@@ -1,11 +1,11 @@
 /**
- * The benchmarks: Cra against Helium, Arc and Dia. Numbers come from
+ * The benchmarks: Cra against Helium and Arc. Numbers come from
  * `benchmarks-data.json`, written by the cross-browser bench (scripts/perf/xbench in the app repo, via tosite.py)
  * and never typed by hand. Every claim on a card is worked out from those numbers here.
  */
 import data from "./benchmarks-data.json";
 
-export type BrowserId = "cra" | "helium" | "arc" | "dia";
+export type BrowserId = "cra" | "helium" | "arc";
 export type Stat = { median: number; min: number; max: number; n: number };
 type MetricKey = keyof typeof data;
 
@@ -13,7 +13,6 @@ export const browsers: readonly { id: BrowserId; name: string; version: string }
   { id: "cra", name: "Cra", version: "0.1.44 (Chromium 158)" },
   { id: "helium", name: "Helium", version: "0.21.3.1 (Chromium 157)" },
   { id: "arc", name: "Arc", version: "1.173.1" },
-  { id: "dia", name: "Dia", version: "1.57.1" },
 ];
 
 /** What a lower (or, for scores, higher) number means, as the card's claim says it. */
@@ -153,14 +152,14 @@ function better(a: number, b: number, higherIsBetter?: boolean) {
   return higherIsBetter ? a > b : a < b;
 }
 
-/** Cra's place in a row, 1 to 4. */
+/** Cra's place in a row, 1 to 3. */
 export function rank(key: MetricKey, higherIsBetter?: boolean) {
   const cra = stat(key, "cra")!.median;
   return 1 + browsers.filter((b) => b.id !== "cra" && better(stat(key, b.id)?.median ?? NaN, cra, higherIsBetter)).length;
 }
 
 /**
- * A card's claim, from its first row: the rival Cra beats by the most leads ("11× faster than Dia"), the closest
+ * A card's claim, from its first row: the rival Cra beats by the most leads ("3× faster than Arc"), the closest
  * rival Cra still beats comes under it, and every rival that beats Cra in any row gets a line of its own.
  */
 export function claim(card: BenchCard) {
@@ -195,7 +194,7 @@ export function claim(card: BenchCard) {
 export const benchmarksPage = {
   eyebrow: "Benchmarks",
   title: "How Cra compares",
-  lede: "Cra against Helium, Arc and Dia on the same Mac, each measured from outside the browser in the same way. Every number is the median of five runs.",
+  lede: "Cra against Helium and Arc on the same Mac, each measured from outside the browser in the same way. Every number is the median of five runs.",
   measuredOn: "16 November 2026",
   methodHref: "https://github.com/crabrowser/cra/tree/main/scripts/perf/xbench#readme",
   smallPrint: [

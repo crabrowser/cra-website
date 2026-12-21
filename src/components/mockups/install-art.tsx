@@ -7,7 +7,7 @@ import type { thanks } from "@/content/site";
 
 /*
  * The three pictures on the install guide (/download/thanks), one per step,
- * cropped into 335 × 300 cards like Dia's. Each is drawn from the real thing:
+ * cropped into 335 × 300 cards. Each is drawn from the real thing:
  * the DMG window from resources/dmg (same background, icon size and positions),
  * the import progress line from Cra's ImportFlowViews, and the command bar from
  * the landing page's mockup kit.
@@ -56,7 +56,7 @@ function DmgIcon({ src, name, at, alias }: { src: string; name: string; at: { x:
 }
 
 function DmgArt() {
-  // Wide enough for the app, the chevron and most of Applications, which runs off the edge like Dia's form.
+  // Wide enough for the app, the chevron and most of Applications, which runs off the edge.
   return (
     <Canvas {...card(720)}>
       <div
@@ -99,7 +99,7 @@ const sources = {
 } satisfies Record<string, Source>;
 
 /**
- * The browser this page is open in, like Dia's guide does it. Arc injects its
+ * The browser this page is open in. Arc injects its
  * palette as CSS variables; the rest go by user agent. Chromium browsers Cra
  * can't tell apart from the user agent, and anyone undetected, see Arc.
  */

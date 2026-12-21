@@ -27,7 +27,7 @@ const arrowButton =
   "flex size-[44px] items-center justify-center rounded-full border border-[#e7e7e7] bg-white text-black transition-opacity duration-200 hover:bg-[#f5f5f5] disabled:pointer-events-none disabled:opacity-30";
 
 /**
- * Dia's "Past Issues": a row of release cards that scrolls sideways and snaps,
+ * Past releases: a row of release cards that scrolls sideways and snaps,
  * bleeding to the window's edges, with arrows that step one card at a time.
  */
 export function ReleaseSlider({ title, slides }: { title: string; slides: readonly ReleaseSlide[] }) {

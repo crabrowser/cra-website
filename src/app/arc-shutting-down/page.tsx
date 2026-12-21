@@ -1,4 +1,4 @@
-import { Compass, Download, ListOrdered } from "lucide-react";
+import { Download, ListOrdered } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
 import { GuideCta } from "@/components/site/guide";
@@ -12,7 +12,6 @@ import { arc } from "@/content/site";
 export const metadata = pageMetadata({ title: page.metaTitle, description: page.description, path: "/arc-shutting-down" });
 
 const icons: Record<(typeof page.choices.items)[number]["icon"], Icon> = {
-  dia: Compass,
   export: ListOrdered,
   cra: Download,
 };
@@ -53,7 +52,7 @@ export default function ArcShuttingDownPage() {
 
         <section id="choices" className="flex scroll-mt-[120px] flex-col items-center gap-[36px] md:gap-[56px]">
           <BandHeading title={choices.title} lede={choices.lede} />
-          <FactGrid columns={3} items={choices.items.map((i) => ({ ...i, icon: icons[i.icon] }))} className="w-full" />
+          <FactGrid columns={2} items={choices.items.map((i) => ({ ...i, icon: icons[i.icon] }))} className="w-full" />
         </section>
 
         <StepRow id="cra" title={cra.title} art={<ArtCard><FeatureArt kind="spaces" /></ArtCard>} flip>

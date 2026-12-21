@@ -180,7 +180,7 @@ export const privacyPage = {
     title: "Imports",
     paragraphs: [
       "Importing reads the other browser’s files on your Mac and writes into Cra’s. Nothing is uploaded.",
-      "To bring passwords and sign-ins from a Chromium browser such as Chrome, Arc or Dia, Cra asks macOS for that browser’s key in your keychain, and macOS asks you first. The data is decrypted on your Mac and encrypted again for Cra’s own profile.",
+      "To bring passwords and sign-ins from a Chromium browser such as Chrome or Arc, Cra asks macOS for that browser’s key in your keychain, and macOS asks you first. The data is decrypted on your Mac and encrypted again for Cra’s own profile.",
       "Firefox and Safari passwords come from a file you export yourself; Cra reads it once and does not keep a copy.",
     ],
   },

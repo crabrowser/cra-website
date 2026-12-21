@@ -490,36 +490,6 @@ export const compareSources: Record<string, readonly { label: string; url: strin
       "url": "https://www.omgubuntu.co.uk/2025/08/zen-browser-is-what-mozilla-firefox-should-be"
     }
   ],
-  "dia": [
-    {
-      "label": "byearc.com/browsers/dia",
-      "url": "https://byearc.com/browsers/dia"
-    },
-    {
-      "label": "diabrowser.com/changelog",
-      "url": "https://www.diabrowser.com/changelog"
-    },
-    {
-      "label": "diabrowser.com/plans",
-      "url": "https://www.diabrowser.com/plans"
-    },
-    {
-      "label": "techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-a…",
-      "url": "https://techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia/"
-    },
-    {
-      "label": "diabrowser.com",
-      "url": "https://www.diabrowser.com/"
-    },
-    {
-      "label": "diabrowser.com/security",
-      "url": "https://www.diabrowser.com/security"
-    },
-    {
-      "label": "windowsforum.com/news/dia-ai-browser-for-windows-tab-chat-chr…",
-      "url": "https://windowsforum.com/news/dia-ai-browser-for-windows-tab-chat-chrome-import-and-privacy-tradeoffs.451552/"
-    }
-  ],
   "search": [
     {
       "label": "searchbrowser.app/faq",

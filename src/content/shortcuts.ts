@@ -106,7 +106,7 @@ export const shortcutGroups: readonly ShortcutGroup[] = [
     items: [
       { keys: ["⌘", ","], label: "Settings", say: ["preferences", "settings"] },
       { keys: [], label: "Set as default browser", say: ["default browser"] },
-      { keys: [], label: "Import from another browser", say: ["import", "arc", "dia"] },
+      { keys: [], label: "Import from another browser", say: ["import", "arc"] },
     ],
   },
 ];

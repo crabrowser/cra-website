@@ -96,7 +96,7 @@ export function softwareLd(releaseDate: string) {
       "Picture in Picture",
       "Chrome extensions",
       "Built-in ad and tracker blocking",
-      "Import from Arc, Dia, Chrome, Brave, Edge, Firefox, Safari and more",
+      "Import from Arc, Chrome, Brave, Edge, Firefox, Safari and more",
       "Chromium engine with Chrome DevTools",
     ],
   };

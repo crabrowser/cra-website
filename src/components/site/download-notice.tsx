@@ -8,7 +8,7 @@ const subscribe = () => () => {};
 
 /**
  * The grey pill above the install guide. After a download button it says the
- * download is under way, as Dia's does; on a direct visit it offers the file.
+ * download is under way; on a direct visit it offers the file.
  * Renders nothing until the client knows which, so it never flashes the wrong one.
  */
 export function DownloadNotice() {

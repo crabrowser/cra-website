@@ -31,7 +31,7 @@ export function releaseDescription(release: Release) {
 }
 
 /**
- * The page's intro, Dia-short: `lede`, or the summary's first two sentences,
+ * The page's intro, kept short: `lede`, or the summary's first two sentences,
  * stopping at its "Also new" and leaving the thank-yous for the end.
  */
 export function releaseLede(release: Release) {
@@ -78,7 +78,7 @@ function slide(release: Release): ReleaseSlide {
   };
 }
 
-/** Dia's header painting: cobalt paint, its own for each release, in a tilted white frame mostly above the page's top edge. */
+/** The header painting: cobalt paint, its own for each release, in a tilted white frame mostly above the page's top edge. */
 function ReleaseHero({ release }: { release: Release }) {
   return (
     <div aria-hidden className="relative h-[110px] [container-type:inline-size] md:h-[190px]">
@@ -150,7 +150,7 @@ function Credit({ credit, className }: { credit: string; className?: string }) {
 }
 
 /**
- * A highlight as one of Dia's features: big title, its clip on paint, text and
+ * A highlight as a feature: big title, its clip on paint, text and
  * credit under it. A headline story named like the release skips its title.
  */
 function Feature({ highlight, untitled, version }: { highlight: Highlight; untitled?: boolean; version: string }) {
@@ -182,7 +182,7 @@ function Feature({ highlight, untitled, version }: { highlight: Highlight; untit
   );
 }
 
-/** Highlights without a clip, as Dia's "What else is new": title on the left, the story and its credit on the right. */
+/** Highlights without a clip, as "What else is new": title on the left, the story and its credit on the right. */
 function WhatElse({ highlights }: { highlights: readonly Highlight[] }) {
   return (
     <section className="mt-[120px] md:mt-[200px]">
@@ -237,7 +237,7 @@ function ReleaseSponsors({ release, sponsors }: { release: Release; sponsors: No
   );
 }
 
-/** One release as its own page, laid out like Dia's release notes, with the releases before it in a slider. */
+/** One release as its own page, with the releases before it in a slider. */
 export function ReleaseArticle({ release }: { release: Release }) {
   const index = releases.indexOf(release);
   const path = `/release-notes/${releaseSlug(release)}`;

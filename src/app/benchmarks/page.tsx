@@ -6,7 +6,7 @@ import { benchmarksPage } from "@/content/benchmarks";
 
 export const metadata = pageMetadata({
   title: "Benchmarks",
-  description: "Cra against Helium, Arc and Dia on the same Mac: launch, new tabs, tab switching, memory, Speedometer and idle CPU, each the median of five runs.",
+  description: "Cra against Helium and Arc on the same Mac: launch, new tabs, tab switching, memory, Speedometer and idle CPU, each the median of five runs.",
   path: "/benchmarks",
 });
 

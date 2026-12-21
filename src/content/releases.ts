@@ -294,7 +294,7 @@ export const releases: readonly Release[] = [
     title: "Chrome’s security fixes, Peek and the Library as in Arc",
     lede: "Cra 1.0.2 brings Chrome stable’s 17 December security fixes, Peek and the Library moving as Arc’s do, your whole history from other browsers, and Arc’s own sheet for saving passwords.",
     summary:
-      "Cra 1.0.2 moves the engine to Chromium 159.0.8154.113 with Chrome stable’s 17 December security fixes, among them a critical one. Peek opens, expands and closes on Arc’s springs, the Library’s lists, Media and Boosts match Arc 1.177, an import brings the other browser’s whole history and each Dia profile, and Chrome’s “Save password?” is asked in Arc’s own sheet. A Space’s home page can have sites of its own, split panes open and switch from the keyboard, each window keeps its own recent tabs, and many fixes land for the floating sidebar, Little Windows, Picture in Picture, the command bar, extensions and agents. Thank you, Clément Knoderer, Shirish Pothi, Toni Biočić, gwsbhqt, Abrar Zha, Devi Prasad Tripathy, Sado4, Naman Rusia, Quinn Battersby, Jordy Koppen, shepardxia, Aaweg Bhaladhare, Ruona Matthew, Mike Medved, imad-ghandour, golfettina, Yegor Korobeynikov, Yurii Karpinets and Javier Diaz, for the pull requests, and Gilad S., Abrar Zha, EzraNz, edte, cysazi, matteo845, 0xJeu, MotasR, Ian Zhelezniak, pugson, cipher-neo, Shantanu, Buniamin Shabanov, papurikamac-ops, wfles, Josh Shepherd, Eric Jiang, Cam Adair, Satoshi Morita, nocedias, Eric Wang, albinlbin, baptistechretien, calebcng, Nik, Simon, sherpascott, YashashGaurav, mikolwang321, antisnare and YamauchiT, for the reports and ideas.",
+      "Cra 1.0.2 moves the engine to Chromium 159.0.8154.113 with Chrome stable’s 17 December security fixes, among them a critical one. Peek opens, expands and closes on Arc’s springs, the Library’s lists, Media and Boosts match Arc 1.177, an import brings the other browser’s whole history and each of its profiles, and Chrome’s “Save password?” is asked in Arc’s own sheet. A Space’s home page can have sites of its own, split panes open and switch from the keyboard, each window keeps its own recent tabs, and many fixes land for the floating sidebar, Little Windows, Picture in Picture, the command bar, extensions and agents. Thank you, Clément Knoderer, Shirish Pothi, Toni Biočić, gwsbhqt, Abrar Zha, Devi Prasad Tripathy, Sado4, Naman Rusia, Quinn Battersby, Jordy Koppen, shepardxia, Aaweg Bhaladhare, Ruona Matthew, Mike Medved, imad-ghandour, golfettina, Yegor Korobeynikov, Yurii Karpinets and Javier Diaz, for the pull requests, and Gilad S., Abrar Zha, EzraNz, edte, cysazi, matteo845, 0xJeu, MotasR, Ian Zhelezniak, pugson, cipher-neo, Shantanu, Buniamin Shabanov, papurikamac-ops, wfles, Josh Shepherd, Eric Jiang, Cam Adair, Satoshi Morita, nocedias, Eric Wang, albinlbin, baptistechretien, calebcng, Nik, Simon, sherpascott, YashashGaurav, mikolwang321, antisnare and YamauchiT, for the reports and ideas.",
     sponsors: [{ login: "Joshua-Shepherd", name: "Josh Shepherd" }],
     highlights: [
       {
@@ -326,7 +326,7 @@ export const releases: readonly Release[] = [
         // no clip: an import runs in the background, its result is ⌘T knowing old pages
         items: [
           "Importing from Arc, Chrome or another browser brings its whole history into Cra’s, so ⌘T finds every page you visited there, however old (#1726, Ian Zhelezniak; #1761, Gilad S.).",
-          "Each Dia profile after the first becomes a Cra profile of its own, with Dia’s name and its spaces (#1913).",
+          "Each profile after the first in the browser you import from becomes a Cra profile of its own, with its name and its spaces (#1913).",
           "Zen with separate Essentials gives each Space only its own workspace’s Essentials (#1853, matteo845).",
           "The importer lists the browsers this Mac can import from first, and its fourth row peeks out so the list reads as one that scrolls (#1917, Simon).",
         ],
@@ -455,7 +455,7 @@ export const releases: readonly Release[] = [
         "Peek, the Library, the command bar and find in page as in Arc (#1757, #1812, #1826, #1827, #1759)",
         "Save password in Arc’s sheet (#1513)",
         "Recent tabs per window (#1910)",
-        "Each Dia profile imports as a Cra profile (#1913)",
+        "Each imported profile becomes a Cra profile (#1913)",
         "CEF builds are gone (#1793)",
       ],
       fixed: [
@@ -886,7 +886,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Picked tabs move as one",
-        body: "Tabs picked with ⌘ or ⇧ drag as one stack with their count and names, “B and 11 more” once five or more fold, and the rows stay where they are, as in Arc. Dropped on a split, they all go in or none do, and one ⇧⌘T or ⌘Z brings back every picked tab that a single ⌘W closed, as in Dia (#1507, #1508, #1515, #1516, Toni Biočić).",
+        body: "Tabs picked with ⌘ or ⇧ drag as one stack with their count and names, “B and 11 more” once five or more fold, and the rows stay where they are, as in Arc. Dropped on a split, they all go in or none do, and one ⇧⌘T or ⌘Z brings back every picked tab that a single ⌘W closed (#1507, #1508, #1515, #1516, Toni Biočić).",
         media: {
           src: "/releases/0.1.71/picked-tabs-move-as-one.mp4",
           poster: "/releases/0.1.71/picked-tabs-move-as-one.jpg",
@@ -934,7 +934,7 @@ export const releases: readonly Release[] = [
           "Copy URL leaves out Google Ads’ gad_ keys, srsltid and the rest of Arc’s tracking keys (#1517, kirkeskov).",
           "The sidebar’s address field slides its text as the magnifier comes and goes, and a long address fades out instead of a “…” in the middle (#1489, #1492, Abrar Zha).",
           "Folder cards move with their rows when the list shifts (#1477, Abrar Zha), and two folder cards in a row sit 6 pt apart (Discussion #1511, Toni Biočić).",
-          "The tab card is as wide as its name and site and shows the page’s icon, as in Dia (#1524, #1579, Toni Biočić).",
+          "The tab card is as wide as its name and site and shows the page’s icon (#1524, #1579, Toni Biočić).",
           "⌘-clicked links line up after their page’s whole list, ⌘W after a ⌘-click goes back to its opener, a ⌘-click on a long list scrolls to the new tab, and a ⌘-click group from a favorite shows its first link’s logo (#1505, #1509, #1525, #1578, Toni Biočić).",
           "A drop on an open group’s card goes into that group, and a group closing at the end of a scrolled list stays put (#1502, #1504, Toni Biočić).",
           "A light colourless theme is Arc’s grey, and an opaque light theme dims by its intensity behind another app (#1401, manonstreet).",
@@ -1269,7 +1269,7 @@ export const releases: readonly Release[] = [
           "⇧⌘T in an Incognito window brings back the tab closed there (#1369, Adarsh V).",
           "A pinned tab’s sign-in pop-up, such as Colab’s Mount Drive, opens in a Peek and keeps its opener (#1371, Adarsh V).",
           "Rename… on a Favorite opens Arc’s Rename Tab… dialog (#1372, cysazi).",
-          "Importing from Zen or Firefox brings what you typed in their address bar, so ⌘T completes as it did there (#1341, that1keroppi), and the import list starts with Arc, Dia, Zen and Safari.",
+          "Importing from Zen or Firefox brings what you typed in their address bar, so ⌘T completes as it did there (#1341, that1keroppi), and the import list starts with the browsers people move from most.",
           "Swiping into the Library from a hidden sidebar takes the window controls along (PR #1323, golfettina), and a space’s Dock icon and empty-page tint follow a trackpad swipe (PR #1342, golfettina).",
           "Duplicate gives a group’s copy an icon of its own (PR #1350, Toni Biočić).",
         ],
@@ -1360,7 +1360,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "More folder icons",
-        body: "Settings ▸ General ▸ Sidebar ▸ More folder icons, after Dia and off by default: a folder’s Change Icon… offers emoji too, Replace Folder lets the icon take the folder’s place instead of sitting inside it, and with Apple Intelligence on your Mac a row of symbols that fit the folder’s name and tabs (PR #1290, Toni Biočić; discussion #915, bowhead).",
+        body: "Settings ▸ General ▸ Sidebar ▸ More folder icons, off by default: a folder’s Change Icon… offers emoji too, Replace Folder lets the icon take the folder’s place instead of sitting inside it, and with Apple Intelligence on your Mac a row of symbols that fit the folder’s name and tabs (PR #1290, Toni Biočić; discussion #915, bowhead).",
         media: {
           src: "/releases/0.1.67/folder-icons.mp4",
           poster: "/releases/0.1.67/folder-icons.jpg",
@@ -1444,18 +1444,18 @@ export const releases: readonly Release[] = [
     version: "0.1.66",
     date: "2026-12-06",
     title: "Your own tab groups, a tab card on hover, a smaller and faster Cra",
-    lede: "Make your own groups in Today with Dia’s group menu, see a tab’s card when the pointer rests on it, and download a Cra a third smaller that runs pages faster.",
+    lede: "Make your own groups in Today with a full group menu, see a tab’s card when the pointer rests on it, and download a Cra a third smaller that runs pages faster.",
     summary:
-      "0.1.66 lets you make your own groups in Today on Open folders on cards: a tab’s menu makes a group in its place, a group holds another group and shows its icon or its site’s logo, and a group’s menu is Dia’s. Max can give a new group a colour and an emoji from its pages, with Apple Intelligence on your Mac. Tab card on hover shows a tab’s name, site and buttons as Dia does, Cra.dmg went from 195 to 137 MiB, and pages run Speedometer 3.1 about 10 % faster. Pinned tabs can load as Cra opens, the hidden sidebar can come out without waiting, and agents get page_styles, page_network details and their own windowless pages. Thank you, Toni Biočić, Shirish Pothi, gwsbhqt, Stock Value, Abrar Zha, ProTimmy, Benjamin Steinig, Robert Jandow and Roman Borodavkin, for the pull requests; and Neranjana Prasad, lynolynx, johanliebertness1-pixel, kcussiefil, Gulshan Kumar, mick-rudolph, Francesco Lucarelli, Omer Moskowitz, 0xJeu, manonstreet, Birol Sevim, Brady Sewall and EPIC Cy for the reports and ideas.",
+      "0.1.66 lets you make your own groups in Today on Open folders on cards: a tab’s menu makes a group in its place, a group holds another group and shows its icon or its site’s logo, and a group has a menu of its own. Max can give a new group a colour and an emoji from its pages, with Apple Intelligence on your Mac. Tab card on hover shows a tab’s name, site and buttons, Cra.dmg went from 195 to 137 MiB, and pages run Speedometer 3.1 about 10 % faster. Pinned tabs can load as Cra opens, the hidden sidebar can come out without waiting, and agents get page_styles, page_network details and their own windowless pages. Thank you, Toni Biočić, Shirish Pothi, gwsbhqt, Stock Value, Abrar Zha, ProTimmy, Benjamin Steinig, Robert Jandow and Roman Borodavkin, for the pull requests; and Neranjana Prasad, lynolynx, johanliebertness1-pixel, kcussiefil, Gulshan Kumar, mick-rudolph, Francesco Lucarelli, Omer Moskowitz, 0xJeu, manonstreet, Birol Sevim, Brady Sewall and EPIC Cy for the reports and ideas.",
     sponsors: [{ login: "loeffelandi", name: "Andreas Schäfer" }],
     highlights: [
       {
         title: "Your own tab groups",
-        body: "On Open folders on cards, a tab’s menu has New Group with Tab and Move to Group ▸, and picked tabs become New Group with N Tabs. The group takes the tab’s place in Today, its name ready to type, and ⌘Z right after puts it back. A group can hold another group, shows the icon picked with Change Icon… or its first site’s logo, and its menu is Dia’s: colours, Rename…, Pin, New Tab in Group, Separate Tabs, Duplicate, Copy All Links, Share Group… and Close. Its ✕ asks a page with unsaved work first, and one ⇧⌘T brings the whole group back (PRs #1260 #1288, Toni Biočić).",
+        body: "On Open folders on cards, a tab’s menu has New Group with Tab and Move to Group ▸, and picked tabs become New Group with N Tabs. The group takes the tab’s place in Today, its name ready to type, and ⌘Z right after puts it back. A group can hold another group, shows the icon picked with Change Icon… or its first site’s logo, and its menu has colours, Rename…, Pin, New Tab in Group, Separate Tabs, Duplicate, Copy All Links, Share Group… and Close. Its ✕ asks a page with unsaved work first, and one ⇧⌘T brings the whole group back (PRs #1260 #1288, Toni Biočić).",
         media: {
           src: "/releases/0.1.66/tab-groups.mp4",
           poster: "/releases/0.1.66/tab-groups.jpg",
-          alt: "Cra’s home page is open in the Studio space with Open folders on cards on. A right-click on the Instrument Serif tab in Today opens its menu and New Group with Tab is picked: Group 1 takes the tab’s place with its name ready to type, and “Design” is typed. A right-click on the OKLCH tab and Move to Group ▸ Design moves it into the group. A right-click on the group opens Dia’s group menu, with its colours above Rename…, Change Icon…, Pin, New Tab in Group, Separate Tabs and Duplicate, and a click on the purple swatch tints the group purple",
+          alt: "Cra’s home page is open in the Studio space with Open folders on cards on. A right-click on the Instrument Serif tab in Today opens its menu and New Group with Tab is picked: Group 1 takes the tab’s place with its name ready to type, and “Design” is typed. A right-click on the OKLCH tab and Move to Group ▸ Design moves it into the group. A right-click on the group opens the group menu, with its colours above Rename…, Change Icon…, Pin, New Tab in Group, Separate Tabs and Duplicate, and a click on the purple swatch tints the group purple",
           width: 1520,
           height: 968,
         },
@@ -1463,14 +1463,14 @@ export const releases: readonly Release[] = [
       {
         title: "Colour and emoji for new groups",
         items: [
-          "Max ▸ Add color to new tab groups gives a group that first holds two or more sites one of Dia’s colours, picked from its pages by Apple Intelligence on your Mac, and ignores a site a loading or background tab has left (PRs #1259 #1286, Toni Biočić).",
+          "Max ▸ Add color to new tab groups gives a group that first holds two or more sites one of the group colours, picked from its pages by Apple Intelligence on your Mac, and ignores a site a loading or background tab has left (PRs #1259 #1286, Toni Biočić).",
           "Max ▸ Add emoji to new tab groups gives such a group one emoji from its tab titles. Both are off by default (PR #1287, Toni Biočić).",
         ],
         // no clip: Apple Intelligence's picks differ from run to run and the clip copy isn't signed for it; the group itself is in the clip above
       },
       {
         title: "Tab card on hover",
-        body: "Settings ▸ General ▸ Sidebar ▸ Tab card on hover shows a tab’s card when the pointer rests on its row, as in Dia: its name, its site, and Pin, Add to Favorites, Split View and Ask on Page. Off by default, as Arc has no card (PR #1262, Toni Biočić).",
+        body: "Settings ▸ General ▸ Sidebar ▸ Tab card on hover shows a tab’s card when the pointer rests on its row: its name, its site, and Pin, Add to Favorites, Split View and Ask on Page. Off by default, as Arc has no card (PR #1262, Toni Biočić).",
         media: {
           src: "/releases/0.1.66/tab-card.mp4",
           poster: "/releases/0.1.66/tab-card.jpg",
@@ -1494,7 +1494,7 @@ export const releases: readonly Release[] = [
           "page_network looks up one request by id, filters by resource type, and can include request and response bodies, with secrets taken out (PR #1274, gwsbhqt).",
           "Each agent has its own eight windowless pages, so one agent’s pages no longer use up another’s (PR #1272, Stock Value).",
           "A stroke’s press counts as pointerdown in page_drag’s trusted events, not only mousedown (#1251, 0xJeu).",
-          "Mark in the sidebar ▸ Glow around the row replaces Ring around the icon: a soft glow in Dia’s colours round the agent’s row (discussion #1227, Toni Biočić).",
+          "Mark in the sidebar ▸ Glow around the row replaces Ring around the icon: a soft, colourful glow round the agent’s row (discussion #1227, Toni Biočić).",
         ],
         // no clip: agent tools have no window of their own to film
       },
@@ -1556,7 +1556,7 @@ export const releases: readonly Release[] = [
     title: "Reader, Translate on your Mac, Safari’s engine for any site",
     lede: "Read an article on its own, translate pages on your Mac instead of sending them to Google, open any site in Safari’s engine, and get a notification when a page changes.",
     summary:
-      "0.1.65 brings Reader to the Mac: ⌥⌘R lays a page’s article over it with its own font, size, width and colours. On macOS 15 and later, Translate uses Apple’s Translation framework, so the page is translated on your Mac and not sent to Google. Any site can open in Safari’s engine from its Site Control Center or the command bar, and Max ▸ Notify Me watches a page for you and sends a notification when what you asked for happens. Folders and groups take Dia’s eight colours or one of your own, a call left in a background tab gets Arc’s call card in the sidebar, and Unload Tab, suggestions under the toolbar’s address and a four-pane grid for Split View join the settings. Thank you, Robert Jandow, Toni Biočić, daniel-inderos and 0xJeu, for the pull requests; and Judah, Chandraprakash Darji, Ragul Sundaram, Birol Sevim, kcussiefil, Abhishek Kanani, manonstreet, martinandrewjames, 98719pear, Abrar Zha, VnctMgnr, Gulshan Kumar, Sayor Debbarma, Brady Sewall, zombopanda, RayTMM, Bing Wen, Roman Borodavkin, bowhead, NandiyaLive and nvestor for the reports and ideas.",
+      "0.1.65 brings Reader to the Mac: ⌥⌘R lays a page’s article over it with its own font, size, width and colours. On macOS 15 and later, Translate uses Apple’s Translation framework, so the page is translated on your Mac and not sent to Google. Any site can open in Safari’s engine from its Site Control Center or the command bar, and Max ▸ Notify Me watches a page for you and sends a notification when what you asked for happens. Folders and groups take one of eight colours or one of your own, a call left in a background tab gets Arc’s call card in the sidebar, and Unload Tab, suggestions under the toolbar’s address and a four-pane grid for Split View join the settings. Thank you, Robert Jandow, Toni Biočić, daniel-inderos and 0xJeu, for the pull requests; and Judah, Chandraprakash Darji, Ragul Sundaram, Birol Sevim, kcussiefil, Abhishek Kanani, manonstreet, martinandrewjames, 98719pear, Abrar Zha, VnctMgnr, Gulshan Kumar, Sayor Debbarma, Brady Sewall, zombopanda, RayTMM, Bing Wen, Roman Borodavkin, bowhead, NandiyaLive and nvestor for the reports and ideas.",
     sponsors: [
       { login: "gc4rzfwvw5-bot", name: "Themistoklis G" },
       { login: "Assurance-Contractors", name: "Assurance Contractors" },
@@ -1603,15 +1603,15 @@ export const releases: readonly Release[] = [
       {
         title: "Folder and group colours",
         items: [
-          "On Open folders on cards, a folder’s or group’s menu has Dia’s eight colours, measured on a running Dia, and a ring after them picks one of your own, with your last three kept (PRs #1216 #1235, Toni Biočić; discussion #915, bowhead).",
-          "A drag opens Dia’s gap where the tab will land, in place of Arc’s line, and the floating row takes the width of the level it lands at (PR #1240, Toni Biočić).",
-          "A folder inside another starts its card a level in, as in Dia (PR #1195, Toni Biočić).",
+          "On Open folders on cards, a folder’s or group’s menu has eight colours and a ring after them picks one of your own, with your last three kept (PRs #1216 #1235, Toni Biočić; discussion #915, bowhead).",
+          "A drag opens a gap where the tab will land, in place of Arc’s line, and the floating row takes the width of the level it lands at (PR #1240, Toni Biočić).",
+          "A folder inside another starts its card a level in (PR #1195, Toni Biočić).",
           "Settings ▸ General ▸ Show loaded tabs in closed folders keeps a closed folder’s loaded tabs in sight. Off by default (PR #1208, Toni Biočić; discussion #1031).",
         ],
         media: {
           src: "/releases/0.1.65/folder-colors.mp4",
           poster: "/releases/0.1.65/folder-colors.jpg",
-          alt: "Right-clicking the Launch folder opens its menu with Dia's colour swatches; picking green tints the folder's card green, then a second pick turns it pink",
+          alt: "Right-clicking the Launch folder opens its menu with colour swatches; picking green tints the folder's card green, then a second pick turns it pink",
           width: 1520,
           height: 968,
         },
@@ -1693,7 +1693,7 @@ export const releases: readonly Release[] = [
     changes: {
       added: [
         "Reader on the Mac (#1202), Safari’s engine for any site (#1203), Max ▸ Notify Me (PR #1225), Export Data (#1200)",
-        "Dia’s folder colours and drag gap (PRs #1216 #1235 #1240), call card (#1054), Unload Tab, four-pane grid (discussion #1050)",
+        "Folder colours and drag gap (PRs #1216 #1235 #1240), call card (#1054), Unload Tab, four-pane grid (discussion #1050)",
         "Profiles agents can access (discussion #1183), Show loaded tabs in closed folders (PR #1208), Power saving On battery (#1068)",
       ],
       changed: [
@@ -1788,7 +1788,7 @@ export const releases: readonly Release[] = [
           "With Settings ▸ Tabs ▸ Translucent sidebar, the space’s Light or Dark picks the glass and its text, and the theme editor’s sun and moon change it, docked or out over the page (#1144, Birol Sevim).",
           "Settings ▸ Tabs: Tab height goes up to 44 pt and Text size to 16 pt; Arc’s 40 and 14 stay the defaults (#1152, atoll-quest).",
           "One click on a space’s name renames it when nothing is pinned, and one click on a Library ▸ Spaces card’s name renames it in place, as in Arc (PR #1166, Toni Biočić).",
-          "On Open folders on cards, a closed folder or group is one row, as in Dia, and its preview ends in a + row for a new tab (PR #1164, Toni Biočić).",
+          "On Open folders on cards, a closed folder or group is one row, and its preview ends in a + row for a new tab (PR #1164, Toni Biočić).",
           "↓ Clear above Today shows while the pointer is anywhere over the sidebar, and on each Library ▸ Spaces card (PR #1165, Toni Biočić).",
           "Settings ▸ Tabs ▸ Click beside the Library closes it, off by default (PR #1136, Toni Biočić).",
         ],
@@ -1893,7 +1893,7 @@ export const releases: readonly Release[] = [
       {
         title: "See where an agent works",
         items: [
-          "Settings ▸ Agents ▸ Glow on the page an agent controls: a soft edge in Dia’s gradient while an agent works on the page. Off by default (PRs #1130 #1154, Toni Biočić).",
+          "Settings ▸ Agents ▸ Glow on the page an agent controls: a soft, colourful edge while an agent works on the page. Off by default (PRs #1130 #1154, Toni Biočić).",
           "A favorite’s tile shows the agent’s face while an agent works in its tab, as a tab’s row already did (PR #1128, Toni Biočić).",
           "The agent’s pill shrinks to its face as soon as you switch to another tab (discussion #579, Davide Conte; PR #1127, Toni Biočić).",
           "Settings ▸ Agents can approve local agents without asking, off by default, and shows each agent’s launcher path and signature (PRs #1142 #1151, gwsbhqt).",
@@ -1901,7 +1901,7 @@ export const releases: readonly Release[] = [
         media: {
           src: "/releases/0.1.63/agents.mp4",
           poster: "/releases/0.1.63/agents.jpg",
-          alt: "Cra’s home page open in the Studio space. A test agent starts working on it: the pill at the bottom says “Test agent is clicking on crabrowser.app” with Take Over, the agent’s face appears on the tab’s row, and the page takes a soft glow at its edges in Dia’s gradient while it scrolls down. Then the agent works in Linear too, and the Linear favorite’s tile wears the agent’s small face in its bottom right corner",
+          alt: "Cra’s home page open in the Studio space. A test agent starts working on it: the pill at the bottom says “Test agent is clicking on crabrowser.app” with Take Over, the agent’s face appears on the tab’s row, and the page takes a soft, colourful glow at its edges while it scrolls down. Then the agent works in Linear too, and the Linear favorite’s tile wears the agent’s small face in its bottom right corner",
           width: 1520,
           height: 968,
         },
@@ -1941,7 +1941,7 @@ export const releases: readonly Release[] = [
         title: "Also new",
         items: [
           "Settings ▸ General ▸ Reopen tabs without switching to them: a tab closed from its row comes back without taking the open tab’s place. Off by default (PR #1133, Toni Biočić).",
-          "Settings ▸ Extensions ▸ Side panels ▸ Show the side panel’s name above its page, as Dia does. Off by default (PR #1134, Toni Biočić).",
+          "Settings ▸ Extensions ▸ Side panels ▸ Show the side panel’s name above its page. Off by default (PR #1134, Toni Biočić).",
         ],
         // no clip: two settings that are off by default; the pictures in Settings show them
       },
@@ -1984,7 +1984,7 @@ export const releases: readonly Release[] = [
     title: "Settings search, Arc’s install sheet",
     lede: "Search every setting with ⌘F, add extensions through Arc’s install sheet or a signed .crx, ⌥-drag a tab to copy it, and get Chrome stable’s latest security fixes.",
     summary:
-      "0.1.62 runs on Chromium 159.0.8154.74 with Chrome stable’s latest security fixes, and userscript managers such as Tampermonkey work again. Settings has a search field (⌘F), extensions install through Arc’s sheet with Dia’s “It can:” box or from a signed .crx file, and Agents has a tab of its own. A tab ⌥-dragged in the sidebar is copied, ⌃Space slides a hidden sidebar out over the page, a tab dragged over a space’s name brings back its closed Favorites card, and Easels get Arc’s space handle. Ask on Page works in a Peek, Startpage is a search engine choice, and Power saving mode keeps an idle see-through window from drawing its shadow on every frame. Thank you, Toni Biočić, 0xJeu, Roman Borodavkin and Farmer Paul, for the pull requests; and Abhishek Kanani, Tarık Kavaz, sashkohristov, Satoshi Morita, Kunaal, Andreas Schäfer, zombopanda, Brandon Williams, manonstreet, Hritish Mahajan, Jared, EzraNz, MotasR, hnaandrianaivo-lab, quape, Birol Sevim, adhiboud, Brady Sewall, xtrats, Elia Orsini and dkapo88 for the reports.",
+      "0.1.62 runs on Chromium 159.0.8154.74 with Chrome stable’s latest security fixes, and userscript managers such as Tampermonkey work again. Settings has a search field (⌘F), extensions install through Arc’s sheet with an “It can:” box or from a signed .crx file, and Agents has a tab of its own. A tab ⌥-dragged in the sidebar is copied, ⌃Space slides a hidden sidebar out over the page, a tab dragged over a space’s name brings back its closed Favorites card, and Easels get Arc’s space handle. Ask on Page works in a Peek, Startpage is a search engine choice, and Power saving mode keeps an idle see-through window from drawing its shadow on every frame. Thank you, Toni Biočić, 0xJeu, Roman Borodavkin and Farmer Paul, for the pull requests; and Abhishek Kanani, Tarık Kavaz, sashkohristov, Satoshi Morita, Kunaal, Andreas Schäfer, zombopanda, Brandon Williams, manonstreet, Hritish Mahajan, Jared, EzraNz, MotasR, hnaandrianaivo-lab, quape, Birol Sevim, adhiboud, Brady Sewall, xtrats, Elia Orsini and dkapo88 for the reports.",
     highlights: [
       {
         title: "Chrome’s security fixes, and userscripts run again",
@@ -2015,7 +2015,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Arc’s install sheet for extensions",
-        body: "Adding an extension asks in Arc’s sheet with Dia’s “It can:” box in place of Chromium’s dialog (#998, PR #1101, Toni Biočić). Settings ▸ Extensions ▸ Install from .crx File… installs a signed package such as uBlock Origin’s, checked by Chrome and kept up to date from its own address (#1065, Andreas Schäfer).",
+        body: "Adding an extension asks in Arc’s sheet with an “It can:” box in place of Chromium’s dialog (#998, PR #1101, Toni Biočić). Settings ▸ Extensions ▸ Install from .crx File… installs a signed package such as uBlock Origin’s, checked by Chrome and kept up to date from its own address (#1065, Andreas Schäfer).",
         media: {
           src: "/releases/0.1.62/install-sheet.mp4",
           poster: "/releases/0.1.62/install-sheet.jpg",
@@ -2282,7 +2282,7 @@ export const releases: readonly Release[] = [
         title: "New in Settings",
         items: [
           "Settings ▸ Tabs ▸ Compact tabs puts rows and favorites closer together (discussion #637, dkapo88; PR #956, Hritish Mahajan).",
-          "Settings ▸ Tabs ▸ Open folders on cards puts an open folder and its rows on a card, in Dia’s colours (#971, Abhishek Kanani).",
+          "Settings ▸ Tabs ▸ Open folders on cards puts an open folder and its rows on a coloured card (#971, Abhishek Kanani).",
           "Settings ▸ Links has a picture for every switch, with Air Traffic Control first.",
         ],
         media: {
@@ -2295,7 +2295,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Links you ⌘-click, grouped",
-        body: "With Settings ▸ Links ▸ Group links you ⌘-click on, ⌘-clicking a link in a Today tab puts that tab and the new one in a folder in its place, and every link ⌘-clicked from it joins the folder. When only one tab is left, the folder goes away again; rename it to keep it. As in Dia (#999).",
+        body: "With Settings ▸ Links ▸ Group links you ⌘-click on, ⌘-clicking a link in a Today tab puts that tab and the new one in a folder in its place, and every link ⌘-clicked from it joins the folder. When only one tab is left, the folder goes away again; rename it to keep it (#999).",
         media: {
           src: "/releases/0.1.60/link-groups.mp4",
           poster: "/releases/0.1.60/link-groups.jpg",
@@ -3847,7 +3847,7 @@ export const releases: readonly Release[] = [
         body: "The import step lists every browser Cra reads, with its logo: the ones with something to bring over first, the rest dimmed with “Not on this Mac” or “Nothing to import”.",
         media: {
           src: "/releases/0.1.47/import-browsers.png",
-          alt: "Cra’s import window: Arc and Safari to pick, then Dia and Chrome dimmed with Nothing to import, and Brave and Edge dimmed with Not on this Mac",
+          alt: "Cra’s import window: Arc and Safari to pick, then Chrome dimmed with Nothing to import, and Brave and Edge dimmed with Not on this Mac",
           width: 1520,
           height: 968,
         },
@@ -4135,22 +4135,22 @@ export const releases: readonly Release[] = [
     // Little Windows, window accessibility) and the theme grain's memory and sharpness; nothing looks different.
     date: "2026-11-16",
     title: "Faster and lighter",
-    lede: "A week of work on speed and memory, and Cra now runs on Chrome’s own engine. Measured on the same Mac, Cra launches faster and uses less memory at one tab than Helium, Arc or Dia, and a third less memory than Cra a week ago.",
+    lede: "A week of work on speed and memory, and Cra now runs on Chrome’s own engine. Measured on the same Mac, Cra launches faster and uses less memory at one tab than Helium or Arc, and a third less memory than Cra a week ago.",
     summary:
-      "A week of work on speed and memory, and Cra now runs on Chromium 158, Chrome’s own engine at the version Chrome ships, in place of CEF. On the same Mac, Cra launches in 834 ms, 32% faster than Helium, 3× faster than Arc and 11× faster than Dia, and holds one tab in 199 MB, 47% less than Helium, 25% less than Arc and 43% less than Dia. Against Cra 0.1.41 it uses 36% less memory at one tab and 42% less at ten, wakes the processor 84% less often while idle, and paints a new tab 38% sooner. Spaces, tabs, cookies, saved passwords, passkeys and extensions carry over, and the update relaunches Cra on the new engine. Thank you, Abhishek Kanani and Vamshi Krishna Bhoganadham, for the reports.",
+      "A week of work on speed and memory, and Cra now runs on Chromium 158, Chrome’s own engine at the version Chrome ships, in place of CEF. On the same Mac, Cra launches in 834 ms, 32% faster than Helium and 3× faster than Arc, and holds one tab in 199 MB, 47% less than Helium and 25% less than Arc. Against Cra 0.1.41 it uses 36% less memory at one tab and 42% less at ten, wakes the processor 84% less often while idle, and paints a new tab 38% sooner. Spaces, tabs, cookies, saved passwords, passkeys and extensions carry over, and the update relaunches Cra on the new engine. Thank you, Abhishek Kanani and Vamshi Krishna Bhoganadham, for the reports.",
     highlights: [
       {
-        title: "Lighter than Helium, Arc and Dia",
+        title: "Lighter than Helium and Arc",
         lead: true,
         benchmarks: "rivals",
-        body: "Cra against Helium, Arc and Dia on the same MacBook Pro, each measured from outside the browser in the same way, the median of five runs:",
+        body: "Cra against Helium and Arc on the same MacBook Pro, each measured from outside the browser in the same way, the median of five runs:",
         items: [
-          "Cold launch in 834 ms: 32% faster than Helium, 3× faster than Arc, 11× faster than Dia.",
-          "One tab in 199 MB: 47% less memory than Helium, 25% less than Arc, 43% less than Dia.",
-          "Ten tabs in 582 MB: 21% less than Helium and 23% less than Dia, level with Arc.",
-          "Back to one tab after twenty in 239 MB: 42% less than Helium, 25% less than Arc, 43% less than Dia.",
-          "Idle with one tab, Cra wakes the processor 5.6 times a second, the fewest of the four: Helium 8.8, Arc 8.6, Dia 11.",
-          "A new tab paints in 96 ms: 35% faster than Arc, 22% faster than Dia.",
+          "Cold launch in 834 ms: 32% faster than Helium, 3× faster than Arc.",
+          "One tab in 199 MB: 47% less memory than Helium, 25% less than Arc.",
+          "Ten tabs in 582 MB: 21% less than Helium, level with Arc.",
+          "Back to one tab after twenty in 239 MB: 42% less than Helium, 25% less than Arc.",
+          "Idle with one tab, Cra wakes the processor 5.6 times a second, the fewest of the three: Helium 8.8, Arc 8.6.",
+          "A new tab paints in 96 ms: 35% faster than Arc.",
           "Helium is still ahead at switching tabs (18 ms to Cra’s 32) and on Speedometer, and Arc at twenty tabs’ memory. Every number, and how to run the bench on your own Mac, is on crabrowser.app/benchmarks.",
         ],
       },
@@ -6053,7 +6053,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Web Store extensions stay on",
-        body: "Extensions copied in from Arc, Dia or Chrome could turn off after a reload with “cannot verify the source”. They now become the Chrome Web Store’s own installs on a profile’s first page load, so they update from the store and stay on; one the store won’t take keeps loading from its folder. The store’s install download no longer lands in Downloads. Reported by franvz9 in #203.",
+        body: "Extensions copied in from Arc or Chrome could turn off after a reload with “cannot verify the source”. They now become the Chrome Web Store’s own installs on a profile’s first page load, so they update from the store and stay on; one the store won’t take keeps loading from its folder. The store’s install download no longer lands in Downloads. Reported by franvz9 in #203.",
       },
       {
         title: "Fixes",
@@ -6805,7 +6805,6 @@ export const releases: readonly Release[] = [
         "Developer mode: Toggle Console, Toggle Network Panel and Inspect Element in the bar, the site’s host under each tab (#88, Wladimir)",
         "Running, failed and cancelled downloads in the downloads list, with size and speed",
         "Web Push notifications, on-device speech recognition and Safe Browsing",
-        "Dia 1.55’s spaces, favorites, pinned tabs and open tabs import from its encrypted sidebar",
         "Help ▸ Export Diagnostics also reports page frame rates, display refresh rates and Stage Manager (#80, Jash Sayani)",
       ],
       changed: [
@@ -7110,7 +7109,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Importing makes new spaces",
-        body: "Importing from another browser now always adds its spaces as new ones, as in Dia, instead of merging them into spaces with the same name. A name that’s taken gets a number, so you can compare and keep what you want.",
+        body: "Importing from another browser now always adds its spaces as new ones instead of merging them into spaces with the same name. A name that’s taken gets a number, so you can compare and keep what you want.",
       },
     ],
     changes: {
@@ -7369,7 +7368,7 @@ export const releases: readonly Release[] = [
     title: "Pages live inside the window",
     // no clip: speed work; nothing on screen looks different
     summary:
-      "Pages now sit inside Cra’s window, the way Arc and Dia do it, instead of in a separate window laid over it. Switching and closing tabs, swiping between spaces, scrolling the sidebar and typing in the command bar all take less work, and copy and paste, shortcuts and right-click menus behave the same as before.",
+      "Pages now sit inside Cra’s window, the way Arc does it, instead of in a separate window laid over it. Switching and closing tabs, swiping between spaces, scrolling the sidebar and typing in the command bar all take less work, and copy and paste, shortcuts and right-click menus behave the same as before.",
     highlights: [
       {
         title: "Pages inside the window",
@@ -7678,7 +7677,7 @@ export const releases: readonly Release[] = [
     highlights: [
       {
         title: "Passwords and cookies protected by your Keychain",
-        body: "Cra encrypted saved passwords and cookies with a key every copy of Cra shared, so anyone who could read your Cra folder could decrypt them, including passwords you imported from Chrome, Arc or Dia. They are now encrypted with a secret of Cra’s own in your Mac’s Keychain (“Cra Safe Storage”). The first time you open this version, Cra moves everything over before it starts. You stay signed in, and there is no password prompt. Reported by Rainatsu.",
+        body: "Cra encrypted saved passwords and cookies with a key every copy of Cra shared, so anyone who could read your Cra folder could decrypt them, including passwords you imported from Chrome or Arc. They are now encrypted with a secret of Cra’s own in your Mac’s Keychain (“Cra Safe Storage”). The first time you open this version, Cra moves everything over before it starts. You stay signed in, and there is no password prompt. Reported by Rainatsu.",
       },
       {
         title: "cra:// links are locked down",
@@ -8162,7 +8161,7 @@ export const releases: readonly Release[] = [
       },
       {
         title: "Import from any browser",
-        body: "A guided import brings spaces, tabs, folders, favorites, passwords, sign-ins and extensions from Arc, Dia, Chrome, Brave, Edge, Opera and Vivaldi, bookmarks and open tabs from Firefox and Zen, and bookmarks and passwords from a Safari export. Your most visited sites are offered as pinned tabs.",
+        body: "A guided import brings spaces, tabs, folders, favorites, passwords, sign-ins and extensions from Arc, Chrome, Brave, Edge, Opera and Vivaldi, bookmarks and open tabs from Firefox and Zen, and bookmarks and passwords from a Safari export. Your most visited sites are offered as pinned tabs.",
       },
       {
         title: "Tabs that clean up after themselves",
@@ -8184,7 +8183,7 @@ export const releases: readonly Release[] = [
         "Picture in Picture, by hand or automatically when leaving a tab with a playing video",
         "Chrome extensions from the Chrome Web Store or an unpacked folder, with a toolbar menu and pinning",
         "Ad and tracker blocking from a list of more than 22,000 domains, on by default",
-        "Import from Arc, Dia, Chrome, Brave, Edge, Opera, Opera GX, Vivaldi, Chromium, Firefox, Zen and Safari, including passwords, sign-ins and extensions",
+        "Import from Arc, Chrome, Brave, Edge, Opera, Opera GX, Vivaldi, Chromium, Firefox, Zen and Safari, including passwords, sign-ins and extensions",
         "Archive with auto-archive after 12 hours, 24 hours, 7 days or 30 days, or switched off",
         "Library (⇧⌘L), history (⌘Y) and downloads (⇧⌘J)",
         "Toolbar above the page with URL, copy link and DevTools, toggled with ⇧⌘D",
@@ -8205,7 +8204,7 @@ export const releases: readonly Release[] = [
 export const latest = releases[0];
 
 /**
- * A release's page slug, Dia style: the version with dashes, then the title,
+ * A release's page slug: the version with dashes, then the title,
  * as in `0-1-37-back-to-where-the-link-came-from`. Retitling a shipped release
  * moves its page; /release-notes/<version> always finds it (next.config.ts).
  */

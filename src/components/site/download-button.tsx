@@ -15,7 +15,7 @@ type DownloadButtonProps = {
   place: string;
   label?: string;
   className?: string;
-  /** The down arrow after the label; Dia's download page leaves it off. */
+  /** The down arrow after the label; the download page leaves it off. */
   arrow?: boolean;
   /** Show the "Available for macOS…" line under the button. */
   withNote?: boolean;

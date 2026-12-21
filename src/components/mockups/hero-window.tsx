@@ -4,7 +4,7 @@ import { CraWindow } from "./cra-window";
 import { studioPinned, studioToday } from "./demo";
 import { Favicon, Sym, themes, TrafficLights, u, WindowFrame, type Row } from "./primitives";
 
-/* Import progress, finished (ImportFlowViews ProgressStep / CategoryTile), with Dia's dark colours. */
+/* Import progress, finished (ImportFlowViews ProgressStep / CategoryTile), in its dark colours. */
 const imported = [
   { title: "Spaces", detail: "4 spaces", icon: Layers },
   { title: "Tabs & Folders", detail: "62 new tabs", icon: Pin },
