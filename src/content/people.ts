@@ -1,7 +1,7 @@
 /**
  * The people the release notes thank, by the name they're credited under, and
  * their GitHub login, so a thank-you can carry their avatar. Built from the
- * authors of issues and pull requests on VictorKildahl/cra. People who reached
+ * authors of issues and pull requests on crabrowser/cra. People who reached
  * out on X or by email (Abhi Kanani, Rainatsu, …) have no entry and show by
  * name only. Add a contributor here the first time a release thanks them.
  */

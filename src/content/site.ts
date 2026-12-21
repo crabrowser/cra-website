@@ -13,15 +13,15 @@ export const site = {
     "The free, open-source Arc replacement for macOS. Spaces, pinned tabs, split view and Arc's shortcuts, with your Arc sidebar imported in one go.",
   /** Public origin, used for canonical URLs, the sitemap and social cards. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://crabrowser.app",
-  githubUrl: "https://github.com/VictorKildahl/cra",
-  releasesUrl: "https://github.com/VictorKildahl/cra/releases/latest",
+  githubUrl: "https://github.com/crabrowser/cra",
+  releasesUrl: "https://github.com/crabrowser/cra/releases/latest",
   /** Release assets carry no version in their names, so this always fetches the newest build. */
-  dmgUrl: "https://github.com/VictorKildahl/cra/releases/latest/download/Cra.dmg",
+  dmgUrl: "https://github.com/crabrowser/cra/releases/latest/download/Cra.dmg",
   /** The Intel build, from 0.1.36 on; browsers can’t tell an Intel Mac apart, so the download page links it. */
-  dmgIntelUrl: "https://github.com/VictorKildahl/cra/releases/latest/download/Cra-Intel.dmg",
-  installScriptUrl: "https://github.com/VictorKildahl/cra/blob/main/scripts/install.sh",
-  issuesUrl: "https://github.com/VictorKildahl/cra/issues",
-  discussionsUrl: "https://github.com/VictorKildahl/cra/discussions",
+  dmgIntelUrl: "https://github.com/crabrowser/cra/releases/latest/download/Cra-Intel.dmg",
+  installScriptUrl: "https://github.com/crabrowser/cra/blob/main/scripts/install.sh",
+  issuesUrl: "https://github.com/crabrowser/cra/issues",
+  discussionsUrl: "https://github.com/crabrowser/cra/discussions",
   /** The community subreddit, run by u/CraBrowser. */
   redditUrl: "https://www.reddit.com/r/CraBrowser/",
   discordUrl: "https://discord.gg/nQMSBTgFRy",
@@ -47,7 +47,7 @@ export const nav = [
  * with a Developer ID and notarized by Apple, so the DMG opens like any other app.
  */
 export const install = {
-  command: "curl -fsSL https://raw.githubusercontent.com/VictorKildahl/cra/main/scripts/install.sh | bash",
+  command: "curl -fsSL https://raw.githubusercontent.com/crabrowser/cra/main/scripts/install.sh | bash",
   dmg: {
     steps: [
       "Open Cra.dmg and drag Cra to your Applications folder.",

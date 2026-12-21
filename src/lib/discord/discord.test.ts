@@ -62,7 +62,7 @@ const releases = [
   {
     tag_name: "v0.1.64",
     body: releaseBody,
-    html_url: "https://github.com/VictorKildahl/cra/releases/tag/v0.1.64",
+    html_url: "https://github.com/crabrowser/cra/releases/tag/v0.1.64",
     draft: false,
     prerelease: false,
     published_at: "2026-12-04T20:00:00Z",
@@ -101,7 +101,7 @@ test("/release names the newest v* release, not a draft, a prerelease or an engi
   assert.equal(latestRelease(releases)?.tag_name, "v0.1.64");
   const seen: string[] = [];
   const d = data(await handleInteraction(command("release"), { fetch: answering({ "/releases?per_page=20": releases }, seen) }));
-  assert.match(seen[0], /^https:\/\/api\.github\.com\/repos\/VictorKildahl\/cra\/releases/);
+  assert.match(seen[0], /^https:\/\/api\.github\.com\/repos\/crabrowser\/cra\/releases/);
   const embed = d.embeds![0];
   assert.equal(embed.title, "Cra 0.1.64: Websites as apps, agents in the sidebar");
   assert.equal(embed.description, "Install any website as an app with its own window and Dock icon.");
@@ -132,7 +132,7 @@ test("/issue shows an issue's title, state, author and labels, and a merged PR a
     "/issues/1172": {
       number: 1172,
       title: "Download ring like Arc",
-      html_url: "https://github.com/VictorKildahl/cra/issues/1172",
+      html_url: "https://github.com/crabrowser/cra/issues/1172",
       state: "closed",
       labels: [{ name: "bug" }, { name: "arc-parity" }],
       user: { login: "beOne61" },
@@ -141,14 +141,14 @@ test("/issue shows an issue's title, state, author and labels, and a merged PR a
     "/issues/1185": {
       number: 1185,
       title: "Search every SF Symbol",
-      html_url: "https://github.com/VictorKildahl/cra/pull/1185",
+      html_url: "https://github.com/crabrowser/cra/pull/1185",
       state: "closed",
       pull_request: { merged_at: "2026-12-03T10:00:00Z" },
     },
   });
   const issue = data(await handleInteraction(command("issue", [{ name: "number", value: 1172 }]), { fetch })).embeds![0];
   assert.equal(issue.title, "#1172 Download ring like Arc");
-  assert.equal(issue.url, "https://github.com/VictorKildahl/cra/issues/1172");
+  assert.equal(issue.url, "https://github.com/crabrowser/cra/issues/1172");
   assert.deepEqual(
     issue.fields!.map((f) => [f.name, f.value]),
     [

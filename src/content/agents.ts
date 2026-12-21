@@ -142,7 +142,7 @@ export const limits = {
     "Snapshots and page text leave out what you typed into fields, and password fields are masked in screenshots.",
   ],
   linkLabel: "Read the full MCP reference",
-  linkHref: "https://github.com/VictorKildahl/cra/blob/main/docs/mcp.md",
+  linkHref: "https://github.com/crabrowser/cra/blob/main/docs/mcp.md",
 } as const;
 
 export const agentsClosing = {

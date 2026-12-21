@@ -5,7 +5,7 @@ import { appLinkEvent, appLinkTarget } from "./app-links.ts";
 const fromTheCard = (link: string) => new URLSearchParams({ utm_source: "cra-app", utm_campaign: link });
 
 test("each of the app's links goes on to its GitHub page", () => {
-  assert.equal(appLinkTarget("star"), "https://github.com/VictorKildahl/cra");
+  assert.equal(appLinkTarget("star"), "https://github.com/crabrowser/cra");
   assert.equal(appLinkTarget("sponsor"), "https://github.com/sponsors/VictorKildahl");
 });
 

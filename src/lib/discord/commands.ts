@@ -45,7 +45,7 @@ export type Deps = { fetch: Fetcher; githubToken?: string };
 const PING = 1;
 const APPLICATION_COMMAND = 2;
 const EPHEMERAL = 64;
-const REPO = "VictorKildahl/cra";
+const REPO = "crabrowser/cra";
 /** Discord waits 3 s for the answer; GitHub gets most of it. */
 const GITHUB_TIMEOUT_MS = 2_200;
 

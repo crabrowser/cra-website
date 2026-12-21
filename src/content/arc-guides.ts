@@ -1,6 +1,6 @@
 /**
  * /arc-alternative and /move-from-arc: the two pages written for people searching for what to
- * use after Arc. Every claim is checked against the app's source (VictorKildahl/cra): the parity
+ * use after Arc. Every claim is checked against the app's source (crabrowser/cra): the parity
  * table in docs/arc-parity.md, the importer in Sources/Cra/Services/Import/Importers.swift
  * (ArcImporter) and ImportFlowViews.swift, Settings in Sources/Cra/UI/Settings, and the update
  * channels in docs/release.md ("Channels"). Strings may hold `code` in backticks.

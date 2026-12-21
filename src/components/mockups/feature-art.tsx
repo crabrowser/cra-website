@@ -144,7 +144,7 @@ function PinnedArt() {
             <SpaceHeader theme={themes.studio} p={p} />
           </div>
           <div className="flex flex-col" style={{ padding: `${u(3)} ${u(10)}`, gap: u(1) }}>
-            <SidebarRow p={p} row={{ kind: "tab", title: "VictorKildahl/cra", site: "github" }} />
+            <SidebarRow p={p} row={{ kind: "tab", title: "crabrowser/cra", site: "github" }} />
             <WanderedRow p={p} site="linear" home="notion" title="CRA-112 Little Window sizing" selected onIcon />
             <WanderedRow p={p} site="hackernews" home="hackernews" title="Ask HN: What browser do you use?" />
             <SidebarRow p={p} row={{ kind: "tab", title: "Are.na", site: "arena" }} />
@@ -276,7 +276,7 @@ function SplitArt() {
             <SpaceList
               p={p}
               pinned={[
-                { kind: "tab", title: "VictorKildahl/cra", site: "github" },
+                { kind: "tab", title: "crabrowser/cra", site: "github" },
                 { kind: "tab", title: "Hacker News", site: "hackernews" },
               ]}
               today={[
@@ -329,7 +329,7 @@ function FoldersArt() {
               newTab={false}
               pinned={[
                 { kind: "folder", title: "Launch", open: true },
-                { kind: "tab", title: "VictorKildahl/cra", site: "github", depth: 1 },
+                { kind: "tab", title: "crabrowser/cra", site: "github", depth: 1 },
                 { kind: "tab", title: "Release checklist", site: "notion", depth: 1 },
                 { kind: "tab", title: "Launch v2 – Figma", site: "figma", depth: 1 },
                 { kind: "folder", title: "Reading list", count: 7 },

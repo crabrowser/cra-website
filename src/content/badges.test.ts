@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BADGES } from "./badges.ts";
 
-// https://github.com/VictorKildahl/cra/issues/1381: the footer's marquee draws every badge twice and
+// https://github.com/crabrowser/cra/issues/1381: the footer's marquee draws every badge twice and
 // loops by sliding half its width. A badge without its size took no room (or the wrong room) until
 // its lazy image loaded, and the duplicate copy loads later than the first, so the two copies were
 // different widths and the strip jumped. Each badge's box comes from its own width and height.

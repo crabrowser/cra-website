@@ -94,8 +94,8 @@ test("refuses garbage", async () => {
 test("a shared boost becomes a gallery pull request", () => {
   assert.equal(gallerySlug(hideShorts), "youtube-hide-shorts");
   assert.equal(gallerySlug({ ...hideShorts, host: "news.ycombinator.com", name: "Hide Points" }), "news-ycombinator-hide-points");
-  const url = new URL(gallerySubmitURL("https://github.com/VictorKildahl/cra", hideShorts));
-  assert.equal(url.pathname, "/VictorKildahl/cra/new/main/boosts");
+  const url = new URL(gallerySubmitURL("https://github.com/crabrowser/cra", hideShorts));
+  assert.equal(url.pathname, "/crabrowser/cra/new/main/boosts");
   assert.equal(url.searchParams.get("filename"), "youtube-hide-shorts/boost.json");
   const file = JSON.parse(url.searchParams.get("value")!);
   assert.equal(file.host, "youtube.com");

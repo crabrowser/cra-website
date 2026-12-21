@@ -12,7 +12,7 @@ export async function getStarCount(): Promise<number | null> {
 
   const token = process.env.GITHUB_TOKEN;
   try {
-    const res = await fetch("https://api.github.com/repos/VictorKildahl/cra", {
+    const res = await fetch("https://api.github.com/repos/crabrowser/cra", {
       headers: {
         Accept: "application/vnd.github+json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),

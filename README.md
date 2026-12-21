@@ -1,6 +1,6 @@
 # Cra website
 
-Private. The browser itself is open source at https://github.com/VictorKildahl/cra; this site is not.
+Private. The browser itself is open source at https://github.com/crabrowser/cra; this site is not.
 
 Marketing site for the Cra browser. Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4, TypeScript, shadcn/ui on Base UI, Motion for reveals.
 
@@ -27,7 +27,7 @@ SEO: each page sets title, description, canonical and Open Graph through `pageMe
 ## Before launch
 
 - Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`); it feeds canonical URLs, the sitemap, the feed and social cards. Optionally set `GOOGLE_SITE_VERIFICATION` from Search Console, then submit `/sitemap.xml` there.
-- Set `contactEmail` in `src/content/site.ts`; the GitHub links already point at VictorKildahl/cra.
+- Set `contactEmail` in `src/content/site.ts`; the GitHub links already point at crabrowser/cra.
 - Add each release to `src/content/releases.ts`; the release notes, changelog, download page and sitemap read from it.
 - Security headers are set in `next.config.ts`.
 - Analytics: Phantom (website "Cra", id in `src/app/layout.tsx`). Set `NEXT_PUBLIC_PHANTOM_HOST`; the script is served first-party from `/phantom.js` and its events go through `/api/collect`. Off in `pnpm dev` and wherever the variable is unset.

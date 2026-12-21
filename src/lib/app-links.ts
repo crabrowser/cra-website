@@ -10,7 +10,7 @@
  */
 
 export const appLinks = {
-  star: "https://github.com/VictorKildahl/cra",
+  star: "https://github.com/crabrowser/cra",
   sponsor: "https://github.com/sponsors/VictorKildahl",
 } as const;
 

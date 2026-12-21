@@ -183,6 +183,6 @@ export const sections = {
       "Report it privately through GitHub’s private vulnerability reporting, not in a public issue, so the details stay between you and Cra until a fix ships. Include the Cra version and the steps or a page that shows the problem. Reports are read within a few days, and reporters are credited in the release notes, as in Cra 0.1.11.",
       "Bugs in Chromium itself belong with the Chromium project. If Cra is still on a Chromium version with a known, fixed vulnerability after a few days, an ordinary issue is the right place.",
     ],
-    link: { label: "Report a vulnerability privately", href: "https://github.com/VictorKildahl/cra/security/advisories/new" },
+    link: { label: "Report a vulnerability privately", href: "https://github.com/crabrowser/cra/security/advisories/new" },
   },
 } as const;

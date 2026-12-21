@@ -20,8 +20,8 @@
         "url": "https://crabrowser.app"
       },
       "repositoryUrl": {
-        "url": "https://github.com/VictorKildahl/cra",
-        "wellKnown": "https://github.com/VictorKildahl/cra/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/crabrowser/cra",
+        "wellKnown": "https://github.com/crabrowser/cra/blob/main/.well-known/funding-manifest-urls"
       },
       "licenses": ["spdx:MIT"],
       "tags": ["privacy", "productivity", "security", "user-experience", "ios", "mobile", "web-development", "browser-extensions"]

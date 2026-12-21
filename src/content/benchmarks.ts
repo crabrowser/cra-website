@@ -197,7 +197,7 @@ export const benchmarksPage = {
   title: "How Cra compares",
   lede: "Cra against Helium, Arc and Dia on the same Mac, each measured from outside the browser in the same way. Every number is the median of five runs.",
   measuredOn: "16 November 2026",
-  methodHref: "https://github.com/VictorKildahl/cra/tree/main/scripts/perf/xbench#readme",
+  methodHref: "https://github.com/crabrowser/cra/tree/main/scripts/perf/xbench#readme",
   smallPrint: [
     "MacBook Pro (M2 Max, 32 GB), macOS 26.7.2, on power, on its built-in display, with no other browser open.",
     "Each run starts a fresh copy of the browser’s profile in a 1440 × 900 window and loads a local test page. The browsers could reach only that local server, so nothing synced or updated during a run.",

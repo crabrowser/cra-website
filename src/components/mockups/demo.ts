@@ -14,7 +14,7 @@ export const weekendFavorites: Site[] = ["notion", "hackernews", "spotify"];
 export const studioPinned: Row[] = [
   { kind: "tab", title: "Cra - Free, open-source Arc replacement for macOS", site: "cra", selected: true },
   { kind: "folder", title: "Launch", open: true },
-  { kind: "tab", title: "VictorKildahl/cra", site: "github", depth: 1 },
+  { kind: "tab", title: "crabrowser/cra", site: "github", depth: 1 },
   { kind: "tab", title: "SwiftUI | Apple Developer Documentation", site: "apple", depth: 1 },
   { kind: "tab", title: "Release checklist", site: "notion", depth: 1 },
   { kind: "tab", title: "Hacker News", site: "hackernews" },

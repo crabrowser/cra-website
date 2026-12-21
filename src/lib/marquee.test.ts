@@ -21,7 +21,7 @@ function seamOf(itemWidths: number[], gap: number) {
   return secondCopyStarts - stripWidth / 2;
 }
 
-// https://github.com/VictorKildahl/cra/issues/1381: with the gap between the two copies, the
+// https://github.com/crabrowser/cra/issues/1381: with the gap between the two copies, the
 // strip moved 2971 px per loop while one loop was 2983 px, so it jumped 12 px at every wrap.
 test("the loop's half-width shift lands on the second copy (#1381)", () => {
   assert.equal(seamOf([130, 180, 120, 118.5], 24), 0);

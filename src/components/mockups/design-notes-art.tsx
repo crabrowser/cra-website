@@ -28,7 +28,7 @@ function Placed({ x, y, w, h, children, style }: { x: number; y: number; w: numb
 /* ── A sidebar, not a strip ── */
 
 const layersPinned: Row[] = [
-  { kind: "tab", title: "VictorKildahl/cra", site: "github" },
+  { kind: "tab", title: "crabrowser/cra", site: "github" },
   { kind: "tab", title: "Release checklist", site: "notion" },
 ];
 const layersToday: Row[] = [
