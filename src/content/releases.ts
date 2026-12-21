@@ -71,6 +71,224 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.3",
+    date: "2026-12-21",
+    title: "Drawn in the window as in Arc, smaller updates and a quieter Mac",
+    lede: "Cra 1.0.3 draws the floating sidebar, the command bar, Peek and the find bar inside the browser window as Arc does, updates in a small download, and does far less while it sits idle.",
+    summary:
+      "Cra 1.0.3 draws the floating sidebar, the command bar, Peek, the find bar and a folder’s preview inside the browser window, as Arc does, and updates by downloading only what changed, about 25 MB instead of 250 MB. Hidden with ⌘H its pages stop drawing, and the sidebar, timers, pollers and the command bar’s index do far less while Cra sits idle. You can add your own search engines for every profile, Arc’s launch shimmer and a first-launch intro play as Cra starts, Easels get Arc’s hover, double-click and size pill, the Library’s Spaces page reorders and edits themes in place, the Archive travels between Macs with Sync, and containers come per profile with a switch to turn them off. Links between sites no longer flash white, installed web apps behave as their own apps, and many fixes land for the sidebar, Peek, Little Windows, the command bar, Settings and agents. Thank you, Zingzy, Clément Knoderer, gwsbhqt, Toni Biočić, Myron, Kaloyanes, Chandraprakash Darji, Giorgi Tediashvili, Yaman Devrim, Duro, Tofu-Water-Drinker, Advait Thakur, Quinn Battersby, Shirish Pothi, EzraNz, Mike Medved, Stanislav Zhatikov, Abrar Zha, shepardxia, Yegor Korobeynikov, Lukas Baranauskas, Kevin Schaich, Dom Bavetta, Naman Rusia, Ammaar Alam, Sado4 and barish, for the pull requests, and Gilad S., Abrar Zha, EzraNz, milind, manonstreet, Chandraprakash Darji, Anvith Reddy Nagulapally, bryzyvibe, Spiros Baxevanakis, hightechdad23, Aaweg Bhaladhare, CryptoAlgo, Filip Bednarik, Shantanu, therealstein, Judah, Ellen, Mateusz Major, anvar, Shao-Xiang Yuan, Alexander Arutyunov, bowhead, Akihiro MATSUSHiMA, baptistechretien, Tarık Kavaz, Robert J. P. Oberg, Simon, viossy81, Vinh Le, Kevin Schaich, Ben Samuels-Kalow, John Bezustally, kurashi-notion, Girum Tihtina, Daniel McDonald, Nik, byteoxo, adamhruby, zachvpeirce, Numbered Dev, Duro, u/OrlandoSignal on Reddit, Rei on X, and bentsai, SARRAF, Partition-Doornail, Daniel J. Lewis, nyx and Macstein23 on Discord, for the reports and ideas.",
+    sponsors: [
+      { login: "aexvir", name: "Alex Viscreanu" },
+      { login: "clintonsbm", name: "Clinton Barreto" },
+      { login: "YashashGaurav", name: "~BlacKHawK~" },
+      { login: "zachvpeirce", name: "zachvpeirce" },
+      { login: "sfitzgerald09", name: "sfitzgerald09" },
+      { login: "benkitia", name: "Ben Kitia" },
+      { login: "acyrl", name: "Acyr Locatelli" },
+    ],
+    highlights: [
+      {
+        title: "Drawn in the browser window, as in Arc",
+        body: "The floating sidebar, the command bar, Peek, the find bar and a folder’s preview are now drawn inside the browser window, as Arc’s are, instead of in windows of their own. None of them can end up on another desktop or stay behind when their window closes. ⌃Tab, toasts and the tab tooltips stay windows of their own, as in Arc (#1927, PRs #1941, #2137, EzraNz).",
+        lead: true,
+        // no clip: on screen it looks the same; what changes is that the overlays belong to the window
+      },
+      {
+        title: "Smaller updates",
+        body: "An update downloads only what changed since the release you have, about 25 MB instead of the whole 250 MB app, signed and checked before it’s applied. If the small download can’t be used, Cra falls back to the whole app (PR #1892, Shirish Pothi).",
+        // no clip: an update in the background
+      },
+      {
+        title: "A quieter Mac while Cra sits idle",
+        // no clip: energy and memory use, nothing on screen
+        items: [
+          "Hidden with ⌘H, Cra’s pages stop drawing and know they’re hidden, as Chrome’s do, in browser windows, Little Windows and Peeks (#1912, Shantanu and Zingzy).",
+          "The sidebar’s top bar no longer redraws its buttons and builds fonts on every change, and saves of sidebar.json and history are smaller and leave the main thread (#2260, therealstein; PR #2037, Zingzy).",
+          "Sync looks at its folder every 5 minutes while Cra is in the background, and right away when you come back (#2224, PR #2232, Chandraprakash Darji).",
+          "Idle timers, the performance recorder, live folders, the floating sidebar, the toolbar and downloads stop polling when nothing is happening (PRs #1994, #1995, #2025, #2027, #2225, Zingzy; PRs #2065 to #2068, #2183 to #2186, Myron).",
+          "The command bar’s index takes 58 % less memory and answers twice as fast, and its search persists between opens (PRs #1996, #2197, Zingzy; PR #2237, Ammaar Alam).",
+          "Hidden tabs’ WebGL memory, the window shadow, tab-switcher thumbnails, favicons and the Dock icon take less memory and give it back under pressure (PRs #2202, #2196, #2030, #2028, #2193, #2035, Zingzy).",
+          "Content blocking does less work per page, WebKit pages load their rules only when one opens, and the filter worker sleeps when idle (PRs #2120, #2198, #2222, #2145, #2043, Zingzy).",
+          "A memory and CPU leak in how the sidebar watched its data is gone, and Spaces are laid out only when near the one you’re on (PRs #1993, #2024, Zingzy).",
+          "Pasting a page of text into the command bar no longer freezes Cra, and deleting a suggestion writes off the main thread (PRs #2194, #2229, Chandraprakash Darji).",
+        ],
+      },
+      {
+        title: "Your own search engines",
+        media: {
+          src: "/releases/1.0.3/search-engines.mp4",
+          poster: "/releases/1.0.3/search-engines.jpg",
+          alt: "Settings ▸ Profiles: https://wikipedia.org/wiki/%s is typed into Add a search engine and added as Wikipedia; then in ⌘T, typing wikipedia.org offers Search Wikipedia, Tab turns it into a Wikipedia pill, and “Arc browser” is searched.",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Settings ▸ Profiles adds a search engine from one field, its address with %s, for every profile; its keyword then takes Tab in the command bar (PR #2248, Toni Biočić).",
+          "The search engine menu offers Brave and Ecosia, and a single page can switch between Chrome’s and Safari’s engine from the Space and tab menus (PR #2092, Shirish Pothi).",
+          "Settings ▸ General ▸ New tab opens ▸ Web Page opens a page in the new tab, so an extension’s new tab page shows (#2008, hightechdad23).",
+          "The command bar says “Tab or Space” when Space starts a site search, and its selected row’s ✕ is drawn as a tab row’s (#2048, Gilad S.; PR #2086, Tofu-Water-Drinker).",
+          "Show Full URL shows the whole address, scheme included, and cra:// pages too (#2000, PR #2003, Kevin Schaich).",
+        ],
+      },
+      {
+        title: "Arc’s launch shimmer and a first-launch intro",
+        body: "As Cra starts, a soft white band rises up each window, as Arc’s does (#2207, Gilad S.). The first time Cra opens, a short silent intro plays before the “A calmer way to browse” cover: Cra’s four colours come in, circle and curl into its mark (#1877, Aaweg Bhaladhare).",
+        media: {
+          src: "/releases/1.0.3/launch-intro.mp4",
+          poster: "/releases/1.0.3/launch-intro.jpg",
+          alt: "On a first launch, Cra’s four colours come into the dark one at a time, circle the middle and curl into its mark, which settles as the “A calmer way to browse” cover and its Get Started button fade in.",
+          width: 1520,
+          height: 922,
+        },
+      },
+      {
+        title: "Easels, as in Arc",
+        media: {
+          src: "/releases/1.0.3/easel.mp4",
+          poster: "/releases/1.0.3/easel.jpg",
+          alt: "In a light Easel, a double-click on empty canvas starts a text box with the white Aa size pill beside it; “Moodboard ideas” is typed, the box is let go, the pointer over its text draws a tight outline round it, and a click picks it again with the Aa pill.",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "The pointer is a hand over an Easel’s items, and an unpicked text box gets a tight outline round its text (#2247, manonstreet; PR #2253, barish).",
+          "A double-click on empty canvas starts a text box there, ready to type (#2244, manonstreet).",
+          "The Aa size pill is white in Light and Arc’s size, pointing at its text box (#2243, manonstreet).",
+        ],
+      },
+      {
+        title: "The Library’s Spaces and themes",
+        media: {
+          src: "/releases/1.0.3/library-spaces.mp4",
+          poster: "/releases/1.0.3/library-spaces.jpg",
+          alt: "In Library ▸ Spaces, the Weekend card is dragged by its handle to the left; Personal slides aside to preview the new order, and Weekend lands before it.",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Library ▸ Spaces previews the new order as you drag a card, opens the theme editor from a card’s brush, and lights tabs and folders under the pointer (PRs #2256, #2257, #2258, Clément Knoderer).",
+          "The theme editor’s swatches have Arc’s faint rim and slide between pages, the grain dial has Arc’s 20 dots, and it stays on the screen near its edge (#2206, Gilad S.; PR #2259, Clément Knoderer; #1984, Mateusz Major).",
+          "Dark themes’ grain is Arc’s fine one, and imported Arc themes keep their Display P3 colours and light translucency through edits (PRs #2192, #2195, #2234, #2240, Zingzy).",
+          "An Arc import keeps folders’ custom icons and your “Warn before quitting” choice (PR #2147, Zingzy; #1999, Gilad S.).",
+        ],
+      },
+      {
+        title: "Sync, containers and imports",
+        // no clip: settings and data that move between Macs
+        items: [
+          "With Sync through CloudKit, the Archive travels between your Macs, and tabs restored right after an auto-archive pass survive the next merge (#2166, #2165, Anvith Reddy Nagulapally).",
+          "Each profile has containers of its own, and Settings ▸ Tabs & Links ▸ Containers ▸ Use tab containers turns them off (#2012, hightechdad23; #2047, Alexander Arutyunov; Macstein23 on Discord).",
+          "A Yab import brings history for spaces on shared sign-ins and Yab’s own longer history.json (#2107, #2108, Spiros Baxevanakis).",
+          "The sidebar’s spaces, folders and pinned tabs are in each profile’s Chrome bookmarks, so chrome://bookmarks and extensions see them (Rei on X).",
+          "A Documents live folder lists the Google Docs, Sheets and Slides you opened lately (#1918, Nik).",
+        ],
+      },
+      {
+        title: "Pages, web apps and the Mac",
+        // no clip: fixes that each take a setup to show
+        items: [
+          "Following a link from a light site to a dark one no longer flashes white, and a site dark of its own, like YouTube’s dark theme, keeps its look (#2070, u/OrlandoSignal on Reddit; #2109, milind; #1889, Numbered Dev).",
+          "Dark websites darken a mid-bright background together with its text (PR #1921, Yegor Korobeynikov), and Copy Image copies without Chrome’s toast (#2058, PR #2129, Duro).",
+          "Installed web apps open alone when Cra is quit, notify under their own icon, and no longer stop the Dock icon from bringing back a minimized window (#2072, #2071, #2069, u/OrlandoSignal on Reddit and Tarık Kavaz; PR #2085, Yaman Devrim).",
+          "Open and save panels follow the Mac’s language, Cra ▸ Services makes Services shortcuts work, and Warn before quitting is on by default, as in Arc (#2077; #2205, Simon; #1999, Gilad S., PR #2054, Yaman Devrim; PR #2187, Chandraprakash Darji).",
+          "A page on Safari’s engine has Arc’s full right-click menu, an extension’s popup over it takes the keys, and its notice folds into a compass in the address field (#2209, viossy81; PRs #2242, #2215, Toni Biočić).",
+          "The one-time code AutoFill bubble sits at the page’s field, and auto Picture in Picture comes back after a video is swapped (#2219, #2210, PRs #2220, #2221, Chandraprakash Darji).",
+          "A Picture in Picture you opened stays open when you go back to its tab (#2017, PR #2019, Giorgi Tediashvili).",
+          "Cra never restarts the Dock, and an extension’s downloads keep their subfolders (#1962, #1982, bryzyvibe).",
+          "On macOS 27, page corners stay concentric with the window’s on PROLED MacBooks (#1819, CryptoAlgo).",
+          "Settings is a dialog to tiling window managers, and the window shadow never sits on top under them (#1956, PRs #1961, #1963, Duro).",
+          "A full-screen window is opaque, so a drag in the sidebar no longer beachballs the Mac (PR #2177, Toni Biočić).",
+          "Standard content blocking stops the ad tabs a click opens, and Zap catches ads in frames (PR #2199, Kaloyanes; PR #2060, Yaman Devrim).",
+        ],
+      },
+      {
+        title: "Sidebar",
+        // no clip: many small details, each a few pixels or a few frames
+        items: [
+          "⌘- and ⇧-click pick pinned folders with their tabs, picked rows take Arc’s shade, and a folder’s menu has Duplicate (#1972, EzraNz; #2081, kurashi-notion).",
+          "A tab dropped between two open folder cards lands between them (#2051, bowhead; PR #2076, Tofu-Water-Drinker).",
+          "Held buttons’ icons turn nearly solid, spring and travel as Arc’s do, and the address field’s buttons scale and keep their hover (#1750, Gilad S.; PRs #2143, #2144, #2146, #1989, #1990, #1991, Clément Knoderer).",
+          "On ⌘S the traffic lights slide with the sidebar, and a delayed first frame no longer snaps the slide (#2022, PR #2040, Yaman Devrim; #1957, PR #1960, Duro).",
+          "The floating sidebar stays out while its + menu or a Favorite’s card is open, a click in its empty space brings its window back, and in full screen another app’s edge window no longer blocks it (#1981, #2157, #1978, Abrar Zha; #2001, Shao-Xiang Yuan).",
+          "Clear and the Space’s header no longer stay lit, the selected tab’s glow fades at the list’s edge, and a translucent sidebar goes flat in a window not in front (#1748, Gilad S.; #2116, Abrar Zha; #2102, milind; #2132, Gilad S.).",
+          "Names sit where Arc’s do on a 1x screen, and in Light the menus’ shortcuts take the space’s colour (#2206, Gilad S.; #1971, Judah).",
+          "The + menu has Arc’s icons and opens from its tail, creating a Space stays steady and survives a switch, and Tidy and Clear have Arc’s broom (PRs #2139, #2141, #2111, #2112, #2121, #2203, Clément Knoderer; PR #2241, Toni Biočić).",
+          "The sidebar player shows the song’s cover on Safari’s engine and no longer flashes a card as Picture in Picture opens, and the meeting card follows its Calendar favorite (#2045, EzraNz; #1818, Gilad S.; #1983, Ellen).",
+          "A middle click closes a Favorite’s tab and a Favorite can be unloaded, folders whose tabs are unloaded fade, and Move to keeps picked tabs in order (PRs #2100, #2101, Giorgi Tediashvili; #2233, adamhruby; PR #2238, Toni Biočić).",
+          "Closing a tab can prefer the one above or below, a pinned folder can keep its links in it (PR #2088, Kaloyanes), and the Downloads button’s hover list shows whatever else is in your Downloads folder (PR #2125, Quinn Battersby; #1747, Gilad S., PR #1968, Mike Medved).",
+          "A double click on the Library’s top zooms the window, and the swipe into the Library no longer stutters (#2114, Abrar Zha; #2023, Daniel McDonald).",
+        ],
+      },
+      {
+        title: "Peek, Little Windows and the toolbar",
+        // no clip: each takes a setup to show
+        items: [
+          "Expanding a Peek puts its tab right below the tab it came from, and its card has Arc’s soft shadow with no line round it (#2201, Abrar Zha and SARRAF on Discord; #2005, Gilad S.).",
+          "A setting closes a Peek with a swipe back on its first page, as Arc once did, and a YouTube link Shift-clicked into a Peek starts playing (#2062, Akihiro MATSUSHiMA and baptistechretien; #2103, milind and Partition-Doornail on Discord).",
+          "The page behind a Peek fades without a yellow tint, and from a Peek, site settings open in a new tab (#2034, Robert J. P. Oberg; #1815, Gilad S.).",
+          "Extension popups open where they belong over a Peek, and the window behind draws inactive while one is open (#1975, baptistechretien; #2130, Gilad S.; PR #2134, Yaman Devrim).",
+          "The toolbar centres the address as Arc’s standard toolbar does, with Arc’s controls and a 1 pt rule under a light page’s bar, and editing it keeps the clicked text in place (PR #2250, Clément Knoderer; PR #2105, Giorgi Tediashvili).",
+          "Little Windows have a Back arrow when there’s a page behind, Arc’s ✕ tile in the address bar, and ⌘[ never closes them (PRs #2104, #2106, Giorgi Tediashvili; #495, Ben Samuels-Kalow).",
+          "In full screen a Little Window’s green button moves its page into the browser window, and its page menu’s Reload reloads it (#1849, Filip Bednarik; #1979, anvar, PR #2075, Tofu-Water-Drinker).",
+          "New Little Window’s shortcut works on keyboard layouts with no N, Open Tab in Little Window can have a shortcut, and closed Little Windows no longer linger as blank windows (#2128, John Bezustally; #2161, zachvpeirce; #2007, Daniel J. Lewis and nyx on Discord).",
+          "The find bar has Arc’s look and closes when its tab goes to another page, and the developer bar comes and goes at once (#1812, #2149, #2142, Gilad S.; PR #2200, Advait Thakur).",
+        ],
+      },
+      {
+        title: "Command bar, Settings and agents",
+        // no clip: text and settings details
+        items: [
+          "A second ⌘T closes the command bar, the bar opens where Arc’s does, its selection shows on a dark space, and Return in an empty site search opens the site (#2006, Gilad S.; #2115, milind; PR #2031, Naman Rusia).",
+          "Settings ▸ Design ▸ Command bar can draw ⌘T’s bar in Liquid Glass (Discussion #2011), and Liquid Glass reaches developer tabs and the open player (PR #2013, Dom Bavetta).",
+          "Every shortcut Arc has starts at Arc’s priority, letters work on Hebrew, Russian and Greek layouts, and Settings ▸ Shortcuts has Arc’s accent keys (#2135, #2156, Gilad S.).",
+          "The tab switcher’s own shortcut wins when another command shares its keys (PR #2251, Sado4).",
+          "On macOS 27, Settings’ tabs take Arc’s toolbar look on glass, and ⌘W closes Settings over a window with no tab (#2158, Abrar Zha, PR #2182; #2021, PR #2039, Yaman Devrim).",
+          "Picking a search engine while an extension sets it asks to turn that extension off, Max says why it can’t be enabled, and Quick Actions’ empty line reads on one line (#1987, bentsai on Discord; #1964, byteoxo; #2046, Vinh Le).",
+          "Toasts can be swiped away or kept shorter, and the copied-URL toast can be turned off (PR #1967, Lukas Baranauskas).",
+          "The Site Control Center’s camera is Arc’s “Capture a portion of this page”, with Arc’s sparks and Boost animations (#2154, Gilad S., PR #2176, Advait Thakur; PRs #2155, #2159, #2160, Clément Knoderer).",
+          "Link previews show a long address whole after a second, and a folder preview’s rows show the tab’s whole name (PRs #1974, #1973, Stanislav Zhatikov).",
+          "Agents can rename and delete folders, their glow rounds with the window, and their cursor leaves with its tab (#2133, Girum Tihtina, PR #2175, Advait Thakur; #1719, #2213, PRs #2189, #2214, Chandraprakash Darji).",
+          "The agent connection is faster and safer: verified peers, structured errors, shorter tool descriptions, snapshot diffs and a compact CLI (PRs #2123, #2124, #2126, #2127, #2168 to #2174, gwsbhqt; PRs #2082 to #2084, #2090, #2091, Kaloyanes; PRs #2262 to #2264, Zingzy).",
+          "⌘W in DevTools undocked into their own window closes DevTools, not the tab (#2150, PR #2152, Mike Medved).",
+          "Now Playing’s volume works with VoiceOver, and Capture’s annotations stay editable (PRs #1997, #1998, shepardxia).",
+        ],
+      },
+      {
+        title: "Engine",
+        body: "The engine is 159.0.8154.113-8: links between sites keep the old page on screen until the next one draws, Reload in a Little Window’s page menu acts on it, and Copy Image is silent. It has every security fix Chrome stable has shipped.",
+        // no clip: an engine build
+      },
+    ],
+    changes: {
+      added: [
+        "Your own search engines for every profile (PR #2248)",
+        "New tab opens ▸ Web Page (#2008)",
+        "Use tab containers switch, containers per profile (#2047, #2012)",
+        "Duplicate Folder (#2081)",
+        "Swipe back on a Peek’s first page to close it, a setting (#2062)",
+        "Documents live folder (#1918)",
+        "Liquid Glass command bar, a setting (Discussion #2011)",
+        "Cra ▸ Services (#2205)",
+        "Delta updates (PR #1892)",
+      ],
+      changed: [
+        "Overlays drawn in the browser window, as in Arc (#1927)",
+        "Arc’s launch shimmer and a first-launch intro (#2207, #1877)",
+        "Easels as in Arc (#2243, #2244, #2247)",
+        "Warn before quitting on by default (#1999)",
+        "The Archive syncs through CloudKit (#2166)",
+        "Engine 159.0.8154.113-8",
+      ],
+      fixed: [
+        "White flash between a light and a dark site (#2070)",
+        "Pages kept drawing while Cra was hidden (#1912)",
+        "Idle CPU from the sidebar’s top bar (#2260)",
+        "Installed web apps opened Cra’s windows and took the Dock icon (#2072, #2069)",
+        "Cra restarted the Dock on first launch (#1962)",
+      ],
+    },
+  },
+  {
     version: "1.0.2",
     date: "2026-12-18",
     title: "Chrome’s security fixes, Peek and the Library as in Arc",
