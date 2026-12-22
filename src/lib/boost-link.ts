@@ -166,9 +166,12 @@ export function stylesheet(b: SharedBoost, { engineTints = false }: { engineTint
     filters.push(`hue-rotate(${fmt((b.hue ?? 0) * 360 - 38)}deg)`);
     filters.push(`saturate(${fmt(1 + strength * 2)})`);
   }
-  if (contrast !== 50) filters.push(`contrast(${fmt(contrast / 50)})`);
-  if (brightness !== 50) filters.push(`brightness(${fmt(brightness / 50)})`);
-  if (saturation !== 50) filters.push(`saturate(${fmt(saturation / 50)})`);
+  // Under a tint the engine draws the sliders too; without one they reach as far as Arc's (cra#1857).
+  if (!(strength > 0 && engineTints)) {
+    if (contrast !== 50) filters.push(`contrast(${fmt(1 + (contrast / 100 - 0.5) * 2 * 0.27)})`);
+    if (brightness !== 50) filters.push(`brightness(${fmt(1 + (brightness / 100 - 0.5) * 2 * 0.2)})`);
+    if (saturation !== 50) filters.push(`saturate(${fmt(saturation / 50)})`);
+  }
   if (filters.length) {
     rules.push(`html { filter: ${filters.join(" ")} !important; }`);
     if (b.invert) rules.push("img, video, picture, canvas, iframe, svg image { filter: invert(1) hue-rotate(180deg) !important; }");

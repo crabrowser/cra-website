@@ -47,7 +47,7 @@ test("draws the same stylesheet as the app", () => {
   assert.equal(
     stylesheet(boost),
     [
-      "html { filter: invert(1) hue-rotate(180deg) sepia(0.4) hue-rotate(178deg) saturate(1.8) contrast(1.2) brightness(0.9) saturate(1.1) !important; }",
+      "html { filter: invert(1) hue-rotate(180deg) sepia(0.4) hue-rotate(178deg) saturate(1.8) contrast(1.05) brightness(0.98) saturate(1.1) !important; }",
       "img, video, picture, canvas, iframe, svg image { filter: invert(1) hue-rotate(180deg) !important; }",
       'body, body * { font-family: "Georgia", sans-serif !important; }',
       "html { zoom: 1.15 !important; }",
@@ -114,7 +114,7 @@ test("shows the CSS Cra puts on the page, without the tint the engine draws", ()
   assert.equal(
     stylesheet(boost, { engineTints: true }),
     [
-      "html { filter: invert(1) hue-rotate(180deg) contrast(1.2) brightness(0.9) saturate(1.1) !important; }",
+      "html { filter: invert(1) hue-rotate(180deg) !important; }",
       "img, video, picture, canvas, iframe, svg image { filter: invert(1) hue-rotate(180deg) !important; }",
       'body, body * { font-family: "Georgia", sans-serif !important; }',
       "html { zoom: 1.15 !important; }",
