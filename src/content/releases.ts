@@ -71,6 +71,238 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.4",
+    date: "2026-12-23",
+    title: "Cra in your language, split panes you can rearrange, and closer to Arc",
+    lede: "Cra 1.0.4 speaks Turkish, Russian and Chinese, lets you lift a split pane out and put it anywhere, translates text you select, and closes many of the last gaps to Arc.",
+    summary:
+      "Cra 1.0.4 speaks Turkish, Russian, Simplified Chinese and Traditional Chinese, and a split pane lifts out by its bar and lands where you drop it. Text you select in a page translates on your Mac, uBlock Origin can be your ad blocker, and Peek, Boosts, the Library, the tab switcher, Capture and the shortcut settings come closer to Arc. New settings, off until you turn them on, shorten long tab titles, offer to clean up old tabs, colour tabs and reuse a tab that’s already open. Gmail in dark mode, extensions that lost their data at a restart, dead keys in password fields and Save Image As work again, installed web apps stay open when you quit Cra, and Cra does less while it sits idle. Thank you, Yaman Devrim, timido22, OwenSalah-sk, jerry699, gwsbhqt, Anoninz, Clément Knoderer, Toni Biočić, Zingzy, Tofu-Water-Drinker, Paolo Insogna, Mike Medved, notdanna, Ethan Dreiz, Kaloyanes, Colas NAUDI, Luis Kisters, golfettina, Dom Bavetta, Ammaar Alam, Abrar Zha, DaddioTime, Omar Abouelleil, Stock Value, Quinn Battersby, Shirish Pothi, Phil Glass, BrThanasak, Anvith Reddy Nagulapally, 0xJeu, Myron, Advait Thakur, Humayoun Baig and Roman Borodavkin, for the pull requests, and Gilad S., Abrar Zha, Satoshi Morita, manonstreet, cosin, Justin Dwyer, baptistechretien, Tarık Kavaz, landfish, Jesús Otero, Aaweg Bhaladhare, VnctMgnr, Andreas Schäfer, mrPreskovik, Blazmad, Maxime, Corentvn, davy-60fps, drale2k, Florian Gareis, zhanglolo, aerialascent, Nitin Gupta, Mats Finsås, YashashGaurav, Cameron Pak, CryptoAlgo, Judah, Wladimir, Artem Iashkov, nocedias, rimodev74, Dmitrii, LetianLi, Chris Corrado, ItsGreenFire, achjqz, Abner Shang, Wence87, Jason Joseph, Coleman Smith, Giorgi Tediashvili, Rafael Polanco, untitledpng, milind, Matthew R. M., Rikki Prince, u/OrlandoSignal and u/Specialist_Owl_6612 on Reddit, Kyle Sonlin, odkotoi and MadLadLol on X, and Duro, chanew, jealousgx and Partition-Doornail on Discord, for the reports and ideas.",
+    sponsors: [
+      { login: "bdebon", name: "Benjamin Code" },
+      { login: "DushiRox", name: "Roxana Rodriguez" },
+      { login: "ishibashi-yuki", name: "Yuki Ishibashi" },
+      { login: "yh94jzcvf6-gif", name: "yh94jzcvf6-gif" },
+      { login: "rewse", name: "Tats Shibata" },
+      { login: "Seasons7", name: "Keisuke Hata" },
+      { login: "imBilalx", name: "Bilal Akhtar" },
+      { login: "unamashana", name: "Hana Mohan" },
+      { login: "jean-marie-r", name: "Jean-Marie R." },
+      { login: "mromerom", name: "Matthew R. M." },
+    ],
+    highlights: [
+      {
+        title: "Cra in your language",
+        lead: true,
+        media: {
+          src: "/releases/1.0.4/languages.mp4",
+          poster: "/releases/1.0.4/languages.jpg",
+          alt: "With Cra in Turkish, a right-click on a pinned tab opens its menu, all in Turkish; the pointer goes down to Şuraya Taşı, which lists the Spaces and Yeni Alan…. Then the + at the bottom of the sidebar opens its menu: Yeni Alan, Yeni Klasör, Yeni Tuval, Yeni Boost and Yeni Sekme.",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Cra’s own menus, settings and dialogs are in Turkish (PRs #2391, #2487, Yaman Devrim), Russian (PRs #2438, #2445, timido22), Simplified Chinese (PRs #2386, #2483, OwenSalah-sk, with jerry699 and Anoninz, PR #2396) and Traditional Chinese (PR #2390, gwsbhqt).",
+          "Whole sentences are translated instead of pieces, so each language keeps its own word order, and keys and language names follow Cra’s language (#2389, #2405, #2469, #2484, #2486, Yaman Devrim).",
+        ],
+      },
+      {
+        title: "Split View you can rearrange",
+        body: "Drag a pane by its bar and it lifts out while the others make room; drop it beside, above or below to turn or stack the split, not only to trade places (PR #2403, Mike Medved).",
+        media: {
+          src: "/releases/1.0.4/split-rearrange.mp4",
+          poster: "/releases/1.0.4/split-rearrange.jpg",
+          alt: "Two pages side by side: the Wikipedia pane is dragged by its bar and lifts out as a small card, the Linear pane widens to make room, and it lands below as Add Bottom Split. Dragged again to the right edge, it lands beside Linear, on the other side from where it began.",
+          width: 1520,
+          height: 968,
+        },
+      },
+      {
+        title: "Translate what you select",
+        // no clip: the translation comes from Apple’s own languages, which each Mac downloads
+        items: [
+          "Select text in a page, right-click and choose Translate: the translation opens beside it, made on your Mac (#2131, PR #2412, notdanna).",
+          "Languages already on your Mac translate without Apple’s pop-up (#2393, Dmitrii; PR #2413, Ethan Dreiz).",
+        ],
+      },
+      {
+        title: "New settings, off until you turn them on",
+        media: {
+          src: "/releases/1.0.4/tab-colors.mp4",
+          poster: "/releases/1.0.4/tab-colors.jpg",
+          alt: "A right-click on the Hacker News tab, Tab Color and the blue dot tint its row in the sidebar blue; the same on the tab above, with purple, leaves two coloured rows.",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "A tab in the sidebar can have a colour of its own (#2178, PR #2280, Paolo Insogna).",
+          "Responsive tab titles, in Settings ▸ Max: a title too long for its row gets a shorter one, written by Apple Intelligence on your Mac (PR #2354, Toni Biočić).",
+          "Ask to clean up tabs, in Settings ▸ Profiles: a card in the sidebar offers to archive old Today tabs (PR #2362, Toni Biočić).",
+          "Opening an address that’s already open can go to its tab instead (#2179, PR #2295, Paolo Insogna).",
+          "Today can have headers you make yourself, and Quick Actions can run JavaScript with what you type after them (#2180, #2181, PRs #2301, #2299, Paolo Insogna).",
+          "Past searches on a site can be listed in its site search (#2478, achjqz).",
+          "Pinned tabs and favorites can have shortcuts of their own, from any Space (PR #2439, DaddioTime).",
+          "The empty part of the sidebar can stop moving the window, and the launch shimmer can be turned off (#2437, Chris Corrado, PR #2467, Tofu-Water-Drinker; PR #2466, Abrar Zha).",
+        ],
+      },
+      {
+        title: "Boosts, as in Arc",
+        media: {
+          src: "/releases/1.0.4/boost-peek.mp4",
+          poster: "/releases/1.0.4/boost-peek.jpg",
+          alt: "In the Library’s Boosts, a click on Paper Wikipedia opens Wikipedia in a Peek in the Boost’s warm colours, with the Boost’s editor beside the card: its colour wheel, fonts, Size, Case, Zap and Code.",
+          width: 1520,
+          height: 982,
+        },
+        items: [
+          "In the Library, a Boost opens its site in a Peek with its editor beside the card (PR #2357, Luis Kisters).",
+          "Size is the site’s own zoom, Shuffle varies the advanced colours too, and a Boost that’s off shows its look while you edit it (#2320, Gilad S.).",
+          "The colour wheel shows its orbit, a drag is one undo step, and the CSS and JavaScript editor has more tools (PRs #2316, #2317, #2341, Clément Knoderer).",
+          "The sliders reach as far as Arc’s and never black out the page (#1857, nocedias).",
+          "Zap’s confirmation stays on screen, also for tall elements (#2349, Artem Iashkov; PR #2315, Clément Knoderer).",
+          "In a Peek, the Site Control Center lists the site’s Boosts (#2309, Gilad S.).",
+        ],
+      },
+      {
+        title: "Peek and Split View",
+        // no clip: motion and focus details
+        items: [
+          "A Peek shows its page while the card still opens, on Arc’s spring, and a swipe dismisses it as Arc’s does (#2363, #1826, Gilad S. and Aaweg Bhaladhare; PR #2342, Clément Knoderer).",
+          "⇧⌘T brings a closed Peek back with its back and forward list (#2320, Gilad S.).",
+          "Nothing stays behind when a Peek goes: its address bar and its permission card close with it (#2435, drale2k; #2372, Wladimir; #2494, untitledpng; Kyle Sonlin on X).",
+          "A sign-in link that opens in a Peek starts with what the site kept for your tab (#2322, Andreas Schäfer).",
+          "A Peek gets the keyboard back after an extension’s popup, and its icons are brighter in dark mode (#2304, Gilad S., PR #2377, Tofu-Water-Drinker; #2373, PR #2415, Clément Knoderer).",
+          "In Split View the address bar opens over the pane you’re in, the focused pane glows as Arc’s does, and each pane has its own developer toolbar (#2320, Gilad S.; #1522, Abrar Zha and Giorgi Tediashvili; #2387, PR #2417, Clément Knoderer).",
+        ],
+      },
+      {
+        title: "Tab switcher and command bar",
+        // no clip: a key press or a few pixels each
+        items: [
+          "⌘W in the tab switcher closes the highlighted tab, and Esc closes it while ⌘ is held (#2473, #2366, Justin Dwyer).",
+          "The switcher’s cards and colours are Arc’s, it comes up sooner, and previews are there right away (PRs #2369 to #2371, Clément Knoderer).",
+          "⌘T takes your keys at once, so a ⌘V right after it is never lost, and its text is level with the magnifier (PR #2388, Clément Knoderer).",
+          "The command bar closes when another tab comes to the front, and with a click beside it in a window with no tab (PR #2477, Toni Biočić; #2278, Abrar Zha).",
+          "The command bar blurs the page under it, not the desktop, and its Liquid Glass reads better over light pages (#2286, Abrar Zha, PR #2293, Yaman Devrim; #2433, baptistechretien).",
+          "go/links open, and so does an address with a query right after the site’s name (#2344, YashashGaurav; #2284, PR #2285, Yaman Devrim and jealousgx on Discord).",
+          "⌘L and an archived tab load it in the tab or pane you’re editing (chanew on Discord).",
+          "Edit Ad Block Filters… opens My filters ready to type in, and Done keeps what you typed (Duro on Discord).",
+        ],
+      },
+      {
+        title: "Sidebar",
+        // no clip: many small details, each a few pixels or a few frames
+        items: [
+          "A swipe over the floating sidebar switches Space and no longer goes back on the page (#2277, Abrar Zha, Yaman Devrim and Partition-Doornail on Discord; PR #2351, golfettina).",
+          "The floating sidebar and its player take the page’s colour, not the wallpaper’s (#2276, Abrar Zha).",
+          "Hovering a tab’s ✕ no longer lights up a tall patch, and names are sharp on ordinary displays under macOS 15 and older (#2459, Florian Gareis; #2374, cosin).",
+          "New Group with Tab takes every tab you picked, also from its shortcut, and Duplicate keeps a tab’s name (#2368, #2376, cosin; PRs #2385, #2451, #2379, Tofu-Water-Drinker).",
+          "Separate From Pinned Tab keeps the page as it is (#2457, LetianLi; PR #2460, Tofu-Water-Drinker).",
+          "Dragging a tab shows one landing slot, and held on a Space’s icon it opens that Space (PR #2381, Clément Knoderer; PR #2462, Toni Biočić).",
+          "⌘S slides more smoothly, and works in a window with no tab (PR #2191, Kaloyanes; #2297, PR #2325, 0xJeu).",
+          "The + menu stays inside the window, many Spaces no longer push out the Library and + buttons, and a folder’s name can be typed with the pointer over another folder (#2279, Abrar Zha; #2429, davy-60fps; #2431, Tarık Kavaz).",
+          "The open tab keeps its Space’s colour with the glow on, and Sidebar follows the page no longer darkens on the way to a new page (PR #2339, Dom Bavetta; #2102, milind; #1850, Satoshi Morita, PR #2452, Tofu-Water-Drinker).",
+          "A folder’s preview shows a Split View as one row (Discussion #2488, Wence87).",
+          "The player’s title fades as Arc’s does, and its fill follows the card’s corners (#1818, Gilad S.; PR #2218, Shirish Pothi).",
+          "⌘Z brings back an empty Space after Delete Space, and moving a tab to another profile’s Space asks first (PR #2482, Ethan Dreiz; #2320, Gilad S.).",
+          "Settings ▸ Profiles names a Space that searches with an engine of its own, with Reset (#2481, Jason Joseph, Toni Biočić).",
+        ],
+      },
+      {
+        title: "Library, Capture and Settings",
+        // no clip: each takes a setup to show
+        items: [
+          "In the Library, a click on an archived tab or a picture previews it, Clear Archive asks first, and downloads land on a Library button when the sidebar is hidden (#2320, #1747, Gilad S.; PR #2489, BrThanasak).",
+          "Library ▸ Media starts as Arc’s does and shows a picture as soon as it’s saved (PR #2418, Clément Knoderer; odkotoi on X).",
+          "The Library’s cards, rail and window buttons match Arc’s (PRs #2255, #2330, #2331, Clément Knoderer).",
+          "A capture can be saved to the Library, and stays up after Copy, Save and Send (#2154, Gilad S.).",
+          "Settings ▸ Shortcuts records right on a row’s key, shows all five keys of a hyper-key shortcut, and tooltips’ keys go down as you hold them (#2156, #2154, Gilad S.; u/Specialist_Owl_6612 on Reddit, PR #2352, Tofu-Water-Drinker; PR #2450, Ethan Dreiz).",
+          "The Space icon picker finds emoji by common words and offers skin tones, and two icons are Arc’s own again (#2320, Gilad S.; MadLadLol on X).",
+          "The theme editor’s grain dial turns in Arc’s 20 steps (#2206, Gilad S.).",
+          "The Site Control Center answers the pointer as Arc’s does (#1815, Gilad S.; PR #2324, Clément Knoderer).",
+          "Every toast goes away with a two-finger swipe (#1966, Judah).",
+          "In an Easel, a pinch stays centred and the page no longer scrolls past its title (#2307, #2308, manonstreet).",
+          "An Arc import’s preview shows the whole Space, and its folders open (MadLadLol on X).",
+        ],
+      },
+      {
+        title: "Pages, extensions and ad blocking",
+        // no clip: fixes that each take a setup to show
+        items: [
+          "uBlock Origin can be your ad blocker, kept up to date from its own releases (PR #2211, Kaloyanes).",
+          "Dark websites darkens Gmail again (#2326, VnctMgnr).",
+          "The first page you open in a new profile takes your keys, and its date and colour pickers open.",
+          "Extensions keep their data and state at a restart (#2402, landfish).",
+          "An extension that stops answering no longer holds your pages for good: Cra notices and restarts it. We’re still looking for the cause (#1766, Matthew R. M. and Rikki Prince).",
+          "An extension’s side panel takes the keyboard when it opens, and its shortcut closes it (#2350, rimodev74, PR #2356, Tofu-Water-Drinker).",
+          "An extension picked from the Extensions menu opens by the menu, and the developer Extensions menu can add and manage them (#2434, baptistechretien; #2375, PR #2416, Clément Knoderer).",
+          "Dead keys work in password fields (#2310, Blazmad), and Save Image As… asks where to save (#2321, mrPreskovik, PR #2327, Yaman Devrim).",
+          "Links within a site no longer flash the page’s bare background (#2332, u/OrlandoSignal on Reddit).",
+          "Cookiebot’s prompt can be answered with Block cookie banners on (#2292, Mats Finsås).",
+          "A crashed page shows Arc’s sad face and a reload link (#2360, Gilad S.).",
+          "Remote debugging from chrome://inspect works and asks before each connection, and ⇧⌘D closes Developer Tools at the first press (#2427, Maxime; #2414, Corentvn).",
+          "Air Traffic Control can match every page of one host (Discussion #2480, Abner Shang), and Copy URL leaves out Reddit’s share_id (#1517, Coleman Smith).",
+          "Live folders from plugins show their line under each tab (PR #2447, Omar Abouelleil), and the developer toolbar matches Arc’s (PRs #2239, #2359, #2382 to #2384, Clément Knoderer).",
+        ],
+      },
+      {
+        title: "Windows, web apps and video",
+        // no clip: other apps, desktops and full screen
+        items: [
+          "Installed web apps stay open when you quit Cra, and open on their own without Cra’s Dock icon (#2334, u/OrlandoSignal on Reddit).",
+          "A web app’s window comes forward when its page asks (#1914, Cameron Pak).",
+          "Links from other apps no longer pull you to another desktop (#1930, YashashGaurav).",
+          "A link from another app opens its Little Window without flashing the browser, growing out of the pointer, at the size you last gave it (#607, Rafael Polanco, PR #2449, Kaloyanes; PR #2216, Stock Value; #2430, cosin).",
+          "A page open in another window shows dimmed and sharp, as in Arc (#2290, Jesús Otero).",
+          "Picture in Picture resizes with a pinch over other apps, comes home after you’ve moved it, and keeps its corner when a display is unplugged (#2400, #2394, PRs #2401, #2397, Colas NAUDI; PR #2289, Phil Glass).",
+          "A video its page keeps out of Picture in Picture floats as you leave its tab, as in Arc (#2320, Gilad S.).",
+          "On macOS 27, a see-through window no longer keeps the graphics chip busy, and the floating sidebar’s corner follows the screen’s (#2266, zhanglolo and aerialascent; #2275, CryptoAlgo).",
+        ],
+      },
+      {
+        title: "Less work, fewer crashes, and agents",
+        // no clip: nothing on screen
+        items: [
+          "Cra starts sooner, hitches less in the sidebar and command bar, and does less while idle or hidden (PRs #2407 to #2410, #2422, #2426, Zingzy; PRs #2306, #2311, #2314, #2319, Ammaar Alam; PRs #2453 to #2455, Tofu-Water-Drinker; PR #2336, Myron).",
+          "Pages stay sharp beside a sidebar dragged to any width (PR #2476, Quinn Battersby).",
+          "The Join card no longer writes a meeting’s title to Cra’s log (#2303, Nitin Gupta).",
+          "Crashes fixed: running out of open files, All Site Settings from an incognito window, leaving a page that stopped answering on the Intel app, and an update macOS refused to start.",
+          "Agents can work in the background while you stay on your tab, and use one scripted tool instead of many (PR #2421, Kaloyanes; PRs #2328, #2441, #2305, gwsbhqt; PR #2463, Advait Thakur).",
+          "From macOS 27, a second Tidy Tabs reuses the groups Today already has (#2167, PR #2172, Anvith Reddy Nagulapally).",
+        ],
+      },
+      {
+        title: "Engine",
+        body: "The engine is 159.0.8154.113-16, with every security fix Chrome stable has shipped.",
+        // no clip: an engine build
+      },
+    ],
+    changes: {
+      added: [
+        "Turkish, Russian, Simplified and Traditional Chinese (#240)",
+        "Translate selected text (#2131)",
+        "Rearrange, turn and stack a split by dragging a pane (PR #2403)",
+        "uBlock Origin as the ad blocker (PR #2211)",
+        "Tab colours, reuse of open tabs, Today headers, JavaScript Quick Actions (#2178 to #2181)",
+        "Responsive tab titles and Ask to clean up tabs (PRs #2354, #2362)",
+        "Shortcuts for pinned tabs and favorites (PR #2439)",
+        "Save to Library for captures (#2154)",
+      ],
+      changed: [
+        "Boosts, Peek, the tab switcher and the Library closer to Arc (#2320)",
+        "Installed web apps stay open when Cra quits (#2334)",
+        "Shortcuts are recorded on the row’s key (#2156)",
+        "Engine 159.0.8154.113-16",
+      ],
+      fixed: [
+        "Gmail stayed light with Dark websites on (#2326)",
+        "Extensions lost their data at a restart (#2402)",
+        "Dead keys in password fields (#2310)",
+        "Save Image As… didn’t open (#2321)",
+        "Swiping the floating sidebar also went back on the page (#2277)",
+      ],
+    },
+  },
+  {
     version: "1.0.3",
     date: "2026-12-21",
     title: "Drawn in the window as in Arc, smaller updates and a quieter Mac",
