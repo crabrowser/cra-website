@@ -33,6 +33,7 @@ const keyNames: Record<string, string> = {
   "↓": "down arrow",
   "←": "left arrow",
   "→": "right arrow",
+  "⌫": "delete backspace",
 };
 
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
