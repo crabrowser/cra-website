@@ -393,6 +393,7 @@ export const people: Record<string, string> = {
   "bryzyvibe": "bryzyvibe",
   "byteoxo": "byteoxo",
   "milind": "c0nfsd",
+  MaiAditya: "MaiAditya",
   "CryptoAlgo": "cryptoAlgorithm",
   "Girum Tihtina": "daagcentral",
   "hightechdad23": "hightechdad23",
