@@ -57,6 +57,11 @@ export type Release = {
    * there a second time, for that work.
    */
   sponsors?: readonly { login: string; name: string }[];
+  /**
+   * A hotfix out soon after the release it repairs, by that release's version. It has its own page, but /release-notes
+   * stays on the release it repairs, which says what the hotfix fixed in a line at the top (`lede`).
+   */
+  patchOf?: string;
 };
 
 /** "Thank you, A and B, for sponsoring Cra.", the line that opens a release's notes. */
@@ -70,6 +75,26 @@ export function sponsorThanks(release: Release) {
 }
 
 export const releases: readonly Release[] = [
+  {
+    version: "1.0.6",
+    date: "2026-12-26",
+    patchOf: "1.0.5",
+    title: "The sidebar’s blur stays",
+    lede: "Cra 1.0.6 fixes the sidebar losing its blur after you switched spaces, which let you read the window behind it.",
+    summary: "Cra 1.0.6 fixes the sidebar losing its blur after you switched spaces, which let you read the window behind it. Everything else is as in 1.0.5.",
+    highlights: [
+      {
+        title: "The blur stays when you switch spaces",
+        // no clip: a bug fix, and the sidebar looks as it always should
+        body: "After a swipe from a space with a solid gradient back to a see-through one, the sidebar stopped blurring, and text in the window behind it showed sharp. The blur now stays.",
+      },
+    ],
+    changes: {
+      added: [],
+      changed: [],
+      fixed: ["The sidebar keeps its blur after a switch from a space with a solid gradient to a see-through one"],
+    },
+  },
   {
     version: "1.0.5",
     date: "2026-12-26",
@@ -8682,6 +8707,12 @@ export const releases: readonly Release[] = [
 ];
 
 export const latest = releases[0];
+
+/** What /release-notes shows: the newest release that isn't a hotfix. */
+export const featured = releases.find((r) => !r.patchOf) ?? latest;
+
+/** The hotfixes of a release, newest first. */
+export const patchesOf = (release: Release) => releases.filter((r) => r.patchOf === release.version);
 
 /**
  * A release's page slug: the version with dashes, then the title,

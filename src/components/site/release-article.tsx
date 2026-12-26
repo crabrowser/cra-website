@@ -15,7 +15,7 @@ import { site } from "@/content/site";
 import { discordCopy } from "@/content/discord";
 import { DiscordIcon } from "@/components/site/logo";
 import { ShareArc } from "@/components/site/share-arc";
-import { releases, releaseSlug, sponsorThanks, type Release } from "@/content/releases";
+import { patchesOf, releases, releaseSlug, sponsorThanks, type Release } from "@/content/releases";
 
 export const releaseDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -282,6 +282,14 @@ export function ReleaseArticle({ release }: { release: Release }) {
             <p className="mt-[28px] max-w-[540px] text-[19px] leading-[1.4] tracking-[-0.02em] text-pretty text-black/85 md:mt-[36px] md:text-[22px]">
               {releaseLede(release)}
             </p>
+            {patchesOf(release).map((patch) => (
+              <p key={patch.version} className="mt-[18px] max-w-[540px] text-[15px] leading-[1.5] text-pretty text-black/60 md:text-[17px]">
+                {releaseLede(patch)}{" "}
+                <Link href={`/release-notes/${releaseSlug(patch)}`} className="underline decoration-black/30 underline-offset-[3px] hover:decoration-current">
+                  Cra {patch.version}
+                </Link>
+              </p>
+            ))}
           </header>
 
           {release.sponsors?.length ? <ReleaseSponsors release={release} sponsors={release.sponsors} /> : null}
