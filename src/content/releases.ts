@@ -164,13 +164,45 @@ export const releases: readonly Release[] = [
       },
       {
         title: "New settings, off until you turn them on",
-        // no clip: a video, a cover or a second window each
+        // The video in the clip is ESO's footage of the Sun (Wikimedia Commons, CC BY 4.0), credited in its alt.
+        media: {
+          src: "/releases/1.0.5/pip-tuck.mp4",
+          poster: "/releases/1.0.5/pip-tuck.jpg",
+          alt: "A video of the Sun plays in Picture in Picture over crabrowser.app; it is dragged past the screen’s right edge and tucks away there but for a strip, and a click on the strip brings it back where it was, the same size. Video: ESO, CC BY 4.0",
+          width: 1520,
+          height: 968,
+        },
         items: [
-          "A click on a pinned tab can open a copy in Today, so the pin stays as it is: Settings ▸ Tabs & Links ▸ Behavior ▸ Open pinned tabs in Today (#2420, PR #2493, Paolo Insogna).",
           "Picture in Picture can tuck away at the screen’s edge, with a strip to bring it back (#2680, dopamine-se; #534, kcussiefil).",
-          "The open sidebar player can take the cover art’s colours (Discussion #1669, nooxiano, PR #2338, Dom Bavetta).",
+          "A click on a pinned tab can open a copy in Today, so the pin stays as it is: Settings ▸ Tabs & Links ▸ Behavior ▸ Open pinned tabs in Today (#2420, PR #2493, Paolo Insogna).",
           "Dragged-out windows can show your Favorites (#2589, Trieu Vi Le).",
           "Documents, a live folder, can list the Notion pages you opened lately (#1918, Nik).",
+        ],
+      },
+      {
+        title: "The sidebar player takes the cover’s colours",
+        media: {
+          src: "/releases/1.0.5/player-colours.mp4",
+          poster: "/releases/1.0.5/player-colours.jpg",
+          alt: "Music plays in a tab in the background; the pointer opens the player at the bottom of the sidebar, which takes a peach tint from the cover, and each click on Next turns it teal and then green with the next cover",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "The open sidebar player can take the cover art’s colours: Settings ▸ Design ▸ Sidebar ▸ Artwork gradient, off until you turn it on (Discussion #1669, nooxiano, PR #2338, Dom Bavetta).",
+        ],
+      },
+      {
+        title: "Arcade and Landscape",
+        media: {
+          src: "/releases/1.0.5/app-icons.mp4",
+          poster: "/releases/1.0.5/app-icons.jpg",
+          alt: "Settings ▸ Design ▸ App icon with Segments as the current icon; Arcade and then Landscape are picked in the Ready-made row, and the preview and its name follow each click",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Two more app icons, Arcade and Landscape, in Settings ▸ Design ▸ App icon (#2511, Michael Vogtherr).",
         ],
       },
       {
@@ -186,7 +218,6 @@ export const releases: readonly Release[] = [
           "Reader’s themes show their names, and a new text size keeps your place (PR #2595, Shirish Pothi).",
           "A long translation of selected text scrolls and can be copied (#2514, Nitin Gupta).",
           "Translating from a language your Mac has to download first works (#2524, Matthew R. M.), and Ask on Page reads more of a long page (PR #2538, Myron).",
-          "Two more app icons, Arcade and Landscape (#2511, Michael Vogtherr).",
         ],
       },
       {
