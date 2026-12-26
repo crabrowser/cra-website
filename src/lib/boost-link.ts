@@ -112,7 +112,7 @@ export function problems(b: SharedBoost): string[] {
   if (b.textCase !== undefined && !textCases.includes(b.textCase)) out.push(`“${b.textCase}” isn’t a text case.`);
   if ((b.zapped?.length ?? 0) > zappedLimit) out.push(`It hides more than ${zappedLimit} things.`);
   for (const selector of b.zapped ?? []) {
-    if ([...selector].length > 500 || /[{};<>]/.test(selector) || selector.includes("/*")) out.push(`“${selector.slice(0, 40)}” isn’t a selector.`);
+    if (!selector.trim() || [...selector].length > 500 || /[{};<]/.test(selector) || selector.includes("/*")) out.push(`“${selector.slice(0, 40)}” isn’t a selector.`);
     else {
       const issue = fetchIssue(selector);
       if (issue) out.push(issue);

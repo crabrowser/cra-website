@@ -83,6 +83,14 @@ test("refuses CSS that fetches, as the app does", () => {
   }
 });
 
+test("takes child selectors, as Zap and Arc write them, and refuses empty ones", () => {
+  const zap = (selector: string) => problems({ v: 1, name: "Zap", host: "example.com", zapped: [".ad", selector] });
+  assert.deepEqual(zap("article > header > .banner"), []);
+  for (const selector of ["", " ", "\t\n", "div > </style>", "div > span;", "div > span }", "div > /* x */ span"]) {
+    assert.deepEqual(zap(selector), [`“${selector}” isn’t a selector.`], JSON.stringify(selector));
+  }
+});
+
 test("refuses garbage", async () => {
   assert.equal(await readBoostLink("#"), null);
   assert.equal(await readBoostLink("#!!!"), null);
