@@ -701,8 +701,8 @@ const entries: readonly Entry[] = [
   {
     id: "languages",
     title: "Cra in your language",
-    line: "Menus, settings and dialogs in Turkish, Russian and Chinese.",
-    body: "Cra’s own menus, settings and dialogs are in Turkish, Russian, Simplified Chinese and Traditional Chinese as well as English, translated by the people who use it.",
+    line: "Menus, settings and dialogs in French, Japanese, Ukrainian, Turkish, Russian and Chinese.",
+    body: "Cra’s own menus, settings and dialogs are in French, Japanese, Ukrainian, Turkish, Russian, Simplified Chinese and Traditional Chinese as well as English, translated by the people who use it. Settings ▸ General ▸ Language picks another one than your Mac’s.",
     category: "look",
     src: "/releases/1.0.4/languages.mp4",
   },

@@ -71,6 +71,203 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.5",
+    date: "2026-12-26",
+    title: "French, Japanese and Ukrainian, and hundreds of fixes",
+    lede: "Cra 1.0.5 speaks French, Japanese and Ukrainian, lists every command in the command bar, brings your Boosts over from Arc, and fixes what you reported since 1.0.4.",
+    summary:
+      "Cra 1.0.5 speaks French, Japanese and Ukrainian, and you can pick its language in Settings. The command bar lists every command, folders open when you hold a tab over them, and importing from Arc brings your Boosts. Picture in Picture can tuck away at the screen’s edge, Mission Control on macOS 27 brings the window you pick to the front, and four crashes are fixed. Thank you to everyone who translated, reported and sent pull requests, and to Tofu-Water-Drinker for reviewing so many of them.",
+    sponsors: [
+      { login: "stevecharvet", name: "stevecharvet" },
+      { login: "theDanielJLewis", name: "Daniel J. Lewis" },
+      { login: "terhorstj", name: "John Terhorst" },
+      { login: "cryptofish7", name: "cryptofish7" },
+      { login: "janniebun", name: "Jannes Strydom" },
+      { login: "advaith-unnikrishnan", name: "Advaith U" },
+      { login: "eltyBelgium", name: "Tyas Lambrechts" },
+      { login: "Kawaiiosaurus", name: "Kawaiiosaurus" },
+      { login: "lauraboylan", name: "lauraboylan" },
+      { login: "nailuoGG", name: "James L." },
+      { login: "tonyaengst", name: "tonyaengst" },
+    ],
+    highlights: [
+      {
+        title: "French, Japanese and Ukrainian",
+        lead: true,
+        media: {
+          src: "/releases/1.0.5/languages.mp4",
+          poster: "/releases/1.0.5/languages.jpg",
+          alt: "Cra in French: a right-click on a pinned tab opens its menu in French, with Copier le lien, Partager and Dupliquer, and the pointer moves down it",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Cra’s own menus, settings and dialogs are in French (PRs #2602, #2607, #2628, #2755, Clément Knoderer, read through by Baptoo and Edouard Bernard), Japanese (PRs #2599, #2600, #2610, #2634, #2642, #2654, #2656, Satoshi Morita) and Ukrainian (PRs #2655, #2659, Serhii Tuniehov).",
+          "Settings ▸ General ▸ Language picks another language than your Mac’s (#2539, Birol Sevim).",
+          "Turkish, Russian and both Chinese are complete again (PRs #2506, #2649, Yaman Devrim; #2547, timido22; #2682, OwenSalah-sk; #2683, #2518, gwsbhqt; #2695, Daring).",
+          "Cra’s rows in the page’s right-click menu follow Cra’s language, and buttons and menus make room for longer words (#2608, PRs #2604, #2612 to #2615, #2618, #2624, #2759, #2761, Clément Knoderer; PR #2548, timido22).",
+          "On a French Mac, Tidy Tabs, Tidy Downloads and Notify Me write good French, and Instant Links understands it (PRs #2603, #2617, #2619, #2620, Clément Knoderer).",
+        ],
+      },
+      {
+        title: "Every command in the command bar",
+        media: {
+          src: "/releases/1.0.5/actions.mp4",
+          poster: "/releases/1.0.5/actions.jpg",
+          alt: "⌘T opens the command bar, Tab turns it into Actions, and ↓ goes through New Window, Blank Window and New Incognito Window and scrolls on through the rest",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Tab on the empty bar lists every command, five in view and the rest a scroll away, and commands answer to Arc’s other words for them (#2588, #2590, cysazi).",
+          "“Pin to” finds a folder by any word of its name, also with a slip in it (#2798, softwarefollower).",
+          "It stays open while the window is resized and when a clipboard history or launcher opens over it (#2747, Abrar Zha; #2793, softwarefollower).",
+          "A past search on a site completes what you type in its site search, as in Arc (#2478, achjqz).",
+          "Built-in site shortcuts can be changed, such as amazon to amazon.de (Discussion #2190, wimmer190074, PR #2552, Myron), and one you remove no longer takes Tab (PR #2572, Omar Abouelleil).",
+          "A page you delete in History leaves the command bar too (PR #2627, Toni Biočić), and the ✕ on a Home Page suggestion removes it again (#2812, EzraNz).",
+          "A deleted Space’s archived tabs stay on their own profile (#2811, EzraNz).",
+          "Suggestions come faster, JavaScript Quick Actions answer sooner, and quick Tab and Esc no longer shrink the bar (PRs #2689, #2692, #2707, Shirish Pothi; PR #2698, Abner Shang).",
+          "The selected row stands out on Liquid Glass in a black Space (#2433, baptistechretien).",
+        ],
+      },
+      {
+        title: "Tabs, folders and Spaces",
+        media: {
+          src: "/releases/1.0.5/folder.mp4",
+          poster: "/releases/1.0.5/folder.jpg",
+          alt: "A dragged tab rests on the closed Reading list folder, which opens and shows its two tabs, and a line marks where the dragged tab would land",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Hold a dragged tab, file or link still on a closed folder or group and it opens, as in the Finder (PR #2629, Toni Biočić).",
+          "New Folder takes the tabs you picked (#2516, PR #2517, Jannes Strydom).",
+          "File ▸ Close Group closes the open tab’s group, and ⇧⌘T brings it back (PR #2533, Toni Biočić).",
+          "⌥-click a favorite to open it in Split View (PR #2734, brendanbaronebills-cmyk), and middle-click Reload to duplicate the tab (PR #2519, flaviengdc).",
+          "Dragging a split pane by its bar no longer drags the window (#2711, Aldey Wahyu Putra, PR #2716, Tofu-Water-Drinker), and a double-click on a divider evens the two panes beside it (PR #2554, Ethan Dreiz).",
+          "⇧⌘↑ and ⇧⌘↓ open a pane on pages that keep the arrow keys, such as YouTube Shorts (#2807, carlopotato-cmyk).",
+          "Fade tabs that aren’t loaded fades a split’s panes too (#2549, milind), and a duplicated tab is next in ⌃Tab (#2575, Justin Dwyer).",
+          "A tab picked in ⌘T with the Library open shows in the sidebar, and a dragged tab stops at the first and last Space (PRs #2626, #2630, #2580, Toni Biočić).",
+          "A tab’s Peek icon stays put on hover, and a coloured folder’s name stays readable (PR #2677, golfettina; PR #2632, Toni Biočić).",
+          "An extension’s tab group follows what you change in the sidebar and shows the extension’s icon (#2622, PRs #2671, #2631, Toni Biočić).",
+          "Routes in Air Traffic Control can be dragged into order (PR #2529, Robert Jandow).",
+          "Change Space Icon… stays open so you can try several (#2320, Gilad S.), and symbols keep their cut-out details (PR #2760, Ben Kitia).",
+        ],
+      },
+      {
+        title: "New settings, off until you turn them on",
+        // no clip: a video, a cover or a second window each
+        items: [
+          "Picture in Picture can tuck away at the screen’s edge, with a strip to bring it back (#2680, dopamine-se; #534, kcussiefil).",
+          "The open sidebar player can take the cover art’s colours (Discussion #1669, nooxiano, PR #2338, Dom Bavetta).",
+          "Dragged-out windows can show your Favorites (#2589, Trieu Vi Le).",
+          "Documents, a live folder, can list the Notion pages you opened lately (#1918, Nik).",
+        ],
+      },
+      {
+        title: "Boosts, Easels, Capture and Reader",
+        // no clip: each takes a setup to show
+        items: [
+          "Importing from Arc brings your Boosts; those with JavaScript come switched off (#1858, nocedias, PR #2643, Myron).",
+          "Boosts that use Zap or come from Arc can be shared by link, and a page can’t switch off your zaps (PRs #2787, #2801, gwsbhqt).",
+          "Edit Boost… is first in a Boost’s menu in the Library (Discussion #2358, Luis Kisters, PR #2646, Myron).",
+          "On a capture, a circle or rectangle can be an outline (#2154, Gilad S.), and the bar of colours stays inside the picture (#2710, Michisato, PR #2712, Tofu-Water-Drinker).",
+          "Adding a picture to an Easel no longer freezes the window (PR #2691, Shirish Pothi).",
+          "Reader’s themes show their names, and a new text size keeps your place (PR #2595, Shirish Pothi).",
+          "A long translation of selected text scrolls and can be copied (#2514, Nitin Gupta).",
+          "Two more app icons, Arcade and Landscape (#2511, Michael Vogtherr).",
+        ],
+      },
+      {
+        title: "Ad blocking and Dark websites",
+        // no clip: nothing to see but the page
+        items: [
+          "Onboarding asks for Standard or Strict ad blocking instead of naming two lists, and videos the old AdAway list blocked play again (#2694, Syafa Adena).",
+          "YouTube’s check for ad blockers, which some signed-in accounts get, should no longer find Cra’s (#2667, milind).",
+          "In Safari’s engine, ads in Prime Video’s streams are jumped over; tell us if one still plays (PR #2676, Advait Thakur).",
+          "A full-page ad no longer takes a ⌘-click on a link (#2724, Paolo Insogna).",
+          "Filter lists load many times faster (PRs #2696, #2722, #2733, #2735, #2737, #2740, Tofu-Water-Drinker).",
+          "LinkedIn and pages like it no longer flash with Dark websites on, and Gmail keeps its look as a mail scrolls (#2326, VnctMgnr).",
+          "See-through frames on a dark page stay see-through (#2541, Bengerthelorf).",
+        ],
+      },
+      {
+        title: "Windows and macOS 27",
+        // no clip: Mission Control, Stage Manager and other apps
+        items: [
+          "A window picked in Mission Control comes to the front at once, and a click in Stage Manager’s strip works the first time (#2596, FernanII, Ammiel Yawson and Abrar Zha; #2701, Yugurt02; #2808, carlopotato-cmyk).",
+          "The window’s shadow comes and goes with the window, and matches macOS’s in Light (#2673, Abrar Zha; #2688, 在虎, PRs #2661, #2669, Abner Shang; #2810, EzraNz), and the page no longer ripples as Mission Control closes on macOS 15 (#2495, Judah).",
+          "The red close button works over its whole height (#2507, ivan-vod).",
+          "A full-screen window comes back full screen after a restart (#2587, Seyfullah Zekrullah).",
+          "Full screen works after Picture in Picture, and ⌘` changes window while a video floats (#2585, Seyfullah Zekrullah; #2530, Matthew R. M.).",
+          "The floating sidebar over a Peek takes your clicks (#2594, edte), and links from other apps stay on your desktop (#1930, YashashGaurav).",
+          "Closing a Little Window goes back to the app that opened it (#2570, PR #2573, Yaman Devrim).",
+          "The Settings window can be dragged taller, “/” opens its search, and Clear… takes clicks again (Discussion #2138, barish, PR #2553, Myron; #2568, PR #2569, Yaman Devrim; #2650, Edouard Bernard).",
+          "The update window opens over the browser window (PR #2749, Nitin Gupta).",
+        ],
+      },
+      {
+        title: "Pages and extensions",
+        // no clip: fixes that each take a setup to show
+        items: [
+          "Sharing your screen with its sound, as in Google Meet: macOS can now ask to let Cra record the Mac’s audio (#2586, Seyfullah Zekrullah).",
+          "A page that fades in shows at once, not four seconds later (#2818, haoming-li-ling).",
+          "Space on Netflix no longer also plays the Mac’s alert sound (#2809, EzraNz).",
+          "A link opened in a Peek, a Little Window or Split View turns the visited colour (#2609, Simon Benedict).",
+          "1Password’s extension says once how to add Cra in the 1Password app (#2817, Ajitem Sahasrabuddhe).",
+          "uBlock Origin can be shared across profiles (#2521, Paulo Molina), and a broken link in another browser’s folder no longer keeps extensions from their apps (PR #2805, gwsbhqt).",
+          "Dictation connects in Claude’s side panel (#2534, web-ia-44), and D.Bridge 2 reaches D.Launcher 2 (PR #2509, Juraj Blahunka).",
+          "Extensions stay quick on a busy Mac (PR #2502, Maxime).",
+          "A local page shows its own icon (#2700, PR #2702, Michisato), and files dropped by agents can be up to 2 GiB (Discussion #2660, Seyfullah Zekrullah).",
+          "RSS live folders show titles right, and merged GitHub requests leave their folder in the background again (#2719, PR #2720, Khairul Haziq; #697, shylock-wu).",
+          "The sidebar no longer calls an event that runs for days “Now” (#2819, Abrar Zha and Rizki Salminen on Discord).",
+          "Saved passwords for a site’s sign-in box are imported and offered (#2492, Andrea on Product Hunt).",
+        ],
+      },
+      {
+        title: "Less work, fewer crashes, and agents",
+        // no clip: nothing on screen
+        items: [
+          "Four crashes fixed: moving a page to another window, the pointer over the window’s buttons in the Library, a right-click on a picked tab in a closed folder, and closing a window as it goes full screen on macOS 27.",
+          "Cra uses less memory and does less while idle, hidden or with many tabs (PRs #2231, #2635, #2636, #2638, #2639, #2665, #2557, Zingzy; PRs #2542 to #2545, #2550, #2551, #2584, #2644, #2645, Myron; PR #2795, Clément Knoderer; PRs #2762, #2765, Ben Kitia; PRs #2690, #2693, Shirish Pothi).",
+          "When graphics fall back to the CPU after a crash, Cra offers to relaunch (#2637, PR #2681, Myron).",
+          "Hidden tabs go to sleep together again, and extensions get the right place for every tab (#2674, #2678, Toni Biočić).",
+          "Agents keep Cra’s tools when Cra restarts, and their tabs no longer bring Cra in front of the app you’re in (#2567, Maarten Engelen; #2714, PR #2713, gwsbhqt).",
+          "Agents’ scripts, clicks, waits and downloads are steadier, passwords in addresses are hidden from them, and the cra command opens files and links (PRs #2505, #2528, #2531, #2668, #2736, #2738, #2745, #2752 and many more, gwsbhqt; #2715, PR #2718, Ajitem Sahasrabuddhe).",
+        ],
+      },
+      {
+        title: "Engine",
+        body: "The engine is 159.0.8154.113-30, with every security fix Chrome stable has shipped.",
+        // no clip: an engine build
+      },
+    ],
+    changes: {
+      added: [
+        "French, Japanese and Ukrainian (#240)",
+        "A language of its own for Cra (#2539)",
+        "Every command in the command bar (#2588)",
+        "Folders open under a held tab (PR #2629)",
+        "Boosts in the Arc import (#1858)",
+        "Tuck Picture in Picture away (#2680)",
+        "Artwork gradient for the player (PR #2338)",
+        "Outlined shapes on a capture (#2154)",
+      ],
+      changed: [
+        "Onboarding asks for Standard or Strict ad blocking (#2694)",
+        "Built-in site shortcuts can be changed (PR #2552)",
+        "Engine 159.0.8154.113-30",
+      ],
+      fixed: [
+        "Mission Control on macOS 27 left the picked window behind (#2596)",
+        "Dragging a split pane dragged the window (#2711)",
+        "Sharing the screen with sound in Google Meet (#2586)",
+        "Pages that fade in stayed blank for seconds (#2818)",
+        "LinkedIn flashed with Dark websites on",
+      ],
+    },
+  },
+  {
     version: "1.0.4",
     date: "2026-12-23",
     title: "Cra in your language, split panes you can rearrange, and closer to Arc",
