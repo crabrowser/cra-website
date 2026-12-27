@@ -8,7 +8,7 @@ import { BenchmarkGrid } from "@/components/sections/benchmarks";
 import { ReleaseSinceGrid } from "@/components/sections/release-since-cards";
 import { ReleaseSlider, type ReleaseSlide } from "@/components/site/release-slider";
 import { SponsorList } from "@/components/site/sponsor-wall";
-import { Avatars, avatarSheet } from "@/components/site/avatars";
+import { Avatars, PeopleList, avatarSheet } from "@/components/site/avatars";
 import { peopleIn } from "@/content/people";
 import { avatarPath } from "@/lib/avatar";
 import { breadcrumbLd, releaseLd } from "@/lib/seo";
@@ -305,13 +305,7 @@ export function ReleaseArticle({ release }: { release: Release }) {
           {thanks.length || contributors.length ? (
             <section className="mx-auto mt-[100px] max-w-[720px] text-center md:mt-[150px]">
               <p className="caption !text-[11px] text-black md:!text-[12px]">Thank you</p>
-              {contributors.length ? (
-                <SponsorList
-                  sponsors={contributors.map((p) => ({ login: p.login, name: p.name, avatar: avatarPath(p.login), company: false }))}
-                  size={48}
-                  sheet={avatarSheet(release.version)}
-                />
-              ) : null}
+              {contributors.length ? <PeopleList people={contributors} version={release.version} className="mt-[28px]" /> : null}
               <p className="mt-[24px] text-[17px] leading-[1.55] text-pretty text-black/75 md:text-[19px]">{thanks.join(" ")}</p>
               <p className="mt-[18px] text-[15px] text-black/55">
                 Cra is free and made in the open.{" "}

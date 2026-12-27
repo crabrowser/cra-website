@@ -50,3 +50,26 @@ export function Avatars({ people, version, size = 24, className }: { people: rea
     </span>
   );
 }
+
+/** Everyone a release thanks, each a small face with their whole name beside it: short enough for a release with a hundred people. */
+export function PeopleList({ people, version, className }: { people: readonly Person[]; version: string; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap justify-center gap-x-[18px] gap-y-[10px] ${className ?? ""}`}>
+      {people.map((p) => (
+        <li key={p.login} className="max-w-full">
+          <a href={`https://github.com/${p.login}`} target="_blank" rel="noreferrer" title={`@${p.login}`} className="group flex items-center gap-[7px]">
+            <SheetPicture
+              sheet={avatarSheet(version)}
+              name={p.login}
+              fallback={avatarPath(p.login)}
+              alt=""
+              size={24}
+              className="rounded-full bg-black/5 ring-1 ring-black/8 transition-transform group-hover:scale-[1.04]"
+            />
+            <span className="truncate text-[14px] leading-[20px] text-black/70 group-hover:text-black/90">{p.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
