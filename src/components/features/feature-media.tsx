@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef } from "react";
+import { forwardRef, useEffect, useRef, useState } from "react";
 import { Archive, ArrowDownToLine, PictureInPicture2, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import { KeyCombo } from "@/components/site/kbd";
@@ -16,6 +16,22 @@ export function isSmall(media: ReleaseMedia) {
   return media.width / (media.density ?? 2) < 700 || media.height > media.width;
 }
 
+/**
+ * True once the element is within two screens of the viewport. A video's poster has no `loading="lazy"`, so
+ * without this the wall asks for all of its posters, over 150, before anyone scrolls.
+ */
+function useNearViewport<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "200% 0px" });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, near] as const;
+}
+
 type Props = {
   media: ReleaseMedia;
   /** Tile: poster first, played by the wall. Large: plays on open. */
@@ -27,6 +43,7 @@ type Props = {
 };
 
 export const FeatureMedia = forwardRef<HTMLVideoElement, Props>(function FeatureMedia({ media, size, className, poster, onPlayingChange }, ref) {
+  const [box, near] = useNearViewport<HTMLDivElement>();
   const small = isSmall(media);
   const isVideo = media.src.endsWith(".mp4");
   const cap = size === "tile" ? "max-h-[400px]" : "max-h-[min(62dvh,640px)]";
@@ -34,6 +51,7 @@ export const FeatureMedia = forwardRef<HTMLVideoElement, Props>(function Feature
 
   return (
     <div
+      ref={box}
       className={cn(
         "overflow-hidden",
         small ? "flex items-center justify-center bg-hero-pale p-[20px] md:p-[28px]" : "bg-black/[0.03]",
@@ -47,7 +65,7 @@ export const FeatureMedia = forwardRef<HTMLVideoElement, Props>(function Feature
           style={small ? { maxWidth: media.width / (media.density ?? 2) } : undefined}
           width={media.width}
           height={media.height}
-          poster={poster ?? media.poster}
+          poster={near || size === "large" ? (poster ?? media.poster) : undefined}
           aria-label={media.alt}
           muted
           loop

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { useState } from "react";
 import { cn } from "cn";
 import { boostSites, boostsPage, siteName, type BoostListing } from "@/content/boosts";
@@ -74,7 +74,7 @@ export function CheckBadge({ check }: { check: BoostListing["check"] }) {
 
 function BoostCard({ boost: b }: { boost: BoostListing }) {
   return (
-    <Link
+    <IntentLink
       href={`/boosts/${b.slug}`}
       className="group block overflow-hidden rounded-[14px] border-[0.5px] border-black/25 bg-white/60 transition-[border-color,box-shadow] duration-300 hover:border-black/40 hover:shadow-asset focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
@@ -112,6 +112,6 @@ function BoostCard({ boost: b }: { boost: BoostListing }) {
         <h3 className="h3-serif text-black/85">{b.name}</h3>
         <p className="p2-body line-clamp-2 text-pretty text-black/60">{b.about}</p>
       </div>
-    </Link>
+    </IntentLink>
   );
 }

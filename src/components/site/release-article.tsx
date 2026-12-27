@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Container } from "@/components/site/container";
@@ -8,8 +8,9 @@ import { BenchmarkGrid } from "@/components/sections/benchmarks";
 import { ReleaseSinceGrid } from "@/components/sections/release-since-cards";
 import { ReleaseSlider, type ReleaseSlide } from "@/components/site/release-slider";
 import { SponsorList } from "@/components/site/sponsor-wall";
-import { Avatars } from "@/components/site/avatars";
-import { avatarUrl, peopleIn } from "@/content/people";
+import { Avatars, avatarSheet } from "@/components/site/avatars";
+import { peopleIn } from "@/content/people";
+import { avatarPath } from "@/lib/avatar";
 import { breadcrumbLd, releaseLd } from "@/lib/seo";
 import { site } from "@/content/site";
 import { discordCopy } from "@/content/discord";
@@ -124,25 +125,25 @@ function Paint({ seed }: { seed: string }) {
 const featureTitle = "font-serif text-[40px] leading-[1.12] tracking-[-0.03em] text-black md:text-[clamp(40px,5vw,70px)]";
 const bodyText = "text-[18px] leading-[1.45] tracking-[-0.01em] text-black/85 md:text-[20px]";
 
-function Items({ items, className }: { items: readonly string[]; className?: string }) {
+function Items({ items, version, className }: { items: readonly string[]; version: string; className?: string }) {
   return (
     <ul className={`flex list-disc flex-col gap-[10px] pl-[1.2em] marker:text-black/30 ${className ?? ""}`}>
       {items.map((item) => (
         <li key={item}>
           {item}
-          <Avatars people={peopleIn(item)} size={18} className="ml-[6px] -translate-y-[1px]" />
+          <Avatars people={peopleIn(item)} version={version} size={18} className="ml-[6px] -translate-y-[1px]" />
         </li>
       ))}
     </ul>
   );
 }
 
-function Credit({ credit, className }: { credit: string; className?: string }) {
+function Credit({ credit, version, className }: { credit: string; version: string; className?: string }) {
   return (
     <div className={className}>
       <p className="caption !text-[11px] text-black md:!text-[12px]">Thank you</p>
       <div className="mt-[14px] flex items-center gap-x-[12px]">
-        <Avatars people={peopleIn(credit)} size={40} />
+        <Avatars people={peopleIn(credit)} version={version} size={40} />
         <p className="text-[16px] leading-[1.4] text-black/70">{credit}</p>
       </div>
     </div>
@@ -174,16 +175,16 @@ function Feature({ highlight, untitled, version }: { highlight: Highlight; untit
       <div className={`${untitled && !highlight.media ? "" : "mt-[28px] md:mt-[44px]"} grid gap-y-[28px] md:grid-cols-11 md:gap-x-[24px]`}>
         <div className={`md:col-span-5 ${bodyText}`}>
           {text ? <p>{text}</p> : null}
-          {highlight.items ? <Items items={highlight.items} className={text ? "mt-[14px]" : undefined} /> : null}
+          {highlight.items ? <Items items={highlight.items} version={version} className={text ? "mt-[14px]" : undefined} /> : null}
         </div>
-        {credit ? <Credit credit={credit} className="md:col-span-4 md:col-start-7 md:pt-[4px]" /> : null}
+        {credit ? <Credit credit={credit} version={version} className="md:col-span-4 md:col-start-7 md:pt-[4px]" /> : null}
       </div>
     </section>
   );
 }
 
 /** Highlights without a clip, as "What else is new": title on the left, the story and its credit on the right. */
-function WhatElse({ highlights }: { highlights: readonly Highlight[] }) {
+function WhatElse({ highlights, version }: { highlights: readonly Highlight[]; version: string }) {
   return (
     <section className="mt-[120px] md:mt-[200px]">
       <h2 className={`${featureTitle} md:text-center`}>What else is new</h2>
@@ -198,10 +199,10 @@ function WhatElse({ highlights }: { highlights: readonly Highlight[] }) {
               <h3 className="text-[20px] leading-[1.35] tracking-[-0.02em] text-black md:col-span-5 md:text-[25px]">{h.title}</h3>
               <div className="mt-[10px] text-[16px] leading-[1.5] text-black/80 md:col-span-5 md:col-start-6 md:mt-[3px] md:text-[17px]">
                 {text ? <p>{text}</p> : null}
-                {h.items ? <Items items={h.items} className={text ? "mt-[12px]" : undefined} /> : null}
+                {h.items ? <Items items={h.items} version={version} className={text ? "mt-[12px]" : undefined} /> : null}
                 {credit ? (
                   <p className="mt-[14px] flex items-center gap-x-[10px] text-[15px] text-black/55">
-                    <Avatars people={peopleIn(credit)} size={28} />
+                    <Avatars people={peopleIn(credit)} version={version} size={28} />
                     <span>Thank you, {credit}.</span>
                   </p>
                 ) : null}
@@ -228,10 +229,11 @@ function ReleaseSponsors({ release, sponsors }: { release: Release; sponsors: No
         sponsors={sponsors.map((s) => ({
           login: s.login,
           name: s.name,
-          avatar: `https://avatars.githubusercontent.com/${s.login}?s=160`,
+          avatar: avatarPath(s.login),
           company: false,
         }))}
         size={56}
+        sheet={avatarSheet(release.version)}
       />
     </aside>
   );
@@ -285,9 +287,9 @@ export function ReleaseArticle({ release }: { release: Release }) {
             {patchesOf(release).map((patch) => (
               <p key={patch.version} className="mt-[18px] max-w-[540px] text-[15px] leading-[1.5] text-pretty text-black/60 md:text-[17px]">
                 {releaseLede(patch)}{" "}
-                <Link href={`/release-notes/${releaseSlug(patch)}`} className="underline decoration-black/30 underline-offset-[3px] hover:decoration-current">
+                <IntentLink href={`/release-notes/${releaseSlug(patch)}`} className="underline decoration-black/30 underline-offset-[3px] hover:decoration-current">
                   Cra {patch.version}
-                </Link>
+                </IntentLink>
               </p>
             ))}
           </header>
@@ -298,15 +300,16 @@ export function ReleaseArticle({ release }: { release: Release }) {
             <Feature key={h.title} highlight={h} untitled={h.title === release.title} version={release.version} />
           ))}
 
-          {others.length ? <WhatElse highlights={others} /> : null}
+          {others.length ? <WhatElse highlights={others} version={release.version} /> : null}
 
           {thanks.length || contributors.length ? (
             <section className="mx-auto mt-[100px] max-w-[720px] text-center md:mt-[150px]">
               <p className="caption !text-[11px] text-black md:!text-[12px]">Thank you</p>
               {contributors.length ? (
                 <SponsorList
-                  sponsors={contributors.map((p) => ({ login: p.login, name: p.name, avatar: avatarUrl(p.login), company: false }))}
+                  sponsors={contributors.map((p) => ({ login: p.login, name: p.name, avatar: avatarPath(p.login), company: false }))}
                   size={48}
+                  sheet={avatarSheet(release.version)}
                 />
               ) : null}
               <p className="mt-[24px] text-[17px] leading-[1.55] text-pretty text-black/75 md:text-[19px]">{thanks.join(" ")}</p>
@@ -321,9 +324,9 @@ export function ReleaseArticle({ release }: { release: Release }) {
 
           <p className={`mt-[72px] md:mt-[100px] ${bodyText}`}>
             For every change in {release.version}, see the{" "}
-            <Link href={`/changelog#v${release.version}`} className="underline decoration-black/30 underline-offset-[3px] hover:decoration-current">
+            <IntentLink href={`/changelog#v${release.version}`} className="underline decoration-black/30 underline-offset-[3px] hover:decoration-current">
               changelog
-            </Link>
+            </IntentLink>
             .
           </p>
           <p className={`mt-[18px] flex flex-wrap items-center gap-x-[8px] ${bodyText}`}>

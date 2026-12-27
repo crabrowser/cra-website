@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { Support } from "@/components/sections/support";
 import { SponsorWall } from "@/components/site/sponsor-wall";
 import { PageShell } from "@/components/site/page-shell";
@@ -69,7 +69,7 @@ export default function SupportPage() {
 
         <hr />
         <p className="text-[15px]">
-          Something missing from Cra? The <Link href="/roadmap">roadmap</Link> shows what is coming and what is left out on purpose.
+          Something missing from Cra? The <IntentLink href="/roadmap">roadmap</IntentLink> shows what is coming and what is left out on purpose.
         </p>
       </div>
     </PageShell>

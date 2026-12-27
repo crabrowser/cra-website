@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { useEffect, useState } from "react";
 import { Check, Link2 } from "lucide-react";
 import { LogoMark } from "@/components/site/logo";
@@ -43,9 +43,9 @@ export function OpenInCra({ payload, withCopy = true }: { payload: string; withC
       </div>
       <p className="text-[13px] text-black/45">
         Needs Cra {boostsMinVersion} or later.{" "}
-        <Link href="/download" className="underline decoration-black/25 underline-offset-[3px] hover:decoration-current">
+        <IntentLink href="/download" className="underline decoration-black/25 underline-offset-[3px] hover:decoration-current">
           Get Cra
-        </Link>
+        </IntentLink>
       </p>
     </div>
   );

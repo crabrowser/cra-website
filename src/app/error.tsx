@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { PageShell } from "@/components/site/page-shell";
 import { Button } from "@/components/ui/button";
 
@@ -16,7 +16,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <Button onClick={reset} className="h-[44px] rounded-full bg-black px-5 text-[16px] font-normal text-white hover:bg-[#424242]">
           Try again
         </Button>
-        <Button render={<Link href="/" />} nativeButton={false} variant="outline" className="h-[44px] rounded-full px-5 text-[16px] font-normal">
+        <Button render={<IntentLink href="/" />} nativeButton={false} variant="outline" className="h-[44px] rounded-full px-5 text-[16px] font-normal">
           Back to the start
         </Button>
       </div>

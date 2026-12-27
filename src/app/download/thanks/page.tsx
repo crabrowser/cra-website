@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { DownloadNotice } from "@/components/site/download-notice";
@@ -76,9 +76,9 @@ export default function ThanksPage() {
                   {"link" in item ? (
                     <>
                       {" "}
-                      <Link href={item.link.href} className="text-black/85 underline-offset-4">
+                      <IntentLink href={item.link.href} className="text-black/85 underline-offset-4">
                         {item.link.label}
-                      </Link>
+                      </IntentLink>
                       .
                     </>
                   ) : null}

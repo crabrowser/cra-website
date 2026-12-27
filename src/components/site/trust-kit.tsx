@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import type { ReactNode } from "react";
 import { cn } from "cn";
 import type { Icon, PageLink } from "@/components/site/visual-page";
@@ -15,9 +15,9 @@ const linkClass = "underline decoration-black/25 underline-offset-[3px] transiti
 /** A link that leaves the site in a new tab and stays inside it otherwise. */
 export function TextLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return href.startsWith("/") || href.startsWith("#") ? (
-    <Link href={href} className={cn(linkClass, className)}>
+    <IntentLink href={href} className={cn(linkClass, className)}>
       {children}
-    </Link>
+    </IntentLink>
   ) : (
     <a href={href} target="_blank" rel="noreferrer" className={cn(linkClass, className)}>
       {children}
@@ -80,12 +80,12 @@ export function CardGrid({ items, columns = 3, className }: { items: readonly Ca
       {items.map((item) => (
         <li key={item.title} id={item.id} className="flex scroll-mt-[120px]">
           {item.href ? (
-            <Link
+            <IntentLink
               href={item.href}
               className="group flex w-full rounded-[14px] border-[0.5px] border-black/20 bg-white/70 transition-colors duration-200 hover:border-black/35 hover:bg-white"
             >
               <CardInner {...item} />
-            </Link>
+            </IntentLink>
           ) : (
             <div className={cn("flex w-full rounded-[14px] border-[0.5px]", item.muted ? "border-dashed border-black/20" : "border-black/20 bg-white/70")}>
               <CardInner {...item} />

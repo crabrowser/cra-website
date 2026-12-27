@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { cn } from "cn";
 import { Section } from "@/components/site/section";
 import { Reveal } from "@/components/site/reveal";
@@ -41,13 +41,13 @@ export function Features() {
         ))}
       </div>
       <div className="mt-[28px] flex justify-center md:mt-[40px]">
-        <Link
+        <IntentLink
           href="/features"
           className="group flex h-[35px] items-center justify-center gap-[12px] rounded-[20px] bg-light-grey px-[24px] text-[16px] leading-[35px] transition-colors duration-300 hover:bg-[#e4e4e4]"
         >
           {features.wallLink}
           <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-        </Link>
+        </IntentLink>
       </div>
     </Section>
   );

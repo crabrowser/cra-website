@@ -2,6 +2,8 @@ import { ArrowLeft, ArrowRight, Columns2, Folder, Globe, Link, Plus, RotateCw } 
 import { cn } from "cn";
 import type { CSSProperties, ReactNode } from "react";
 import { LogoMark } from "@/components/site/logo";
+import favicons from "@/content/sheets/favicons.json";
+import { sheetStyle } from "@/lib/picture-sheet";
 
 /*
  * Cra's interface redrawn in CSS from the app's SwiftUI source (Theme.swift,
@@ -152,7 +154,7 @@ export function Grain({ p }: { p: Palette }) {
   );
 }
 
-/** Favicons Cra fetched for the demo profile, kept under /public/mockups/favicons. */
+/** Favicons Cra fetched for the demo profile, kept under /public/mockups/favicons and shown from one sheet of them all (scripts/picture-sheets.mjs). */
 export type Site =
   | "cra"
   | "github"
@@ -181,8 +183,12 @@ export function Favicon({ site, size = 16, p }: { site: Site; size?: number; p?:
       </span>
     );
   }
-  // eslint-disable-next-line @next/next/no-img-element -- tiny static favicons, no optimisation needed
-  return <img loading="lazy" alt="" src={`/mockups/favicons/${site}.png`} className="shrink-0 object-contain" style={box} />;
+  return (
+    <span className="relative block shrink-0 overflow-hidden" style={box}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny static favicons, no optimisation needed */}
+      <img loading="lazy" alt="" src={favicons.src} style={sheetStyle(favicons, site) ?? undefined} />
+    </span>
+  );
 }
 
 /** SF Symbol stand-in: a lucide icon sized to the symbol's point size. */

@@ -1,7 +1,7 @@
 import { cn } from "cn";
 import { Section } from "@/components/site/section";
 import { Marquee } from "@/components/site/marquee";
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { privacy } from "@/content/site";
 
 function TogglePill({ label, on }: { label: string; on: boolean }) {
@@ -41,13 +41,13 @@ export function Privacy() {
           ))}
         </div>
         <div className="mt-[28px] md:mt-[40px]">
-          <Link
+          <IntentLink
             href={privacy.linkHref}
             className="group flex h-[35px] items-center justify-center gap-[12px] rounded-[20px] bg-light-grey px-[24px] text-[16px] leading-[35px] transition-colors duration-300 hover:bg-[#e4e4e4]"
           >
             {privacy.linkLabel}
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-          </Link>
+          </IntentLink>
         </div>
       </div>
     </Section>

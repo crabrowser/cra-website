@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { cn } from "cn";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -107,7 +107,7 @@ export default function AgentsPage() {
               ))}
             </div>
             <div className="mt-[28px] md:mt-[40px]">
-              <Link
+              <IntentLink
                 href={limits.linkHref}
                 target="_blank"
                 rel="noreferrer"
@@ -115,7 +115,7 @@ export default function AgentsPage() {
               >
                 {limits.linkLabel}
                 <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-              </Link>
+              </IntentLink>
             </div>
           </div>
         </Section>

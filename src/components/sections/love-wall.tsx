@@ -1,8 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { cn } from "cn";
 import { Section } from "@/components/site/section";
 import { Reveal } from "@/components/site/reveal";
+import { SheetPicture } from "@/components/site/avatars";
+import loveSheet from "@/content/sheets/love.json";
 import { homeLove, love, lovePage, loveSources, type Love, type LoveSource } from "@/content/love";
 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -41,7 +42,7 @@ function SourceMark({ source, className }: { source: LoveSource; className?: str
 
 function Avatar({ item }: { item: Love }) {
   if (item.avatar) {
-    return <Image src={item.avatar} alt="" width={36} height={36} className="size-[36px] shrink-0 rounded-full bg-black/5 ring-1 ring-black/8" />;
+    return <SheetPicture sheet={loveSheet} name={item.avatar} fallback={item.avatar} alt="" size={36} className="rounded-full bg-black/5 ring-1 ring-black/8" />;
   }
   const initial = item.name.replace(/^u\//, "").replace(/[^\p{L}\p{N}]/gu, "").charAt(0).toUpperCase() || "·";
   return (
@@ -140,13 +141,13 @@ export function LoveWall({ id = "love" }: { id?: string }) {
       <Reveal className="mx-auto mt-[32px] max-w-[1100px] md:mt-[64px]">
         <LoveGrid items={homeLove} phoneLimit={6} />
         <div className="mt-[18px] flex justify-center">
-          <Link
+          <IntentLink
             href={lovePage.path}
             className="group flex h-[35px] items-center justify-center gap-[12px] rounded-[20px] bg-light-grey px-[24px] text-[16px] leading-[35px] transition-colors duration-300 hover:bg-[#e4e4e4]"
           >
             {section.seeAll(love.length)}
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-          </Link>
+          </IntentLink>
         </div>
       </Reveal>
     </Section>

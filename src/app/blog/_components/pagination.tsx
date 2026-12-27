@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 
-// Compact numbered pagination for the post list. Renders <Link>s to `?page=N`
+// Compact numbered pagination for the post list. Renders <IntentLink>s to `?page=N`
 // (page 1 links to the clean /blog URL). Server component — the list page reads
 // the current page from searchParams and slices accordingly.
 function pageHref(page: number): string {
@@ -35,9 +35,9 @@ export function Pagination({
   return (
     <nav className="blog-pagination" aria-label="Pagination">
       {currentPage > 1 && (
-        <Link href={pageHref(currentPage - 1)} rel="prev" aria-label="Previous page">
+        <IntentLink href={pageHref(currentPage - 1)} rel="prev" aria-label="Previous page">
           ‹
-        </Link>
+        </IntentLink>
       )}
 
       {pageSequence(currentPage, totalPages).map((item, i) =>
@@ -50,16 +50,16 @@ export function Pagination({
             {item}
           </span>
         ) : (
-          <Link key={item} href={pageHref(item)} aria-label={`Page ${item}`}>
+          <IntentLink key={item} href={pageHref(item)} aria-label={`Page ${item}`}>
             {item}
-          </Link>
+          </IntentLink>
         ),
       )}
 
       {currentPage < totalPages && (
-        <Link href={pageHref(currentPage + 1)} rel="next" aria-label="Next page">
+        <IntentLink href={pageHref(currentPage + 1)} rel="next" aria-label="Next page">
           ›
-        </Link>
+        </IntentLink>
       )}
     </nav>
   );

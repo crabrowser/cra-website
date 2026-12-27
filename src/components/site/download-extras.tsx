@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { SendToMacLink, usePlatform } from "@/components/site/platform-cta";
 import { download, otherDevices, site } from "@/content/site";
 
@@ -22,9 +22,9 @@ export function DownloadExtras() {
         <SendToMacLink mode="share" place="download-extras" className={textLink}>
           {otherDevices.sendToMac}
         </SendToMacLink>
-        <Link href="/iphone" className={textLink}>
+        <IntentLink href="/iphone" className={textLink}>
           {otherDevices.page.iphoneLink}
-        </Link>
+        </IntentLink>
       </>
     );
   }
@@ -37,9 +37,9 @@ export function DownloadExtras() {
     return (
       <>
         <p className={`mt-[24px] md:mt-[40px] ${note}`}>{otherDevices.page.desktop}</p>
-        <Link href="/iphone" className={textLink}>
+        <IntentLink href="/iphone" className={textLink}>
           {download.iphone}
-        </Link>
+        </IntentLink>
       </>
     );
   }
@@ -50,9 +50,9 @@ export function DownloadExtras() {
       <a href={site.dmgIntelUrl} className={textLink}>
         {download.intel}
       </a>
-      <Link href="/iphone" className={textLink}>
+      <IntentLink href="/iphone" className={textLink}>
         {download.iphone}
-      </Link>
+      </IntentLink>
     </>
   );
 }

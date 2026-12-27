@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import type { ComponentType, ReactNode } from "react";
 import { cn } from "cn";
 import { InlineCode } from "@/components/site/status-pill";
@@ -180,9 +180,9 @@ export function PillLinks({ links, className }: { links: readonly PageLink[]; cl
         const cls =
           "group flex h-[35px] items-center gap-[10px] rounded-[20px] bg-light-grey px-[18px] text-[15px] text-black/80 transition-colors duration-300 hover:bg-[#e4e4e4]";
         return l.href.startsWith("/") || l.href.startsWith("#") ? (
-          <Link key={l.href} href={l.href} className={cls}>
+          <IntentLink key={l.href} href={l.href} className={cls}>
             {inner}
-          </Link>
+          </IntentLink>
         ) : (
           <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={cls}>
             {inner}

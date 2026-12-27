@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 
 export type Crumb = { name: string; href?: string };
 
@@ -14,7 +14,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           return (
             <li key={i} aria-current={isLast ? "page" : undefined}>
               {item.href && !isLast ? (
-                <Link href={item.href}>{item.name}</Link>
+                <IntentLink href={item.href}>{item.name}</IntentLink>
               ) : (
                 <span>{item.name}</span>
               )}

@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { support } from "@/content/site";
+import { avatarPath } from "./avatar";
 
 export type SponsorGoal = { percent: number; target: number; kind: "amount" | "sponsors" };
 
@@ -8,11 +9,11 @@ export type Sponsor = { login: string; name: string; avatar: string; company: bo
 const query = `query { user(login: "VictorKildahl") { sponsorsListing { activeGoal { kind percentComplete targetValue } } } }`;
 
 // No includePrivate: private sponsorships never leave GitHub. Organization fields need read:org,
-// which the site's token lacks, so login and avatar come through Actor and only users bring a name.
+// which the site's token lacks, so the login comes through Actor and only users bring a name.
 const sponsorsQuery = `query { user(login: "VictorKildahl") {
   sponsorshipsAsMaintainer(first: 100, activeOnly: false, orderBy: { field: CREATED_AT, direction: ASC }) {
     nodes { createdAt isActive isOneTimePayment privacyLevel tier { monthlyPriceInDollars }
-      sponsorEntity { ... on Actor { login avatarUrl(size: 192) } ... on User { name } } } } } }`;
+      sponsorEntity { ... on Actor { login } ... on User { name } } } } } }`;
 
 type SponsorshipNode = {
   createdAt: string;
@@ -20,7 +21,7 @@ type SponsorshipNode = {
   isOneTimePayment: boolean;
   privacyLevel: "PUBLIC" | "PRIVATE";
   tier: { monthlyPriceInDollars: number } | null;
-  sponsorEntity: { login: string; name?: string | null; avatarUrl: string } | null;
+  sponsorEntity: { login: string; name?: string | null; } | null;
 };
 
 /**
@@ -59,7 +60,7 @@ export async function getSponsors(): Promise<Sponsor[]> {
       if (!current) return [];
       seen.add(e.login);
       const company = !n.isOneTimePayment && (n.tier?.monthlyPriceInDollars ?? 0) >= support.sponsors.companyMonthly;
-      return [{ login: e.login, name: e.name || e.login, avatar: e.avatarUrl, company }];
+      return [{ login: e.login, name: e.name || e.login, avatar: avatarPath(e.login, company ? 192 : 112), company }];
     });
   } catch (error) {
     console.error("sponsors:", error);

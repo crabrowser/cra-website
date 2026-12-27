@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { HeroCanvas } from "@/components/sections/hero-canvas";
@@ -172,13 +172,13 @@ export function SupportBand({ sponsors, nextVersion, goal, moreLink = true, clas
           </p>
           <p className="mt-[4px] text-[13px] leading-[19px] text-white/50">{picker.fine[frequency]}</p>
           {moreLink ? (
-            <Link
+            <IntentLink
               href={support.linkHref}
               className="group mt-[24px] flex items-center gap-[10px] text-[16px] text-white/75 transition-colors duration-200 hover:text-white"
             >
               {support.linkLabel}
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-            </Link>
+            </IntentLink>
           ) : null}
         </div>
 

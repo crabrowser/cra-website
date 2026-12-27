@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/site/section";
 import { benchmarksPage } from "@/content/benchmarks";
@@ -26,13 +26,13 @@ export function Benchmarks() {
         <BenchmarkGrid />
       </Reveal>
       <div className="mt-[28px] flex justify-center">
-        <Link
+        <IntentLink
           href="/benchmarks"
           className="group flex h-[35px] items-center justify-center gap-[12px] rounded-[20px] bg-light-grey px-[24px] text-[16px] leading-[35px] transition-colors duration-300 hover:bg-[#e4e4e4]"
         >
           The benchmarks page
           <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-        </Link>
+        </IntentLink>
       </div>
     </Section>
   );

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { cn } from "cn";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
@@ -17,7 +17,7 @@ const craValue = (k: RowKey) => rows.find((r) => r.key === k)!.cra;
 
 function Card({ r }: { r: Rival }) {
   return (
-    <Link
+    <IntentLink
       href={`/compare/${r.slug}`}
       className="group flex items-start gap-[16px] rounded-[12px] border-[0.5px] border-black/20 bg-white/60 p-[20px] transition-colors duration-300 hover:border-black/40 hover:bg-white md:p-[24px]"
     >
@@ -30,7 +30,7 @@ function Card({ r }: { r: Rival }) {
         </span>
         <span className="text-[15px] leading-[1.45] text-pretty text-black/55">{r.summary}</span>
       </span>
-    </Link>
+    </IntentLink>
   );
 }
 
@@ -44,9 +44,9 @@ function Overview() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={icon} alt="" width={24} height={24} className="size-[24px] shrink-0" />
         {href ? (
-          <Link href={href} className="text-[15px] font-medium text-black/80 underline decoration-black/15 underline-offset-[3px] hover:decoration-black/50">
+          <IntentLink href={href} className="text-[15px] font-medium text-black/80 underline decoration-black/15 underline-offset-[3px] hover:decoration-black/50">
             {name}
-          </Link>
+          </IntentLink>
         ) : (
           <span className="text-[15px] font-medium text-black/85">{name}</span>
         )}

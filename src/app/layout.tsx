@@ -56,7 +56,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  // Read once an hour (see getStarCount); the header shows it on every page, error pages included.
+  // Read every six hours (see getStarCount); the header shows it on every page, error pages included.
   const stars = await getStarCount();
   return (
     <html

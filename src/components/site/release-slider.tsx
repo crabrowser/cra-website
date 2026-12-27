@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
 export type ReleaseSlide = {
@@ -68,12 +68,12 @@ export function ReleaseSlider({ title, slides }: { title: string; slides: readon
           {title}
         </h2>
         <div className="mb-[0.3em] flex shrink-0 items-center gap-x-[12px]">
-          <Link
+          <IntentLink
             href="/release-notes/all"
             className="mr-[8px] text-[15px] text-black/60 underline decoration-black/25 underline-offset-[3px] hover:text-black hover:decoration-current"
           >
             All releases
-          </Link>
+          </IntentLink>
           <button type="button" aria-label="Newer releases" className={`${arrowButton} hidden sm:flex`} disabled={edges.start} onClick={() => step(-1)}>
             <Arrow flip />
           </button>
@@ -89,7 +89,7 @@ export function ReleaseSlider({ title, slides }: { title: string; slides: readon
       >
         {slides.map((s) => (
           <li key={s.href} className="w-[82vw] shrink-0 snap-start sm:w-[min(520px,70vw)]">
-            <Link href={s.href} className="group block transition-opacity duration-200 hover:opacity-80">
+            <IntentLink href={s.href} className="group block transition-opacity duration-200 hover:opacity-80">
               <div className="aspect-[571/387] overflow-hidden rounded-[16px] bg-black/[0.06] md:rounded-[30px]">
                 {s.cover ? (
                   // eslint-disable-next-line @next/next/no-img-element -- static files sized at capture; no optimiser needed
@@ -106,7 +106,7 @@ export function ReleaseSlider({ title, slides }: { title: string; slides: readon
                 <span>{s.version}</span>
               </p>
               <h3 className="mt-[12px] text-[26px] leading-[1.17] tracking-[-0.03em] text-pretty text-black md:text-[34px]">{s.title}</h3>
-            </Link>
+            </IntentLink>
           </li>
         ))}
       </ul>

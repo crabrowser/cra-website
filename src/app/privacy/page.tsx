@@ -166,7 +166,7 @@ export default function PrivacyPage() {
             art={
               <ArtCard className="flex aspect-[335/300] items-end justify-center">
                 <div className="w-[44%] translate-y-[14%] overflow-hidden rounded-[30px] border-[6px] border-black/85 bg-black shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
-                  <Image src="/iphone/search.png" alt="Cra on iPhone: the search sheet" width={402} height={874} className="block h-auto w-full rounded-[24px]" />
+                  <Image src="/iphone/search.webp" alt="Cra on iPhone: the search sheet" width={402} height={874} className="block h-auto w-full rounded-[24px]" />
                 </div>
               </ArtCard>
             }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Section } from "@/components/site/section";
@@ -66,9 +66,9 @@ export default function FeaturesPage() {
           <DownloadButton place="features" withNote />
           <p className="text-[14px] text-black/50">
             Missing something you used in Arc?{" "}
-            <Link href={site.issuesUrl} className="underline decoration-black/25 underline-offset-[3px] hover:decoration-current">
+            <IntentLink href={site.issuesUrl} className="underline decoration-black/25 underline-offset-[3px] hover:decoration-current">
               Ask for it on GitHub
-            </Link>
+            </IntentLink>
             .
           </p>
         </section>

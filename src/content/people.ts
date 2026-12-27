@@ -3,7 +3,8 @@
  * their GitHub login, so a thank-you can carry their avatar. Built from the
  * authors of issues and pull requests on crabrowser/cra. People who reached
  * out on X or by email (Abhi Kanani, Rainatsu, …) have no entry and show by
- * name only. Add a contributor here the first time a release thanks them.
+ * name only. Add a contributor here the first time a release thanks them, then run
+ * `node scripts/picture-sheets.mjs`, which puts their avatar in the release's picture.
  */
 export const people: Record<string, string> = {
   "Ben Kitia": "benkitia",
@@ -435,11 +436,12 @@ export function peopleIn(...texts: (string | undefined)[]): Person[] {
   return [...found.values()];
 }
 
-/** The one size avatars are asked for in, in CSS pixels; show them smaller or larger with CSS. */
-export const avatarSize = 48;
-
-/**
- * A person's GitHub avatar, for `next/image` at `avatarSize`. The same address wherever it shows, so a page
- * that thanks someone three times loads one picture and Vercel makes one, not one per place.
- */
-export const avatarUrl = (login: string) => `https://avatars.githubusercontent.com/${login}?s=${avatarSize * 2}`;
+/** Everyone a release's page shows an avatar of: its sponsors, then whoever its text credits, each once. */
+export function creditedLogins(release: {
+  summary: string;
+  highlights: readonly { body?: string; items?: readonly string[] }[];
+  sponsors?: readonly { login: string }[];
+}): string[] {
+  const credited = peopleIn(release.summary, ...release.highlights.flatMap((h) => [h.body, ...(h.items ?? [])]));
+  return [...new Set([...(release.sponsors ?? []), ...credited].map((p) => p.login))];
+}

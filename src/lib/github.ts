@@ -1,14 +1,15 @@
 import { cacheLife } from "next/cache";
 
 /**
- * Cra's GitHub star count, read on the server once an hour so visitors never
+ * Cra's GitHub star count, read on the server every six hours so visitors never
  * load anything from GitHub. Uses GITHUB_TOKEN when set (the public repo
  * endpoint also answers without one). Null when GitHub fails, so the header
  * shows the GitHub mark without a number.
  */
 export async function getStarCount(): Promise<number | null> {
   "use cache";
-  cacheLife("hours");
+  // The header is on every page, so each refresh stores every page again. It shows 2.1k, not 2,134.
+  cacheLife({ stale: 300, revalidate: 6 * 3600, expire: 7 * 86400 });
 
   const token = process.env.GITHUB_TOKEN;
   try {

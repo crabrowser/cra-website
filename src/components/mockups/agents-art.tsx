@@ -74,7 +74,7 @@ export function TerminalArt() {
 function TilesArt() {
   return (
     <Image
-      src="/releases/0.1.39/agents.png"
+      src="/releases/0.1.39/agents.webp"
       alt="Settings ▸ AI ▸ Agents: Allow local agents to control Cra switched on, and Add Cra to an agent with tiles for Claude Code, Claude Cowork, Codex, Cursor, T3 Code and Conductor, Other Agent and Copy MCP Configuration"
       width={1520}
       height={994}

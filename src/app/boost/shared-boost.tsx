@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/site/container";
@@ -116,11 +116,11 @@ export function SharedBoostView() {
         )}
 
         <p className="p2-body text-black/50">
-          Shared with <Link href="/" className="text-black/80 underline underline-offset-4">{site.name}</Link>, the open-source browser for Mac. The Boost isn’t stored
+          Shared with <IntentLink href="/" className="text-black/80 underline underline-offset-4">{site.name}</IntentLink>, the open-source browser for Mac. The Boost isn’t stored
           anywhere: everything on this page came from the link itself. More in the{" "}
-          <Link href="/boosts" className="text-black/80 underline underline-offset-4">
+          <IntentLink href="/boosts" className="text-black/80 underline underline-offset-4">
             Boosts gallery
-          </Link>
+          </IntentLink>
           .
         </p>
       </Container>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
 import { releaseDate } from "@/components/site/release-article";
@@ -28,7 +28,7 @@ export default function AllReleasesPage() {
       <ol className="border-t border-black/10">
         {releases.map((r) => (
           <li key={r.version} className="border-b border-black/10">
-            <Link
+            <IntentLink
               href={`/release-notes/${releaseSlug(r)}`}
               className="group grid grid-cols-[72px_minmax(0,1fr)] items-baseline gap-x-[16px] gap-y-[4px] py-[18px] sm:grid-cols-[88px_minmax(0,1fr)_auto]"
             >
@@ -37,7 +37,7 @@ export default function AllReleasesPage() {
                 {r.title}
               </span>
               <span className="caption col-start-2 text-black/40 sm:col-start-3">{releaseDate.format(new Date(r.date))}</span>
-            </Link>
+            </IntentLink>
           </li>
         ))}
       </ol>

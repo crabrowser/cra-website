@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { InlineCode } from "@/components/site/status-pill";
 import { DownloadButton } from "@/components/site/download-button";
 import type { GuideLink, GuideSection } from "@/content/arc-guides";
@@ -8,9 +8,9 @@ function GuideLinks({ links }: { links: readonly GuideLink[] }) {
     <p className="flex flex-wrap gap-x-[20px] gap-y-[6px]">
       {links.map((l) =>
         l.href.startsWith("/") ? (
-          <Link key={l.href} href={l.href}>
+          <IntentLink key={l.href} href={l.href}>
             {l.label}
-          </Link>
+          </IntentLink>
         ) : (
           <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
             {l.label}
@@ -67,10 +67,10 @@ export function GuideCta({ heading, body, link, place = "arc-guide" }: { heading
       <div className="mt-[28px] flex w-full justify-center">
         <DownloadButton place={place} withNote />
       </div>
-      <Link href={link.href} className="group mt-[20px] flex items-center gap-[10px] text-[16px] text-black/60 transition-colors duration-200 hover:text-black">
+      <IntentLink href={link.href} className="group mt-[20px] flex items-center gap-[10px] text-[16px] text-black/60 transition-colors duration-200 hover:text-black">
         {link.label}
         <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-      </Link>
+      </IntentLink>
     </div>
   );
 }

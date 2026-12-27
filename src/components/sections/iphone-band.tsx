@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { Reveal } from "@/components/site/reveal";
 import { Section } from "@/components/site/section";
 import { iphone } from "@/content/site";
@@ -19,13 +19,13 @@ export function IPhoneBand() {
           >
             {iphone.cta}
           </a>
-          <Link
+          <IntentLink
             href="/iphone"
             className="group flex h-[35px] items-center justify-center gap-[12px] rounded-[20px] bg-light-grey px-[24px] text-[16px] leading-[35px] transition-colors duration-300 hover:bg-[#e4e4e4]"
           >
             {iphone.home.more}
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-[6px]">→</span>
-          </Link>
+          </IntentLink>
         </div>
       </div>
       <Reveal className="mt-[40px] flex justify-center gap-[12px] md:mt-[64px] md:gap-[40px]">

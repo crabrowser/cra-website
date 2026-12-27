@@ -26,13 +26,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Avatars, re-served from this site so visitors never load from GitHub.
-  images: {
-    // 31 days. Vercel bills a transformation every time a cached size expires, and Next's default is
-    // 4 hours: hundreds of avatars made again six times a day. To change a picture sooner, rename it.
-    minimumCacheTTL: 2_678_400,
-    remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com" }],
-  },
+  // Vercel's optimiser is off: it bills every picture it makes, and makes each one again whenever its cache drops it,
+  // often within the hour. Pictures are committed as WebP at twice their size on the page; avatars come from
+  // sheets (scripts/picture-sheets.mjs) or /avatar.
+  images: { unoptimized: true },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }, ...staticCacheHeaders];
   },

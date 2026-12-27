@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import type { BlogArticleSummary } from "../_lib/spook";
 import { formatDate } from "../_lib/format";
 
@@ -6,7 +6,7 @@ import { formatDate } from "../_lib/format";
 export function PostCard({ article }: { article: BlogArticleSummary }) {
   return (
     <li>
-      <Link href={`/blog/${article.slug}`} className="blog-card">
+      <IntentLink href={`/blog/${article.slug}`} className="blog-card">
         {article.featuredImageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -27,7 +27,7 @@ export function PostCard({ article }: { article: BlogArticleSummary }) {
             {article.teaser || article.metaDescription}
           </p>
         </div>
-      </Link>
+      </IntentLink>
     </li>
   );
 }

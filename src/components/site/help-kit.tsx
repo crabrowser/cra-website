@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import type { ReactNode } from "react";
 import { cn } from "cn";
 import { Kbd } from "@/components/site/kbd";
@@ -189,9 +189,9 @@ export function Question({ id, q, open, children }: { id: string; q: string; ope
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   const cls = "underline underline-offset-4 hover:text-black";
   return href.startsWith("/") || href.startsWith("#") ? (
-    <Link href={href} className={cls}>
+    <IntentLink href={href} className={cls}>
       {children}
-    </Link>
+    </IntentLink>
   ) : (
     <a href={href} target="_blank" rel="noreferrer" className={cls}>
       {children}

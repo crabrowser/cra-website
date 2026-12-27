@@ -1,10 +1,11 @@
-import Image from "next/image";
+import { SheetPicture } from "@/components/site/avatars";
 import { getSponsors, type Sponsor } from "@/lib/sponsors";
+import type { PictureSheet } from "@/lib/picture-sheet";
 import { site, support } from "@/content/site";
 
 /**
  * The public GitHub sponsors: Company sponsors as large logos first, everyone
- * else as avatars, both centred in the column. Avatars go through next/image, so
+ * else as avatars, both centred in the column. Avatars come from /avatar, so
  * visitors load them from crabrowser.app and never from GitHub. Hidden when there
  * is nobody to show.
  */
@@ -27,8 +28,8 @@ export async function SponsorWall() {
   );
 }
 
-/** Sponsors as avatars over their names, each linking to their GitHub profile. */
-export function SponsorList({ sponsors, size }: { sponsors: Sponsor[]; size: number }) {
+/** Sponsors as avatars over their names, each linking to their GitHub profile. `sheet` holds the pictures, where there is one. */
+export function SponsorList({ sponsors, size, sheet }: { sponsors: Sponsor[]; size: number; sheet?: PictureSheet }) {
   return (
     <ul className="!mt-[28px] !list-none !pl-0 flex flex-wrap justify-center gap-x-[4px] gap-y-[18px]">
       {sponsors.map((s) => (
@@ -41,11 +42,12 @@ export function SponsorList({ sponsors, size }: { sponsors: Sponsor[]; size: num
             className="group flex flex-col items-center gap-[8px] !no-underline"
             style={{ width: size + 64 }}
           >
-            <Image
-              src={s.avatar}
+            <SheetPicture
+              sheet={sheet}
+              name={s.login}
+              fallback={s.avatar}
               alt=""
-              width={size}
-              height={size}
+              size={size}
               className={`bg-black/5 ring-1 ring-black/8 transition-transform group-hover:scale-[1.04] ${s.company ? "rounded-[28%]" : "rounded-full"}`}
             />
             <span className="w-full truncate text-center text-[14px] leading-[18px] text-black/70 group-hover:text-black/90">

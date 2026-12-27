@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { cn } from "cn";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
@@ -156,13 +156,13 @@ export default function ChangelogPage() {
               <ul className="flex flex-wrap gap-[6px]">
                 {m.releases.map((r) => (
                   <li key={r.version}>
-                    <Link
+                    <IntentLink
                       href={`#v${r.version}`}
                       title={r.title}
                       className="flex h-[30px] items-center rounded-full bg-light-grey px-[12px] text-[14px] text-black/75 tabular-nums transition-colors hover:bg-[#e4e4e4] hover:text-black"
                     >
                       {r.version}
-                    </Link>
+                    </IntentLink>
                   </li>
                 ))}
               </ul>

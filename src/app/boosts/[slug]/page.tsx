@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
@@ -47,10 +47,10 @@ export default async function BoostPage({ params }: Params) {
       />
       <SiteHeader />
       <main id="main" className="mx-auto w-full max-w-[1200px] flex-1 px-[16px] pt-[110px] pb-[100px] md:px-[20px] md:pt-[150px] md:pb-[150px]">
-        <Link href="/boosts" className="caption inline-flex items-center gap-[6px] text-black/50 transition-colors hover:text-black/85">
+        <IntentLink href="/boosts" className="caption inline-flex items-center gap-[6px] text-black/50 transition-colors hover:text-black/85">
           <ArrowLeft aria-hidden className="size-[14px]" />
           Boosts
-        </Link>
+        </IntentLink>
 
         <div className="mt-[24px] grid gap-[32px] lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-[56px]">
           <div className="flex min-w-0 flex-col gap-[24px]">
@@ -149,9 +149,9 @@ export default async function BoostPage({ params }: Params) {
             <ul className="mt-[14px] flex flex-wrap gap-[10px]">
               {more.map((m) => (
                 <li key={m.slug}>
-                  <Link href={`/boosts/${m.slug}`} className="flex h-[40px] items-center rounded-full border-[0.5px] border-black/25 bg-white/60 px-[16px] text-[14px] text-black/75 hover:bg-black/5">
+                  <IntentLink href={`/boosts/${m.slug}`} className="flex h-[40px] items-center rounded-full border-[0.5px] border-black/25 bg-white/60 px-[16px] text-[14px] text-black/75 hover:bg-black/5">
                     {m.name}
-                  </Link>
+                  </IntentLink>
                 </li>
               ))}
             </ul>

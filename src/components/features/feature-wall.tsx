@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink } from "@/components/site/intent-link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps } from "react";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { cn } from "cn";
@@ -333,12 +333,12 @@ function Detail({ feature }: { feature: Feature }) {
             <KeyCombo key={combo.join("")} keys={combo} />
           ))}
           {feature.since ? (
-            <Link
+            <IntentLink
               href={releasePath(feature.since)}
               className="text-[14px] whitespace-nowrap text-black/50 underline decoration-black/25 underline-offset-[3px] transition-colors hover:text-black hover:decoration-current"
             >
               Since Cra {feature.since}
-            </Link>
+            </IntentLink>
           ) : null}
         </div>
       </div>

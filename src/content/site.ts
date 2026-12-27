@@ -86,9 +86,9 @@ export const iphone = {
   },
   /** Screens from the app itself (the simulator, light mode). */
   shots: [
-    { src: "/iphone/search.png", alt: "The search sheet with Arc Search’s starter questions and Browse for Me" },
-    { src: "/iphone/menu.png", alt: "The page menu: Find on Page, Summarize, Pin, Share and Display Options" },
-    { src: "/iphone/welcome.png", alt: "The welcome screen on Cra’s vivid gradient" },
+    { src: "/iphone/search.webp", alt: "The search sheet with Arc Search’s starter questions and Browse for Me" },
+    { src: "/iphone/menu.webp", alt: "The page menu: Find on Page, Summarize, Pin, Share and Display Options" },
+    { src: "/iphone/welcome.webp", alt: "The welcome screen on Cra’s vivid gradient" },
   ],
 } as const;
 
