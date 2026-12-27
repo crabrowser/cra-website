@@ -58,7 +58,7 @@ export function ReleaseMedia({ media, fit = "column" }: { media: Media; fit?: "c
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={media.poster ? "none" : "metadata"}
         >
           <source src={media.src} type="video/mp4" />
         </video>

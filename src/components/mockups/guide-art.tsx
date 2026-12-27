@@ -48,7 +48,7 @@ export function DefaultBrowserArt() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- Cra's app icon, as the alert shows it */}
-        <img alt="" src="/download/cra-icon.png" style={{ width: u(64), height: u(64) }} />
+        <img loading="lazy" alt="" src="/download/cra-icon.png" style={{ width: u(64), height: u(64) }} />
         <p style={{ marginTop: u(12), fontSize: u(13), fontWeight: 700, lineHeight: 1.3, color: "rgb(0 0 0 / 0.85)" }}>
           Do you want to change your default web browser to “Cra” or keep using “Arc”?
         </p>

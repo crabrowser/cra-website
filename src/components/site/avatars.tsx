@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { avatarUrl, type Person } from "@/content/people";
+import { avatarSize, avatarUrl, type Person } from "@/content/people";
 
 /**
  * GitHub avatars of the people a thank-you names, overlapping like a stack.
@@ -20,7 +20,14 @@ export function Avatars({ people, size = 24, className }: { people: readonly Per
           className="relative rounded-full ring-2 ring-background transition-transform hover:z-10 hover:scale-110"
           style={{ marginLeft: i === 0 ? 0 : -Math.round(size / 4) }}
         >
-          <Image src={avatarUrl(p.login, size)} alt={p.name} width={size} height={size} className="rounded-full bg-black/5" />
+          <Image
+            src={avatarUrl(p.login)}
+            alt={p.name}
+            width={avatarSize}
+            height={avatarSize}
+            className="rounded-full bg-black/5"
+            style={{ width: size, height: size }}
+          />
         </a>
       ))}
     </span>

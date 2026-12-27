@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { releasePath, releases, releaseSlug } from "./src/content/releases";
 import { clipShapeProblems } from "./src/content/release-media-rules";
 import { blogRedirects } from "./src/lib/blog-redirects";
+import { staticCacheHeaders } from "./src/lib/static-cache";
 
 // A new release's clips must fill the release page's 11:7 stage; refuse to build otherwise.
 const clipProblems = clipShapeProblems(releases);
@@ -25,12 +26,15 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Sponsor avatars on /support, re-served from this site so visitors never load from GitHub.
+  // Avatars, re-served from this site so visitors never load from GitHub.
   images: {
+    // 31 days. Vercel bills a transformation every time a cached size expires, and Next's default is
+    // 4 hours: hundreds of avatars made again six times a day. To change a picture sooner, rename it.
+    minimumCacheTTL: 2_678_400,
     remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com" }],
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [{ source: "/(.*)", headers: securityHeaders }, ...staticCacheHeaders];
   },
   async redirects() {
     return [

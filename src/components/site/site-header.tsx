@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "./intent-link";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,12 +34,12 @@ export function SiteHeader() {
         <ul className="flex items-center gap-[20px]">
           {nav.map((item) => (
             <li key={item.href}>
-              <Link
+              <IntentLink
                 href={item.href}
                 className="text-[16px] text-black/85 transition-opacity hover:opacity-60"
               >
                 {item.label}
-              </Link>
+              </IntentLink>
             </li>
           ))}
         </ul>
@@ -69,13 +69,13 @@ export function SiteHeader() {
             </SheetHeader>
             <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
               {nav.map((item) => (
-                <Link
+                <IntentLink
                   key={item.href}
                   href={item.href}
                   className="font-serif rounded-xl px-2 py-3 text-[40px] leading-[1.1] tracking-[-0.03em] text-black/30 transition-colors hover:text-black"
                 >
                   {item.label}
-                </Link>
+                </IntentLink>
               ))}
             </nav>
             <div className="mt-4 flex items-center justify-between px-6">

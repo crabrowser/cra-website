@@ -305,7 +305,7 @@ export function ReleaseArticle({ release }: { release: Release }) {
               <p className="caption !text-[11px] text-black md:!text-[12px]">Thank you</p>
               {contributors.length ? (
                 <SponsorList
-                  sponsors={contributors.map((p) => ({ login: p.login, name: p.name, avatar: avatarUrl(p.login, 48), company: false }))}
+                  sponsors={contributors.map((p) => ({ login: p.login, name: p.name, avatar: avatarUrl(p.login), company: false }))}
                   size={48}
                 />
               ) : null}

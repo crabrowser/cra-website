@@ -75,7 +75,7 @@ export function BrowserLabel({ name, icon, size = 28 }: { name: string; icon: st
   return (
     <span className="flex flex-col items-center gap-[6px] md:flex-row md:justify-center md:gap-[10px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={icon} alt="" width={size} height={size} className="shrink-0" />
+      <img loading="lazy" src={icon} alt="" width={size} height={size} className="shrink-0" />
       <span className="caption text-black/60">{name}</span>
     </span>
   );

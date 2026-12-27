@@ -51,7 +51,7 @@ export function Name({ id, name, className, size = 16 }: { id: BrowserId; name: 
   return (
     <span className={cn("inline-flex items-center gap-[6px]", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={logos[id]} alt="" width={size} height={size} className="shrink-0 rounded-[22%]" style={{ width: size, height: size }} />
+      <img loading="lazy" src={logos[id]} alt="" width={size} height={size} className="shrink-0 rounded-[22%]" style={{ width: size, height: size }} />
       {name}
     </span>
   );

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "./intent-link";
 import { Container } from "./container";
 import { FeaturedOn } from "./featured-on";
 import { LogoMark } from "./logo";
@@ -20,9 +20,9 @@ export function SiteFooter() {
                 {col.links.map((link) => (
                   <li key={link.label}>
                     {link.href.startsWith("/") ? (
-                      <Link href={link.href} className="text-black/50 transition-colors duration-200 hover:text-black/85">
+                      <IntentLink href={link.href} className="text-black/50 transition-colors duration-200 hover:text-black/85">
                         {link.label}
-                      </Link>
+                      </IntentLink>
                     ) : (
                       <a href={link.href} target="_blank" rel="noreferrer" className="text-black/50 transition-colors duration-200 hover:text-black/85">
                         {link.label}

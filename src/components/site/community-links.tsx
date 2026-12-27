@@ -1,12 +1,12 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import Link from "next/link";
 import { Heart } from "lucide-react";
 import { cn } from "cn";
 import { site } from "@/content/site";
 import { DiscordIcon, GithubIcon } from "./logo";
 import { brandColours } from "./brand-marks";
+import { IntentLink } from "./intent-link";
 
 /**
  * Cra's GitHub star count, read on the server by the root layout so the
@@ -61,7 +61,7 @@ export function CommunityLinks({ className }: { className?: string }) {
  */
 export function SponsorLink({ className }: { className?: string }) {
   return (
-    <Link
+    <IntentLink
       href="/support"
       className={cn(
         "flex h-[36px] items-center gap-[7px] rounded-full bg-[#2848e0] px-[16px] text-[15px] text-white transition-colors hover:bg-[#1f3bc4]",
@@ -70,6 +70,6 @@ export function SponsorLink({ className }: { className?: string }) {
     >
       <Heart className="size-[15px]" fill={brandColours.l4} stroke={brandColours.l4} aria-hidden />
       Sponsor
-    </Link>
+    </IntentLink>
   );
 }

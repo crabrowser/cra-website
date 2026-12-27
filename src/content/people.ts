@@ -435,5 +435,11 @@ export function peopleIn(...texts: (string | undefined)[]): Person[] {
   return [...found.values()];
 }
 
-/** A GitHub avatar at `size` CSS pixels, fetched at twice that for Retina. */
-export const avatarUrl = (login: string, size: number) => `https://avatars.githubusercontent.com/${login}?s=${size * 2}`;
+/** The one size avatars are asked for in, in CSS pixels; show them smaller or larger with CSS. */
+export const avatarSize = 48;
+
+/**
+ * A person's GitHub avatar, for `next/image` at `avatarSize`. The same address wherever it shows, so a page
+ * that thanks someone three times loads one picture and Vercel makes one, not one per place.
+ */
+export const avatarUrl = (login: string) => `https://avatars.githubusercontent.com/${login}?s=${avatarSize * 2}`;

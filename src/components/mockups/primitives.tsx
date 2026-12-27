@@ -182,7 +182,7 @@ export function Favicon({ site, size = 16, p }: { site: Site; size?: number; p?:
     );
   }
   // eslint-disable-next-line @next/next/no-img-element -- tiny static favicons, no optimisation needed
-  return <img alt="" src={`/mockups/favicons/${site}.png`} className="shrink-0 object-contain" style={box} />;
+  return <img loading="lazy" alt="" src={`/mockups/favicons/${site}.png`} className="shrink-0 object-contain" style={box} />;
 }
 
 /** SF Symbol stand-in: a lucide icon sized to the symbol's point size. */

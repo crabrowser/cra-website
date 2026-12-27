@@ -42,7 +42,7 @@ function Panel({ style, children, className }: { style?: CSSProperties; children
 
 function CraIcon({ size }: { size: number }) {
   // eslint-disable-next-line @next/next/no-img-element -- Cra's app icon
-  return <img alt="" src="/download/cra-icon.png" style={{ width: u(size), height: u(size) }} />;
+  return <img loading="lazy" alt="" src="/download/cra-icon.png" style={{ width: u(size), height: u(size) }} />;
 }
 
 /** A small round tick or cross. */

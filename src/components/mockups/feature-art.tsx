@@ -685,7 +685,7 @@ function AppIconArt() {
                   <span className="relative flex items-center justify-center" style={{ width: u(canvas), height: u(canvas) }}>
                     {icon.src ? (
                       // eslint-disable-next-line @next/next/no-img-element -- Cra's own app icons, as the picker shows them
-                      <img alt="" src={icon.src} className="size-full" />
+                      <img loading="lazy" alt="" src={icon.src} className="size-full" />
                     ) : (
                       <span
                         className="flex items-center justify-center"
@@ -730,7 +730,7 @@ function BrowserCard({ b, selected }: { b: (typeof browsers)[number]; selected?:
       style={{ width: u(215), height: u(80), borderRadius: u(22), boxShadow: `inset 0 0 0 ${u(0.5)} ${selected ? "rgb(255 255 255 / 0.62)" : "rgb(255 255 255 / 0.37)"}` }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- the browsers' own app icons, as the import list shows them */}
-      <img alt="" src={`/mockups/browsers/${b.icon}.png`} className="absolute" style={{ left: u(19), top: u(14), width: u(52), height: u(52) }} />
+      <img loading="lazy" alt="" src={`/mockups/browsers/${b.icon}.png`} className="absolute" style={{ left: u(19), top: u(14), width: u(52), height: u(52) }} />
       <div className="absolute flex flex-col justify-center" style={{ left: u(82), top: 0, bottom: 0, gap: u(2) }}>
         <span style={{ fontSize: u(16), fontWeight: 500, color: "rgb(255 255 255 / 0.85)" }}>{b.name}</span>
         {selected && b.caption ? <span style={{ fontSize: u(11), color: "rgb(255 255 255 / 0.55)" }}>{b.caption}</span> : null}

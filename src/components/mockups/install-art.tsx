@@ -28,7 +28,7 @@ function DmgIcon({ src, name, at, alias }: { src: string; name: string; at: { x:
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element -- the real app and folder icons, as Finder draws them */}
-      <img alt="" src={src} className="absolute" style={{ left: u(at.x - half), top: u(at.y - half), width: u(dmg.icon), height: u(dmg.icon) }} />
+      <img loading="lazy" alt="" src={src} className="absolute" style={{ left: u(at.x - half), top: u(at.y - half), width: u(dmg.icon), height: u(dmg.icon) }} />
       {alias ? (
         <span
           className="absolute flex items-center justify-center rounded-full"
@@ -42,7 +42,7 @@ function DmgIcon({ src, name, at, alias }: { src: string; name: string; at: { x:
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- Finder's alias arrow */}
-          <img alt="" src="/download/alias-arrow.png" style={{ width: u(22), height: u(27.5), marginLeft: u(2) }} />
+          <img loading="lazy" alt="" src="/download/alias-arrow.png" style={{ width: u(22), height: u(27.5), marginLeft: u(2) }} />
         </span>
       ) : null}
       <span
@@ -74,7 +74,7 @@ function DmgArt() {
           <TrafficLights top={9} left={12} />
           <span className="flex items-center" style={{ gap: u(6), fontSize: u(13), fontWeight: 600, color: "rgb(0 0 0 / 0.8)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- the volume icon */}
-            <img alt="" src="/download/cra-icon.png" style={{ width: u(16), height: u(16) }} />
+            <img loading="lazy" alt="" src="/download/cra-icon.png" style={{ width: u(16), height: u(16) }} />
             Cra
           </span>
         </div>
@@ -122,14 +122,14 @@ function ImportArt() {
     <Canvas {...card(560)}>
       <div className="absolute inset-x-0 flex items-center justify-center" style={{ top: u(150), gap: u(34) }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- the browser's own app icon, as Cra's import list shows it */}
-        <img alt="" src={`/mockups/browsers/${source.icon}.png`} style={{ width: u(tile), height: u(tile) }} />
+        <img loading="lazy" alt="" src={`/mockups/browsers/${source.icon}.png`} style={{ width: u(tile), height: u(tile) }} />
         <span className="flex" style={{ gap: u(14) }}>
           {[0.25, 0.45, 0.7, 1].map((o) => (
             <span key={o} className="rounded-full" style={{ width: u(8), height: u(8), background: `rgb(0 0 0 / ${0.35 * o})` }} />
           ))}
         </span>
         {/* eslint-disable-next-line @next/next/no-img-element -- Cra's app icon */}
-        <img alt="" src="/download/cra-icon.png" style={{ width: u(tile + 18), height: u(tile + 18), filter: `drop-shadow(0 ${u(6)} ${u(14)} rgb(0 0 0 / 0.12))` }} />
+        <img loading="lazy" alt="" src="/download/cra-icon.png" style={{ width: u(tile + 18), height: u(tile + 18), filter: `drop-shadow(0 ${u(6)} ${u(14)} rgb(0 0 0 / 0.12))` }} />
       </div>
       <div className="absolute inset-x-0 flex justify-center" style={{ top: u(352) }}>
         <span
