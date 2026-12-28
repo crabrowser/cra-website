@@ -76,6 +76,205 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.7",
+    date: "2026-12-28",
+    title: "Locked Spaces, and over a hundred fixes",
+    lede: "Cra 1.0.7 locks a Space behind Touch ID, keeps a translated page translated as it changes, makes Picture in Picture quicker, and fixes what you reported since 1.0.5.",
+    summary:
+      "Cra 1.0.7 can lock a Space behind Touch ID or your Mac’s password. A translated page stays translated as it changes, Picture in Picture is there the moment you leave the tab, and a tab container’s extensions rest when it has no page open. The command bar can leave out sites you pick, Air Traffic Control takes several addresses in one rule, and pinned extensions can be dragged into order. Damaged settings and a damaged sidebar come back from their backups, and an automatic update no longer restarts Cra while a page is still transferring a file. Thank you, Ajitem Sahasrabuddhe, Ben Kitia, Clément Knoderer, gwsbhqt, golfettina, Toni Biočić, Abner Shang, Dorian Breuillard, Yaman Devrim, Satoshi Morita, DaddioTime, Paolo Insogna and everyone else who sent a pull request or a report.",
+    sponsors: [
+      { login: "petar-xyz", name: "petar.xyz" },
+      { login: "digisavvy", name: "Alex Vasquez" },
+      { login: "tavlean", name: "Tavlean" },
+      { login: "wenhaiz", name: "wenhaiz" },
+      { login: "xuscrus", name: "Jesus Cruz" },
+    ],
+    highlights: [
+      {
+        title: "Lock a Space",
+        lead: true,
+        media: {
+          src: "/releases/1.0.7/lock-space.mp4",
+          poster: "/releases/1.0.7/lock-space.jpg",
+          alt: "A dialog asks to lock the Studio Space. A click on Lock Space hides its favorites, tabs and page behind a lock, and a click on Unlock in the sidebar brings them all back.",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Lock a Space behind Touch ID or your Mac’s password, from its menu, the command bar or ⌃⌘L. Its tabs stay out of the sidebar, ⌘T, the tab switcher, the Library, previews and agents until you unlock it (Discussion #929, Yusril Muttaqien and Evert van Brussel, PR #2820, Ajitem Sahasrabuddhe).",
+          "New tabs, Paste and Go, Instant Links and other commands that open a page in a locked Space ask you to unlock it first (#2850, PR #2868, Ajitem Sahasrabuddhe).",
+          "A lock hides tabs, it doesn’t encrypt them: pages you visited still show in History and in suggestions.",
+        ],
+      },
+      {
+        title: "Picture in Picture",
+        // no clip: a floating video over other apps and Spaces
+        items: [
+          "The video is there at once as you leave its tab, without a fade (#2889, haoming-li-ling).",
+          "A dragged corner follows the pointer, and the controls stay on the video (#2894, ye).",
+          "With “tuck away” on, two fingers can push it past the screen’s edge too, and it keeps its size there when the video’s quality or shape changes (#2680, dopamine-se; #534, kcussiefil, PR #2965, Ethan Dreiz).",
+          "Full screen works on YouTube right after Back to Tab, also when you had switched desktops (#2585, Seyfullah Zekrullah, PR #2926, Louis Dupont).",
+          "Clicking the video leaves the app you’re in where it is, in Stage Manager and beside a full-screen app (#2888, SARRAF).",
+          "A video can keep playing in its tab when you minimise the window: Settings ▸ Tabs & Links ▸ Behavior ▸ Videos (PR #2863, Leon).",
+        ],
+      },
+      {
+        title: "Translated pages",
+        // no clip: the translation comes from Apple’s own languages, which each Mac downloads
+        items: [
+          "Text that loads later and the next article on the same page are translated too, and what’s on the screen comes first (#2991, Abhishek Kanani).",
+          "The right-click menu of a translated page offers Use Original (#2895, ye).",
+        ],
+      },
+      {
+        title: "Command bar and links",
+        // no clip: rows that are no longer there
+        items: [
+          "Never Suggest, in Site Controls ▸ More, keeps a site out of the command bar; Settings ▸ Design ▸ Command Bar lists the sites you left out (Discussion #1550, PR #2984, golfettina).",
+          "Addresses that only sent you on, and pages that answered with an error, are no longer suggested, and an edited address lists the other pages it begins (#2928, #2927, Gilad S.).",
+          "Return opens the one-word host the bar completed, and .local and .lan addresses open over HTTP (#2957, #2958, Hanzo).",
+          "An Air Traffic Control rule can have several addresses (#2648, PR #2726, Paolo Insogna), and an archived tab picked in ⌘T follows your rules (#2320, Gilad S.).",
+          "Copy URL and Copy Link paste as a link where an app asks for one (PR #2767, Ben Kitia).",
+          "Tab searches the site the bar completed to, and site search suggests past searches from the right site (PR #2844, gwsbhqt; PRs #2948, #2949, #2986, DaddioTime).",
+          "Double-click one part of an address to select just that part (PR #3014, Clément Knoderer).",
+          "On Liquid Glass the bar stays dark over a white page, and its text cursor stands out (#2433, #3004, baptistechretien).",
+          "The first letter answers faster on large profiles, and Instant Links open more of Google’s results (PR #2950, Clément Knoderer; PR #2964, Ben Kitia).",
+        ],
+      },
+      {
+        title: "Sidebar and Spaces",
+        // no clip: small shapes and fixes
+        items: [
+          "The artwork player opens as the plain one does, has its buttons in the middle, and stays when a site moves on to its next song (#2878, Aviral katiyar).",
+          "Corners reaches the Space’s name, New Tab, open folders and the small buttons, and the Site Control Center’s greys are Arc’s (#2923, #2918, apnonis).",
+          "An incognito window is Arc’s plain near-black, and the recording dot looks and pulses as Arc’s (#1702, dhruvsheth10, PRs #2930, #2929, Luis Kisters).",
+          "The line above the Space icons goes when the list fits (#2839, Nik), and Favorites take clicks after an interrupted swipe (PR #2535, Ömer Balkan).",
+          "A favorite that is a Split View can have its own icon (PR #2911, Nitin Gupta), and a picture as a Space’s icon tints itself (PR #2014, Jordy Koppen).",
+          "The Documents live folder shows what you opened in the last 30 days, with an icon you can see (#1918, Nik).",
+          "An extension’s tab group stays one group after a relaunch, and ⇧⌘T brings it back (PRs #2869, #2875, #2877, #2883, Toni Biočić).",
+          "A see-through Space with three colours, or a light theme from Arc, keeps its colours (#2979, Aldey Wahyu Putra; #2944, Tracey on Discord).",
+          "Cards in Library ▸ Spaces are readable while the sidebar follows the page (PR #2874, Satoshi Morita), and the sidebar’s top buttons line up (PR #2893, Clément Knoderer).",
+          "New panes and Little Windows open in the Space’s default container, and a duplicated group keeps its containers (#2942, YamauchiT; PR #2829, gwsbhqt).",
+          "Rename or remove a tab in the iPhone app’s Spaces and your Mac follows (#2866, Dziad Borowy).",
+          "The find bar stays on its match when you come back to a tab (kochurshak on Reddit), and the Home Page names the version you run (#2943, nvestor on Discord).",
+        ],
+      },
+      {
+        title: "New settings, off until you turn them on",
+        // no clip: a colour or a material each
+        items: [
+          "Liquid Glass on the sidebar’s back, forward, reload, Library and Space buttons, in Settings ▸ Design ▸ Sidebar (Discussion #2900, PR #2945, Clément Knoderer).",
+          "Dialogs in the Space’s colour (Discussion #1571, Abrar Zha).",
+        ],
+      },
+      {
+        title: "Extensions and live folders",
+        // no clip: needs extensions of one’s own to show
+        items: [
+          "Drag a pinned extension to another place, or move it with ⌥← and ⌥→ (Discussion #1836, Vivian Tran, PR #2860, golfettina).",
+          "An extension you’re building can reload by itself when you save a file (Discussion #2885, PR #2886, gwsbhqt).",
+          "Extensions see your tabs in the sidebar’s order, so Vimium C’s J and K go where Next Tab does (#2862, ye).",
+          "Add a newer ZIP to update a live folder plugin; its folders and settings stay (PR #2913, Tats Shibata), and one you removed no longer stays in Settings (#2933, PR #2936, Dorian Breuillard).",
+          "History an extension deletes leaves the command bar too (#2934, PR #2946, Dorian Breuillard).",
+          "GitLab live folders recognise more merge request links (PR #2806, gwsbhqt), and uBlock Origin stays out of a profile you unchecked and updates only from its own releases (PR #2966, Ben Kitia; PR #2786, gwsbhqt).",
+          "Settings pages wear Cra’s own mark (#2865, babblebykev).",
+        ],
+      },
+      {
+        title: "Your data is safer",
+        // no clip: only shows when a file is damaged
+        items: [
+          "If the sidebar’s file can’t be read, Cra offers its last backup, and damaged settings, shortcuts and Boosts come back from theirs (PR #2794, Clément Knoderer; #2938, PR #2941, Dorian Breuillard).",
+          "An automatic update waits while a page is still transferring a file (#2909, Birol Sevim).",
+          "Every split pane gets its latest text back after quitting (PR #2902, Abner Shang).",
+          "iCloud Sync keeps the newer sidebar when a copy is only half written, and folders moved on two Macs no longer vanish (PRs #2830, #2834, #2837, gwsbhqt).",
+          "Moving saved passwords and cookies to the Keychain key is safer when a step fails midway (PR #2835, gwsbhqt).",
+          "Delete browsing data clears only the profile you’re in, and Export Data leaves out locked and incognito Spaces (PR #2847, gwsbhqt).",
+        ],
+      },
+      {
+        title: "Windows and macOS 27",
+        // no clip: Mission Control, Stage Manager and other apps
+        items: [
+          "A click on the window’s edge puts the window in use, and the command bar closes with a click again (#2848, #2849, Abrar Zha).",
+          "A window closed in full screen closes at once on macOS 27, and its shadow no longer stays behind in Mission Control (#2813, #2810, EzraNz).",
+          "The shadow comes out of Stage Manager’s strip with the window (#2887, carlopotato-cmyk), and stays aligned when you drag a window out of Fill (PRs #2906, #2914, Abner Shang).",
+          "A double-click on the toolbar’s split button no longer closes the tab (PR #2925, Abner Shang).",
+          "The print preview a page opens takes its size from the page, no longer always 455 points high (#3008, homeassistant14).",
+          "Shortcuts you set win over another command’s default, and the bar for verification codes can be turned off (PR #2959, Sado4; #2564, Trieu Vi Le, PR #2980, Sado4).",
+          "Long names in Settings show whole, and its errors are readable in Dark (PRs #2871, #2872, Clément Knoderer; Satoshi Morita).",
+        ],
+      },
+      {
+        title: "Pages",
+        // no clip: fixes that each take a setup to show
+        items: [
+          "Block lists with cookie rules no longer crash the network process and leave pages hanging (#2995, PRs #2994, #2997, gwsbhqt).",
+          "YouTube’s check for ad blockers finds one thing less to complain about (#2667, milind).",
+          "With a site paused in the ad blocker, the other sites keep all their rules at launch (#2932, PR #2937, Dorian Breuillard).",
+          "A middle click opens the link behind the page in Safari’s engine and in Reader too (#2890, piotr).",
+          "Dark Website works on international and IPv6 addresses, Notify Me reads more prices, and calendar previews keep every event (PRs #2838, #2792, #2852, #2853, #2788, gwsbhqt).",
+          "Ask on Page finds quotes with emoji and accents, resetting translated sites covers tab containers, shortened tab titles follow the text size, and a live calendar no longer gets stuck on a stalled read (PRs #2836, #2855, #2833, #2846, gwsbhqt).",
+          "Safari’s engine keeps its newest ad rules after a clean-up (PR #2832, gwsbhqt).",
+          "A password from a Peek isn’t lost when the window shows a sheet, and Tidy Tabs and Tidy Downloads name things right (PRs #2854, #2804, #2845, gwsbhqt).",
+        ],
+      },
+      {
+        title: "Less memory and power, fewer crashes",
+        // no clip: nothing on screen
+        items: [
+          "A tab container’s extensions rest after five minutes without a page, and are back before its next one. Until then they don’t sync or notify (#3000, fairrog).",
+          "Pages stop drawing while the display sleeps on macOS 27, and the player stops checking what’s playing while the sidebar is hidden (PRs #2954, #2961, #2963, Yaman Devrim).",
+          "Power saving mode draws windows without blur, which a playing page made macOS redo for every frame (#2955, Dmitrii).",
+          "Cra wakes your Mac less while idle, and quitting, importing, the Library, big sidebars and pages with many elements take less work (PR #2982, Zingzy; PRs #2797, #2951, #2952, Clément Knoderer; PRs #2912, #2915, #2922, #2970, Ben Kitia).",
+          "Typing with the Doubao input method no longer closes Cra (#2976, fangyuan99).",
+          "Four more crashes fixed: a crafted web address, folders that loop in an import from Phi, a Peek opening over a window in the Dock, and Customize on Chrome’s New Tab page. An import from Zen no longer hangs on such folders (PRs #2784, #2831, #2825, gwsbhqt).",
+        ],
+      },
+      {
+        title: "Agents",
+        // no clip: nothing on screen
+        items: [
+          "Agents stay connected through an update, and quiet ones give their places back when Cra is nearly full (#2903; PR #2823, Louis Dupont).",
+          "An agent can wait for a download, a dialog, a console message or a response (Hazem on X).",
+          "They can fill fields drawn clear over the text you see, as in Meta’s post scheduler (#2939, PR #2940, Dorian Breuillard and yooness).",
+          "Page snapshots say what is read-only, invalid or pressed, replies are smaller and faster, and many edge cases are fixed (PRs #2769, #2790, #2791, #2796, #2802, #2821, #2822, #2824, #2826 to #2828, #2841 to #2843, #2856, #2861, gwsbhqt; PRs #2905, #2971, Ben Kitia).",
+        ],
+      },
+      {
+        title: "Languages and engine",
+        body: "Japanese keeps up with everything new (PRs #2840, #2921, #2924, #2983, #2985, #2987, #3002, #3005, Satoshi Morita), and so do both Chinese (PR #2880, gwsbhqt; PR #2990, OwenSalah-sk), and French reads better (PRs #2857, #2873, #2993, Clément Knoderer). Settings search finds more in every language (PRs #2881, #2882, gwsbhqt). German (PR #2956, lasseveenliese) and Thai (PRs #2851, #2992, BrThanasak) have begun and show once they’re nearly complete. The engine is 159.0.8154.113-39, with every security fix Chrome stable has shipped.",
+        // no clip: texts and an engine build
+      },
+    ],
+    changes: {
+      added: [
+        "Lock a Space behind Touch ID or your Mac’s password (PR #2820)",
+        "Several addresses in one Air Traffic Control rule (#2648)",
+        "Never Suggest a site in the command bar (PR #2984)",
+        "Drag pinned extensions into order (PR #2860)",
+        "Update a live folder plugin with a newer ZIP (PR #2913)",
+        "Auto-reload for an extension you’re building (PR #2886)",
+        "Liquid Glass on the sidebar’s buttons (PR #2945)",
+        "Dialogs in the Space’s colour (Discussion #1571)",
+      ],
+      changed: [
+        "A translated page stays translated as it changes (#2991)",
+        "Picture in Picture shows without a fade (#2889)",
+        "A tab container’s extensions rest when it has no page (#3000)",
+        "Power saving mode draws windows without blur (#2955)",
+        "Engine 159.0.8154.113-39",
+      ],
+      fixed: [
+        "Cookie rules in block lists crashed the network process (#2995)",
+        "Typing with some input methods closed Cra (#2976)",
+        "An automatic update restarted Cra over a transfer (#2909)",
+        "Full screen refused after Back to Tab (#2585)",
+        "Settings lost when their file was damaged (#2938)",
+      ],
+    },
+  },
+  {
     version: "1.0.6",
     date: "2026-12-26",
     patchOf: "1.0.5",

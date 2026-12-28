@@ -7,6 +7,23 @@
  * `node scripts/picture-sheets.mjs`, which puts their avatar in the release's picture.
  */
 export const people: Record<string, string> = {
+  "Dziad Borowy": "tborychowski",
+  "Ömer Balkan": "BLCNYY",
+  "Louis Dupont": "Lyro1",
+  "Dorian Breuillard": "dodolereporter",
+  "lasseveenliese": "lasseveenliese",
+  "apnonis": "counilantoine-blip",
+  "ye": "vdxz",
+  "SARRAF": "SARRAF-5757",
+  "Aviral katiyar": "killswitch09",
+  "fangyuan99": "fangyuan99",
+  "Hanzo": "Hanzo-Huang",
+  "piotr": "lifeonmonday",
+  "babblebykev": "babblebykev",
+  "fairrog": "fairrog",
+  "homeassistant14": "homeassistant14",
+  "Vivian Tran": "viiv-t",
+  "yooness": "yooness",
   "Ben Kitia": "benkitia",
   "Serhii Tuniehov": "burya4ok",
   "brendanbaronebills-cmyk": "brendanbaronebills-cmyk",
