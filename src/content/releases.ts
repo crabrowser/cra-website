@@ -107,6 +107,45 @@ export const releases: readonly Release[] = [
         ],
       },
       {
+        title: "Pinned extensions in your order",
+        media: {
+          src: "/releases/1.0.7/extension-order.mp4",
+          poster: "/releases/1.0.7/extension-order.jpg",
+          alt: "In the toolbar, the pointer drags the first of five pinned extensions to the fourth place and the last one to the front, and the others slide aside to make room",
+          width: 1520,
+          height: 968,
+        },
+        body: "Drag a pinned extension to another place and the others move aside. The keys ⌥← and ⌥→ move it too. Thank you, Vivian Tran and golfettina, for Discussion #1836 and PR #2860.",
+      },
+      {
+        title: "A smoother artwork player",
+        body: "The artwork player opens as the plain one does, has its buttons in the middle, and stays when a site moves on to its next song. Thank you, Aviral katiyar, for #2878.",
+      },
+      {
+        title: "Liquid Glass on the sidebar’s buttons",
+        body: "Back, forward, reload, Library and the row of Spaces can be Liquid Glass too. It’s off until you turn it on in Settings ▸ Design ▸ Sidebar, with Liquid Glass sidebar controls on. Thank you, Clément Knoderer, for Discussion #2900 and PR #2945.",
+      },
+      {
+        title: "Dialogs in the Space’s colour",
+        media: {
+          src: "/releases/1.0.7/dialog-colours.webp",
+          alt: "The same dialog, Quit Cra?, in four Spaces: navy in Studio, purple in Personal, green in Weekend and amber in Reading",
+          width: 1520,
+          height: 968,
+        },
+        body: "Cra’s dialogs can take the colour of the Space you’re in. It’s off until you turn it on in Settings ▸ Design ▸ Command Bar. Thank you, Abrar Zha, for Discussion #1571.",
+      },
+      {
+        title: "Several addresses in one rule",
+        media: {
+          src: "/releases/1.0.7/traffic-rule.webp",
+          alt: "Air Traffic Control in Settings: one rule opens github.com, linear.app and figma.com in the Studio Space, and a second opens airbnb.com and booking.com in Weekend",
+          width: 1520,
+          height: 968,
+        },
+        body: "One Air Traffic Control rule can now send several addresses to the same Space. Thank you, Paolo Insogna, for #2648 and PR #2726.",
+      },
+      {
         title: "Picture in Picture",
         // no clip: a floating video over other apps and Spaces
         items: [
@@ -133,7 +172,7 @@ export const releases: readonly Release[] = [
           "Never Suggest, in Site Controls ▸ More, keeps a site out of the command bar; Settings ▸ Design ▸ Command Bar lists the sites you left out (Discussion #1550, PR #2984, golfettina).",
           "Addresses that only sent you on, and pages that answered with an error, are no longer suggested, and an edited address lists the other pages it begins (#2928, #2927, Gilad S.).",
           "Return opens the one-word host the bar completed, and .local and .lan addresses open over HTTP (#2957, #2958, Hanzo).",
-          "An Air Traffic Control rule can have several addresses (#2648, PR #2726, Paolo Insogna), and an archived tab picked in ⌘T follows your rules (#2320, Gilad S.).",
+          "An archived tab picked in ⌘T follows your Air Traffic Control rules (#2320, Gilad S.).",
           "Copy URL and Copy Link paste as a link where an app asks for one (PR #2767, Ben Kitia).",
           "Tab searches the site the bar completed to, and site search suggests past searches from the right site (PR #2844, gwsbhqt; PRs #2948, #2949, #2986, DaddioTime).",
           "Double-click one part of an address to select just that part (PR #3014, Clément Knoderer).",
@@ -145,7 +184,6 @@ export const releases: readonly Release[] = [
         title: "Sidebar and Spaces",
         // no clip: small shapes and fixes
         items: [
-          "The artwork player opens as the plain one does, has its buttons in the middle, and stays when a site moves on to its next song (#2878, Aviral katiyar).",
           "Corners reaches the Space’s name, New Tab, open folders and the small buttons, and the Site Control Center’s greys are Arc’s (#2923, #2918, apnonis).",
           "An incognito window is Arc’s plain near-black, and the recording dot looks and pulses as Arc’s (#1702, dhruvsheth10, PRs #2930, #2929, Luis Kisters).",
           "The line above the Space icons goes when the list fits (#2839, Nik), and Favorites take clicks after an interrupted swipe (PR #2535, Ömer Balkan).",
@@ -160,18 +198,9 @@ export const releases: readonly Release[] = [
         ],
       },
       {
-        title: "New settings, off until you turn them on",
-        // no clip: a colour or a material each
-        items: [
-          "Liquid Glass on the sidebar’s back, forward, reload, Library and Space buttons, in Settings ▸ Design ▸ Sidebar (Discussion #2900, PR #2945, Clément Knoderer).",
-          "Dialogs in the Space’s colour (Discussion #1571, Abrar Zha).",
-        ],
-      },
-      {
         title: "Extensions and live folders",
         // no clip: needs extensions of one’s own to show
         items: [
-          "Drag a pinned extension to another place, or move it with ⌥← and ⌥→ (Discussion #1836, Vivian Tran, PR #2860, golfettina).",
           "An extension you’re building can reload by itself when you save a file (Discussion #2885, PR #2886, gwsbhqt).",
           "Extensions see your tabs in the sidebar’s order, so Vimium C’s J and K go where Next Tab does (#2862, ye).",
           "Add a newer ZIP to update a live folder plugin; its folders and settings stay (PR #2913, Tats Shibata), and one you removed no longer stays in Settings (#2933, PR #2936, Dorian Breuillard).",
