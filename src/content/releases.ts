@@ -119,10 +119,24 @@ export const releases: readonly Release[] = [
       },
       {
         title: "A smoother artwork player",
+        media: {
+          src: "/releases/1.0.7/artwork-player.mp4",
+          poster: "/releases/1.0.7/artwork-player.jpg",
+          alt: "The pointer rests on the player at the bottom of the sidebar, which opens with the song’s cover, its clock and centred buttons. A click on Next plays the next song with its own cover, and the player folds again",
+          width: 1520,
+          height: 968,
+        },
         body: "The artwork player opens as the plain one does, has its buttons in the middle, and stays when a site moves on to its next song. Thank you, Aviral katiyar, for #2878.",
       },
       {
         title: "Liquid Glass on the sidebar’s buttons",
+        media: {
+          src: "/releases/1.0.7/glass-buttons.mp4",
+          poster: "/releases/1.0.7/glass-buttons.jpg",
+          alt: "A click in Settings turns on Liquid Glass sidebar buttons. Settings closes, and the sidebar’s back and reload buttons, Library, the row of Spaces and the plus sit on glass",
+          width: 1520,
+          height: 968,
+        },
         body: "Back, forward, reload, Library and the row of Spaces can be Liquid Glass too. It’s off until you turn it on in Settings ▸ Design ▸ Sidebar, with Liquid Glass sidebar controls on. Thank you, Clément Knoderer, for Discussion #2900 and PR #2945.",
       },
       {
