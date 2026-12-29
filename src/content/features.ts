@@ -1829,6 +1829,23 @@ const entries: readonly Entry[] = [
     craOnly: true,
     src: "/releases/0.1.68/favorites-per-row.mp4",
   },
+  {
+    id: "history-swipe",
+    title: "History on a held swipe",
+    line: "Hold the swipe back, and pick the page.",
+    body: "Swipe back or forward with two fingers and hold it: the tab’s history opens. Slide up or down to a page and let go to open it. A quick swipe goes one page, as always.",
+    category: "tabs",
+    craOnly: true,
+    src: "/releases/1.0.8/history-swipe.mp4",
+  },
+  {
+    id: "icon-picker",
+    title: "Icons for everything",
+    line: "A symbol, an emoji or your own picture.",
+    body: "Change Icon… on a Space, tab, group or Split View opens one picker with symbols, emoji and your own pictures. For a Space you see how the picture looks closed and open.",
+    category: "look",
+    src: "/releases/1.0.8/icon-picker.mp4",
+  },
 ];
 
 const media = new Map(

@@ -76,6 +76,195 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.8",
+    date: "2026-12-29",
+    title: "Your history on a swipe, and new Space icons",
+    lede: "Cra 1.0.8 opens a tab’s history when you hold the swipe back, brings a new icon picker, imports extensions with their settings, and is stricter about what others can ask of it.",
+    summary:
+      "Cra 1.0.8 opens a tab’s history when you hold the two-finger swipe back or forward, and Spaces, tabs and groups get a new icon picker. An import from Arc or another Chromium browser now brings your extensions’ settings and more of your sign-ins, a download that’s held back asks if you want to keep it, and formulas stay readable on pages drawn dark. It also closes several security holes that people reported to us privately, so it’s a good one to install soon. Thank you, Ajitem Sahasrabuddhe, Clément Knoderer, Daddio, Feli, gwsbhqt, Jordy Koppen, Luis Kisters, Mike Medved, Nitin Gupta, OwenSalah-sk, Philippe Beaudequin, Satoshi Morita and lasseveenliese, for the pull requests, and everyone who reported a bug.",
+    sponsors: [
+      { login: "annadotma", name: "annadotma" },
+      { login: "dziniroc", name: "dziniroc" },
+      { login: "tborychowski", name: "Dziad Borowy" },
+      { login: "luisfusim", name: "Luis Alberto Guevara Mendoza" },
+      { login: "nel0x", name: "Nicko Hristov" },
+    ],
+    highlights: [
+      {
+        title: "Hold a swipe for your history",
+        lead: true,
+        media: {
+          src: "/releases/1.0.8/history-swipe.mp4",
+          poster: "/releases/1.0.8/history-swipe.jpg",
+          alt: "A held swipe back shows an arrow at the page’s edge, then a list of the pages before it. The list slides down to Tivoli Gardens, and that page opens",
+          width: 1520,
+          height: 968,
+        },
+        body: "Swipe back or forward with two fingers and hold it: the tab’s history opens. Slide up or down to a page and let go to open it. A quick swipe works as before. Thank you, Clément Knoderer, for PR #3034, and Smeet Parmar for the idea (Discussion #2773).",
+      },
+      {
+        title: "A new icon picker",
+        media: {
+          src: "/releases/1.0.8/icon-picker.mp4",
+          poster: "/releases/1.0.8/icon-picker.jpg",
+          alt: "The icon picker opens under a Space’s name and shows its picture closed, in grey, and open, in colour. A click on Icon and then on a palette, and one on Emoji and then on a face, change the Space’s icon in the sidebar at once",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Symbols, emoji and your own pictures sit in one picker, for Spaces, tabs, groups and Split Views (PR #3028, Jordy Koppen; PR #3026, Nitin Gupta).",
+          "For a Space you see how its picture looks closed and open, and a closed Space’s picture keeps two shades outside the dock too (Discussion #3027, Jordy Koppen).",
+          "Normalize space icon sizes, in Settings ▸ Design ▸ Pages, makes your pictures equally big in the row of Spaces. It’s off until you turn it on.",
+          "The search field has the keyboard as soon as the picker opens (#3049, julianozen).",
+        ],
+      },
+      {
+        title: "Little Window in the Space’s colour",
+        media: {
+          src: "/releases/1.0.8/little-window-colour.webp",
+          alt: "Four Little Windows, each with its bar in the colour of the Space it opens in: Studio, Personal, Weekend and Reading",
+          width: 1520,
+          height: 968,
+        },
+        body: "A Little Window can take the colour of the Space it will open in, with its tips and menus. It’s off until you turn it on in Settings ▸ Tabs & Links ▸ Views. Thank you, Abrar Zha, Floyd Haremsa and Stock Value, for Discussion #1806, PR #2212 and #3059.",
+      },
+      {
+        title: "Keep or discard a held download",
+        media: {
+          src: "/releases/1.0.8/held-download.webp",
+          alt: "Downloads in the Library: a zip file marked Insecure download with the buttons Keep and Discard, and an installer marked Dangerous download with Discard",
+          width: 1520,
+          height: 968,
+        },
+        body: "When the engine holds a file back, because it came over an insecure connection or looks dangerous, the download says why and offers Keep and Discard. Before, it looked as if it never finished. Two profiles that download at once no longer mix up their files either. Thank you, Ajitem Sahasrabuddhe, for #3051, #3052 and PRs #3053, #3054.",
+      },
+      {
+        title: "Formulas you can read on dark pages",
+        media: {
+          src: "/releases/1.0.8/dark-formulas.webp",
+          alt: "The same Wikipedia article drawn dark in Cra 1.0.7 and 1.0.8: on the left the formulas are black on black, on the right they are white",
+          width: 1520,
+          height: 968,
+        },
+        body: "With Dark websites on, larger drawings in dark ink, such as Wikipedia’s formulas and logo, are lightened with the text around them. Drawings with a background of their own keep their colours. Thank you, Arys Aikyn, for #3072.",
+      },
+      {
+        title: "Your extensions come with their settings",
+        // no clip: the import reads another browser’s own data
+        items: [
+          "Extensions imported from Arc or another Chromium browser keep their settings and data (PR #3073, Luis Kisters, asked for by Gilad S.).",
+          "Sites that use partitioned cookies stay signed in after an import (PR #3074, Luis Kisters).",
+          "Bookmark files with untidy links or coded characters are read right (PRs #3017, #3018, Daddio).",
+          "An extension that another app also installs no longer vanishes from the toolbar, the Extensions menu and Settings (#3080, PR #3081, Feli).",
+          "A popup opened from the Extensions menu, a shortcut or the command bar keeps its own place (#2434, baptistechretien).",
+        ],
+      },
+      {
+        title: "Tighter security",
+        // no clip: nothing on screen
+        body: "Cra is stricter about what pages, links, extensions and other programs can ask of it, and says more clearly who is asking. Thank you for reporting privately and giving us time to fix it: Farès Khn, Eugene Nesvetaev, Kris Tartari, Moumen Et-taibi, Ajitem Sahasrabuddhe, Greg Barbosa and Stanislav Zhatikov.",
+      },
+      {
+        title: "Ad blocking",
+        // no clip: what’s gone from a page
+        items: [
+          "YouTube no longer notices the ad blocker through a trap it sets for them, which stopped videos for some signed-in accounts (#2667, milind).",
+          "A tab restored at launch waits for your saved rules, so its first page is blocked too (PR #3077, Daddio).",
+          "If you pick more lists than the engine has room for, the previous set stays whole (PR #3078, Daddio).",
+          "EasyList Cookie List brings its companion rules, so more cookie notices go (PR #3079, Daddio).",
+        ],
+      },
+      {
+        title: "Command bar and new tabs",
+        // no clip: addresses that open where they should
+        items: [
+          "A one-word host with a port, such as openwrt:8080, opens instead of being searched (#3039, Hanzo), and so does localhost in capitals (#3082, PR #3085, Philippe Beaudequin).",
+          "Type chrome://newtab for Cra’s home page, whatever your New Tab opens (Discussion #1653, Aspenbw).",
+          "An address or a site card on the Home Page follows Air Traffic Control (#3024, EzraNz).",
+          "Copy URL as Markdown keeps an address with a lone parenthesis whole (PR #3019, Daddio).",
+        ],
+      },
+      {
+        title: "Windows, sidebar and Spaces",
+        // no clip: fixes that each take a setup to show
+        items: [
+          "The red, yellow and green buttons work again in a window that fills the screen (#3030, Falchion; #3071, Filip Mrázek).",
+          "A page no longer turns white when you come back to its desktop (#3040, PR #3044, Mike Medved, with Ajitem Sahasrabuddhe).",
+          "On dark themes the Liquid Glass sidebar buttons are as light as the address field, and full screen keeps the sidebar button and Reload (#3056, baptistechretien).",
+          "With Corners turned up, a closed group is round instead of pointed, and the row at the bottom follows the slider (#3076, apnonis).",
+          "A Split View favorite’s menu has the same order as other favorites’ (PR #3057, Nitin Gupta), and a copied pane stays in its tab container (PR #3016, Daddio).",
+          "Favorites on clear glass have their shadow from launch (#3007, Clément Knoderer), and the floating sidebar’s shadow fades again as it docks.",
+          "While a Space is locked, links from other apps for it open in a Little Window, and the update card’s links and a Little Window moving into it ask you to unlock it first (#2850, PR #3047, Ajitem Sahasrabuddhe).",
+          "The text cursor no longer goes missing in a Little Window after you click back to it from another app (#3060, 0xfyn).",
+          "The line under the address says “Translating…” while a page is being translated (#2991, Abhishek Kanani).",
+          "A pop-up that a Peek opens can close itself (#3020, Tyas Lambrechts).",
+        ],
+      },
+      {
+        title: "Picture in Picture and playing media",
+        // no clip: a floating video over other apps
+        items: [
+          "The video stays out when a link from another app opens in a Little Window (#3025, EzraNz).",
+          "Minimise and Close leave you in the app you were in (#3031, Abrar Zha).",
+          "In Safari’s engine it opens again for the next episode (#2210, PR #3063, Daddio), and the sidebar’s Pause stops Spotify after you left its tab (#3037, EzraNz).",
+        ],
+      },
+      {
+        title: "Developers and agents",
+        // no clip: tools and connections
+        items: [
+          "DevTools in a window of their own open where you left them, at your size (PR #3033, Mike Medved), and the red button closes them (#3061, PR #3062, gwsbhqt).",
+          "A live folder for GitHub Enterprise: your pull requests and reviews from your company’s own server (Discussion #1591, Ellen and Ajitem Sahasrabuddhe).",
+          "When an agent reads one tab several times at once, the reads wait their turn instead of failing (#3065, WesleyBLDC).",
+        ],
+      },
+      {
+        title: "Fewer freezes and crashes",
+        // no clip: nothing on screen
+        items: [
+          "A display that reports a broken refresh rate no longer freezes Cra (#3048, RoccoSu).",
+          "Quitting right after an update has downloaded no longer crashes a helper.",
+          "A damaged sidebar comes back from its backup also when Cra starts without a Dock icon (PR #3046, OwenSalah-sk).",
+          "A crash report you share now includes how much memory Cra was using.",
+        ],
+      },
+      {
+        title: "Languages and engine",
+        media: {
+          src: "/releases/1.0.8/languages.webp",
+          alt: "The new icon picker in Japanese on the left and in Simplified Chinese on the right",
+          width: 1520,
+          height: 968,
+        },
+        body: "Japanese (PRs #3022, #3058, Satoshi Morita) and Simplified Chinese (PR #3050, OwenSalah-sk) have the new icon picker, and many lines are reworded. The very newest texts show in English until they’re translated. German has grown (PR #3035, lasseveenliese) and shows once it’s nearly complete. The engine is 159.0.8154.113-44, with every security fix Chrome stable has shipped.",
+      },
+    ],
+    changes: {
+      added: [
+        "Hold a Back or Forward swipe to open the tab’s history (PR #3034)",
+        "A new icon picker for Spaces, tabs, groups and Split Views (PR #3028)",
+        "Little Window in the Space’s colour (Discussion #1806)",
+        "Keep and Discard on a held download (#3051)",
+        "A live folder for GitHub Enterprise (Discussion #1591)",
+        "Normalize space icon sizes (Discussion #3027)",
+      ],
+      changed: [
+        "Imported extensions keep their settings and data (PR #3073)",
+        "Large dark drawings are lightened on pages drawn dark (#3072)",
+        "chrome://newtab opens Cra’s home page (Discussion #1653)",
+        "Stricter about what pages, links, extensions and other programs can ask",
+        "Engine 159.0.8154.113-44",
+      ],
+      fixed: [
+        "The window buttons did nothing in a window that fills the screen (#3030)",
+        "YouTube noticed the ad blocker (#2667)",
+        "A page turned white on coming back to its desktop (#3040)",
+        "Two profiles’ downloads were mixed up (#3052)",
+        "A display with a broken refresh rate froze Cra (#3048)",
+      ],
+    },
+  },
+  {
     version: "1.0.7",
     date: "2026-12-28",
     title: "Locked Spaces, and over a hundred fixes",
