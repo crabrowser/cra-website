@@ -916,8 +916,8 @@ const entries: readonly Entry[] = [
   {
     id: "performance",
     title: "A performance recorder on your Mac",
-    line: "See what slowed Cra down. Nothing leaves the Mac.",
-    body: "Settings ▸ Performance shows what Cra records about its own speed: freezes and what came just before them, CPU and memory per process, slow pages and crashed tabs. Help ▸ Export Diagnostics adds it when you choose to send a report.",
+    line: "See what slowed Cra down, recorded on your Mac.",
+    body: "Settings ▸ Performance shows what Cra records about its own speed: freezes and what came just before them, CPU and memory per process, slow pages and crashed tabs. It stays on your Mac, unless you add it to a report with Help ▸ Export Diagnostics. A crash report you share holds one thing from it: how much memory Cra was using.",
     category: "tools",
     craOnly: true,
     src: "/releases/0.1.27/performance.png",

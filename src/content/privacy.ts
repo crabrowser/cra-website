@@ -134,7 +134,7 @@ export const privacyPage = {
     crashes: {
       title: "Crash reports",
       intro:
-        "When Cra or part of it crashes, macOS writes a crash report on your Mac. At the next launch Cra shows it and asks before sending it, unless you chose to send them automatically or never. “Show Report” in the dialog shows exactly what would go.",
+        "When Cra or part of it crashes, macOS writes a crash report on your Mac. At the next launch Cra adds how much memory it was using, shows it and asks before sending it, unless you chose to send them automatically or never. “Show Report” in the dialog shows exactly what would go.",
       removedTitle: "Removed before anything leaves",
       removed: [
         "File paths",
@@ -143,7 +143,7 @@ export const privacyPage = {
         "Addresses, all but the site’s name",
       ],
       keptTitle: "What is left: what Cra was doing",
-      kept: ["The error", "The code each thread was running", "The libraries loaded", "The Cra and macOS versions and Mac model"],
+      kept: ["The error", "The code each thread was running", "How much memory Cra was using", "The libraries loaded", "The Cra and macOS versions and Mac model"],
     },
     where: {
       title: "Where they go",
