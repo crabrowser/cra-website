@@ -17,7 +17,7 @@ export const site = {
   releasesUrl: "https://github.com/crabrowser/cra/releases/latest",
   /** Release assets carry no version in their names, so this always fetches the newest build. */
   dmgUrl: "https://github.com/crabrowser/cra/releases/latest/download/Cra.dmg",
-  /** The Intel build, from 0.1.36 on; browsers can’t tell an Intel Mac apart, so the download page links it. */
+  /** The Intel build, from 0.1.36 on. Only Chromium browsers say which chip a Mac has, so the pages link it too. */
   dmgIntelUrl: "https://github.com/crabrowser/cra/releases/latest/download/Cra-Intel.dmg",
   installScriptUrl: "https://github.com/crabrowser/cra/blob/main/scripts/install.sh",
   issuesUrl: "https://github.com/crabrowser/cra/issues",

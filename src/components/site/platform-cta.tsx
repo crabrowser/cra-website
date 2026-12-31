@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } fr
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { detectPlatform, isHandheld, otherDeviceActions, type OtherDeviceAction, type Platform } from "@/lib/platform";
+import { currentMacChip, subscribeMacChip, type MacChip } from "@/lib/mac-build";
 import { withVariants } from "@/lib/ab-tests";
 import { track } from "@/lib/track";
 import { iphone, otherDevices } from "@/content/site";
@@ -22,6 +23,11 @@ export function usePlatform(): Platform {
     () => detectPlatform(navigator.userAgent, navigator.maxTouchPoints),
     () => "mac",
   );
+}
+
+/** The Mac's chip once the browser has answered; "unknown" on the server, until then, and where it doesn't say. */
+export function useMacChip(): MacChip {
+  return useSyncExternalStore(subscribeMacChip, currentMacChip, () => "unknown");
 }
 
 type SendState = "idle" | "copied" | "failed";
