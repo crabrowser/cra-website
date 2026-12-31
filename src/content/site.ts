@@ -17,7 +17,7 @@ export const site = {
   releasesUrl: "https://github.com/crabrowser/cra/releases/latest",
   /** Release assets carry no version in their names, so this always fetches the newest build. */
   dmgUrl: "https://github.com/crabrowser/cra/releases/latest/download/Cra.dmg",
-  /** The Intel build, from 0.1.36 on; browsers can’t tell an Intel Mac apart, so the download page links it. */
+  /** The Intel build, from 0.1.36 on. Only Chromium browsers say which chip a Mac has, so the pages link it too. */
   dmgIntelUrl: "https://github.com/crabrowser/cra/releases/latest/download/Cra-Intel.dmg",
   installScriptUrl: "https://github.com/crabrowser/cra/blob/main/scripts/install.sh",
   issuesUrl: "https://github.com/crabrowser/cra/issues",
@@ -50,7 +50,7 @@ export const install = {
   command: "curl -fsSL https://raw.githubusercontent.com/crabrowser/cra/main/scripts/install.sh | bash",
   dmg: {
     steps: [
-      "Open Cra.dmg and drag Cra to your Applications folder.",
+      "Open the file you downloaded and drag Cra to your Applications folder.",
       "Open Cra from Applications. It is signed and notarized by Apple, so it opens like any other app.",
     ],
   },
@@ -162,7 +162,7 @@ export const thanks = {
   steps: [
     {
       art: "dmg",
-      body: ["Open Cra.dmg and drag ", { strong: "Cra" }, " to ", { strong: "Applications" }, ". It’s signed and notarized by Apple, so it opens like any other app."],
+      body: ["Open the file you downloaded and drag ", { strong: "Cra" }, " to ", { strong: "Applications" }, ". It’s signed and notarized by Apple, so it opens like any other app."],
     },
     {
       art: "import",

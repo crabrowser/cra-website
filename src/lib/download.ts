@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { currentMacChip, macBuild } from "@/lib/mac-build";
 import { detectPlatform } from "@/lib/platform";
 import { withVariants } from "@/lib/ab-tests";
 import { sectionOnScreen } from "@/lib/track";
@@ -9,7 +10,7 @@ export const thanksPath = "/download/thanks";
 const flag = "cra:fromDownload";
 
 /**
- * Starts the DMG download: click a temporary link to the file
+ * Starts the DMG download, the Intel one where the browser says the Mac is Intel: click a temporary link to the file
  * (GitHub serves it as an attachment, so the page stays put), remember that a
  * download started, then move to the install guide. Visitors on anything but a
  * Mac (an iPad asking for the desktop site included) go to the download page instead, which
@@ -21,9 +22,10 @@ export function startDownload(navigate: (path: string) => void, from: string, pl
     return;
   }
   trackDownload(from, place);
+  const build = macBuild(currentMacChip());
   const link = document.createElement("a");
-  link.href = site.dmgUrl;
-  link.download = "Cra.dmg";
+  link.href = site[build.link];
+  link.download = build.file;
   document.body.append(link);
   link.click();
   link.remove();
@@ -36,7 +38,7 @@ export function startDownload(navigate: (path: string) => void, from: string, pl
 }
 
 /**
- * The download event: `from` as before ("button" or "guide"), `place` the button that was pressed (DownloadButton's
+ * The download event: `from` as before ("button" or "guide", or "intel-link" for IntelLink), `place` the button that was pressed (DownloadButton's
  * `place`), `at` the home page section on screen then, and each A/B test's side.
  */
 export function trackDownload(from: string, place: string) {

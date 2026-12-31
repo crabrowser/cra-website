@@ -198,7 +198,7 @@ export const moveFromArc = {
       id: "download",
       title: "Download and install Cra",
       paragraphs: [
-        "Cra needs macOS 14 or later. Download it, open Cra.dmg and drag Cra to Applications. It is signed and notarized by Apple, so it opens like any other app.",
+        "Cra needs macOS 14 or later. Download it, open the file and drag Cra to Applications. It is signed and notarized by Apple, so it opens like any other app.",
         "On an Intel Mac, use the Intel download on the download page. With Homebrew, `brew install --cask cra` installs the right one for your Mac.",
       ],
       links: [{ label: "Download Cra", href: "/download" }],

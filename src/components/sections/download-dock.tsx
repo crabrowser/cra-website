@@ -5,8 +5,9 @@ import { DownloadButton } from "@/components/site/download-button";
 import { hero } from "@/content/site";
 
 /*
- * Dock height is 140px on desktop (lg) and 160px on phones and tablets. The hero's negative
- * bottom margin and the closing arc's offset use the same numbers.
+ * Dock height is 140px on desktop (lg), where the hero's negative bottom margin and the closing arc's
+ * offset use the same number. On phones and tablets it is 160px, the hero's margin there. A narrow window
+ * with a mouse gets 40px more, for the Intel link's own line on a Mac; the pointer is known before hydration.
  */
 
 /**
@@ -31,6 +32,7 @@ export function DownloadDock() {
         el.style.setProperty("--arc", "1");
         el.style.setProperty("--note", "1");
         el.style.setProperty("--float", "0");
+        el.removeAttribute("data-note-hidden");
         return;
       }
       const vh = window.innerHeight;
@@ -41,7 +43,10 @@ export function DownloadDock() {
       // 0 far from the end, 1 when the dock has settled into its resting place.
       const landing = clamp(1 - (containerBottom - vh) / 420, 0, 1);
       el.style.setProperty("--arc", String(1 - leaving));
-      el.style.setProperty("--note", String(Math.max(1 - leaving, landing)));
+      const note = Math.max(1 - leaving, landing);
+      el.style.setProperty("--note", String(note));
+      // A faded-out note must not catch clicks: it holds the Intel link.
+      el.toggleAttribute("data-note-hidden", note < 0.1);
       el.style.setProperty("--float", String(leaving * (1 - landing)));
     };
 
@@ -59,7 +64,7 @@ export function DownloadDock() {
   return (
     <div
       ref={dock}
-      className="pointer-events-none relative z-40 h-[160px] overflow-clip lg:sticky lg:top-[calc(100svh-140px)] lg:h-[140px] lg:overflow-y-visible"
+      className="group/dock pointer-events-none relative z-40 h-[200px] overflow-clip max-lg:pointer-coarse:h-[160px] lg:sticky lg:top-[calc(100svh-140px)] lg:h-[140px] lg:overflow-y-visible"
       style={{ ["--arc" as string]: 1, ["--note" as string]: 1, ["--float" as string]: 0 }}
     >
       {/* The white curve. Clipped to the dock below lg so it cannot cover the next section. Scales to nothing (from its top edge) while the dock floats mid-page. */}
@@ -73,9 +78,10 @@ export function DownloadDock() {
           place="dock"
           label={hero.cta}
           trustLine
+          intelLink
           withNote
           className="shadow-[0_8px_30px_-6px_rgba(0,0,0,calc(0.45*var(--float)))] transition-shadow"
-          noteClassName="transition-opacity duration-300"
+          noteClassName="transition-opacity duration-300 group-data-[note-hidden]/dock:invisible"
           noteStyle={{ opacity: "var(--note)" }}
         />
       </div>

@@ -5,7 +5,8 @@ import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hero, site } from "@/content/site";
 import { startDownload, thanksPath } from "@/lib/download";
-import { OtherDeviceButton, usePlatform } from "@/components/site/platform-cta";
+import { IntelLink } from "@/components/site/intel-link";
+import { OtherDeviceButton, useMacChip, usePlatform } from "@/components/site/platform-cta";
 import { formatStars, useStars } from "@/components/site/community-links";
 import { cn } from "cn";
 import type { CSSProperties } from "react";
@@ -26,6 +27,8 @@ type DownloadButtonProps = {
    * It won the "trust" A/B test (7–14 Dec 2026), so Victor kept it.
    */
   trustLine?: boolean;
+  /** The Intel build's link after the requirements: on their line on a wide window, on its own below that. */
+  intelLink?: boolean;
 };
 
 /**
@@ -44,9 +47,12 @@ export function DownloadButton({
   noteClassName,
   noteStyle,
   trustLine = false,
+  intelLink = false,
 }: DownloadButtonProps) {
   const router = useRouter();
   const platform = usePlatform();
+  // Asks for the chip as the page loads, so startDownload has the answer by the time of a click.
+  useMacChip();
   const stars = useStars();
   if (platform !== "mac") {
     return (
@@ -97,6 +103,7 @@ export function DownloadButton({
           </span>
         )}
         {site.requirements}
+        {intelLink && <> <IntelLink place={place} className="mt-[4px] block underline underline-offset-4 hover:text-black/80 lg:mt-0 lg:ml-[6px] lg:inline" /></>}
       </p>
     </div>
   );
