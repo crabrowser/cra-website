@@ -50,7 +50,7 @@ export const install = {
   command: "curl -fsSL https://raw.githubusercontent.com/crabrowser/cra/main/scripts/install.sh | bash",
   dmg: {
     steps: [
-      "Open Cra.dmg and drag Cra to your Applications folder.",
+      "Open the file you downloaded and drag Cra to your Applications folder.",
       "Open Cra from Applications. It is signed and notarized by Apple, so it opens like any other app.",
     ],
   },
@@ -162,7 +162,7 @@ export const thanks = {
   steps: [
     {
       art: "dmg",
-      body: ["Open Cra.dmg and drag ", { strong: "Cra" }, " to ", { strong: "Applications" }, ". It’s signed and notarized by Apple, so it opens like any other app."],
+      body: ["Open the file you downloaded and drag ", { strong: "Cra" }, " to ", { strong: "Applications" }, ". It’s signed and notarized by Apple, so it opens like any other app."],
     },
     {
       art: "import",

@@ -64,7 +64,7 @@ export const guides: readonly Guide[] = [
     art: "dmg",
     links: [{ label: "Download Cra", href: "/download" }],
     steps: [
-      "Download Cra.dmg, open it and drag Cra to Applications. Cra is signed and notarized by Apple, so it opens like any other app.",
+      "Download Cra, open the file and drag Cra to Applications. Cra is signed and notarized by Apple, so it opens like any other app.",
       "Prefer Terminal? `curl -fsSL https://raw.githubusercontent.com/crabrowser/cra/main/scripts/install.sh | bash` puts the latest Cra in Applications and opens it.",
       "Use Homebrew? `brew install --cask cra` installs the latest Cra on Apple silicon or Intel. Cra keeps itself up to date after that, the same as a DMG install.",
       "The first launch walks you through setting Cra as your default browser, turning on ad and tracker blocking, and importing from the browser you use now. Every step can be skipped.",
@@ -370,7 +370,7 @@ export const guides: readonly Guide[] = [
 
 export const faq: readonly { q: string; a: string; link?: { label: string; href: string } }[] = [
   { q: "Is Cra free?", a: "Yes. Cra is free and open source under the MIT licence. It is kept going by sponsors, and sponsoring unlocks nothing: every feature is free for everyone.", link: { label: "Support Cra", href: "/support" } },
-  { q: "Which Macs does it run on?", a: "macOS 14 Sonoma or later, on Apple silicon or Intel. The Download button gets the Apple silicon build; on an Intel Mac, use “Download Cra for Intel” on the download page, or the install command, which picks the right one. Updates follow the same build." },
+  { q: "Which Macs does it run on?", a: "macOS 14 Sonoma or later, on Apple silicon or Intel. On an Intel Mac, use “Download Cra for Intel” on the home page or the download page, or the install command, which picks the right build. The Download button picks it too in Chrome and Edge, but Safari and Firefox don’t say which chip a Mac has. Updates follow the same build." },
   { q: "Is this Arc?", a: "No, it is a one-to-one replacement for it: Arc’s sidebar, spaces, Little Arc, split view, Boosts, Easels and default shortcuts, rebuilt natively, with your Arc sidebar imported in one go. Notes, which Arc no longer makes, are not in. Cra is an independent project, not affiliated with The Browser Company." },
   { q: "What renders the pages?", a: "Chromium, Chrome’s own engine at the version Chrome ships, with Chrome’s DevTools." },
   { q: "Do Chrome extensions work?", a: "Yes. Install them from the Chrome Web Store, load an unpacked folder, or import them from another Chromium browser." },
