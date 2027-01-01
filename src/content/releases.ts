@@ -76,6 +76,211 @@ export function sponsorThanks(release: Release) {
 
 export const releases: readonly Release[] = [
   {
+    version: "1.0.9",
+    date: "2027-01-02",
+    title: "Folders become Spaces, and splits on an Option-click",
+    lede: "Cra 1.0.9 turns a folder into a Space, joins and separates split panes with an Option-click, can tidy new tabs by itself, and fixes what you reported since 1.0.8.",
+    summary:
+      "Cra 1.0.9 turns a folder into a Space of its own, and an Option-click joins a tab to the open page or takes a pane out. Max can tidy new tabs by itself, cards can be for Today only, and Cra imports from Aside. The command bar looks and behaves more like Arc’s, and there are well over a hundred fixes. Thank you, 0xJeu, Abrar Zha, Ajitem Sahasrabuddhe, Ammaar Alam, Andrés Catalán, Daddio, Dom Bavetta, golfettina, gwsbhqt, Jordy Koppen, Julia Hoang, Kaloyanes, kinorai, lasseveenliese, Nino Vitale, Nitin Gupta, OwenSalah-sk, PaSSw0rds, Philippe Beaudequin, Satoshi Morita, Serhii Tuniehov, Shirish Pothi, Villads Valur, Yaman Devrim and BrThanasak, for the pull requests, and everyone who reported a bug.",
+    sponsors: [
+      { login: "0x-d2", name: "Alihan Kekeva" },
+      { login: "samborek", name: "Michal Sambora" },
+      { login: "howiekremer-dotcom", name: "howiekremer-dotcom" },
+      { login: "kpivert", name: "Kurtis Pivert" },
+    ],
+    highlights: [
+      {
+        title: "Turn a folder into a Space",
+        lead: true,
+        media: {
+          src: "/releases/1.0.9/folder-to-space.mp4",
+          poster: "/releases/1.0.9/folder-to-space.jpg",
+          alt: "A right-click on the Launch folder opens its menu, Turn “Launch” into Space is picked, and the window shows a green Space named Launch with the folder’s four tabs",
+          width: 1520,
+          height: 968,
+        },
+        body: "A folder that has outgrown the sidebar can become a Space. Pick Turn into Space in its menu, and the Space takes the folder’s name, icon and tabs, on the same profile. It works for tab groups too. Thank you, jiqimaogou, for #3239.",
+      },
+      {
+        title: "Split View on an Option-click",
+        media: {
+          src: "/releases/1.0.9/option-split.mp4",
+          poster: "/releases/1.0.9/option-split.jpg",
+          alt: "With Option held, a click on OKLCH in the sidebar opens it beside the page in Split View, and another on its pane in the sidebar takes it out again",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Hold ⌥ and click a tab to open it beside the page you’re on. Hold ⌥ and click a pane’s ✕, or its name, to take it out of the split and keep the tab (PR #3255, Ammaar Alam).",
+          "Settings ▸ Tabs & Links has a switch for making splits by dragging a tab onto another (#3099, Allen Mackley).",
+          "Leaving a rename untouched no longer undoes an unnamed split or link group (#3138, PR #3141, gwsbhqt).",
+        ],
+      },
+      {
+        title: "New tabs tidy themselves",
+        media: {
+          src: "/releases/1.0.9/auto-tidy.mp4",
+          poster: "/releases/1.0.9/auto-tidy.jpg",
+          alt: "Eight tabs open in the background. After a short wait, sped up here, they sort themselves into groups named Planets, Fonts and Swift, and one tab stays loose",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "Tidy new tabs automatically, in Settings ▸ Max, sorts new tabs into groups without the button. It’s off until you turn it on, and the tab you’re looking at stays where it is (#3250, Smeet Parmar).",
+          "Tidy Tabs no longer puts every YouTube video in one group (#2974, itsabttech-maker).",
+        ],
+      },
+      {
+        title: "Cards in Today only",
+        media: {
+          src: "/releases/1.0.9/cards-today.mp4",
+          poster: "/releases/1.0.9/cards-today.jpg",
+          alt: "In Settings, Cards in Today only is switched on and off: the pinned folder loses its card and gets it back, while the group in Today keeps its own",
+          width: 1520,
+          height: 968,
+        },
+        body: "With Open folders on cards on, a new switch under it keeps your pinned folders plain and gives only Today’s groups cards. It’s in Settings ▸ Design ▸ Sidebar. Thank you, Nino Vitale, for Discussion #2536 and PR #3155.",
+      },
+      {
+        title: "Import from Aside",
+        media: {
+          src: "/releases/1.0.9/import-aside.mp4",
+          poster: "/releases/1.0.9/import-aside.jpg",
+          alt: "In the import window, Aside is picked and Continue pressed: its Space with 17 tabs comes over, and the sidebar shows its bookmarks, folders and open tabs",
+          width: 1520,
+          height: 968,
+        },
+        body: "Coming from Aside? Cra brings over your tabs, bookmarks, history, sign-ins and extensions. Thank you, Villads Valur, for #3146 and PR #3154.",
+      },
+      {
+        title: "Agents record, replay and find buttons by name",
+        media: {
+          src: "/releases/1.0.9/agents.mp4",
+          poster: "/releases/1.0.9/agents.jpg",
+          alt: "An agent records a local page of orders and plays it back with its server off, then finds and presses two Ship buttons by their names",
+          width: 1520,
+          height: 968,
+        },
+        items: [
+          "An agent can record what a page on your own Mac gets from its server, and play it back with the server off (#3222, Daring).",
+          "It can click and type by an element’s role and name, and waits for it to appear (#3223, Daring), and add a script that runs before the page’s own (#3221, Daring).",
+          "The toast says what the agent is doing, in your language.",
+          "A folder name that several folders share is refused instead of guessed (Discussion #1856, jion).",
+          "Uploads survive a reconnect, large replies keep every step’s result, disabled options and live folders are left alone, and clicks inside a page’s frames are checked as in the page itself (#3176 to #3184 and PRs #3185 to #3193, 0xJeu).",
+        ],
+      },
+      {
+        title: "Calendar, Peek and Picture in Picture",
+        // no clip: Victor picked this release's clips
+        items: [
+          "Live Calendar counts down under its icon, and the next call has a Join row under your favorites, as in Arc (Discussion #3093, Brady Sewall).",
+          "Press deeper on a link to open it in a Peek. Settings ▸ Tabs & Links ▸ Views has the switch (PR #3084, Kaloyanes).",
+          "Turn off automatic Picture in Picture for a site from the player’s menu (#3043, PR #3215, Julia Hoang), and a player you minimized stays away for that video (#3108, Le Minh Tri).",
+          "A Douyin video is still open when it comes back to its tab (#3245, CodeApe-Xiaoyin).",
+          "Calendar events keep their hour on the days the clocks change (#3231, Ajitem Sahasrabuddhe), and dismissing one call leaves another with the same title alone (#3290, #3291, PRs #3302, #3303, Daddio).",
+        ],
+      },
+      {
+        title: "Command bar and addresses",
+        // no clip: Victor picked this release's clips
+        items: [
+          "Arc’s border and corners, and a second click on New Tab or a second ⌘L closes it (#3240, #3242, PRs #3254, #3258, #3274, #3293, Abrar Zha).",
+          "Every action has its own symbol, and actions that can’t do anything where you are stay out (#3207, #3208, cysazi).",
+          "Home, End, ⌥← and ⌥→ move through an address as in Safari (PR #3164, Dom Bavetta; PR #3219, gwsbhqt; #3159, Assaf Arkin).",
+          "Addresses with a space (#3091, Rafael Polanco), IPv6 addresses (#3086), addresses in mixed case (#3130) and encoded slashes (#3131) open as typed (PRs #3088, #3132, #3134, Philippe Beaudequin).",
+          "Your own site search address wins over the built-in one (#3216, Nikhil Panju), and custom searches, Air Traffic Control, Copy URL and Never Suggest handle many more addresses right (#3195, #3196, #3263 to #3269, #3282 to #3289, Daddio; PR #3205, OwenSalah-sk).",
+          "The first Quick Action after an update no longer turns into a web search.",
+        ],
+      },
+      {
+        title: "Sidebar, tabs and Spaces",
+        // no clip: Victor picked this release's clips
+        items: [
+          "Hold ⌘ over a pinned tab and − becomes ✕, which closes it for good (PR #3228, Kaloyanes).",
+          "Move Tab Up and Move Tab Down, ⌥⇧⌘↑ and ⌥⇧⌘↓ (#3087, cosin), and Unload Other Tabs in the command bar (Discussion #1308, juyiam).",
+          "Tab names run closer to the edge before they’re cut (#3116, Jim), and a renamed tab you leave as it was keeps following its page (#3127, Michal Sambora).",
+          "A favorite is round on clear glass from the start (#3126, Aldey Wahyu Putra; PR #3125, Kaloyanes), and black icons turn light on dark Spaces (PR #3090, Nitin Gupta).",
+          "A picture in one colour keeps it while its Space is open (#3100, PR #3102, Jordy Koppen).",
+          "Links, redirects and notifications for a locked Space ask you to unlock it first (#2850, PR #3149, Ajitem Sahasrabuddhe).",
+          "A new tab from a favorite kept at about:blank opens on its own (#3237, Tomek Weksej).",
+          "A click just after a window comes forward no longer starts a rename (#3139, PR #3140, gwsbhqt), and the tab preview goes when the Library slides in (#3210, Shaik Mohammad Asrar Ahammad).",
+          "The sidebar button stays beside the window buttons as you leave full screen (#3111), a held swipe no longer scrolls the page (#3109, #3110), and icon pickers keep their shape at the screen’s edge (#3114, Aviral katiyar).",
+          "VoiceOver on macOS 26 can press the sidebar’s tabs and folders.",
+        ],
+      },
+      {
+        title: "Downloads, windows and pages",
+        // no clip: Victor picked this release's clips
+        items: [
+          "Clear Downloads, in the menu of Downloads in the Library, empties the list. It asks first, and every file stays on your Mac (Discussion #652, Angga G. Pratama).",
+          "A tab that only starts a download closes by itself (#3135, ye; #3158, #3163, PRs #3166, #3168, Daddio), and Copy Download Link is in the download’s menu (#3133, 0xfyn).",
+          "A second file with the same name is numbered instead of cancelled (#3121, PR #3153, Ajitem Sahasrabuddhe), and long names and Safari’s engine behave (#3137, #3161, #3162, Daddio).",
+          "Your mouse’s Back and Forward buttons work in Safari’s engine and the reader, and protected video works at once on a new install (#3122, Filip Mrázek).",
+          "Windows come back at their size and place, with Stage Manager too (#3106, carlopotato-cmyk), a double click on a Little Window’s title bar zooms it (PR #3174, Daddio), and one on its address no longer does on macOS 27 (#3170, Kevin Young).",
+          "The toolbar follows a page’s colour more closely (PRs #3257, #3308, #3309, golfettina).",
+          "A site that looked for the ad blocker’s traces no longer finds them (#3115, Jim).",
+          "Copying a link shows one toast, always the same (#3156, ye), and Capture’s Save… opens in the folder you used last.",
+          "Settings says why Liquid Glass is off (#3105, carlopotato-cmyk), and Air Traffic Control’s Add Address stays in reach (#3112, babblebykev, PRs #3124, #3129, Daddio).",
+        ],
+      },
+      {
+        title: "Extensions, sync and updates",
+        // no clip: nothing to film
+        items: [
+          "Extensions install once across your tab containers, without a second welcome page (#3172, Hodwe; PR #3218, PaSSw0rds; #3175, PRs #3194, #3197, Daddio).",
+          "Share across Profiles… works when one of them has the extension already (#3220, Paulo Molina).",
+          "Bitwarden and others in your own Applications folder are found (#3142, Maxime Tourneur), Strongbox’s extension reaches its app (PR #3070, kinorai), and shifted shortcuts work on every keyboard (#3229, Ajitem Sahasrabuddhe).",
+          "One Mac can keep its own settings while Spaces and tabs sync (PR #3310, golfettina), and a tab removed from the Archive stays removed on your other Macs (#3230, Ajitem Sahasrabuddhe).",
+          "An automatic update waits until your Mac is awake and its Keychain open (PRs #3107, #3214, Shirish Pothi), and you update once when two releases are out (Noul on Discord).",
+          "Bookmark files with untidy markup are read right (#3260 to #3262, Daddio; PR #3206, OwenSalah-sk).",
+          "Folders you rename, move or delete on your iPhone follow on your Mac (jst_tan on X).",
+        ],
+      },
+      {
+        title: "Fewer crashes",
+        // no clip: nothing on screen
+        items: [
+          "A script that runs JavaScript in every tab gets its answers back as a list. It used to quit Cra.",
+          "A right-click on a very long selection opens its menu at once. It could run out of memory.",
+          "Writing Tools no longer quits Cra when its text is gone.",
+        ],
+      },
+      {
+        title: "Languages and engine",
+        // no clip: Victor picked this release's clips
+        body: "Japanese (Satoshi Morita), Turkish (Yaman Devrim), Ukrainian (Serhii Tuniehov) and Thai (BrThanasak) have caught up, German has grown (lasseveenliese), and sharing reads right in every language (#3251, PR #3252, Andrés Catalán; #3200, #3203, #3204, lasseveenliese). The engine is 159.0.8154.113-46, with every security fix Chrome stable has shipped.",
+      },
+    ],
+    changes: {
+      added: [
+        "Turn a folder or group into a Space (#3239)",
+        "Join and separate split panes with an Option-click (PR #3255)",
+        "Tidy new tabs automatically (#3250)",
+        "Cards in Today only (Discussion #2536)",
+        "Import from Aside (#3146)",
+        "Agents record and replay a local page, and find elements by role and name (#3222, #3223)",
+        "Move Tab Up and Move Tab Down (#3087)",
+        "Unload Other Tabs (Discussion #1308)",
+        "Clear Downloads (Discussion #652)",
+        "Copy Download Link (#3133)",
+        "Force Touch to Peek (PR #3084)",
+      ],
+      changed: [
+        "Live Calendar counts down under its icon, with a Join row under the favorites (Discussion #3093)",
+        "The command bar has Arc’s border, and a second ⌘L closes it (#3240, #3242)",
+        "Actions that can’t do anything where you are stay out of the command bar (#3207)",
+        "Engine 159.0.8154.113-46",
+      ],
+      fixed: [
+        "A script running JavaScript in every tab crashed Cra",
+        "A tab that only started a download stayed open (#3135)",
+        "Mouse Back and Forward did nothing in Safari’s engine (#3122)",
+        "Extensions opened a welcome page for each tab container (#3172)",
+        "Two releases in a row meant two updates",
+      ],
+    },
+  },
+  {
     version: "1.0.8",
     date: "2026-12-29",
     title: "Your history on a swipe, and new Space icons",
