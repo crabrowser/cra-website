@@ -203,6 +203,7 @@ export const releases: readonly Release[] = [
           "A picture in one colour keeps it while its Space is open (#3100, PR #3102, Jordy Koppen).",
           "Links, redirects and notifications for a locked Space ask you to unlock it first (#2850, PR #3149, Ajitem Sahasrabuddhe).",
           "A new tab from a favorite kept at about:blank opens on its own (#3237, Tomek Weksej).",
+          "A stack of tabs you drag keeps its full width when scroll bars always show.",
           "A click just after a window comes forward no longer starts a rename (#3139, PR #3140, gwsbhqt), and the tab preview goes when the Library slides in (#3210, Shaik Mohammad Asrar Ahammad).",
           "The sidebar button stays beside the window buttons as you leave full screen (#3111), a held swipe no longer scrolls the page (#3109, #3110), and icon pickers keep their shape at the screen’s edge (#3114, Aviral katiyar).",
           "VoiceOver on macOS 26 can press the sidebar’s tabs and folders.",
