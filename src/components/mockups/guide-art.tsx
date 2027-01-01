@@ -50,11 +50,11 @@ export function DefaultBrowserArt() {
         {/* eslint-disable-next-line @next/next/no-img-element -- Cra's app icon, as the alert shows it */}
         <img loading="lazy" alt="" src="/download/cra-icon.png" style={{ width: u(64), height: u(64) }} />
         <p style={{ marginTop: u(12), fontSize: u(13), fontWeight: 700, lineHeight: 1.3, color: "rgb(0 0 0 / 0.85)" }}>
-          Do you want to change your default web browser to “Cra” or keep using “Arc”?
+          Do you want to change your default web browser to “Cra” or keep using “Safari”?
         </p>
         <div className="flex w-full flex-col" style={{ marginTop: u(16), gap: u(8) }}>
           <span style={{ ...button, background: "#0a84ff", color: "#fff", fontWeight: 500 }}>Use “Cra”</span>
-          <span style={{ ...button, background: "rgb(0 0 0 / 0.08)", color: "rgb(0 0 0 / 0.85)" }}>Keep “Arc”</span>
+          <span style={{ ...button, background: "rgb(0 0 0 / 0.08)", color: "rgb(0 0 0 / 0.85)" }}>Keep “Safari”</span>
         </div>
       </div>
     </Canvas>

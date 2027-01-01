@@ -10,7 +10,7 @@ import { shareArc } from "@/content/site";
 import { cn } from "cn";
 
 /**
- * "Know someone still on Arc? Send them crabrowser.app/move-from-arc" with a button that copies the link, or
+ * "Know someone who misses Arc? Send them crabrowser.app/move-from-arc" with a button that copies the link, or
  * opens the share sheet on a phone. `place` tells Phantom where it was used (a `share_arc` event).
  */
 export function ShareArc({ place, className }: { place: string; className?: string }) {

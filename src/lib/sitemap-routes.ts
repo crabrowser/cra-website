@@ -17,7 +17,7 @@ export const sitemapRoutes: {
   { path: "/iphone", priority: 0.8, changeFrequency: "weekly" },
   { path: "/features", priority: 0.8, changeFrequency: "weekly", followsReleases: true },
   { path: "/arc-alternative", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/arc-shutting-down", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/arc-shutting-down", priority: 0.8, changeFrequency: "monthly" },
   { path: "/move-from-arc", priority: 0.8, changeFrequency: "monthly" },
   { path: "/compare", priority: 0.7, changeFrequency: "monthly" },
   { path: "/benchmarks", priority: 0.6, changeFrequency: "monthly" },

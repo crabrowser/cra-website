@@ -57,7 +57,7 @@ export const discordCopy = {
   arc: {
     title: "Moving from Arc",
     body:
-      "Arc stops on 22 December 2026. Cra is a one-to-one replacement: Arc’s sidebar, spaces, Little Arc, Split View, Boosts and Easels, rebuilt natively. On first launch Cra imports your Arc spaces, pinned tabs and folders, passwords and sign-ins in one go.",
+      "Arc shut down on 22 December 2026. Cra is a one-to-one replacement: Arc’s sidebar, spaces, Little Arc, Split View, Boosts and Easels, rebuilt natively. On first launch Cra imports your Arc spaces, pinned tabs and folders, passwords and sign-ins in one go, and Arc doesn’t need to open for it.",
     guide: "The moving guide",
   },
   roadmap: {

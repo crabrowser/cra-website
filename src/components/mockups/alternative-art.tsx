@@ -5,8 +5,9 @@ import { Canvas, ContentCard, PageLines, palette, SpaceBackground, SpaceHeader, 
 
 /*
  * Pictures for /arc-alternative that nothing else draws: the command bar over a space, a
- * Live Folder of pull requests, and Cra's data folder in Finder, its files
- * named as in the app (Persistence.swift keeps them in ~/Library/Application Support/Cra).
+ * Live Folder of pull requests, and a data folder in Finder: Cra's, its files named as in the
+ * app (Persistence.swift keeps them in ~/Library/Application Support/Cra), or the one Arc
+ * leaves behind, its names read from a real ~/Library/Application Support/Arc.
  */
 
 /** The top of a window, cut off by the card: rounded top corners only, like the home page's feature art. */
@@ -67,11 +68,20 @@ export function LiveFolderArt() {
   );
 }
 
-const dataFiles = ["archive.json", "boosts.json", "history.json", "keybindings.json", "settings.json", "sidebar.json", "windows.json"];
+const dataFolders = {
+  Cra: {
+    files: ["archive.json", "boosts.json", "history.json", "keybindings.json", "settings.json", "sidebar.json", "windows.json"],
+    selected: "sidebar.json",
+  },
+  Arc: {
+    files: ["boosts", "Captures", "StorableArchiveItems.json", "StorableKeyBindings.json", "StorableSidebar.json", "StorableWindows.json", "User Data"],
+    selected: "StorableSidebar.json",
+  },
+};
 
-/** Cra's data folder in a Finder list: plain JSON files on the Mac, sidebar.json picked. */
-export function DataFolderArt() {
-  const selected = "sidebar.json";
+/** An app's data folder in a Finder list, with the file that holds the sidebar picked. */
+export function DataFolderArt({ app = "Cra" }: { app?: keyof typeof dataFolders }) {
+  const { files, selected } = dataFolders[app];
   const ink = "rgb(0 0 0 / 0.85)";
   const dim = "rgb(0 0 0 / 0.45)";
   return (
@@ -84,7 +94,7 @@ export function DataFolderArt() {
               <Sym icon={ChevronLeft} size={15} weight={2} color={dim} />
               <Sym icon={ChevronRight} size={15} weight={2} color="rgb(0 0 0 / 0.2)" />
             </span>
-            <span style={{ fontSize: u(14), fontWeight: 700, color: ink }}>Cra</span>
+            <span style={{ fontSize: u(14), fontWeight: 700, color: ink }}>{app}</span>
             <span className="ml-auto flex items-center" style={{ paddingRight: u(16) }}>
               <Sym icon={LayoutList} size={14} weight={1.8} color={dim} />
             </span>
@@ -94,8 +104,9 @@ export function DataFolderArt() {
             <span style={{ width: u(70) }}>Kind</span>
           </div>
           <div className="flex flex-col" style={{ padding: `${u(4)} ${u(8)}` }}>
-            {dataFiles.map((name, i) => {
+            {files.map((name, i) => {
               const on = name === selected;
+              const isFile = name.endsWith(".json");
               return (
                 <div
                   key={name}
@@ -110,9 +121,13 @@ export function DataFolderArt() {
                     fontSize: u(13),
                   }}
                 >
-                  <Sym icon={FileJson} size={14} weight={1.6} color={on ? "#fff" : "rgb(0 0 0 / 0.5)"} />
+                  {isFile ? (
+                    <Sym icon={FileJson} size={14} weight={1.6} color={on ? "#fff" : "rgb(0 0 0 / 0.5)"} />
+                  ) : (
+                    <Sym icon={Folder} size={14} weight={1.6} color="#3b82f6" fill="rgb(59 130 246 / 0.25)" />
+                  )}
                   <span className="flex-1">{name}</span>
-                  <span style={{ width: u(70), color: on ? "rgb(255 255 255 / 0.85)" : dim }}>JSON</span>
+                  <span style={{ width: u(70), color: on ? "rgb(255 255 255 / 0.85)" : dim }}>{isFile ? "JSON" : "Folder"}</span>
                 </div>
               );
             })}
@@ -121,7 +136,7 @@ export function DataFolderArt() {
             className="absolute inset-x-0 bottom-0 flex items-center"
             style={{ height: u(28), padding: `0 ${u(14)}`, gap: u(6), fontSize: u(11), color: dim, background: "rgb(246 246 246)", borderTop: `${u(0.5)} solid rgb(0 0 0 / 0.08)` }}
           >
-            {["Library", "Application Support", "Cra"].map((part, i) => (
+            {["Library", "Application Support", app].map((part, i) => (
               <span key={part} className="flex items-center" style={{ gap: u(6) }}>
                 {i > 0 ? <span>›</span> : null}
                 <Sym icon={Folder} size={10} weight={1.8} color="#3b82f6" fill="rgb(59 130 246 / 0.25)" />

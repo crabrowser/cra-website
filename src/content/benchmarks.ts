@@ -201,6 +201,7 @@ export const benchmarksPage = {
     "MacBook Pro (M2 Max, 32 GB), macOS 26.7.2, on power, on its built-in display, with no other browser open.",
     "Each run starts a fresh copy of the browser’s profile in a 1440 × 900 window and loads a local test page. The browsers could reach only that local server, so nothing synced or updated during a run.",
     "Every figure is a median, so one lucky run doesn’t count. Hover a number for its range.",
+    "Arc was measured before it shut down on 22 December 2026.",
     "Not measured: power, and launch to a restored page painted.",
   ],
 } as const;

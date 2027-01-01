@@ -32,7 +32,7 @@ export const site = {
   /** The newest entry in releases.ts, so adding a release updates it. */
   version: latest.version,
   requirements: "Available for Apple silicon and Intel Macs on macOS 14 and later",
-  year: 2026,
+  year: 2027,
 } as const;
 
 export const nav = [
@@ -141,11 +141,11 @@ export type RichText = readonly (string | { strong: string })[];
  * `art` picks the illustration in install-art.tsx.
  */
 /**
- * The "send Cra to a friend" line for Arc's last weeks, under every release and on /download/thanks: the
+ * The "send Cra to a friend" line, under every release and on /download/thanks: the
  * button copies the link, or opens the share sheet on a phone. Always the public address, even on a preview.
  */
 export const shareArc = {
-  lead: "Know someone still on Arc? Send them",
+  lead: "Know someone who misses Arc? Send them",
   url: "https://crabrowser.app/move-from-arc",
   display: "crabrowser.app/move-from-arc",
   shareTitle: "Move from Arc to Cra",
@@ -242,7 +242,7 @@ export const hero = {
     source: "@arcinternet on X",
     date: "Oct 22, 2026",
     tabTitle: "Arc on X: \"We've decided to sunset Arc on December 22, 2026.\"",
-    title: "Arc is ending. Your spaces don't have to.",
+    title: "Arc is gone. Your spaces don't have to be.",
     body: "Cra is an independent, open-source browser built around the sidebar you know. Import from Arc and keep your spaces, pinned tabs, favorites and archive.",
   },
 } as const;
@@ -458,7 +458,7 @@ export const support = {
     ways: [
       { title: "Sponsor monthly", body: "A few dollars a month on GitHub Sponsors is the most useful kind of help, because it is steady. You can cancel any time." },
       { title: "Give once", body: "GitHub Sponsors takes one-time amounts too." },
-      { title: "Help without money", body: "Report bugs with the steps to repeat them, vote on issues, star the repository and tell the people who are leaving Arc." },
+      { title: "Help without money", body: "Report bugs with the steps to repeat them, vote on issues, star the repository and tell the people who miss Arc." },
     ],
     promise: [
       "Everything Cra does today stays free and open source under the MIT licence.",
@@ -498,7 +498,7 @@ export const footer = {
         { label: "Blog", href: "/blog" },
         { label: "Arc alternative", href: "/arc-alternative" },
         { label: "Compare browsers", href: "/compare" },
-        { label: "Arc shutting down", href: "/arc-shutting-down" },
+        { label: "What happened to Arc", href: "/arc-shutting-down" },
         { label: "Move from Arc", href: "/move-from-arc" },
         { label: "Build from source", href: "/build" },
         { label: "Privacy", href: "/privacy" },

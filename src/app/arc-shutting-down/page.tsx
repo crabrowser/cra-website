@@ -2,7 +2,7 @@ import { Download, ListOrdered } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/site/json-ld";
 import { GuideCta } from "@/components/site/guide";
-import { ArtCard, BandHeading, FactGrid, MoreDetail, PillLinks, StepRow, type Icon } from "@/components/site/visual-page";
+import { ArtCard, BandHeading, FactGrid, MoreDetail, PillLinks, Rich, StepRow, type Icon } from "@/components/site/visual-page";
 import { FeatureArt } from "@/components/mockups/feature-art";
 import { DataFolderArt } from "@/components/mockups/alternative-art";
 import { breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
@@ -30,7 +30,7 @@ function Dates() {
   );
 }
 
-/** For people searching what happens when Arc stops: the dates, their data, and the ways to keep it. */
+/** For people searching what happened to Arc: the dates, where their data is, and the ways to get it back. */
 export default function ArcShuttingDownPage() {
   const { dates, data, choices, cra } = page;
   return (
@@ -44,9 +44,9 @@ export default function ArcShuttingDownPage() {
           <PillLinks links={[page.source]} className="justify-center" />
         </section>
 
-        <StepRow id="your-data" title={data.title} art={<ArtCard><DataFolderArt /></ArtCard>}>
+        <StepRow id="your-data" title={data.title} art={<ArtCard><DataFolderArt app="Arc" /></ArtCard>}>
           {data.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p}><Rich text={p} /></p>
           ))}
         </StepRow>
 

@@ -29,10 +29,10 @@ export type GuideSection = {
 export const arcAlternative = {
   metaTitle: "Arc browser alternative for Mac, free and open source",
   description:
-    "Looking for an Arc browser alternative? Arc stops working on 22 December 2026. Cra is a free, open-source Mac browser with Arc’s sidebar, spaces and shortcuts, imports your Arc spaces, and says plainly what’s missing.",
+    "Looking for an Arc browser alternative? Arc shut down on 22 December 2026. Cra is a free, open-source Mac browser with Arc’s sidebar, spaces and shortcuts, still imports your Arc spaces, and says plainly what’s missing.",
   eyebrow: "Arc alternative",
   title: "An open-source alternative to the Arc browser",
-  lede: "Arc is ending on 22 December 2026. Cra keeps the sidebar, spaces and shortcuts you already know, brings your Arc sidebar over in one go, and is open source, so it doesn’t depend on one company deciding to keep it going.",
+  lede: "Arc shut down on 22 December 2026. Cra keeps the sidebar, spaces and shortcuts you already know, still brings your Arc sidebar over in one go, and is open source, so it doesn’t depend on one company deciding to keep it going.",
   stats: [
     { value: "1:1", label: "Arc’s features, working the same way" },
     { value: "Free", label: "Open source under the MIT licence" },
@@ -41,7 +41,7 @@ export const arcAlternative = {
   ],
   carries: {
     title: "What carries over from Arc",
-    lede: "Cra is built to replace Arc one to one: where Arc has a feature, Cra’s version works the same way and uses the same shortcut.",
+    lede: "Cra is built to replace Arc one to one: where Arc had a feature, Cra’s version works the same way and uses the same shortcut.",
     /** Pictured cards, two to a row; `span` is out of 10 columns, like the home page's features. */
     cards: [
       {
@@ -85,7 +85,7 @@ export const arcAlternative = {
     ],
     links: [
       { label: "How to move from Arc", href: "/move-from-arc" },
-      { label: "What happens on 22 December", href: "/arc-shutting-down" },
+      { label: "What happened to Arc", href: "/arc-shutting-down" },
       { label: "Everything Cra can do", href: "/features" },
       { label: "Cra for iPhone", href: "/iphone" },
     ],
@@ -112,10 +112,10 @@ export const arcAlternative = {
     lede: "Cra isn’t Arc, and some of Arc won’t come back. Plainly:",
     groups: [
       {
-        title: "Only in Arc",
+        title: "What only Arc had",
         rows: [
-          { feature: "Notes", note: "Arc itself no longer makes new notes. Easels hold text, pictures and drawings instead.", arc: "Stopped", cra: false },
-          { feature: "Sharing a space or an easel", note: "It ran on Arc’s servers.", arc: true, cra: false },
+          { feature: "Notes", note: "Arc had stopped making new notes before it shut down. Easels hold text, pictures and drawings instead.", arc: "Stopped", cra: false },
+          { feature: "Sharing a whole space", note: "It ran on Arc’s servers. Cra shares a folder or an easel as a link that carries everything in it.", arc: true, cra: false },
           { feature: "Arc’s own sync", note: "It ran on Arc’s servers. Cra’s sync is its own and goes through iCloud or a folder.", arc: true, cra: false },
           { feature: "Windows and Android", note: "Cra runs on Macs with macOS 14 and later, and on iPhone and iPad with iOS 17 and later.", arc: true, cra: false },
         ],
@@ -134,7 +134,7 @@ export const arcAlternative = {
   openSource: {
     title: "Why open source matters now",
     paragraphs: [
-      "Arc is ending because the company behind it moved on. However good a browser is, if only one company can keep it going, it ends when that company stops.",
+      "Arc ended because the company behind it moved on. However good a browser is, if only one company can keep it going, it ends when that company stops.",
       "Your spaces, tabs and archive are plain files on your Mac, not rows on someone’s server.",
     ],
     items: [
@@ -160,7 +160,7 @@ export const arcAlternative = {
     },
     {
       q: "Can I bring my Arc spaces over?",
-      a: "Yes. On first launch Cra offers to import from Arc: your spaces, pinned tabs, folders, favorites, archive, passwords, sign-ins and extensions. It reads Arc’s files on your Mac and uploads nothing.",
+      a: "Yes. On first launch Cra offers to import from Arc: your spaces, pinned tabs, folders, favorites, archive, history, Boosts, passwords, sign-ins and extensions. It reads Arc’s files on your Mac, so Arc doesn’t need to open, and uploads nothing.",
     },
     {
       q: "Do Chrome extensions work?",
@@ -175,13 +175,13 @@ export const arcAlternative = {
       a: "macOS 14 Sonoma or later, on Apple silicon and Intel Macs.",
     },
     {
-      q: "Will Cra still work after Arc shuts down?",
-      a: "Yes. Cra doesn’t depend on Arc or on The Browser Company’s servers, and it can import your Arc spaces after 22 December as long as Arc’s data is still on your Mac.",
+      q: "Does Cra work now that Arc has shut down?",
+      a: "Yes. Cra doesn’t depend on Arc or on The Browser Company’s servers, and it can still import your Arc spaces as long as Arc’s data is on your Mac.",
     },
   ],
   cta: {
     heading: "Try it with your own Arc sidebar",
-    body: "Import your spaces on first launch and keep Arc installed while you decide.",
+    body: "Import your spaces on first launch. Arc doesn’t need to open, and nothing in its files changes.",
     guideLink: { label: "Move from Arc, step by step", href: "/move-from-arc" },
   },
 } as const;
@@ -189,10 +189,10 @@ export const arcAlternative = {
 export const moveFromArc = {
   metaTitle: "How to switch from Arc and import your Arc spaces",
   description:
-    "Step by step: download Cra, import your Arc spaces, pinned tabs, folders, favorites, passwords and extensions, make it your default browser and pick an update channel. Works after Arc stops on 22 December.",
+    "Step by step: download Cra, import your Arc spaces, pinned tabs, folders, favorites, passwords and extensions, make it your default browser and pick an update channel. Works now that Arc has shut down.",
   eyebrow: "Move from Arc",
   title: "Moving from Arc, spaces and all",
-  lede: "Five steps. Cra reads Arc’s files on your Mac and uploads nothing, so Arc can stay installed while you settle in.",
+  lede: "Five steps. Cra reads Arc’s files on your Mac, so it works even though Arc no longer does, and nothing is uploaded.",
   steps: [
     {
       id: "download",
@@ -256,20 +256,19 @@ export const moveFromArc = {
     title: "What comes over from Arc",
     items: [
       { icon: "spaces", title: "Spaces", body: "With their names, colours and icons." },
-      { icon: "pinned", title: "Pinned tabs and folders", body: "GitHub live folders included, and each space’s Today tabs." },
+      { icon: "pinned", title: "Pinned tabs and folders", body: "GitHub live folders and split views included, and each space’s Today tabs." },
       { icon: "favorites", title: "Favorites", body: "The grid at the top of every space." },
-      { icon: "archive", title: "Archive", body: "Up to the 1,500 most recently archived tabs." },
+      { icon: "archive", title: "Archive", body: "Up to the 10,000 most recently archived tabs." },
       { icon: "settings", title: "Settings", body: "When tabs archive, the sidebar’s width, the toolbar, and your Air Traffic Control rules." },
       { icon: "profiles", title: "Profiles", body: "A space on its own Arc profile gets its own Cra profile, so its sign-ins stay apart." },
       { icon: "passwords", title: "Passwords and sign-ins", body: "macOS asks once for your password to unlock Arc’s saved data, and Cra restarts once." },
-      { icon: "extensions", title: "Extensions", body: "The ones you pick. Their own settings stay in Arc, so sign in to them again." },
+      { icon: "extensions", title: "Extensions", body: "The ones you pick, with their settings." },
+      { icon: "history", title: "Browsing history", body: "All of it, so ⌘T finds the pages you visited in Arc." },
+      { icon: "boosts", title: "Boosts", body: "Those with JavaScript arrive switched off, for you to turn on." },
     ],
     staysTitle: "What stays in Arc",
     stays: [
-      { icon: "history", title: "Browsing history" },
-      { icon: "boosts", title: "Boosts" },
-      { icon: "easels", title: "Easels" },
-      { icon: "split", title: "Split views", body: "Arrive as a folder holding their tabs." },
+      { icon: "easels", title: "Easels", body: "Cra has its own, and starts them empty." },
     ],
   },
   /** The shortcuts step's keycaps. */
@@ -282,11 +281,11 @@ export const moveFromArc = {
   faq: [
     {
       q: "Does Arc need to be open to import my spaces?",
-      a: "No. Cra reads Arc’s files on your Mac directly, so Arc can be closed. Nothing is uploaded, and nothing in Arc is changed.",
+      a: "No. Cra reads Arc’s files on your Mac directly, so it works now that Arc no longer does. Nothing is uploaded, and nothing in Arc is changed.",
     },
     {
-      q: "Can I import my Arc spaces after 22 December?",
-      a: "Yes, as long as Arc’s data is still on your Mac. Arc won’t open after that date, but Cra doesn’t need it to. Don’t delete Arc’s data until you’ve imported.",
+      q: "I already deleted Arc. Can I still import my spaces?",
+      a: "Often, yes. Dragging an app to the Trash leaves its data behind, and that is what Cra reads. If the folder ~/Library/Application Support/Arc is still on your Mac, or in a Time Machine backup you can restore it from, Cra can import it. An uninstaller app may have removed it.",
     },
     {
       q: "Can I import some spaces now and more later?",
@@ -294,7 +293,7 @@ export const moveFromArc = {
     },
     {
       q: "Does my browsing history come over?",
-      a: "No. Browsing history, Boosts and Easels stay in Arc. Split views arrive as a folder holding their tabs.",
+      a: "Yes, all of it. Boosts and split views come over too. Easels don’t.",
     },
     {
       q: "What does Cra cost?",
@@ -303,56 +302,56 @@ export const moveFromArc = {
   ],
   cta: {
     heading: "Ready when you are",
-    body: "Arc ends on 22 December 2026. Your spaces don’t have to.",
+    body: "Arc is gone. Your spaces don’t have to be.",
     otherLink: { label: "How Cra compares to Arc", href: "/arc-alternative" },
   },
 } as const;
 
 /**
- * /arc-shutting-down: for people searching what happens when Arc stops on 22 December 2026. The dates and what
- * happens to Arc are The Browser Company's own words (resources.arc.net, "Arc Sunset: Key Dates and What to
- * Expect", read 7 Dec 2026); check them there before changing a line.
+ * /arc-shutting-down: for people searching what happened to Arc, which stopped on 22 December 2026. The dates and
+ * what happened are The Browser Company's own words (resources.arc.net, "Arc Sunset: Key Dates and What to
+ * Expect", read 7 Dec 2026, and the questions on arc.net, read 1 Jan 2027); check them there before changing a line.
  */
 export const arcShutdown = {
-  metaTitle: "Arc is shutting down on 22 December 2026: what happens and what to do",
+  metaTitle: "Arc has shut down: what happened and how to get your tabs back",
   description:
-    "Arc for Mac stops working on 22 December 2026. The key dates, what happens to your spaces, tabs and passwords, and how to keep your Arc sidebar in a free, open-source replacement.",
-  eyebrow: "Arc shutting down",
-  title: "Arc stops working on 22 December",
-  lede: "The Browser Company is sunsetting Arc. Here is what happens and when, what happens to the spaces and tabs on your Mac, and the ways to keep them.",
+    "Arc for Mac stopped working on 22 December 2026. What happened to your spaces, tabs and passwords, how to get them back, and how to keep your Arc sidebar in a free, open-source replacement.",
+  eyebrow: "What happened to Arc",
+  title: "Arc has shut down. You can still get your tabs.",
+  lede: "The Browser Company ended Arc on 22 December 2026. Here is what happened, where your spaces and tabs are now, and how to get them back.",
   source: {
     label: "The Browser Company’s sunset page",
     href: "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
   },
   dates: {
-    title: "The key dates",
+    title: "What happened, and when",
     lede: "As The Browser Company gives them.",
     rows: [
-      { date: "22 October 2026", body: "The sunset is announced. No new Arc accounts can be made." },
-      { date: "23 November 2026", body: "Arc Search on iPhone and Android loses its AI features and its sign-in and sync. Arc on the Mac starts showing reminders." },
-      { date: "15 December 2026", body: "Last day to ask The Browser Company for a copy of your Arc account data, or to delete it." },
+      { date: "22 October 2026", body: "The sunset was announced, and Arc stopped taking new accounts." },
+      { date: "23 November 2026", body: "Arc Search on iPhone and Android lost its AI features and its sign-in and sync." },
+      { date: "15 December 2026", body: "The last day to ask The Browser Company for a copy of your Arc account data, or to delete it." },
       {
         date: "22 December 2026",
-        body: "Arc for macOS and Windows stops working, accounts are deactivated and Arc’s services are turned off. Account data is deleted within 30 days.",
+        body: "Arc for macOS and Windows and Arc Search for Android stopped. Accounts were deactivated, and their data is deleted within 30 days.",
       },
     ],
   },
   data: {
-    title: "What happens to your spaces and tabs",
+    title: "Where your spaces and tabs are now",
     paragraphs: [
-      "Your spaces, tabs, history and passwords live on your Mac, not on Arc’s servers. After 22 December Arc won’t open, so you can’t get to them from Arc itself.",
-      "The files stay where they are, though. Another browser that reads Arc’s files can still bring them over, as long as you haven’t deleted Arc’s data.",
-      "What Arc’s servers held goes: your account, Arc’s sync between Macs, and shared spaces and easels.",
+      "Your spaces, tabs, history and passwords were kept on your Mac, not on Arc’s servers. Arc stopping didn’t delete them.",
+      "They are in `~/Library/Application Support/Arc`, and a browser that reads Arc’s files can still bring them over. Keep that folder until you’ve moved, even if you delete the app.",
+      "What Arc’s servers held is gone: your account, Arc’s sync between Macs, and shared spaces and easels.",
     ],
   },
   choices: {
     title: "Your choices",
-    lede: "Two ways to keep what you have in Arc.",
+    lede: "Two ways to get your tabs out of Arc.",
     items: [
       {
         icon: "export",
         title: "Save your tabs as links",
-        body: "Arc can export your spaces and tabs as a list of links before 22 December, to open in any browser.",
+        body: "If Arc is still installed, The Browser Company says it opens to a signed-out screen that exports your data as a list of links, for any browser.",
       },
       {
         icon: "cra",
@@ -365,7 +364,7 @@ export const arcShutdown = {
     title: "Keep your Arc sidebar in Cra",
     paragraphs: [
       "Cra is built to work like Arc, one to one: the sidebar, spaces, Little Arc, Peek, Split View, Boosts and Arc’s keyboard shortcuts.",
-      "On first launch it offers to import from Arc: your spaces, pinned tabs, folders, favorites, archive, passwords, sign-ins and extensions. It reads Arc’s files on your Mac and uploads nothing.",
+      "On first launch it offers to import from Arc: your spaces, pinned tabs, folders, favorites, archive, history, Boosts, passwords, sign-ins and extensions. It reads Arc’s files on your Mac, so Arc doesn’t need to open, and uploads nothing.",
       "It is open source under the MIT licence, so it doesn’t end when one company moves on.",
     ],
     links: [
@@ -376,28 +375,28 @@ export const arcShutdown = {
   faqTitle: "Questions",
   faq: [
     {
-      q: "Will Arc stop working on 22 December 2026?",
-      a: "Yes. The Browser Company says Arc for macOS and Windows stops working on 22 December 2026, you can no longer sign in, and all Arc services are turned off.",
+      q: "Does Arc still work?",
+      a: "No. Arc for macOS and Windows stopped working on 22 December 2026. It gets no more updates, and you can no longer sign in.",
     },
     {
-      q: "Can I still open Arc after 22 December?",
-      a: "No. After that date Arc won’t open, so you can’t get to your spaces, tabs or other browsing data from Arc itself.",
+      q: "Can I still open Arc to get my tabs?",
+      a: "Not to browse. The Browser Company says an Arc that is still installed opens to a signed-out screen, where you can export your data as a list of links.",
     },
     {
       q: "Is my Arc data deleted?",
-      a: "Your Arc account is deactivated on 22 December and its personal data is deleted within 30 days. Your browsing data, such as history and passwords, is on your Mac, not in your account, and stays there.",
+      a: "Your Arc account was deactivated on 22 December and its personal data is deleted within 30 days of that. Your browsing data, such as history and passwords, is on your Mac, not in your account, and stays there.",
     },
     {
-      q: "Can I import my Arc spaces after 22 December?",
-      a: "Into Cra, yes, as long as Arc’s data is still on your Mac: Cra reads Arc’s files directly and doesn’t need Arc to open. Don’t delete Arc or its data until you’ve imported.",
+      q: "Can I still import my Arc spaces?",
+      a: "Into Cra, yes, as long as Arc’s data is still on your Mac: Cra reads Arc’s files directly and doesn’t need Arc to open, or even to be installed.",
     },
     {
-      q: "Will Arc get security updates until then?",
-      a: "Arc keeps getting basic updates and fixes until 22 December, with no new features. After that, nothing.",
+      q: "I already deleted Arc. Are my tabs gone?",
+      a: "Often not. Dragging an app to the Trash leaves its data behind. Look for the folder ~/Library/Application Support/Arc, on your Mac or in a Time Machine backup. An uninstaller app may have removed it.",
     },
     {
-      q: "What happens to Arc Search on iPhone?",
-      a: "It keeps working as a browser, without its AI features, sign-in or sync. Cra for iPhone is a free alternative that works like Arc Search.",
+      q: "What happened to Arc Search?",
+      a: "On iPhone it still works as a simple browser, without its AI features, sign-in or sync. On Android it ended on 22 December. Cra for iPhone is a free alternative that works like Arc Search.",
     },
     {
       q: "Is Cra made by The Browser Company?",
@@ -409,8 +408,8 @@ export const arcShutdown = {
     },
   ],
   cta: {
-    heading: "Bring your Arc sidebar along",
-    body: "Import your spaces on first launch and keep Arc installed while you decide.",
+    heading: "Get your Arc sidebar back",
+    body: "Import your spaces on first launch. Arc doesn’t need to open.",
     guideLink: { label: "Move from Arc, step by step", href: "/move-from-arc" },
   },
 } as const;
