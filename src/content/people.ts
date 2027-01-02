@@ -7,6 +7,7 @@
  * `node scripts/picture-sheets.mjs`, which puts their avatar in the release's picture.
  */
 export const people: Record<string, string> = {
+  "Dave Ceddia": "dceddia",
   "jion": "jion",
   "Allen Mackley": "allenmackley",
   "CodeApe-Xiaoyin": "CodeApe-Xiaoyin",

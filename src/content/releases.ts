@@ -205,7 +205,8 @@ export const releases: readonly Release[] = [
           "A new tab from a favorite kept at about:blank opens on its own (#3237, Tomek Weksej).",
           "A stack of tabs you drag keeps its full width when scroll bars always show.",
           "A click just after a window comes forward no longer starts a rename (#3139, PR #3140, gwsbhqt), and the tab preview goes when the Library slides in (#3210, Shaik Mohammad Asrar Ahammad).",
-          "The sidebar button stays beside the window buttons as you leave full screen (#3111), a held swipe no longer scrolls the page (#3109, #3110), and icon pickers keep their shape at the screen’s edge (#3114, Aviral katiyar).",
+          "The sidebar button stays beside the window buttons as you leave full screen (#3111), a held swipe no longer scrolls the page (#3110), and icon pickers keep their shape at the screen’s edge (#3114, Aviral katiyar).",
+          "Hold a swipe back on an Apple mouse and the tab’s history opens, as on a trackpad. Back also lights up as soon as there’s a page to go back to (#3109, Aviral katiyar).",
           "VoiceOver on macOS 26 can press the sidebar’s tabs and folders.",
         ],
       },
@@ -218,7 +219,9 @@ export const releases: readonly Release[] = [
           "A second file with the same name is numbered instead of cancelled (#3121, PR #3153, Ajitem Sahasrabuddhe), and long names and Safari’s engine behave (#3137, #3161, #3162, Daddio).",
           "Your mouse’s Back and Forward buttons work in Safari’s engine and the reader, and protected video works at once on a new install (#3122, Filip Mrázek).",
           "Windows come back at their size and place, with Stage Manager too (#3106, carlopotato-cmyk), a double click on a Little Window’s title bar zooms it (PR #3174, Daddio), and one on its address no longer does on macOS 27 (#3170, Kevin Young).",
-          "The toolbar follows a page’s colour more closely (PRs #3257, #3308, #3309, golfettina).",
+          "The toolbar follows a page’s colour more closely (PRs #3257, #3308, #3309, golfettina), a double click on it zooms the window again on macOS 27 (#685, neolytic), and one on its address selects the word.",
+          "Developer tools you undock a second time take the keyboard, so ⌘W closes them and not the tab (#2150, Mike Medved).",
+          "Dark websites leaves what a page hides in its own dark box hidden, like the white dots on Cloudflare’s forum, and Fingerprinting protection no longer contradicts itself (#3227, milind).",
           "A site that looked for the ad blocker’s traces no longer finds them (#3115, Jim).",
           "Copying a link shows one toast, always the same (#3156, ye), and Capture’s Save… opens in the folder you used last.",
           "Settings says why Liquid Glass is off (#3105, carlopotato-cmyk), and Air Traffic Control’s Add Address stays in reach (#3112, babblebykev, PRs #3124, #3129, Daddio).",
@@ -229,6 +232,8 @@ export const releases: readonly Release[] = [
         // no clip: nothing to film
         items: [
           "Extensions install once across your tab containers, without a second welcome page (#3172, Hodwe; PR #3218, PaSSw0rds; #3175, PRs #3194, #3197, Daddio).",
+          "Cra starting while an update installs over it no longer loses your sign-ins and extensions. This protects updates from 1.0.9 on. Cra also keeps the logs of its last five sessions (#3313, Dave Ceddia).",
+          "Your fonts, text sizes and extensions’ own data, such as Stylus’s styles, are the same in every tab container of a profile (#3311, Discussion #1749, YamauchiT).",
           "Share across Profiles… works when one of them has the extension already (#3220, Paulo Molina).",
           "Bitwarden and others in your own Applications folder are found (#3142, Maxime Tourneur), Strongbox’s extension reaches its app (PR #3070, kinorai), and shifted shortcuts work on every keyboard (#3229, Ajitem Sahasrabuddhe).",
           "One Mac can keep its own settings while Spaces and tabs sync (PR #3310, golfettina), and a tab removed from the Archive stays removed on your other Macs (#3230, Ajitem Sahasrabuddhe).",
@@ -244,12 +249,13 @@ export const releases: readonly Release[] = [
           "A script that runs JavaScript in every tab gets its answers back as a list. It used to quit Cra.",
           "A right-click on a very long selection opens its menu at once. It could run out of memory.",
           "Writing Tools no longer quits Cra when its text is gone.",
+          "Closing a private window while an extension still looks at its page no longer quits Cra.",
         ],
       },
       {
         title: "Languages and engine",
         // no clip: Victor picked this release's clips
-        body: "Japanese (Satoshi Morita), Turkish (Yaman Devrim), Ukrainian (Serhii Tuniehov) and Thai (BrThanasak) have caught up, German has grown (lasseveenliese), and sharing reads right in every language (#3251, PR #3252, Andrés Catalán; #3200, #3203, #3204, lasseveenliese). The engine is 159.0.8154.113-46, with every security fix Chrome stable has shipped.",
+        body: "Japanese (Satoshi Morita), Turkish (Yaman Devrim), Ukrainian (Serhii Tuniehov) and Thai (BrThanasak) have caught up, German has grown (lasseveenliese), and sharing reads right in every language (#3251, PR #3252, Andrés Catalán; #3200, #3203, #3204, lasseveenliese). The engine is 159.0.8154.113-47, with every security fix Chrome stable has shipped.",
       },
     ],
     changes: {
@@ -270,7 +276,7 @@ export const releases: readonly Release[] = [
         "Live Calendar counts down under its icon, with a Join row under the favorites (Discussion #3093)",
         "The command bar has Arc’s border, and a second ⌘L closes it (#3240, #3242)",
         "Actions that can’t do anything where you are stay out of the command bar (#3207)",
-        "Engine 159.0.8154.113-46",
+        "Engine 159.0.8154.113-47",
       ],
       fixed: [
         "A script running JavaScript in every tab crashed Cra",
@@ -278,6 +284,7 @@ export const releases: readonly Release[] = [
         "Mouse Back and Forward did nothing in Safari’s engine (#3122)",
         "Extensions opened a welcome page for each tab container (#3172)",
         "Two releases in a row meant two updates",
+        "An update installing as Cra started could cost you your sign-ins and extensions (#3313)",
       ],
     },
   },
