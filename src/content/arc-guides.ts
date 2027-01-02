@@ -351,7 +351,7 @@ export const arcShutdown = {
       {
         icon: "export",
         title: "Save your tabs as links",
-        body: "If Arc is still installed, The Browser Company says it opens to a signed-out screen that exports your data as a list of links, for any browser.",
+        body: "If Arc is still installed on your Mac, open it and choose Arc ▸ Export Data… in the menu bar. You get your tabs as a list of links, for any browser.",
       },
       {
         icon: "cra",
@@ -380,7 +380,7 @@ export const arcShutdown = {
     },
     {
       q: "Can I still open Arc to get my tabs?",
-      a: "Not to browse. The Browser Company says an Arc that is still installed opens to a signed-out screen, where you can export your data as a list of links.",
+      a: "Yes, but not to browse. If Arc is still installed on your Mac, it opens to a goodbye window. Choose Arc ▸ Export Data… in the menu bar to save your tabs as a list of links.",
     },
     {
       q: "Is my Arc data deleted?",
