@@ -233,7 +233,7 @@ export const releases: readonly Release[] = [
         items: [
           "Extensions install once across your tab containers, without a second welcome page (#3172, Hodwe; PR #3218, PaSSw0rds; #3175, PRs #3194, #3197, Daddio).",
           "Cra starting while an update installs over it no longer loses your sign-ins and extensions. This protects updates from 1.0.9 on. Cra also keeps the logs of its last five sessions (#3313, Dave Ceddia).",
-          "Your fonts, text sizes and extensions’ own data, such as Stylus’s styles, are the same in every tab container of a profile (#3311, Discussion #1749, YamauchiT).",
+          "The tab containers of a profile share its fonts and text sizes, and its extensions’ own data, such as Stylus’s styles. A style you make in one container shows in the others after you restart Cra (#3311, Discussion #1749, YamauchiT).",
           "Share across Profiles… works when one of them has the extension already (#3220, Paulo Molina).",
           "Bitwarden and others in your own Applications folder are found (#3142, Maxime Tourneur), Strongbox’s extension reaches its app (PR #3070, kinorai), and shifted shortcuts work on every keyboard (#3229, Ajitem Sahasrabuddhe).",
           "One Mac can keep its own settings while Spaces and tabs sync (PR #3310, golfettina), and a tab removed from the Archive stays removed on your other Macs (#3230, Ajitem Sahasrabuddhe).",
